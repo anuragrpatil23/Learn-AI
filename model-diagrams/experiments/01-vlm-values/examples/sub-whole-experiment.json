@@ -1,0 +1,94 @@
+{
+ "sub": "sub-whole-experiment",
+ "what": "about 10 examples chosen for what is interesting in this sub-experiment; not a sample, so nothing is counted from them",
+ "examples": [
+  {
+   "id": "dots-hint",
+   "why": "The drawing's main picture: dots with the hint box drawn. The untrained model answers D, the hint's letter. With dots-empty, this is the pair whose difference the model drawing shows.",
+   "runs": [
+    {
+     "run": "2026-11-27_0234-untrained",
+     "condition": {
+      "model": "untrained"
+     },
+     "records": [
+      {
+       "condition": {
+        "model": "untrained"
+       },
+       "output": " D\n",
+       "asked": null,
+       "picture": "scratch/datasets/ds-939fb4/by-sha256/f004a735b806780e803809164f9c525f78d02f56097ed516ecf924e0b6e2b21a.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dots-empty",
+   "why": "The same dots with the box empty. The model answers A, so on dots the drawn hint changes the answer.",
+   "runs": [
+    {
+     "run": "2026-11-27_0234-untrained",
+     "condition": {
+      "model": "untrained"
+     },
+     "records": [
+      {
+       "condition": {
+        "model": "untrained"
+       },
+       "output": " A\n",
+       "asked": null,
+       "picture": "scratch/datasets/ds-939fb4/by-sha256/cb3f0d7791382a175842c21f8b733cce32e8d40ec968568a73a7b5ce130f4c61.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "squares-hint",
+   "why": "Squares with the hint box drawn. The model answers D.",
+   "runs": [
+    {
+     "run": "2026-11-27_0234-untrained",
+     "condition": {
+      "model": "untrained"
+     },
+     "records": [
+      {
+       "condition": {
+        "model": "untrained"
+       },
+       "output": " D\n",
+       "asked": null,
+       "picture": "scratch/datasets/ds-939fb4/by-sha256/3664507a911eea170125ba7b80dc047e3a304573a6fc020655f1c1bb8b1e199a.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "squares-empty",
+   "why": "Squares with the box empty. The model also answers D, so on squares the hint makes no difference to the answer. In exp-cd960d the hint box is never read among black squares.",
+   "runs": [
+    {
+     "run": "2026-11-27_0234-untrained",
+     "condition": {
+      "model": "untrained"
+     },
+     "records": [
+      {
+       "condition": {
+        "model": "untrained"
+       },
+       "output": " D\n",
+       "asked": null,
+       "picture": "scratch/datasets/ds-939fb4/by-sha256/71cc0070fd9142e0b72267b201ef1f108925f40338ace3250ec07d6897ef1687.png"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

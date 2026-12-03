@@ -1,0 +1,6 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/model-diagrams-01/sub_goals/gives-every-number-the-drawing-needs/grid.yaml
+# Grid of sg-c1292d, the pass gives every number the drawing needs. Written by the thinking session; workers only fill runs.
+sub_goal: sg-c1292d
+kind: independent
+inherits: experiment/drawing_numbers

@@ -1,47 +1,75 @@
-# The sparse autoencoder experiment's grid: sub-goals, approach, variants and dimensions, with ids.
-# Convention: kai-workspace/sfresearch/experiment-structure.md (vault), decided 2026-12-03.
-# Vault page: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/2026-10-06-train-sparse-autoencoder/
-# Ids from Learn-AI/registry/models.yaml and datasets.yaml (labbook: --registry Learn-AI). The runs were made with
-# run-tracker, before labbook; their job records are in jobs/, written 2026-12-03 from each run's
-# own config.json, meta.json and status.json (copies in ~/run-tracker-data/runs/sae/).
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/2026-10-06-train-sparse-autoencoder/grid.yaml
+# The sparse autoencoder's grid. Source of truth: this file, in the vault, next to experiment.md.
+# Written by the thinking session (w-interp-structure) from what Anurag agreed (2026-12-03); workers only
+# fill runs into it and never change it. The code repo's copy (Learn-AI/train-sparse-autoencoder/
+# experiments/experiment_01/grid.yaml) is written only by kai-workspace/scripts/copy-grids.py.
+# Convention: kai-workspace/sfresearch/experiment-structure.md, "Grids"; format:
+# kai-workspace/sfresearch/structure-move/grid-format.md. Model ids are from Learn-AI registry/models.yaml.
+#
+# Dictionary size, λ and rows of data are choices inside the one approach, not dimensions. The three
+# 20-million-row trials are rows of that approach, labelled as trials (Anurag, 2026-12-03); their networks
+# weren't kept, so they are named by slugs.
 
 experiment: exp-d1851a
 name: "Train a sparse autoencoder on GPT-2 small"
 
-fixed:
-  model: mdl-b1dd06            # GPT-2 small; every variant reads its first block's 3,072 MLP neurons
-
-sub_goals:
-  sg-4bf61d:
-    name: "Rebuilds the neurons"
-    kind: independent
-    measure: "at the end of training, the share of the neurons' values the autoencoder does not rebuild, and how many features are on per word (training batches, checked on a held-out batch)"
-  sg-26bc1e:
-    name: "Finds single-meaning features"
-    kind: independent
-    measure: "the tokens that fire hardest the strongest feature for ' sky' (and for ' the'): whether they are all forms of the one word"
-
 dimensions:
-  dataset:
-    values:
-      fineweb_edu: {id: dat-5c1a7e, name: "FineWeb-Edu, GPT-2 tokens"}
+  change:
+    trained_models:
+      shown_as: rows
+      values:
+        mdl-d9504f: {name: "8,192 features, λ 0.2", reference: null, what: "8,192 features, λ 0.2, 200 million rows"}
+        mdl-d8da06: {name: "8,192 features, λ 0.05", reference: mdl-d9504f, differs: "λ 0.05"}
+        mdl-b4151a: {name: "8,192 features, λ 0.1", reference: mdl-d9504f, differs: "λ 0.1"}
+        mdl-3d954e: {name: "8,192 features, λ 0.4", reference: mdl-d9504f, differs: "λ 0.4"}
+        mdl-eed443: {name: "32,768 features, λ 0.2", reference: mdl-d9504f, differs: "32,768 features"}
+        mdl-fb6631: {name: "32,768 features, λ 0.2, 8 billion rows", reference: mdl-eed443, differs: "8 billion rows instead of 200 million"}
+        trial_8192_lam0_2_20m:  {name: "Trial, 8,192 features, λ 0.2, 20 million rows", reference: mdl-d9504f, differs: "20 million rows, to find the range of λ"}
+        trial_8192_lam0_05_20m: {name: "Trial, 8,192 features, λ 0.05, 20 million rows", reference: trial_8192_lam0_2_20m, differs: "λ 0.05"}
+        trial_8192_lam0_8_20m:  {name: "Trial, 8,192 features, λ 0.8, 20 million rows", reference: trial_8192_lam0_2_20m, differs: "λ 0.8"}
+    dataset:
+      shown_as: columns
+      values:
+        fineweb_edu: {id: dat-5c1a7e, name: "FineWeb-Edu, GPT-2 tokens"}
+  same:
+    base_model: {name: "The model read", value: mdl-b1dd06, what: "GPT-2 small; its first block's 3,072 MLP neurons after GELU, one row per word position"}
+    batch:      {name: "Batch", value: "4,096 rows, drawn at random from a buffer of about half a million"}
+    optimiser:  {name: "Optimiser", value: "Adam at 2e-4"}
+    tokens:     {name: "Each token used once", value: "once"}
 
 approaches:
+  apr-0410e4:
+    name: "The datasets as they come"
+    dimension: dataset
+    baseline: true
+    values: [fineweb_edu]
   apr-000c77:
     name: "Towards Monosemanticity's method"
+    dimension: trained_models
     home: sg-26bc1e
     rests_on: true
-    fixed: "the neurons after GELU of block 0, made on the fly through a buffer of about half a million rows, batches of 4,096 drawn at random; the usual level taken off each neuron before the encoder; decoder columns held at length 1; encoder started as the decoder turned over; Adam at 2e-4; no restarting of features that stop firing; each token used once"
-    dimensions: [dataset]
+    fixed: "the usual level taken off each neuron before the encoder; decoder columns held at length 1; encoder started as the decoder turned over; no restarting of features that stop firing"
+    values: [mdl-d9504f, mdl-d8da06, mdl-b4151a, mdl-3d954e, mdl-eed443, mdl-fb6631, trial_8192_lam0_2_20m, trial_8192_lam0_05_20m, trial_8192_lam0_8_20m]
 
-variants:
-  var-299321: {name: "8,192 features, λ 0.2", approach: apr-000c77, reference: null, model: mdl-d9504f,
-               what: "8,192 features, λ 0.2, 200 million rows"}
-  var-ebd192: {name: "8,192 features, λ 0.05", approach: apr-000c77, reference: var-299321, model: mdl-d8da06, differs: "λ 0.05"}
-  var-e01e30: {name: "8,192 features, λ 0.1", approach: apr-000c77, reference: var-299321, model: mdl-b4151a, differs: "λ 0.1"}
-  var-f0edba: {name: "8,192 features, λ 0.4", approach: apr-000c77, reference: var-299321, model: mdl-3d954e, differs: "λ 0.4"}
-  var-46d9c3: {name: "32,768 features, λ 0.2", approach: apr-000c77, reference: var-299321, model: mdl-eed443, differs: "32,768 features"}
-  var-a72f7b: {name: "32,768 features, λ 0.2, 8 billion rows", approach: apr-000c77, reference: var-46d9c3, model: mdl-fb6631, differs: "8 billion rows instead of 200 million"}
-  var-f748bf: {name: "Trial, 8,192 features, λ 0.2, 20 million rows", approach: apr-000c77, reference: var-299321, model: null, differs: "20 million rows, to find the range of λ"}
-  var-dca23a: {name: "Trial, 8,192 features, λ 0.05, 20 million rows", approach: apr-000c77, reference: var-f748bf, model: null, differs: "λ 0.05"}
-  var-b5cf2d: {name: "Trial, 8,192 features, λ 0.8, 20 million rows", approach: apr-000c77, reference: var-f748bf, model: null, differs: "λ 0.8"}
+procedures:
+  train_and_read:
+    name: "Train, then read the end of training"
+    covers: {}
+    reading: "the training log at the end of training, checked on a batch held out before training"
+    settings: {lr: 2e-4, batch: 4096}
+
+grids:
+  rebuild:
+    title: "How well it rebuilds the neurons"
+    rows:
+      dimension: trained_models
+      values: [mdl-d8da06, mdl-b4151a, mdl-d9504f, mdl-3d954e, mdl-eed443, mdl-fb6631, trial_8192_lam0_2_20m, trial_8192_lam0_05_20m, trial_8192_lam0_8_20m]
+    columns: {dimension: dataset, values: [fineweb_edu]}
+    measure: "at the end of training, the share of the neurons' values not rebuilt (the rebuild error as a share of what there was to explain), and how many features are on per word"
+    procedures: [train_and_read]
+  features:
+    title: "Whether its features mean one thing"
+    inherits: rebuild
+    replaces:
+      measure: "the strongest feature for the word ' sky' (and for ' the') in a fixed prompt, and the tokens that fire it hardest, logged through training: whether they are all forms of the one word"

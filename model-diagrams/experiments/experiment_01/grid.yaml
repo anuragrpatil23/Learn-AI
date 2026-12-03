@@ -1,36 +1,54 @@
-# The model drawing's numbers: sub-goal, approach, variant and dimensions, with ids.
-# Convention: kai-workspace/sfresearch/experiment-structure.md (vault), decided 2026-12-03.
-# Ids and relations only; the vault pages (interpretability/execution/experiments/model-diagrams-01/)
-# say everything in words and carry the same ids. Dataset ids are from Learn-AI/registry/datasets.yaml.
-# Written 2026-12-03 by w-random-exploration-move.
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/model-diagrams-01/grid.yaml
+# Model-diagrams' grid. Source of truth: this file, in the vault, next to experiment.md.
+# Written by the thinking session (w-interp-structure) from what Anurag agreed (2026-12-03); workers only
+# fill runs into it and never change it. The code repo's copy (Learn-AI/model-diagrams/experiments/
+# experiment_01/grid.yaml) is written only by kai-workspace/scripts/copy-grids.py. Convention:
+# kai-workspace/sfresearch/experiment-structure.md, "Grids"; format: kai-workspace/sfresearch/structure-move/
+# grid-format.md. Dataset ids are from Learn-AI registry/datasets.yaml.
 
 experiment: exp-8cc830
 name: "Qwen3.5-9B's numbers for the model drawing"
 
-fixed:
-  model: mdl-ce4a4b            # Qwen3.5-9B as it comes, bfloat16, eager attention
-
-sub_goals:
-  sg-c1292d:
-    name: "Gives every number the drawing needs"
-    kind: independent
-    measure: "of the tensors the drawing's spec names, how many the trimmed values hold under the spec's names, with modeldiagram check passing; and the four replies matching the run records (dots D with the hint, A without; squares D and D)"
-
 dimensions:
-  dataset:
-    values:
-      drawing_pictures: {id: dat-f415d2, name: "The model drawing's four pictures"}
+  change:
+    trained_models:
+      shown_as: rows
+      values:
+        mdl-ce4a4b: {name: "Untrained", reference: null}
+    dataset:
+      shown_as: columns
+      values:
+        drawing_pictures: {id: dat-f415d2, name: "The model drawing's four pictures"}   # dots and squares, each with the hint box drawn and empty
+  same:
+    procedure: {name: "How the numbers are taken", value: one_traced_pass, what: "one traced pass per picture: the generator's own trace (trace.run_vlm, build.build_vlm), one 80 GB GPU, through the cluster queue as modeldiagram.vlm_job; not an approach, since nothing was varied (as experiment 2's way of asking, Anurag 2026-12-03)"}
+    precision: {name: "Precision and attention", value: "bfloat16, eager attention"}
+    new_tokens: {name: "New tokens", value: 12}
+    kept: {name: "What is kept", value: "tensors for the drawn blocks only (vision block 1, language block 4); rows hint-pairs; 64 columns, all 16 heads, the scores before the softmax; trimmed to what the drawing shows"}
 
 approaches:
-  apr-547bb9:
+  apr-b64f39:
+    name: "The model as it comes"
+    dimension: trained_models
+    baseline: true
+    values: [mdl-ce4a4b]
+  apr-2e3f37:
+    name: "The datasets as they come"
+    dimension: dataset
+    baseline: true
+    values: [drawing_pictures]
+
+procedures:
+  traced_pass:
     name: "One traced pass per picture"
-    home: sg-c1292d
-    rests_on: true
-    fixed: "the generator's own trace (trace.run_vlm, build.build_vlm), tensors kept only for the drawn blocks (vision block 1, language block 4); rows hint-pairs; 64 columns, all heads, scores before the softmax; 12 new tokens; one 80 GB GPU"
-    dimensions: [dataset]
+    covers: {}
+    reading: "the trimmed values against the drawing's spec, with modeldiagram check; the four replies against the run records"
+    settings: {dtype: bfloat16, attn: eager, max_new_tokens: 12, rows: hint-pairs, columns: 64}
 
-variants:
-  var-fde2ef: {name: "Untrained, every head and score", approach: apr-547bb9, reference: null, model: mdl-ce4a4b,
-               what: "the untrained model traced in one pass per picture, keeping all 16 heads, the scores and every weight's corner"}
-
-rows: [var-fde2ef]
+grids:
+  drawing_numbers:
+    title: "Every number the drawing needs"
+    rows:    {dimension: trained_models, values: [mdl-ce4a4b]}
+    columns: {dimension: dataset, values: [drawing_pictures]}
+    measure: "of the tensors the drawing's spec names, how many the trimmed values hold under the spec's names, with modeldiagram check passing; and the four replies matching the run records (dots D with the hint, A without; squares D and D)"
+    procedures: [traced_pass]

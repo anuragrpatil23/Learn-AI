@@ -6,6 +6,10 @@ title: "Qwen3.5-9B's numbers for the model drawing"
 
 # 01 vlm values: Qwen3.5-9B's numbers for the model drawing
 
+## This folder
+
+This folder mirrors the vault's (`execution/experiments/model-diagrams-01/` in the interpretability project): `sub_goals/` follows the sub-goal tree, with a `README.md` in each folder. Every `grid.yaml` here, at the top and in `sub_goals/`, is a copy of the vault's, written by `kai-workspace/scripts/copy-grids.py`. Never edit it here. Runs stay flat in `runs/`, each naming its sub-goal by id. Code an approach needs is in `approaches/<apr-id>/`, at the top whichever level the approach sits at in the vault.
+
 ## Question
 
 What numbers does the drawing of Qwen3.5-9B need from a real pass, and can one job make all of them, with the same names as its spec? The dumps of 2026-11-26 (jobs 283648526 and 283648536) were made for one hand-built page. They have attention for head 1 only and no scores before the softmax. They also have no weights for the vision keys and values, so the drawing's attention steps are partly empty.

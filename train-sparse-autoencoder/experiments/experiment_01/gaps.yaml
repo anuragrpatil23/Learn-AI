@@ -1,0 +1,12 @@
+# Known gaps (labbook audit). The sparse autoencoder's jobs ran with run-tracker on Minerva, 2026-10-06 to 2026-10-12,
+# before the lab book; their records were written on 2026-12-03 from job.out, meta.json and config.json, which name no session.
+- {run: f32768_lam0.2, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: f32768_lam0.2_8b, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: f8192_lam0.2, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: sweep_f8192_lam0.05, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: sweep_f8192_lam0.1, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: sweep_f8192_lam0.2, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: sweep_f8192_lam0.4, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: trial_f8192_lam0.05, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: trial_f8192_lam0.2, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}
+- {run: trial_f8192_lam0.8, kind: "run.json has no session", why: "run with run-tracker before the lab book; no session was recorded"}

@@ -1,5 +1,5 @@
 # COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
-# Source: vault: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/2026-10-06-train-sparse-autoencoder/sub_goals/finds-single-meaning-features/grid.yaml
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/2026-10-06-train-sparse-autoencoder/sub_goals/finds-single-meaning-features/grid.yaml
 # Grid of sg-26bc1e, the autoencoder finds single-meaning features. Written by the thinking session; workers only fill runs.
 sub_goal: sg-26bc1e
 kind: independent

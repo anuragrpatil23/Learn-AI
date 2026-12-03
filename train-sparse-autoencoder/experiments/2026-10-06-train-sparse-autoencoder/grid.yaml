@@ -1,5 +1,5 @@
 # COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
-# Source: vault: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/2026-10-06-train-sparse-autoencoder/grid.yaml
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/2026-10-06-train-sparse-autoencoder/grid.yaml
 # The sparse autoencoder's grid. Source of truth: this file, in the vault, next to experiment.md.
 # Written by the thinking session (w-interp-structure) from what Anurag agreed (2026-12-03); workers only
 # fill runs into it and never change it. The code repo's copy (Learn-AI/train-sparse-autoencoder/

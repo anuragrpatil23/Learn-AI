@@ -1,0 +1,28 @@
+{
+  "id": "run-0bb36a",
+  "record": "run",
+  "experiment_id": "exp-d1851a",
+  "variant": "var-dca23a",
+  "sub_goal": "sg-26bc1e",
+  "dimensions": {
+    "dataset": "dat-5c1a7e"
+  },
+  "orig_run": null,
+  "jobs": [],
+  "reads": [
+    "job-3564f4"
+  ],
+  "tag": "not very useful",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "not very useful",
+      "at": "2026-12-03T01:41:38-06:00",
+      "by": null,
+      "why": "a trial to find the range of \u03bb; 20 million rows are too short to read features from"
+    }
+  ],
+  "why": "a trial to find the range of \u03bb; 20 million rows are too short to read features from",
+  "session": null,
+  "made": "2026-12-03T01:41:38-06:00"
+}

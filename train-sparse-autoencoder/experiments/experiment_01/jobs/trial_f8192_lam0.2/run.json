@@ -1,0 +1,24 @@
+{
+ "id": "job-5c4ad3",
+ "experiment_id": "exp-d1851a",
+ "kind": "trial",
+ "status": "done",
+ "status_reason": null,
+ "job": "273876987",
+ "command": "python train.py --features 8192 --lam 0.2 --rows 2e+07 --out runs/trial_f8192_lam0.2",
+ "settings": {
+  "features": 8192,
+  "lam": 0.2,
+  "rows": 20000000.0,
+  "model": "gpt2"
+ },
+ "model_id": "mdl-b1dd06",
+ "dataset_id": "dat-5c1a7e",
+ "where": {
+  "minerva": "/sc/arion/work/patila06/Learn-AI/train-sparse-autoencoder/runs/trial_f8192_lam0.2",
+  "laptop": "~/run-tracker-data/runs/sae/trial_f8192_lam0.2"
+ },
+ "name": "trial_f8192_lam0.2",
+ "backfilled": "2026-12-03 (w-interpretability-move), from the run's own job.out, meta.json and config.json; made with run-tracker before labbook",
+ "why": "trial: 8k features, \u03bb 0.2, 20M rows"
+}

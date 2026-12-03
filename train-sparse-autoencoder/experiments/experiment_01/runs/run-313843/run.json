@@ -1,0 +1,28 @@
+{
+  "id": "run-313843",
+  "record": "run",
+  "experiment_id": "exp-d1851a",
+  "variant": "var-46d9c3",
+  "sub_goal": "sg-26bc1e",
+  "dimensions": {
+    "dataset": "dat-5c1a7e"
+  },
+  "orig_run": null,
+  "jobs": [],
+  "reads": [
+    "job-bb4e03"
+  ],
+  "tag": "good",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "good",
+      "at": "2026-12-03T01:41:38-06:00",
+      "by": null,
+      "why": "what the strongest sky feature fires on, in the \u03bb and size tables"
+    }
+  ],
+  "why": "what the strongest sky feature fires on, in the \u03bb and size tables",
+  "session": null,
+  "made": "2026-12-03T01:41:38-06:00"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "run-8893ab",
+  "record": "run",
+  "experiment_id": "exp-d1851a",
+  "variant": "var-299321",
+  "sub_goal": "sg-4bf61d",
+  "dimensions": {
+    "dataset": "dat-5c1a7e"
+  },
+  "orig_run": null,
+  "jobs": [
+    "job-de7e35",
+    "job-c76144"
+  ],
+  "reads": [],
+  "tag": "good",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "good",
+      "at": "2026-12-03T01:41:38-06:00",
+      "by": null,
+      "why": "a row of the size and \u03bb tables on the experiment page"
+    }
+  ],
+  "why": "a row of the size and \u03bb tables on the experiment page",
+  "session": null,
+  "made": "2026-12-03T01:41:38-06:00"
+}

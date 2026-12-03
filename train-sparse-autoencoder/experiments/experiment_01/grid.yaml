@@ -1,0 +1,47 @@
+# The sparse autoencoder experiment's grid: sub-goals, approach, variants and dimensions, with ids.
+# Convention: kai-workspace/sfresearch/experiment-structure.md (vault), decided 2026-12-03.
+# Vault page: lifeblood_systems/sfresearch/projects/interpretability/execution/experiments/2026-10-06-train-sparse-autoencoder/
+# Ids from Learn-AI/registry/models.yaml and datasets.yaml (labbook: --registry Learn-AI). The runs were made with
+# run-tracker, before labbook; their job records are in jobs/, written 2026-12-03 from each run's
+# own config.json, meta.json and status.json (copies in ~/run-tracker-data/runs/sae/).
+
+experiment: exp-d1851a
+name: "Train a sparse autoencoder on GPT-2 small"
+
+fixed:
+  model: mdl-b1dd06            # GPT-2 small; every variant reads its first block's 3,072 MLP neurons
+
+sub_goals:
+  sg-4bf61d:
+    name: "Rebuilds the neurons"
+    kind: independent
+    measure: "at the end of training, the share of the neurons' values the autoencoder does not rebuild, and how many features are on per word (training batches, checked on a held-out batch)"
+  sg-26bc1e:
+    name: "Finds single-meaning features"
+    kind: independent
+    measure: "the tokens that fire hardest the strongest feature for ' sky' (and for ' the'): whether they are all forms of the one word"
+
+dimensions:
+  dataset:
+    values:
+      fineweb_edu: {id: dat-5c1a7e, name: "FineWeb-Edu, GPT-2 tokens"}
+
+approaches:
+  apr-000c77:
+    name: "Towards Monosemanticity's method"
+    home: sg-26bc1e
+    rests_on: true
+    fixed: "the neurons after GELU of block 0, made on the fly through a buffer of about half a million rows, batches of 4,096 drawn at random; the usual level taken off each neuron before the encoder; decoder columns held at length 1; encoder started as the decoder turned over; Adam at 2e-4; no restarting of features that stop firing; each token used once"
+    dimensions: [dataset]
+
+variants:
+  var-299321: {name: "8,192 features, λ 0.2", approach: apr-000c77, reference: null, model: mdl-d9504f,
+               what: "8,192 features, λ 0.2, 200 million rows"}
+  var-ebd192: {name: "8,192 features, λ 0.05", approach: apr-000c77, reference: var-299321, model: mdl-d8da06, differs: "λ 0.05"}
+  var-e01e30: {name: "8,192 features, λ 0.1", approach: apr-000c77, reference: var-299321, model: mdl-b4151a, differs: "λ 0.1"}
+  var-f0edba: {name: "8,192 features, λ 0.4", approach: apr-000c77, reference: var-299321, model: mdl-3d954e, differs: "λ 0.4"}
+  var-46d9c3: {name: "32,768 features, λ 0.2", approach: apr-000c77, reference: var-299321, model: mdl-eed443, differs: "32,768 features"}
+  var-a72f7b: {name: "32,768 features, λ 0.2, 8 billion rows", approach: apr-000c77, reference: var-46d9c3, model: mdl-fb6631, differs: "8 billion rows instead of 200 million"}
+  var-f748bf: {name: "Trial, 8,192 features, λ 0.2, 20 million rows", approach: apr-000c77, reference: var-299321, model: null, differs: "20 million rows, to find the range of λ"}
+  var-dca23a: {name: "Trial, 8,192 features, λ 0.05, 20 million rows", approach: apr-000c77, reference: var-f748bf, model: null, differs: "λ 0.05"}
+  var-b5cf2d: {name: "Trial, 8,192 features, λ 0.8, 20 million rows", approach: apr-000c77, reference: var-f748bf, model: null, differs: "λ 0.8"}

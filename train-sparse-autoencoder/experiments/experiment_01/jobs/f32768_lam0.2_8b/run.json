@@ -1,0 +1,24 @@
+{
+ "id": "job-906f78",
+ "experiment_id": "exp-d1851a",
+ "kind": "full",
+ "status": "done",
+ "status_reason": null,
+ "job": "274409388",
+ "command": "/sc/arion/work/patila06/VirtualEnvs/sae_venv_31017/bin/python train.py --tokens '/sc/arion/scratch/patila06/sae-tokens-8b/tokens_*.npy' --features 32768 --lam 0.2 --rows 8e9 --out runs/f32768_lam0.2_8b",
+ "settings": {
+  "features": 32768,
+  "lam": 0.2,
+  "rows": 8000000000.0,
+  "model": "gpt2"
+ },
+ "model_id": "mdl-b1dd06",
+ "dataset_id": "dat-5c1a7e",
+ "where": {
+  "minerva": "/sc/arion/work/patila06/Learn-AI/train-sparse-autoencoder/runs/f32768_lam0.2_8b",
+  "laptop": "~/run-tracker-data/runs/sae/f32768_lam0.2_8b"
+ },
+ "name": "f32768_lam0.2_8b",
+ "backfilled": "2026-12-03 (w-interpretability-move), from the run's own job.out, meta.json and config.json; made with run-tracker before labbook",
+ "why": "32k features, \u03bb 0.2, 8B rows"
+}

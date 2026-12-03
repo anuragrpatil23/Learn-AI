@@ -2,10 +2,10 @@
   "id": "run-6a535c",
   "record": "run",
   "experiment_id": "exp-d1851a",
-  "variant": "var-46d9c3",
   "sub_goal": "sg-4bf61d",
   "dimensions": {
-    "dataset": "dat-5c1a7e"
+    "dataset": "dat-5c1a7e",
+    "trained_models": "mdl-eed443"
   },
   "orig_run": null,
   "jobs": [
@@ -19,10 +19,10 @@
       "tag": "good",
       "at": "2026-12-03T01:41:38-06:00",
       "by": null,
-      "why": "a row of the size and \u03bb tables on the experiment page"
+      "why": "a row of the size and λ tables on the experiment page"
     }
   ],
-  "why": "a row of the size and \u03bb tables on the experiment page",
+  "why": "a row of the size and λ tables on the experiment page",
   "session": null,
   "made": "2026-12-03T01:41:38-06:00"
 }

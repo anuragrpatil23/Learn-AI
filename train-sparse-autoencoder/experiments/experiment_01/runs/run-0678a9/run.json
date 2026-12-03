@@ -2,10 +2,10 @@
   "id": "run-0678a9",
   "record": "run",
   "experiment_id": "exp-d1851a",
-  "variant": "var-a72f7b",
   "sub_goal": "sg-26bc1e",
   "dimensions": {
-    "dataset": "dat-5c1a7e"
+    "dataset": "dat-5c1a7e",
+    "trained_models": "mdl-fb6631"
   },
   "orig_run": null,
   "jobs": [],
@@ -19,10 +19,10 @@
       "tag": "good",
       "at": "2026-12-03T01:41:38-06:00",
       "by": null,
-      "why": "what the strongest sky feature fires on, in the \u03bb and size tables"
+      "why": "what the strongest sky feature fires on, in the λ and size tables"
     }
   ],
-  "why": "what the strongest sky feature fires on, in the \u03bb and size tables",
+  "why": "what the strongest sky feature fires on, in the λ and size tables",
   "session": null,
   "made": "2026-12-03T01:41:38-06:00"
 }

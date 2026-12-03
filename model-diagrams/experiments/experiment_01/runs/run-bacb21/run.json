@@ -2,10 +2,10 @@
   "id": "run-bacb21",
   "record": "run",
   "experiment_id": "exp-8cc830",
-  "variant": "var-fde2ef",
   "sub_goal": "sg-c1292d",
   "dimensions": {
-    "dataset": "dat-f415d2"
+    "dataset": "dat-f415d2",
+    "trained_models": "mdl-ce4a4b"
   },
   "orig_run": null,
   "jobs": [

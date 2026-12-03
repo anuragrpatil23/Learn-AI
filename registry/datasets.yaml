@@ -16,3 +16,35 @@
   made_by:
     source: Hugging Face HuggingFaceFW/fineweb-edu, downloaded by build-nanogpt/fineweb.py
     script: train-sparse-autoencoder/make_tokens.py
+- id: dat-f415d2
+  kind: built
+  display_name: The model drawing's four pictures
+  code_names:
+  - counting.json
+  version:
+    files:
+    - file: model-diagrams/experiments/01-vlm-values/inputs/dots-hint.png
+      sha256: b285c6b8fc1207db952060f186723704320d8e445f3226189e771ba948cde5d7
+    - file: model-diagrams/experiments/01-vlm-values/inputs/dots-empty.png
+      sha256: a7ac05a33d2d564b215c8ff1e02fe084bff19ee0838061d6c64ec0ab153a0258
+    - file: model-diagrams/experiments/01-vlm-values/inputs/squares-hint.png
+      sha256: a047725adceb07585b2bfb5a87efa1f34a70015ef31fdc315e28f46a855d35fa
+    - file: model-diagrams/experiments/01-vlm-values/inputs/squares-empty.png
+      sha256: b03785dabeaa1f952274c4b3e8f6394b68c1671f0759be7f2b6e0e8b9b5b41fc
+  what: Dots and squares, each with the hint box drawn and empty, with their letter-only prompts, listed in
+    inputs/counting.json; the pictures of the Qwen3.5-9B drawing. They are introspection's drawn counting
+    pictures shape-0052 and shape-0001, matching experiment 4's untrained letter run by pixel digest, 4 of 4.
+  made_by:
+    source: copied from vlm-seeing-a-picture's data; the same pixels as pictures of introspection's experiment 4 run 2026-11-26_0558-untrained-letter (drawn counting pictures, introspection registry dat-8cd489)
+- id: dat-ef18fb
+  kind: built
+  display_name: Pictures shown to model-diagrams runs, shared store
+  code_names: []
+  old_ids:
+  - ds-939fb4
+  version:
+    file: model-diagrams/datasets/ds-939fb4/dataset.json
+  what: labbook's store of the pictures model-diagrams runs were shown, by pixel sha256, the same 4 pictures as
+    introspection's store, copied when the store was split by project (2026-11-27); the project's DATASET_ID.
+  made_by:
+    dataset: dat-f415d2

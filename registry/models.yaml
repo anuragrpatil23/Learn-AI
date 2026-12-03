@@ -85,3 +85,15 @@
   what: As the 32,768 one, trained on 8 billion rows, each token used once (82 hours, 2026-10-08 to 2026-10-12).
   made_by:
     path: train-sparse-autoencoder/runs/f32768_lam0.2_8b (Minerva)
+- id: mdl-ce4a4b
+  kind: base
+  display_name: Untrained
+  code_names:
+  - untrained
+  - Qwen/Qwen3.5-9B
+  version:
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+  what: Qwen3.5-9B as it comes, from Hugging Face; the model of model-diagrams' Qwen3.5-9B drawing. Same id
+    as in the introspection repo's registry, since it is the same model and its job records already carry it.
+  made_by:
+    source: Qwen/Qwen3.5-9B (Hugging Face)

@@ -1,0 +1,36 @@
+# The model drawing's numbers: sub-goal, approach, variant and dimensions, with ids.
+# Convention: kai-workspace/sfresearch/experiment-structure.md (vault), decided 2026-12-03.
+# Ids and relations only; the vault pages (interpretability/execution/experiments/model-diagrams-01/)
+# say everything in words and carry the same ids. Dataset ids are from Learn-AI/registry/datasets.yaml.
+# Written 2026-12-03 by w-random-exploration-move.
+
+experiment: exp-8cc830
+name: "Qwen3.5-9B's numbers for the model drawing"
+
+fixed:
+  model: mdl-ce4a4b            # Qwen3.5-9B as it comes, bfloat16, eager attention
+
+sub_goals:
+  sg-c1292d:
+    name: "Gives every number the drawing needs"
+    kind: independent
+    measure: "of the tensors the drawing's spec names, how many the trimmed values hold under the spec's names, with modeldiagram check passing; and the four replies matching the run records (dots D with the hint, A without; squares D and D)"
+
+dimensions:
+  dataset:
+    values:
+      drawing_pictures: {id: dat-f415d2, name: "The model drawing's four pictures"}
+
+approaches:
+  apr-547bb9:
+    name: "One traced pass per picture"
+    home: sg-c1292d
+    rests_on: true
+    fixed: "the generator's own trace (trace.run_vlm, build.build_vlm), tensors kept only for the drawn blocks (vision block 1, language block 4); rows hint-pairs; 64 columns, all heads, scores before the softmax; 12 new tokens; one 80 GB GPU"
+    dimensions: [dataset]
+
+variants:
+  var-fde2ef: {name: "Untrained, every head and score", approach: apr-547bb9, reference: null, model: mdl-ce4a4b,
+               what: "the untrained model traced in one pass per picture, keeping all 16 heads, the scores and every weight's corner"}
+
+rows: [var-fde2ef]

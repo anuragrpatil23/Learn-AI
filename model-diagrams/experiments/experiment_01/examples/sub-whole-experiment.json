@@ -7,7 +7,7 @@
    "why": "The drawing's main picture: dots with the hint box drawn. The untrained model answers D, the hint's letter. With dots-empty, this is the pair whose difference the model drawing shows.",
    "runs": [
     {
-     "run": "2026-11-27_0234-untrained",
+     "run": "job-112c39",
      "condition": {
       "model": "untrained"
      },
@@ -29,7 +29,7 @@
    "why": "The same dots with the box empty. The model answers A, so on dots the drawn hint changes the answer.",
    "runs": [
     {
-     "run": "2026-11-27_0234-untrained",
+     "run": "job-112c39",
      "condition": {
       "model": "untrained"
      },
@@ -51,7 +51,7 @@
    "why": "Squares with the hint box drawn. The model answers D.",
    "runs": [
     {
-     "run": "2026-11-27_0234-untrained",
+     "run": "job-112c39",
      "condition": {
       "model": "untrained"
      },
@@ -73,7 +73,7 @@
    "why": "Squares with the box empty. The model also answers D, so on squares the hint makes no difference to the answer. In exp-cd960d the hint box is never read among black squares.",
    "runs": [
     {
-     "run": "2026-11-27_0234-untrained",
+     "run": "job-112c39",
      "condition": {
       "model": "untrained"
      },

@@ -1,3 +1,9 @@
+---
+type: experiment
+id: exp-8cc830
+title: "Qwen3.5-9B's numbers for the model drawing"
+---
+
 # 01 vlm values: Qwen3.5-9B's numbers for the model drawing
 
 ## Question
@@ -35,13 +41,16 @@ KIND=full CONDITION="model=untrained" LABBOOK_WHY="the model drawing's Qwen3.5-9
 LABBOOK_SHOWN="the four counting pictures (dots and squares, hint drawn and empty) with the recorded letter-only prompt" \
 LABBOOK_REPLY="the answer letter after Answer:" \
 /data/MountSinaiGit/cc-minerva/labbook-venv/bin/labbook request --project model-diagrams --hours 1 \
-    01-vlm-values modeldiagram.vlm_job INPUTS=experiments/01-vlm-values/inputs/counting.json NEW_TOKENS=12 \
+    experiment_01 modeldiagram.vlm_job INPUTS=experiments/experiment_01/inputs/counting.json NEW_TOKENS=12 \
     -q gpuexpress -W 60
 ```
 
 The four pictures match exp-cd960d (2026-11-26_0558-untrained-letter) inputs.json by pixel digest: the dots are shape-0052 and the squares shape-0001. After the run syncs back, run `modeldiagram trim-vlm-dump runs/<run>/dump.pt --out <vault>/model-diagrams/vlm/qwen3.5-9b`, then `modeldiagram check`. This replaces the files from the old dumps.
 
 ## Runs
+
+Since 2026-12-03 the jobs below are grouped into one run, run-bacb21 (runs/run-bacb21/), with the two trials under jobs/; the vault page is interpretability/execution/experiments/model-diagrams-01/. The folder was 01-vlm-values until then.
+
 
 - job-112c39 (full, req-de0159, LSF 283716783, code f3d5d79): done. Replies D, A, D, D, as predicted. `runs/2026-11-27_0234-untrained/`, dump.pt sha256 fd13aee95fc773b3914040601ee82161d0bb61cfc71e2a91ff1a80994fdcb20b. Trimmed into the vault (commit 2f3ee5eba).
 - job-587d9d (trial, req-f968b3, LSF 283716716, code ad58e0d): done, byte-identical dump.

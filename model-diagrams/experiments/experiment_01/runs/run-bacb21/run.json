@@ -1,0 +1,29 @@
+{
+  "id": "run-bacb21",
+  "record": "run",
+  "experiment_id": "exp-8cc830",
+  "variant": "var-fde2ef",
+  "sub_goal": "sg-c1292d",
+  "dimensions": {
+    "dataset": "dat-f415d2"
+  },
+  "orig_run": null,
+  "jobs": [
+    "job-916a26",
+    "job-112c39"
+  ],
+  "reads": [],
+  "tag": "good",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "good",
+      "at": "2026-12-03T03:08:34-05:00",
+      "by": null,
+      "why": "every tensor of the spec, check passes, replies D A D D as predicted; trimmed into the vault drawing (2f3ee5eba)"
+    }
+  ],
+  "why": "every tensor of the spec, check passes, replies D A D D as predicted; trimmed into the vault drawing (2f3ee5eba)",
+  "grouped": true,
+  "made": "2026-12-03T03:08:34-05:00"
+}

@@ -1,8 +1,8 @@
 """The labbook job that makes a vision-language model's values on Minerva, and its trim.
 
-    labbook request --project model-diagrams 01-vlm-values modeldiagram.vlm_job INPUTS=experiments/01-vlm-values/inputs/counting.json
+    labbook request --project model-diagrams experiment_01 modeldiagram.vlm_job INPUTS=experiments/experiment_01/inputs/counting.json
 
-(through the cluster queue, never labbook submit; the full line, with KIND, CONDITION and LABBOOK_WHY, is in experiments/01-vlm-values/README.md).
+(through the cluster queue, never labbook submit; the full line, with KIND, CONDITION and LABBOOK_WHY, is in experiments/experiment_01/README.md).
 
 The job (python -m modeldiagram.vlm_job, from the model-diagrams folder) reads the model from MODEL_PATH, the
 shared copy labbook checked. For each input in the INPUTS manifest it:
@@ -141,12 +141,12 @@ def main():
     from labbook import Run
     from . import build, cli
     model_path = os.environ["MODEL_PATH"]
-    manifest_path = pathlib.Path(os.environ.get("INPUTS", "experiments/01-vlm-values/inputs/counting.json"))
+    manifest_path = pathlib.Path(os.environ.get("INPUTS", "experiments/experiment_01/inputs/counting.json"))
     new_tokens = int(os.environ.get("NEW_TOKENS", "12"))
     rule = os.environ.get("ROWS", "hint-pairs")
     manifest = json.loads(manifest_path.read_text())
     here = manifest_path.parent
-    run = Run("experiments/01-vlm-values", settings=dict(INPUTS=str(manifest_path), NEW_TOKENS=new_tokens, ROWS=rule))
+    run = Run("experiments/experiment_01", settings=dict(INPUTS=str(manifest_path), NEW_TOKENS=new_tokens, ROWS=rule))
     for item in manifest["inputs"]:
         run.input(str(here / item["image"]))
         run.input(str(here / item["prompt"]))

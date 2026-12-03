@@ -43,7 +43,7 @@
   old_ids:
   - ds-939fb4
   version:
-    file: model-diagrams/datasets/ds-939fb4/dataset.json
+    file: model-diagrams/datasets/dat-ef18fb/dataset.json
   what: labbook's store of the pictures model-diagrams runs were shown, by pixel sha256, the same 4 pictures as
     introspection's store, copied when the store was split by project (2026-11-27); the project's DATASET_ID.
   made_by:

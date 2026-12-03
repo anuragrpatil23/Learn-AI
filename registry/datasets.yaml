@@ -1,0 +1,18 @@
+# Datasets of the Learn-AI repo, read by scripts (labbook, Thinking Space).
+# Written 2026-12-03 (w-interpretability-move) in the fields of introspection's registry/README.md.
+# Pages use display_name; each code name maps to exactly one id across this file and its pair.
+
+- id: dat-5c1a7e
+  kind: built
+  display_name: FineWeb-Edu, GPT-2 tokens
+  code_names:
+  - fineweb-edu
+  - edufineweb
+  version:
+    files:
+    - train-sparse-autoencoder/data/tokens_000.npy and tokens_001.npy (200 million tokens; Minerva /sc/arion/work/patila06/Learn-AI/train-sparse-autoencoder/data)
+    - /sc/arion/scratch/patila06/sae-tokens-8b/tokens_*.npy (8 billion tokens, for the long run)
+  what: Web pages a classifier judged educational (FineWeb-Edu, the download of the 2024 nanoGPT work), each document tokenized with GPT-2's tokenizer and an end-of-text token in front, as uint16 token files.
+  made_by:
+    source: Hugging Face HuggingFaceFW/fineweb-edu, downloaded by build-nanogpt/fineweb.py
+    script: train-sparse-autoencoder/make_tokens.py

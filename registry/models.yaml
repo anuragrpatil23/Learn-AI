@@ -1,0 +1,87 @@
+# Models of the Learn-AI repo, read by scripts (labbook, Thinking Space).
+# Written 2026-12-03 (w-interpretability-move) in the fields of introspection's registry/README.md.
+# The convention: kai-workspace/sfresearch/experiment-structure.md (vault), "Names". Pages use display_name;
+# each code name maps to exactly one id across this file and its pair. Shared by every project in this repo.
+
+- id: mdl-b1dd06
+  kind: base
+  display_name: GPT-2 small
+  code_names:
+  - gpt2
+  - openai-community/gpt2
+  version:
+    revision: not recorded (loaded as "gpt2" from Hugging Face)
+  what: OpenAI's 124-million-parameter GPT-2, as it comes. The sparse autoencoders read the 3,072 MLP neurons of its first block, after GELU.
+  made_by:
+    source: Hugging Face gpt2
+- id: mdl-d9504f
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 8,192 features, λ 0.2
+  code_names:
+  - f8192_lam0.2
+  - sweep_f8192_lam0.2
+  version:
+    file: runs/sweep_f8192_lam0.2/step_0048828.pt
+    sha256: 60e210c0e473adbcafe45514ad122f13b714bbee2ac4e884c8403d3fa88ade48
+  what: 8,192 features on GPT-2 small's first-block MLP, λ 0.2, 200 million rows of FineWeb-Edu. Trained twice with the same settings (f8192_lam0.2, then sweep_f8192_lam0.2 in the λ sweep); the later one is this entry. The earlier snapshot's sha256 is 739b3621ea565ad340aafae004d4b8a0243400ba106f87ec9d698d882d4d2df7.
+  made_by:
+    path: train-sparse-autoencoder/runs/sweep_f8192_lam0.2 (Minerva, /sc/arion/work/patila06/Learn-AI); copy in ~/run-tracker-data/runs/sae/
+- id: mdl-d8da06
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 8,192 features, λ 0.05
+  code_names:
+  - sweep_f8192_lam0.05
+  version:
+    file: runs/sweep_f8192_lam0.05 (last snapshot taken; the run stopped at step 41,000 of 48,828)
+  what: As the λ 0.2 one with λ 0.05. The job failed at 168 million rows; its last snapshot is what exists.
+  made_by:
+    path: train-sparse-autoencoder/runs/sweep_f8192_lam0.05 (Minerva)
+- id: mdl-b4151a
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 8,192 features, λ 0.1
+  code_names:
+  - sweep_f8192_lam0.1
+  version:
+    file: runs/sweep_f8192_lam0.1/step_0048828.pt
+    sha256: 22ff9df1dd530b5caa36889498638dc0e50f0bb9257b939b1635523e1369b191
+  what: As the λ 0.2 one with λ 0.1.
+  made_by:
+    path: train-sparse-autoencoder/runs/sweep_f8192_lam0.1 (Minerva)
+- id: mdl-3d954e
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 8,192 features, λ 0.4
+  code_names:
+  - sweep_f8192_lam0.4
+  version:
+    file: runs/sweep_f8192_lam0.4/step_0048828.pt
+    sha256: f58bc7fb2bf787ed4dbf522f917b8af3b268014cd1ad5c69ff8452c2e4aa47be
+  what: As the λ 0.2 one with λ 0.4.
+  made_by:
+    path: train-sparse-autoencoder/runs/sweep_f8192_lam0.4 (Minerva)
+- id: mdl-eed443
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 32,768 features, λ 0.2
+  code_names:
+  - f32768_lam0.2
+  version:
+    file: runs/f32768_lam0.2/step_0048828.pt
+    sha256: f83787a56b4aa4c591289228d4687bb1589ad5da69d6c5df18758aa1e323e0d0
+  what: 32,768 features, λ 0.2, 200 million rows of FineWeb-Edu.
+  made_by:
+    path: train-sparse-autoencoder/runs/f32768_lam0.2 (Minerva)
+- id: mdl-fb6631
+  kind: adapter   # a sparse autoencoder read off the base model
+  base: mdl-b1dd06
+  display_name: Sparse autoencoder, 32,768 features, λ 0.2, 8 billion rows
+  code_names:
+  - f32768_lam0.2_8b
+  version:
+    file: runs/f32768_lam0.2_8b (Minerva; final snapshot not copied to the laptop)
+  what: As the 32,768 one, trained on 8 billion rows, each token used once (82 hours, 2026-10-08 to 2026-10-12).
+  made_by:
+    path: train-sparse-autoencoder/runs/f32768_lam0.2_8b (Minerva)

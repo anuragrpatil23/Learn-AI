@@ -1,8 +1,8 @@
 """The labbook job that makes a vision-language model's values on Minerva, and its trim.
 
-    labbook request --project model-diagrams experiment_01 modeldiagram.vlm_job INPUTS=experiments/experiment_01/inputs/counting.json
+    labbook request --project model-diagrams model-diagrams-01 modeldiagram.vlm_job INPUTS=experiments/model-diagrams-01/inputs/counting.json
 
-(through the cluster queue, never labbook submit; the full line, with KIND, CONDITION and LABBOOK_WHY, is in experiments/experiment_01/README.md).
+(through the cluster queue, never labbook submit; the full line, with KIND, CONDITION and LABBOOK_WHY, is in experiments/model-diagrams-01/README.md).
 
 The job (python -m modeldiagram.vlm_job, from the model-diagrams folder) reads the model from MODEL_PATH, the
 shared copy labbook checked. For each input in the INPUTS manifest it:
@@ -141,12 +141,12 @@ def main():
     from labbook import Run
     from . import build, cli
     model_path = os.environ["MODEL_PATH"]
-    manifest_path = pathlib.Path(os.environ.get("INPUTS", "experiments/experiment_01/inputs/counting.json"))
+    manifest_path = pathlib.Path(os.environ.get("INPUTS", "experiments/model-diagrams-01/inputs/counting.json"))
     new_tokens = int(os.environ.get("NEW_TOKENS", "12"))
     rule = os.environ.get("ROWS", "hint-pairs")
     manifest = json.loads(manifest_path.read_text())
     here = manifest_path.parent
-    run = Run("experiments/experiment_01", settings=dict(INPUTS=str(manifest_path), NEW_TOKENS=new_tokens, ROWS=rule))
+    run = Run("experiments/model-diagrams-01", settings=dict(INPUTS=str(manifest_path), NEW_TOKENS=new_tokens, ROWS=rule))
     for item in manifest["inputs"]:
         run.input(str(here / item["image"]))
         run.input(str(here / item["prompt"]))
@@ -243,9 +243,14 @@ def trim(dump_path, folder, run_id=None):
             s = max(1, -(-rl.shape[0] // MAX_ROWS))
             lengths[tid], every[tid] = [float(f"{v:.3g}") for v in rl[::s].tolist()], s
         r = rec["rows"]
+        # the picture's rows are the run of placeholder tokens that starts at image_at
+        ids, at = rec["tokens"], rec["image_at"]
+        end = at
+        while end + 1 < len(ids) and ids[end + 1] == ids[at]:
+            end += 1
         v = dict(run_id=run_id, sha256=sha, source=f"modeldiagram.vlm_job, rows {dump.get('rows_rule')}",
                  tokens=rec["words"], token_ids=rec["tokens"], prompt_tokens=len(rec["tokens"]),
-                 picture=dict(name=n, first_row=rec["image_at"], grid=rec["grid"],
+                 picture=dict(name=n, first_row=at, last_row=end, grid=rec["grid"],
                               letter_tokens=r.get("letter_tokens"), object_tokens=r.get("object_tokens")),
                  slices=slices, attention=attention, attention_scores=scores, attention_heads=heads, attention_last_row=last,
                  labels={"unembed.top": labels, "output.top": labels, "unembed.top.weight": labels},

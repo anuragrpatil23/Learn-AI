@@ -45,7 +45,7 @@ KIND=full CONDITION="model=untrained" LABBOOK_WHY="the model drawing's Qwen3.5-9
 LABBOOK_SHOWN="the four counting pictures (dots and squares, hint drawn and empty) with the recorded letter-only prompt" \
 LABBOOK_REPLY="the answer letter after Answer:" \
 /data/MountSinaiGit/cc-minerva/labbook-venv/bin/labbook request --project model-diagrams --hours 1 \
-    experiment_01 modeldiagram.vlm_job INPUTS=experiments/experiment_01/inputs/counting.json NEW_TOKENS=12 \
+    model-diagrams-01 modeldiagram.vlm_job INPUTS=experiments/model-diagrams-01/inputs/counting.json NEW_TOKENS=12 \
     -q gpuexpress -W 60
 ```
 

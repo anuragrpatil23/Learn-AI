@@ -1,7 +1,7 @@
 Sender: LSF System <lsfadmin@lg05e14>
-Subject: Job 283707672: <lb-model-diagrams-run-916a26> in cluster <chimera> Exited
+Subject: Job 283707672: <lb-model-diagrams-job-916a26> in cluster <chimera> Exited
 
-Job <lb-model-diagrams-run-916a26> was submitted from host <li04e02> by user <patila06> in cluster <chimera> at Fri Nov 27 00:18:26 2026
+Job <lb-model-diagrams-job-916a26> was submitted from host <li04e02> by user <patila06> in cluster <chimera> at Fri Nov 27 00:18:26 2026
 Job was executed on host(s) <4*lg05e14>, in queue <gpuexpress>, as user <patila06> in cluster <chimera> at Fri Nov 27 00:20:01 2026
 </hpc/users/patila06> was used as the home directory.
 </sc/arion/scratch/patila06/Learn-AI/model-diagrams> was used as the working directory.
@@ -17,7 +17,7 @@ Your job looked like:
 # The job script for every project, from labbook (it was introspection's jobs/run.lsf). labbook
 # submit fills in the fields in double braces from the project's project.env, keeps the filled copy in the
 # run folder as job.lsf, and gives it to bsub; options given to labbook submit override these.
-#BSUB -J lb-model-diagrams-run-916a26
+#BSUB -J lb-model-diagrams-job-916a26
 #BSUB -P acc_rg_HPIMS
 #BSUB -q gpuexpress
 #BSUB -R "select[(a10080g||h10080g||h100nvl) && hname!=lg05g29] span[hosts=1] rusage[mem=64000]"

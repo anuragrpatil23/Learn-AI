@@ -2,7 +2,7 @@
 # The job script for every project, from labbook (it was introspection's jobs/run.lsf). labbook
 # submit fills in the fields in double braces from the project's project.env, keeps the filled copy in the
 # run folder as job.lsf, and gives it to bsub; options given to labbook submit override these.
-#BSUB -J lb-model-diagrams-run-112c39
+#BSUB -J lb-model-diagrams-job-112c39
 #BSUB -P acc_rg_HPIMS
 #BSUB -q gpuexpress
 #BSUB -R "select[(a10080g||h10080g||h100nvl) && hname!=lg05g29] span[hosts=1] rusage[mem=64000]"

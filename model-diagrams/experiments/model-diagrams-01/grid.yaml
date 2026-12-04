@@ -28,18 +28,6 @@ dimensions:
     new_tokens: {name: "New tokens", value: 12}
     kept: {name: "What is kept", value: "tensors for the drawn blocks only (vision block 1, language block 4); rows hint-pairs; 64 columns, all 16 heads, the scores before the softmax; trimmed to what the drawing shows"}
 
-approaches:
-  apr-b64f39:
-    name: "The model as it comes"
-    dimension: trained_models
-    baseline: true
-    values: [mdl-ce4a4b]
-  apr-2e3f37:
-    name: "The datasets as they come"
-    dimension: dataset
-    baseline: true
-    values: [drawing_pictures]
-
 procedures:
   traced_pass:
     name: "One traced pass per picture"

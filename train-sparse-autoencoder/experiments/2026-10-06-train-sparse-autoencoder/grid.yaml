@@ -41,11 +41,6 @@ dimensions:
     tokens: {name: "Each token used once", value: "once"}
 
 approaches:
-  apr-0410e4:
-    name: "The datasets as they come"
-    dimension: dataset
-    baseline: true
-    values: [fineweb_edu]
   apr-000c77:
     name: "Towards Monosemanticity's method"
     dimension: trained_models

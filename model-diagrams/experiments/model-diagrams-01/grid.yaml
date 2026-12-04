@@ -13,10 +13,12 @@ name: "Qwen3.5-9B's numbers for the model drawing"
 dimensions:
   change:
     trained_models:
+      name: Trained model
       shown_as: rows
       values:
         mdl-ce4a4b: {name: "Untrained", reference: null}
     dataset:
+      name: Dataset
       shown_as: columns
       values:
         drawing_pictures: {id: dat-f415d2, name: "The model drawing's four pictures"}   # dots and squares, each with the hint box drawn and empty
@@ -48,7 +50,7 @@ procedures:
 grids:
   drawing_numbers:
     title: "Every number the drawing needs"
-    rows:    {dimension: trained_models, values: [mdl-ce4a4b]}
+    rows: {dimension: trained_models, values: [mdl-ce4a4b]}
     columns: {dimension: dataset, values: [drawing_pictures]}
     measure: "of the tensors the drawing's spec names, how many the trimmed values hold under the spec's names, with modeldiagram check passing; and the four replies matching the run records (dots D with the hint, A without; squares D and D)"
     procedures: [traced_pass]

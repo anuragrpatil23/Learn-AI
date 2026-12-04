@@ -17,6 +17,7 @@ name: "Train a sparse autoencoder on GPT-2 small"
 dimensions:
   change:
     trained_models:
+      name: Trained model
       shown_as: rows
       values:
         mdl-d9504f: {name: "8,192 features, λ 0.2", reference: null, what: "8,192 features, λ 0.2, 200 million rows"}
@@ -25,18 +26,19 @@ dimensions:
         mdl-3d954e: {name: "8,192 features, λ 0.4", reference: mdl-d9504f, differs: "λ 0.4"}
         mdl-eed443: {name: "32,768 features, λ 0.2", reference: mdl-d9504f, differs: "32,768 features"}
         mdl-fb6631: {name: "32,768 features, λ 0.2, 8 billion rows", reference: mdl-eed443, differs: "8 billion rows instead of 200 million"}
-        trial_8192_lam0_2_20m:  {name: "Trial, 8,192 features, λ 0.2, 20 million rows", reference: mdl-d9504f, differs: "20 million rows, to find the range of λ"}
+        trial_8192_lam0_2_20m: {name: "Trial, 8,192 features, λ 0.2, 20 million rows", reference: mdl-d9504f, differs: "20 million rows, to find the range of λ"}
         trial_8192_lam0_05_20m: {name: "Trial, 8,192 features, λ 0.05, 20 million rows", reference: trial_8192_lam0_2_20m, differs: "λ 0.05"}
-        trial_8192_lam0_8_20m:  {name: "Trial, 8,192 features, λ 0.8, 20 million rows", reference: trial_8192_lam0_2_20m, differs: "λ 0.8"}
+        trial_8192_lam0_8_20m: {name: "Trial, 8,192 features, λ 0.8, 20 million rows", reference: trial_8192_lam0_2_20m, differs: "λ 0.8"}
     dataset:
+      name: Dataset
       shown_as: columns
       values:
         fineweb_edu: {id: dat-5c1a7e, name: "FineWeb-Edu, GPT-2 tokens"}
   same:
     base_model: {name: "The model read", value: mdl-b1dd06, what: "GPT-2 small; its first block's 3,072 MLP neurons after GELU, one row per word position"}
-    batch:      {name: "Batch", value: "4,096 rows, drawn at random from a buffer of about half a million"}
-    optimiser:  {name: "Optimiser", value: "Adam at 2e-4"}
-    tokens:     {name: "Each token used once", value: "once"}
+    batch: {name: "Batch", value: "4,096 rows, drawn at random from a buffer of about half a million"}
+    optimiser: {name: "Optimiser", value: "Adam at 2e-4"}
+    tokens: {name: "Each token used once", value: "once"}
 
 approaches:
   apr-0410e4:

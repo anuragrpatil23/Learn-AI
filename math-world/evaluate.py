@@ -30,9 +30,14 @@ def load(ckpt, dev):
 
 @torch.no_grad()
 def losses(net, split, idx, dev, batch=64):
-    """Per question: (question loss sum, question pieces, answer loss sum, answer pieces)."""
+    """Per question: (question loss sum, question pieces, answer loss sum, answer pieces, answer right).
+
+    The last column is 1 when the most likely piece is the right one at every answer position, given the
+    right pieces before it. That is the same as greedy decoding giving the whole answer exactly: greedy picks
+    the most likely piece each time, so it follows the right answer for as long as each pick is right, and
+    the first wrong pick makes the answer wrong. One pass instead of one pass per answer piece."""
     use_flex = dev.startswith("cuda")
-    out = np.zeros((len(idx), 4))
+    out = np.zeros((len(idx), 5))
     order = np.asarray(idx)
     pos = 0
     while pos < len(order):
@@ -44,6 +49,7 @@ def losses(net, split, idx, dev, batch=64):
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev.startswith("cuda")):
             s = net(x, mask)
         l = F.cross_entropy(s.float().view(-1, s.shape[-1]), y.view(-1), ignore_index=-1, reduction="none").view(y.shape).cpu().numpy()
+        hit = (s.argmax(-1) == y).cpu().numpy()
         # walk the windows in the same order pack filled them
         k = pos
         for w in range(b["x"].shape[0]):
@@ -54,7 +60,7 @@ def losses(net, split, idx, dev, batch=64):
                     break
                 sel = doc == d
                 lq, la = l[w][sel & (part == 1)], l[w][sel & (part == 2)]
-                out[k] = (lq.sum(), len(lq), la.sum(), len(la))
+                out[k] = (lq.sum(), len(lq), la.sum(), len(la), float(hit[w][sel & (part == 2)].all()))
                 k += 1
         pos = new
     return out

@@ -209,6 +209,13 @@ class Recorder:
             n64 = n64.to("cpu")
         n64 = n64.to(torch.float64)
         Mo.PLAIN_ATTENTION = True
+        try:
+            self._analyse(step, net, n64, pieces_read, eval_fn)
+        finally:
+            Mo.PLAIN_ATTENTION = False
+
+    def _analyse(self, step, net, n64, pieces_read, eval_fn):
+        dev = self.dev
         d64 = next(n64.parameters()).device
         b = self.batch
         x = torch.from_numpy(b["x"]).to(d64); y = torch.from_numpy(b["y"]).to(d64)

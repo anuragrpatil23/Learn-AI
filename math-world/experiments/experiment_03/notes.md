@@ -53,3 +53,11 @@ The 3b trial on 4 H100 (job 285004112) has waited about 1.5 h. No h100nvl host i
 - Order and the 30M 60% stop rule stand.
 
 The plan from here: a CUDA smoke test of the snapshot path (4 snapshots, 400 steps), then the full 1M run under mdl-ed89bc.
+
+## The smoke test on Minerva, and the snapshot fix (2026-12-09)
+
+- Data on Minerva: tarball, menu.json and all 18 prepared files match data-sha256.txt (partner's data job 285027464; prepare took 11 minutes on 4 cores).
+- The first CUDA smoke test (job 285027593) was killed at the 30-minute trial limit around step 100. Every snapshot's checks passed, but each snapshot took about 5 minutes, which would have added 5-8 hours to the 1M run. Nearly all of that was the curve's accuracy, which ran greedy decoding on 3,200 questions: one small forward pass per answer piece, up to 100 per prompt-length group. The untrained model at step 0 never says `<end>`, so every group ran to the safety stop.
+- Fix: the curve's accuracy now comes from one pass with the right pieces fed in. A question counts as right when the most likely piece is the right one at every answer position. That gives the same yes or no as greedy decoding, because greedy follows the right answer for as long as each pick is right, and the first wrong pick makes it wrong. Checked on the laptop on two models, 3,000 interpolation and 3,000 extrapolation questions each: the same answer on all 12,000, at 0.2-0.3 s against 16-57 s. Final scoring of each size still uses real greedy decoding (evaluate.py), as the brief says.
+- analyse() now resets the written-out attention in a `finally`, so an error inside it can't leave training on the slow path.
+- Laptop check after the fix: 40 steps with 3 snapshots in 25 s, checks passed.

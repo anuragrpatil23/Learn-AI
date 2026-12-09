@@ -246,9 +246,8 @@ def main():
             res = {}
             for name, idx in sets.items():
                 sp = rec_.inter if name == "interpolate" else rec_.extra
-                g = Ev.greedy(model_, sp, idx, dev, 1)
-                L = Ev.losses(model_, sp, idx, dev)
-                acc = np.array([v[0] for v in g])
+                L = Ev.losses(model_, sp, idx, dev)  # accuracy from one pass (see losses); final scoring uses greedy
+                acc = L[:, 4]
                 ar = sp.area_of_kind[sp.kind[idx]]
                 res[name] = {AREAS[w]: dict(accuracy=round(float(acc[ar == w].mean()), 4),
                                             answer_loss=round(float(L[ar == w, 2].sum() / L[ar == w, 3].sum()), 4),

@@ -1,0 +1,10 @@
+# The venv learn-ai jobs run in (project.env ENV), in scratch. If scratch purges it, the queue rebuilds it
+# from this file before the next submission (labbook 0f2d09a). By hand:
+#   module load python/3.12.5 && python -m venv /sc/arion/scratch/$USER/venvs/learn-ai-venv
+#   env -u PYTHONPATH /sc/arion/scratch/$USER/venvs/learn-ai-venv/bin/python -m pip install -r requirements.txt
+# torch: the latest CUDA 13.0 build on 2026-12-08 (2.14.1+cu130), the build introspection and model-diagrams
+# run on Minerva GPUs. labbook is pinned here, as labbook reads no lock file.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+numpy==2.5.5
+labbook @ git+https://github.com/anuragrpatil23/labbook.git@304cf230db0f0cadd0abfc8c61ef3e3cdbb01151

@@ -338,7 +338,10 @@ def main():
         if done:
             torch.save({"model": net.state_dict(), "config": c.__dict__, "state": state}, out / "final.pt")
             if rec_ is not None:
-                if state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists():
+                # the end of training always gets a snapshot: the step count was estimated from the budget, so the
+                # last scheduled step can fall short of the real last step (1M: 468,243 against 468,315)
+                if not (rec_.out / "snapshots" / f"{state['step']}.json").exists():
+                    rec_.steps.add(state["step"])  # so run.yaml's snapshot_steps lists it
                     rec_.analyse(state["step"], net, state["pieces"], eval_fn)  # the end of training
                     rec_.no_update(net)
                 summary = rec_.finish(net)

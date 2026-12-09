@@ -78,3 +78,16 @@ The plan from here: a CUDA smoke test of the snapshot path (4 snapshots, 400 ste
 - Smoke trial that passed: job 285030237 (3f6a4fb), BUDGET=437000 MAX_STEPS=400 N_SNAPSHOTS=4: 4 snapshots (0, 1, 20, 400), all checks passed, 3.38M pieces/s after step 100, peak GPU 3.3 GB, 1.3 min. Out: `/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_0154-mdl_ed89bc`.
 - The full 1M run is queued as req-3b94b9 (KIND=full, mdl-ed89bc, SIZE=1m, DATA=prepared, COMPILE=1, SNAPSHOTS=1, default budget, -q gpu -W 480, 1 H100, 4 cores, 64 GB). At 02:35 EST on 2026-12-09 it waited behind 962 older interpretability full-run requests (queue full, oldest first), maybe 5-10 h before it starts. Reordering is a queue decision for Anurag through cc-minerva.
 - Still queued: the 3b trials on 4 H100 (req-0d592a, job 285004112) and 2 H100 (req-2b8814, job 285019734), both waiting for a node.
+
+### 1M full run (2026-12-09), DONE
+
+- job-0eb99e, LSF 285040720, request req-3b94b9, code 0f93197, 1 H100 on lg03e13. Ran 07:10 to 09:33 EST (142.6 min).
+- 468,315 steps; 512,000,098 questions, 28.57B pieces (4 epochs). Exit 0.
+- Speed after warmup: 3.38M pieces/s. Peak GPU memory: 3.3 GB.
+- Last logged loss (step 468,300): 0.804 overall, 0.845 on question pieces and 0.497 on answer pieces. Answer loss by area: calculus 0.14, comparison 0.10, measurement 0.22, algebra 0.45, probability 0.51, arithmetic 0.53, polynomials 0.69, numbers 0.71. The learning rate was still 3e-4 at the end.
+- Snapshots: 91, none failed; share_of_spread_held 0.218.
+- Out: /sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_0708-mdl_ed89bc (picture 90 MB, picture_raw 18 MB).
+- Weights, kept on Minerva and listed in run.json big_files:
+  - final.pt: 4,137,408 bytes, sha256 d3eedd8d6dcb0b128d78631aae5f0f9e30851ae671e382354b33c7b0d5e11844.
+  - ckpt.pt: 12,425,895 bytes, sha256 0399229777014550df8227172fa691e440728a968fb8cd3ebe8518c9e7cda6cf.
+  Per Anurag, the checkpoint is deleted only after the final weights have been copied to the laptop and checked there.

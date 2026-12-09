@@ -90,11 +90,13 @@
  "big_files": [
   {
    "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_0708-mdl_ed89bc/ckpt.pt",
-   "size": 12425895
+   "size": 12425895,
+   "sha256": "0399229777014550df8227172fa691e440728a968fb8cd3ebe8518c9e7cda6cf"
   },
   {
    "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_0708-mdl_ed89bc/final.pt",
-   "size": 4137408
+   "size": 4137408,
+   "sha256": "d3eedd8d6dcb0b128d78631aae5f0f9e30851ae671e382354b33c7b0d5e11844"
   }
  ],
  "finished": "2026-12-09T09:33:31-05:00",

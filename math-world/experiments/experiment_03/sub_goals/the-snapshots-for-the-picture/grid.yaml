@@ -5,5 +5,5 @@ sub_goal: sg-49b14d
 kind: independent
 own:
   measure: "of the fields the design names, how many each size's snapshots hold, with the checks passing"
-  rows: {dimension: model_size, values: [size_1m, size_30m]}
+  rows: {dimension: model_size, values: [mdl-ed89bc, mdl-a1161c]}
   note: "which sizes record snapshots is in the pair's plan; 1M and 30M are the starting proposal"

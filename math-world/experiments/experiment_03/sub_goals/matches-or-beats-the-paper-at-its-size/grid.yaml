@@ -6,10 +6,10 @@ kind: independent
 inherits: experiment/accuracy_by_area
 except:
   model_size:
-  - {id: size_1m, why: "only the paper's size is compared"}
-  - {id: size_10m, why: "only the paper's size is compared"}
-  - {id: size_300m, why: "only the paper's size is compared"}
-  - {id: size_3b, why: "only the paper's size is compared"}
+  - {id: mdl-ed89bc, why: "only the paper's size is compared"}
+  - {id: mdl-3b82ad, why: "only the paper's size is compared"}
+  - {id: mdl-4375c4, why: "only the paper's size is compared"}
+  - {id: mdl-9676c4, why: "only the paper's size is compared"}
 own:
   rows: [paper_transformer]
 pass: "matches or beats: our all-kinds accuracy at least the paper's on both test sets (about 76% and 50%)"

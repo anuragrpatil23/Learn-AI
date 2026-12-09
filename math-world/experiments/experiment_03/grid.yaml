@@ -14,11 +14,11 @@ dimensions:
       name: Model size
       shown_as: rows
       values:
-        size_1m: {name: "1M parameters"}
-        size_10m: {name: "10M parameters"}
-        size_30m: {name: "30M parameters", what: "the paper's size"}
-        size_300m: {name: "300M parameters"}
-        size_3b: {name: "3B parameters"}
+        mdl-ed89bc: {name: "1M parameters"}
+        mdl-3b82ad: {name: "10M parameters"}
+        mdl-a1161c: {name: "30M parameters", what: "the paper's size"}
+        mdl-4375c4: {name: "300M parameters"}
+        mdl-9676c4: {name: "3B parameters"}
         paper_transformer: {name: "The paper's transformer (30M)", from_paper: pa-d6f37e, what: "numbers from Saxton 2019, Section 4.2 and Figures 3 to 5; not a run"}
     area:
       name: Area
@@ -53,19 +53,19 @@ approaches:
     dimension: model_size
     home: sg-6dba81
     rests_on: true
-    fixed: "one recipe at every size, scaled: the shapes, window, batch, learning-rate schedule and packing are proposed in the pair's plan and approved by Anurag before anything big runs; every size reads the same 27 billion pieces"
-    values: [size_1m, size_10m, size_30m, size_300m, size_3b]
+    fixed: "one recipe at every size, scaled: the shapes, window, batch, learning-rate schedule and packing are proposed in the pair's plan and approved by Anurag before anything big runs; every size reads the same 27 billion pieces; each size's training jobs and trials go under its model id, in approaches/apr-e56439/<mdl>/jobs/, never in a cell (2026-12-08)"
+    values: [mdl-ed89bc, mdl-3b82ad, mdl-a1161c, mdl-4375c4, mdl-9676c4]
 
 procedures:
   scoring:
     name: "Scoring"
-    covers: {model_size: [size_1m, size_10m, size_30m, size_300m, size_3b]}
+    covers: {model_size: [mdl-ed89bc, mdl-3b82ad, mdl-a1161c, mdl-4375c4, mdl-9676c4]}
     reading: "each test question given alone, the answer generated greedily until the end mark, correct only on an exact match of the whole answer; loss read on the same questions, per piece, answer and question kept apart"
 
 grids:
   accuracy_by_area:
     title: "Exact-match accuracy, by area and size"
-    rows: {dimension: model_size, values: [size_1m, size_10m, size_30m, size_300m, size_3b]}
+    rows: {dimension: model_size, values: [mdl-ed89bc, mdl-3b82ad, mdl-a1161c, mdl-4375c4, mdl-9676c4]}
     columns: {dimension: area, values: [algebra, arithmetic, calculus, comparison, measurement, numbers, polynomials, probability, all_kinds]}
     halves: {dimension: test_set, values: [interpolate, extrapolate]}
     measure: "of the test questions in the cell's kinds, how many answers match exactly, as the mean over the kinds' own shares"

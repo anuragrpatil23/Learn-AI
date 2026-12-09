@@ -29,3 +29,10 @@ Read this file at the start and after any compaction.
 - world.json: 1.97 MB; 155 one-piece conditions; the 2-piece counts folded over their first piece give back the 1-piece counts exactly; none of the 20 held-back extrapolation questions occurs in training. 6.5 minutes over the 6.25 billion training pieces.
 - The drawn batch, chosen positions, chosen weights, held-back questions and curve evaluation set depend only on the seed (7) and the data, so world.json counted from the test run's run.yaml serves the real run too (to be checked: same run.yaml drawn batch).
 - Share of spread held by the 3 arrow directions in the test model: 0.29 (an untrained model; the real one will be read at the end).
+
+## 2026-12-08, speed trials (random pieces, 1 H100 each unless said; jobs in approaches/apr-e56439/<mdl>/jobs/)
+
+- 1m 3.38M pieces/s (2.4 h for 28.6B), 10m 1.63M (4.9 h), 30m 0.948M (8.4 h), 300m 172.6k with MICRO=64, peak 38.9 GB (46 h on 1 GPU). 3b on 4 H100 waiting for a node.
+- check_flex: flex vs dense mask 3.5e-06, compiled 3.0e-06 (scores up to 2.6).
+- B200 hosts are closed to acc_rg_HPIMS (LSF limit aims_limit); the two B200 trials were killed.
+- Plan sent to learn-ai-63 for Anurag (2026-12-08): the 1M run with snapshots as its own item; the dataset copy to Minerva, B200 access, the 6-hour chain, storage and keeping final models, and training on question pieces as decisions for him.

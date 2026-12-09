@@ -1,0 +1,8 @@
+{
+ "id": "dat-ba8885",
+ "title": "Mathematics Dataset v1.0 (DeepMind), the tarball, unpacked, and cut into piece ids for experiment 3",
+ "made_from": "https://storage.googleapis.com/mathematics-dataset/mathematics_dataset-v1.0.tar.gz (2,333,082,954 bytes, last modified 2019-08-07); registry/datasets.yaml dat-ba8885",
+ "how": "the tarball downloaded with curl into the dataset folder; unpacked and cut by math-world/data_job.py, which runs prepare.py with menu.json (sha256 7ed6f2d8...dabc4c3) and checks every file against experiments/experiment_03/data-sha256.txt",
+ "rebuild": "cd math-world && curl -sSf -o $LABBOOK_INPUTS_ROOT/mathematics_dataset-v1.0.tar.gz https://storage.googleapis.com/mathematics-dataset/mathematics_dataset-v1.0.tar.gz && DATASET_DIR=$LABBOOK_INPUTS_ROOT python -m data_job  (the second step through the queue: labbook request --project learn-ai mdl-ed89bc data_job)",
+ "made": "2026-12-08T22:30:00-05:00"
+}

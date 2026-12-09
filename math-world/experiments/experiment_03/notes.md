@@ -40,3 +40,16 @@ Read this file at the start and after any compaction.
 ## 3B trial waiting for a node (2026-12-08, evening)
 
 The 3b trial on 4 H100 (job 285004112) has waited about 1.5 h. No h100nvl host in the gpu or gpuexpress queues had 4 GPUs free; most had at most 1. Every job in a 3B chain needs a whole 4-GPU node, so the waits between jobs could make the calendar time much longer than the compute time. This goes to Anurag with the plan. Asked the partner to also run the trial on 2 H100 (GPUS=2 MICRO=2). Each GPU holds a full copy of the model either way, so 2 GPUs answer whether 3B fits in 80 GB without splitting the weights. The 4-GPU job stays queued to get the real speed.
+
+## Anurag's decisions on the plan (2026-12-08, via learn-ai-63)
+
+- 1M run with snapshots: approved. Dataset copy to Minerva: approved, checked by sha256 against the laptop copies (data-sha256.txt).
+- Train on question pieces as well as answers: approved. If 30M falls short of the paper, a 30M answers-only run is the check, brought to him first.
+- H100 only; B200 is out of the plans.
+- The 6-hour chain isn't needed: jobs run up to the gpu queue's real wall-time limit (asked cc-minerva via the partner), checkpointing every 30 minutes.
+- Final weights of every size are copied to the laptop drive (1M to 300M also kept on work). Checkpoints are deleted only after that copy is checked. Tell cc-minerva before 3B's ~55 GB peak on scratch.
+- "Five" spelled out in letters: fine.
+- Batch size is free; only the ~27.5B pieces read is fixed. 1M, 10M and 30M keep ~1,090 questions per step (128 windows). For 300M and 3B, the batch is chosen by a short test of loss per piece read at two batch sizes near the critical batch size, with the learning rate retuned; the choice and the test go in these notes.
+- Order and the 30M 60% stop rule stand.
+
+The plan from here: a CUDA smoke test of the snapshot path (4 snapshots, 400 steps), then the full 1M run under mdl-ed89bc.

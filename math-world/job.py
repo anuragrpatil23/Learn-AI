@@ -33,6 +33,7 @@ FLAGS = {
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
     "CKPT_MINUTES": "--ckpt-minutes", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
+    "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots",
 }  # fmt: skip
 WARM_STEP = 100
 
@@ -71,6 +72,10 @@ def main():
     for key, flag in FLAGS.items():
         if key in settings:
             args += [flag, settings[key]]
+    if settings.get("SNAPSHOTS") == "1":
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
+                                capture_output=True, text=True, check=False).stdout.strip()
+        args += ["--run-id", run_dir.name, "--commit", commit]
     print("job:", " ".join(args), flush=True)
 
     peak, names, stop = {}, {}, threading.Event()

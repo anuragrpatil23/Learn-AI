@@ -1,0 +1,32 @@
+{
+ "id": "job-76c032",
+ "trained_model_id": "mdl-9676c4",
+ "experiment_id": "exp-936cac",
+ "part": null,
+ "kind": "trial",
+ "condition": {
+  "model_size": "mdl-9676c4"
+ },
+ "status": "failed",
+ "status_reason": "bjobs EXIT TERM_OWNER: job killed by owner",
+ "status_at": "2026-12-08T20:32:02-05:00",
+ "submitted": "2026-12-08T20:22:44-05:00",
+ "job": "285004407",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "speed trial with random pieces: size 3b on 8 B200",
+ "session": "1f151373-d725-432f-9b04-5688e2becd6a",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "ff8a1509e6059fd3e467ec910924b2dc82716926",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-8dbffd",
+ "model_kind": "pipeline",
+ "settled_by": "queue"
+}

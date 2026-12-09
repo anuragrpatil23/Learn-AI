@@ -1,0 +1,13 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_0046-mdl_ed89bc --size 1m --max-steps 400 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --compile 1 --budget 1100000 --snapshots 1 --n-snapshots 4 --run-id 2026-12-09_0046-mdl_ed89bc --commit 5ecc6d4
+{"step": 1, "questions": 1087, "pieces": 60873, "loss": 5.8262, "q_loss": 5.8283, "a_loss": 5.81, "lr": 0.0, "gnorm": 9.649, "pieces_per_s": 204.5968, "minutes": 5.581}
+{"step": 2, "questions": 2171, "pieces": 122299, "loss": 5.8232, "q_loss": 5.8245, "a_loss": 5.8134, "lr": 0.0003, "gnorm": 9.7723, "pieces_per_s": 1306.1577, "minutes": 6.3648}
+{"step": 3, "questions": 3307, "pieces": 183958, "loss": 5.3277, "q_loss": 5.3017, "a_loss": 5.5172, "lr": 0.0006, "gnorm": 4.6105, "pieces_per_s": 2710496.3719, "minutes": 6.3652}
+{"step": 4, "questions": 4397, "pieces": 244805, "loss": 5.1292, "q_loss": 5.0953, "a_loss": 5.3769, "lr": 0.0009, "gnorm": 3.1643, "pieces_per_s": 2657892.2671, "minutes": 6.3656}
+{"step": 5, "questions": 5510, "pieces": 306074, "loss": 4.9912, "q_loss": 4.9482, "a_loss": 5.2993, "lr": 0.0012, "gnorm": 2.9704, "pieces_per_s": 2640304.241, "minutes": 6.366}
+{"step": 6, "questions": 6626, "pieces": 367277, "loss": 4.844, "q_loss": 4.7993, "a_loss": 5.162, "lr": 0.0015, "gnorm": 2.8969, "pieces_per_s": 2643244.6195, "minutes": 6.3664}
+{"step": 7, "questions": 7716, "pieces": 428106, "loss": 4.6356, "q_loss": 4.5969, "a_loss": 4.921, "lr": 0.0018, "gnorm": 2.8288, "pieces_per_s": 2662874.3583, "minutes": 6.3667}
+{"step": 8, "questions": 8822, "pieces": 489276, "loss": 4.642, "q_loss": 4.613, "a_loss": 4.8571, "lr": 0.0021, "gnorm": 36.1288, "pieces_per_s": 2636688.1352, "minutes": 6.3671}
+{"step": 9, "questions": 9907, "pieces": 550761, "loss": 4.2366, "q_loss": 4.2058, "a_loss": 4.4683, "lr": 0.0024, "gnorm": 2.8276, "pieces_per_s": 2484745.6492, "minutes": 6.3675}
+{"step": 10, "questions": 10984, "pieces": 611444, "loss": 4.011, "q_loss": 3.9851, "a_loss": 4.2145, "lr": 0.0027, "gnorm": 4.4243, "pieces_per_s": 2666390.2702, "minutes": 6.3679}
+{"step": 100, "questions": 109433, "pieces": 6101408, "loss": 1.5862, "q_loss": 1.5331, "a_loss": 1.9925, "lr": 0.0029, "gnorm": 0.717, "pieces_per_s": 6009.9419, "minutes": 21.5926}
+job got a signal to stop

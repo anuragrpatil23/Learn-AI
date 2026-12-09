@@ -1,0 +1,24 @@
+OK   menu.json 7ed6f2d8e6795fc85e0be0ec5468b977bd1b856f6758ba01af4cfd354dabc4c3
+OK   mathematics_dataset-v1.0.tar.gz def638343403cb9ed60437d6b684c859dd23b72779f5cc5661b0a31e67c58576
+train 111999888 questions 6249183398 pieces longest 187
+interpolate 560000 questions 33191084 pieces longest 183
+extrapolate 150000 questions 8481004 pieces longest 172
+OK   prepared/train/diff.npy 453f48f987d51be29d62a261dff10c31a72bfcddbe87f3cca93c65d9eb3643fb
+OK   prepared/train/kind.npy 2b8dced84bc33a2f5ef16608d74ca83160b714123bb3415ffaeb1b4dabe86c57
+OK   prepared/train/kinds.json 5082ee956650fb35faae811c187c93d373398402e9c74efcf4eb4276be1ead4b
+OK   prepared/train/offsets.npy 79ffd172fc1be947fa0eb46c3dcd74931cf8ab9c1d910cddb4b7bc76a76645da
+OK   prepared/train/sep.npy 1c9c12c7af2c0fed39d9e682efd728cea6130f3342b7390f326e3dda1749f1d4
+OK   prepared/train/tokens.bin 06627d0359a63297820bd1af06b34061574de86c3e835dd211c511809782658a
+OK   prepared/interpolate/diff.npy cf449de9404a5cad5d9cc92dfc8976414bc1d2a00f714f6b55547e3374af7352
+OK   prepared/interpolate/kind.npy 74e86998ac988ed624a86d01dcb539ffa603e9989495ae7457ae478baaf89559
+OK   prepared/interpolate/kinds.json 5082ee956650fb35faae811c187c93d373398402e9c74efcf4eb4276be1ead4b
+OK   prepared/interpolate/offsets.npy 719432e53297dd2937cae6e18d06efd50ea1719fc0541f4564c8490369c3bf82
+OK   prepared/interpolate/sep.npy c51eee02c7cc9100757bf82b5025b4f4823e8298c248aaaa04ea69ebbab1a57e
+OK   prepared/interpolate/tokens.bin 72ae20095246aed905de74cdd0db4148489747c52a2ce93b387fbde2830fffff
+OK   prepared/extrapolate/diff.npy aaa2b295cde28e8b3da2cf19c974ee35aa0a6ac3cd93c6e45c2ba683d757e4f4
+OK   prepared/extrapolate/kind.npy ad0af39d3837eb16a2923dafe03aff909c324a52208907d321c414c003daadde
+OK   prepared/extrapolate/kinds.json fd0bbf6a4a3eb952b5cb068dc1245b357196412dcfeb04b5e86c23f6658a6fef
+OK   prepared/extrapolate/offsets.npy fccb97b084620951661657a841528418d13d712e2d270b6fcd55f78fd4d39f17
+OK   prepared/extrapolate/sep.npy f6c6b24dd2460d7eb06ea7e0899516d521eb0775e0d844644ee2e6636ff086bb
+OK   prepared/extrapolate/tokens.bin 59c7934a7256a2b514022422c3a50605deecc415b08de0d9b24ffd011d1b03e4
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-ed89bc/jobs/2026-12-09_0033-mdl_ed89bc

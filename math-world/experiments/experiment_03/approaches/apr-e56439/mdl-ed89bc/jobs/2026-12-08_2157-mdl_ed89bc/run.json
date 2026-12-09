@@ -1,0 +1,32 @@
+{
+ "id": "job-dc2a83",
+ "trained_model_id": "mdl-ed89bc",
+ "experiment_id": "exp-936cac",
+ "part": null,
+ "kind": "trial",
+ "condition": {
+  "model_size": "mdl-ed89bc"
+ },
+ "status": "failed",
+ "status_reason": "bjobs EXIT TERM_OWNER: job killed by owner",
+ "status_at": "2026-12-08T22:00:16-05:00",
+ "submitted": "2026-12-08T21:57:13-05:00",
+ "job": "285020847",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "build dat-ba8885: check, unpack and cut the Mathematics Dataset (data_job.py), checked against data-sha256.txt",
+ "session": "1f151373-d725-432f-9b04-5688e2becd6a",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "5ecc6d41748966b5f6c093114bdacc431803ccbf",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-8082cf",
+ "model_kind": "pipeline",
+ "settled_by": "queue"
+}

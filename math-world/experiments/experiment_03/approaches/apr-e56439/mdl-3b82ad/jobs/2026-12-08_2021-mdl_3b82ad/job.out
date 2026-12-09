@@ -1,0 +1,18 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-08_2021-mdl_3b82ad --data unused-synthetic --size 10m --max-steps 400 --synthetic 1
+{"step": 1, "questions": 1135, "pieces": 62334, "loss": 5.9322, "q_loss": 5.9321, "a_loss": 5.9331, "lr": 0.0, "gnorm": 0.7318, "pieces_per_s": 2476.0141, "minutes": 0.5593}
+{"step": 2, "questions": 2265, "pieces": 124312, "loss": 5.9363, "q_loss": 5.9365, "a_loss": 5.9354, "lr": 0.0, "gnorm": 0.7451, "pieces_per_s": 1437674.6157, "minutes": 0.56}
+{"step": 3, "questions": 3382, "pieces": 185858, "loss": 5.9332, "q_loss": 5.9327, "a_loss": 5.9361, "lr": 0.0, "gnorm": 0.7462, "pieces_per_s": 1542301.0245, "minutes": 0.5607}
+{"step": 4, "questions": 4507, "pieces": 248002, "loss": 5.9331, "q_loss": 5.9332, "a_loss": 5.9326, "lr": 0.0, "gnorm": 0.7668, "pieces_per_s": 1567447.3978, "minutes": 0.5613}
+{"step": 5, "questions": 5628, "pieces": 310141, "loss": 5.9324, "q_loss": 5.9327, "a_loss": 5.9304, "lr": 0.0, "gnorm": 0.7725, "pieces_per_s": 1568094.5337, "minutes": 0.562}
+{"step": 6, "questions": 6762, "pieces": 371980, "loss": 5.9285, "q_loss": 5.9294, "a_loss": 5.9231, "lr": 0.0, "gnorm": 0.7482, "pieces_per_s": 1561435.2153, "minutes": 0.5627}
+{"step": 7, "questions": 7896, "pieces": 433855, "loss": 5.931, "q_loss": 5.9312, "a_loss": 5.9298, "lr": 0.0, "gnorm": 0.7579, "pieces_per_s": 1556917.3916, "minutes": 0.5633}
+{"step": 8, "questions": 9019, "pieces": 495866, "loss": 5.9286, "q_loss": 5.9295, "a_loss": 5.9235, "lr": 0.0, "gnorm": 0.7552, "pieces_per_s": 1554037.1721, "minutes": 0.564}
+{"step": 9, "questions": 10151, "pieces": 557975, "loss": 5.9256, "q_loss": 5.9259, "a_loss": 5.9233, "lr": 0.0, "gnorm": 0.7279, "pieces_per_s": 1496306.8337, "minutes": 0.5647}
+{"step": 10, "questions": 11276, "pieces": 619924, "loss": 5.9231, "q_loss": 5.9236, "a_loss": 5.92, "lr": 0.0, "gnorm": 0.7561, "pieces_per_s": 1561073.8592, "minutes": 0.5653}
+{"step": 100, "questions": 112330, "pieces": 6184406, "loss": 5.8633, "q_loss": 5.8634, "a_loss": 5.8625, "lr": 0.0, "gnorm": 0.1149, "pieces_per_s": 1651729.7108, "minutes": 0.6215}
+{"step": 200, "questions": 224865, "pieces": 12366947, "loss": 5.862, "q_loss": 5.8619, "a_loss": 5.8625, "lr": 0.0001, "gnorm": 0.0946, "pieces_per_s": 1550322.566, "minutes": 0.688}
+{"step": 300, "questions": 337169, "pieces": 18549691, "loss": 5.8618, "q_loss": 5.8618, "a_loss": 5.8622, "lr": 0.0001, "gnorm": 0.0917, "pieces_per_s": 1664556.868, "minutes": 0.7499}
+{"step": 400, "questions": 449692, "pieces": 24733704, "loss": 5.8617, "q_loss": 5.8616, "a_loss": 5.8626, "lr": 0.0002, "gnorm": 0.0856, "pieces_per_s": 1663639.7157, "minutes": 0.8118}
+stopped {'step': 400, 'questions': 449692, 'pieces': 24733704, 'epoch': 0, 'pos': 449692} to resume
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-3b82ad/jobs/2026-12-08_2021-mdl_3b82ad
+{"train_exit_status": 0, "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-08_2021-mdl_3b82ad", "steps": 400, "pieces_per_s_after_warmup": 1626173.0499017995, "warmup_windows": [200, 300, 400], "peak_gpu_mib": {"0": 8495}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 1.12, "last_loss": 5.861747741699219}

@@ -55,9 +55,12 @@ class Synthetic:
 
 
 class Split:
-    def __init__(self, d):
+    def __init__(self, d, ram=False):
         d = pathlib.Path(d)
-        self.tokens = np.memmap(d / "tokens.bin", dtype=np.uint16, mode="r")
+        # ram: read all pieces into memory once. Reading questions in shuffled order straight from the file
+        # is slow on the cluster's shared disk (each question is a small read at a random place).
+        self.tokens = (np.fromfile(d / "tokens.bin", dtype=np.uint16) if ram
+                       else np.memmap(d / "tokens.bin", dtype=np.uint16, mode="r"))
         self.offsets = np.load(d / "offsets.npy")
         self.sep = np.load(d / "sep.npy")
         self.kind = np.load(d / "kind.npy")
@@ -167,6 +170,7 @@ def main():
     ap.add_argument("--synthetic", type=int, default=0, help="random pieces, for speed trials")
     ap.add_argument("--snapshots", type=int, default=0, help="record the training picture's snapshots (snapshots.py)")
     ap.add_argument("--n-snapshots", type=int, default=100)
+    ap.add_argument("--ram", type=int, default=1, help="read the training pieces into memory (12.5 GB per process)")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--commit", default="")
     a = ap.parse_args()
@@ -210,7 +214,7 @@ def main():
     use_flex = dev.startswith("cuda")
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
 
-    train = Synthetic(len(pieces)) if a.synthetic else Split(pathlib.Path(a.data) / "train")
+    train = Synthetic(len(pieces)) if a.synthetic else Split(pathlib.Path(a.data) / "train", ram=bool(a.ram))
     if main_rank and not a.synthetic and not (out / "examples.json").exists():  # 10 examples of what the model is shown and trained to give
         ex = []
         order = np.random.default_rng(a.seed).permutation(train.n)[:10]

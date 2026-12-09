@@ -45,8 +45,9 @@ def snapshot_steps(total, n=100):
 
 
 class Recorder:
-    def __init__(self, net, pieces, data, out, total_steps, dev, run_id, commit, seed=7, n_snapshots=100):
+    def __init__(self, net, pieces, data, out, total_steps, dev, run_id, commit, seed=7, n_snapshots=100, save_weights=False):
         self.pieces, self.dev, self.run_id, self.commit = pieces, dev, run_id, commit
+        self.save_weights = save_weights  # every weight at every snapshot, for the loss surface (landscape.py)
         self.out = pathlib.Path(out) / "picture"
         self.raw = pathlib.Path(out) / "picture_raw"
         (self.out / "snapshots").mkdir(parents=True, exist_ok=True)
@@ -313,6 +314,9 @@ class Recorder:
                 held.append([R4(p[i, hq["pieces"][i + 1]].item()) for i in range(st, len(hq["pieces"]) - 1)])
 
         # raw arrows, turned into shadows at the end
+        if self.save_weights:
+            np.savez(self.raw / f"{step}.weights.npz",
+                     **{k: v.detach().float().cpu().numpy() for k, v in net.state_dict().items()})
         np.savez(self.raw / f"{step}.npz", embed=n64.embed.weight.detach().cpu().numpy().astype(np.float32),
                  outputs=np.stack([hn[cp["window"], cp["position"]].detach().cpu().numpy() for cp in self.chosen]).astype(np.float32))
 
@@ -369,6 +373,7 @@ class Recorder:
 
     def finish(self, net):
         """Fix the three directions from the final input table and write every snapshot's arrows as shadows."""
+        write_input_tables(self.raw, self.out)
         final = net.embed.weight.detach().float().cpu().numpy()
         mu = final.mean(0)
         u, s, vt = np.linalg.svd(final - mu, full_matrices=False)
@@ -386,3 +391,26 @@ class Recorder:
                                chosen_outputs=[[R4(v) for v in r] for r in o])
             f.write_text(json.dumps(d, separators=(",", ":")))
         return dict(snapshots=len(list((self.out / "snapshots").glob("*.json"))), failed=self.failures, share_of_spread_held=held)
+
+
+def write_input_tables(raw, out):
+    """The whole input table at every snapshot, for the picture's bar field: picture/input_table/<step>.f16,
+    little-endian float16, one row per menu piece in menu order, row after row; index.json says the shape."""
+    raw, out = pathlib.Path(raw), pathlib.Path(out) / "input_table"
+    out.mkdir(parents=True, exist_ok=True)
+    steps, shape, top = [], None, 0.0
+    for f in sorted(raw.glob("*.npz"), key=lambda p: int(p.name.split(".")[0])):
+        if f.name.endswith(".weights.npz"):
+            continue
+        e = np.load(f)["embed"].astype(np.float32)
+        step = int(f.name.split(".")[0])
+        e.astype("<f2").tofile(out / f"{step}.f16")
+        steps.append(step); shape = list(e.shape); top = max(top, float(np.abs(e).max()))
+    (out / "index.json").write_text(json.dumps(dict(
+        note="the input table (each menu piece's arrow) at each snapshot step; float16, little-endian, rows in menu order",
+        rows=shape[0], columns=shape[1], dtype="float16", steps=steps, largest_size=round(top, 4)), indent=1))
+
+
+if __name__ == "__main__":
+    import sys
+    write_input_tables(sys.argv[1], sys.argv[2])  # python snapshots.py <out>/picture_raw <out>/picture

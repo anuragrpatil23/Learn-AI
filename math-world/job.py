@@ -33,7 +33,7 @@ FLAGS = {
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
     "CKPT_MINUTES": "--ckpt-minutes", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
-    "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram",
+    "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram", "WEIGHT_SNAPSHOTS": "--weight-snapshots",
 }  # fmt: skip
 WARM_STEP = 100
 

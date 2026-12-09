@@ -172,6 +172,8 @@ def main():
     ap.add_argument("--synthetic", type=int, default=0, help="random pieces, for speed trials")
     ap.add_argument("--snapshots", type=int, default=0, help="record the training picture's snapshots (snapshots.py)")
     ap.add_argument("--n-snapshots", type=int, default=100)
+    ap.add_argument("--weight-snapshots", type=int, default=-1,
+                    help="save every weight at every snapshot for the loss surface (1/0; default: only under 50M parameters)")
     ap.add_argument("--ram", type=int, default=1, help="read the training pieces into memory (12.5 GB per process)")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--commit", default="")
@@ -240,7 +242,9 @@ def main():
             bb, p = pack(train, probe_order, p, cfg["batch"] * world)
             qps.append(bb["questions"])
         total_steps = int(math.ceil(a.budget / np.mean(qps)))
-        rec_ = Sn.Recorder(net, pieces, a.data, out, total_steps, dev, a.run_id, a.commit, n_snapshots=a.n_snapshots)
+        save_w = a.weight_snapshots if a.weight_snapshots >= 0 else int(net.params()["total"] < 50_000_000)
+        rec_ = Sn.Recorder(net, pieces, a.data, out, total_steps, dev, a.run_id, a.commit, n_snapshots=a.n_snapshots,
+                           save_weights=bool(save_w))
         if (rec_.out / "curve.json").exists():
             rec_.curve = json.loads((rec_.out / "curve.json").read_text())
         rec_.write_model_yaml(f"maths-{a.size}")

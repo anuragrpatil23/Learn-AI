@@ -91,3 +91,8 @@ The plan from here: a CUDA smoke test of the snapshot path (4 snapshots, 400 ste
   - final.pt: 4,137,408 bytes, sha256 d3eedd8d6dcb0b128d78631aae5f0f9e30851ae671e382354b33c7b0d5e11844.
   - ckpt.pt: 12,425,895 bytes, sha256 0399229777014550df8227172fa691e440728a968fb8cd3ebe8518c9e7cda6cf.
   Per Anurag, the checkpoint is deleted only after the final weights have been copied to the laptop and checked there.
+
+## The 1M run (2026-12-09)
+
+- job-0eb99e (LSF 285040720, code 0f93197): 142.6 min on 1 H100, 512,000,098 questions, 28.57B pieces, 468,315 steps, 3.38M pieces/s. 91 snapshots, none failed; the top 3 directions of the final input table hold 0.218 of its spread. final.pt and ckpt.pt copied to the laptop (data/runs/maths-1m/), sha256 matching. The picture (run.yaml, model.yaml, curve.json, world.json, 91 snapshots, 90 MB) is in the vault at model-diagrams/training/maths-1m/. world.json was counted from this run's run.yaml: fold check passed (0 mismatches over 155 conditions), all 20 held-back questions occur 0 times in training.
+- Scoring trial on Minerva (100 per kind): greedy and the one-pass reading disagreed on 1.4% of interpolation answers under bfloat16. On the laptop in float32, on the same questions, 0 of 7,100 disagree, so the cause is rounding, which flips near-ties differently in the two paths. Scoring now runs in float32 (evaluate.BF16 = False), and the greedy batch goes up from 512 to 4,096, because the trial's time was spent on many small decode calls. Disagreeing cases are now listed in scores.json (up to 200).

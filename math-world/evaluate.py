@@ -28,6 +28,11 @@ def load(ckpt, dev):
     return net.eval(), s.get("state", {})
 
 
+# Scoring runs in float32. In bfloat16 the step-by-step decode and the one-pass reading round differently, and
+# near-ties then flip: 1.4% of answers disagreed on the 1M model on an H100, and 0 of 7,100 in float32.
+BF16 = False
+
+
 @torch.no_grad()
 def losses(net, split, idx, dev, batch=64):
     """Per question: (question loss sum, question pieces, answer loss sum, answer pieces, answer right).
@@ -46,7 +51,7 @@ def losses(net, split, idx, dev, batch=64):
         x = torch.from_numpy(b["x"]).to(dev)
         y = torch.from_numpy(b["y"]).to(dev)
         mask = Mo.doc_mask(torch.from_numpy(b["doc"]).to(dev), use_flex)
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev.startswith("cuda")):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=BF16 and dev.startswith("cuda")):
             s = net(x, mask)
         l = F.cross_entropy(s.float().view(-1, s.shape[-1]), y.view(-1), ignore_index=-1, reduction="none").view(y.shape).cpu().numpy()
         hit = (s.argmax(-1) == y).cpu().numpy()
@@ -67,7 +72,7 @@ def losses(net, split, idx, dev, batch=64):
 
 
 @torch.no_grad()
-def greedy(net, split, idx, dev, end, batch=512):
+def greedy(net, split, idx, dev, end, batch=4096):
     """Per question: (correct, reached safety stop, generated piece ids)."""
     res = [None] * len(idx)
     by_len = collections.defaultdict(list)
@@ -79,7 +84,7 @@ def greedy(net, split, idx, dev, end, batch=512):
             qs = [split.question(int(idx[j])) for j in chunk]
             prompt = torch.tensor(np.stack([q[:P] for q in qs]).astype(np.int64), device=dev)
             cache = [dict() for _ in net.blocks]
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev.startswith("cuda")):
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=BF16 and dev.startswith("cuda")):
                 s = net(prompt, cache=cache, start=0)
                 nxt = s[:, -1].argmax(-1)
                 gen = [nxt]
@@ -145,6 +150,8 @@ def evaluate(net, data, dev, per_kind_limit=0, pieces=None, seed=0, examples=10)
                                reply="".join(pieces[i] for i in g[j][2]), correct=bool(g[j][0])))
         result[name] = dict(questions=int(len(idx)), safety_stops=int(sum(x[1] for x in g)),
                             one_pass_disagree=int((acc.astype(float) != ls[:, 4]).sum()),  # cross-check with the curve's accuracy
+                            disagreeing=[dict(question=int(idx[j]), kind=split.kinds[split.kind[idx[j]]], greedy=bool(acc[j]),
+                                              one_pass=bool(ls[j, 4])) for j in np.where(acc.astype(float) != ls[:, 4])[0][:200]],
                             per_area=per_area, per_kind=per_kind, examples=ex, seconds=round(time.time() - t, 1))
     return result
 

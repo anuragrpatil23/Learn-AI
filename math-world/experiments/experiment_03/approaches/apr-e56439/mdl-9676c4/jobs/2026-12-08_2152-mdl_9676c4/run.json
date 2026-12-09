@@ -7,9 +7,9 @@
  "condition": {
   "model_size": "mdl-9676c4"
  },
- "status": "submitted",
- "status_reason": null,
- "status_at": "2026-12-08T21:52:02-05:00",
+ "status": "failed",
+ "status_reason": "bjobs EXIT TERM_OWNER: job killed by owner",
+ "status_at": "2026-12-09T16:28:45-05:00",
  "submitted": "2026-12-08T21:52:02-05:00",
  "job": "285019734",
  "replaces": null,
@@ -27,5 +27,6 @@
  "adapter": "",
  "adapter_sha256": null,
  "request": "req-2b8814",
- "model_kind": "pipeline"
+ "model_kind": "pipeline",
+ "settled_by": "queue"
 }

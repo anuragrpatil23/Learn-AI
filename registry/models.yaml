@@ -97,3 +97,60 @@
     as in the introspection repo's registry, since it is the same model and its job records already carry it.
   made_by:
     source: Qwen/Qwen3.5-9B (Hugging Face)
+
+# learn-ai experiment 3 (exp-936cac): the size ladder (apr-e56439), trained from scratch on dat-ba8885.
+- id: mdl-ed89bc
+  kind: trained   # from scratch
+  display_name: Maths transformer, 1M
+  code_names:
+  - math-world-1m
+  - maths-1m
+  version:
+    file: not yet trained (file and sha256 are filled when it is)
+  what: A transformer that reads left to right, trained on the DeepMind Mathematics Dataset v1.0 (dat-ba8885) with the word menu (354 pieces, math-world/menu.json), reading 512 million questions. 5 blocks, width 128, 4 heads; 1.02 million parameters; shapes in math-world/model.py SIZES (proposed, for Anurag's review).
+  made_by:
+    path: math-world/train.py --size 1m; jobs under math-world/experiments/experiment_03/approaches/apr-e56439/mdl-ed89bc/jobs/
+- id: mdl-3b82ad
+  kind: trained   # from scratch
+  display_name: Maths transformer, 10M
+  code_names:
+  - math-world-10m
+  - maths-10m
+  version:
+    file: not yet trained (file and sha256 are filled when it is)
+  what: A transformer that reads left to right, trained on the DeepMind Mathematics Dataset v1.0 (dat-ba8885) with the word menu (354 pieces, math-world/menu.json), reading 512 million questions. 8 blocks, width 320, 5 heads; 9.94 million parameters; shapes in math-world/model.py SIZES (proposed, for Anurag's review).
+  made_by:
+    path: math-world/train.py --size 10m; jobs under math-world/experiments/experiment_03/approaches/apr-e56439/mdl-3b82ad/jobs/
+- id: mdl-a1161c
+  kind: trained   # from scratch
+  display_name: Maths transformer, 30M
+  code_names:
+  - math-world-30m
+  - maths-30m
+  version:
+    file: not yet trained (file and sha256 are filled when it is)
+  what: A transformer that reads left to right, trained on the DeepMind Mathematics Dataset v1.0 (dat-ba8885) with the word menu (354 pieces, math-world/menu.json), reading 512 million questions. 10 blocks, width 512, 8 heads; 31.6 million parameters (the paper's size); shapes in math-world/model.py SIZES (proposed, for Anurag's review).
+  made_by:
+    path: math-world/train.py --size 30m; jobs under math-world/experiments/experiment_03/approaches/apr-e56439/mdl-a1161c/jobs/
+- id: mdl-4375c4
+  kind: trained   # from scratch
+  display_name: Maths transformer, 300M
+  code_names:
+  - math-world-300m
+  - maths-300m
+  version:
+    file: not yet trained (file and sha256 are filled when it is)
+  what: A transformer that reads left to right, trained on the DeepMind Mathematics Dataset v1.0 (dat-ba8885) with the word menu (354 pieces, math-world/menu.json), reading 512 million questions. 24 blocks, width 1,024, 16 heads; 302 million parameters; shapes in math-world/model.py SIZES (proposed, for Anurag's review).
+  made_by:
+    path: math-world/train.py --size 300m; jobs under math-world/experiments/experiment_03/approaches/apr-e56439/mdl-4375c4/jobs/
+- id: mdl-9676c4
+  kind: trained   # from scratch
+  display_name: Maths transformer, 3B
+  code_names:
+  - math-world-3b
+  - maths-3b
+  version:
+    file: not yet trained (file and sha256 are filled when it is)
+  what: A transformer that reads left to right, trained on the DeepMind Mathematics Dataset v1.0 (dat-ba8885) with the word menu (354 pieces, math-world/menu.json), reading 512 million questions. 38 blocks, width 2,560, 20 heads; 2.99 billion parameters; shapes in math-world/model.py SIZES (proposed, for Anurag's review).
+  made_by:
+    path: math-world/train.py --size 3b; jobs under math-world/experiments/experiment_03/approaches/apr-e56439/mdl-9676c4/jobs/

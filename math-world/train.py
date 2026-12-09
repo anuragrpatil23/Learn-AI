@@ -165,6 +165,10 @@ def main():
     ap.add_argument("--budget", type=int, default=BUDGET_QUESTIONS)
     ap.add_argument("--micro", type=int, default=0, help="windows per forward pass (gradient accumulation); 0 = whole batch")
     ap.add_argument("--synthetic", type=int, default=0, help="random pieces, for speed trials")
+    ap.add_argument("--snapshots", type=int, default=0, help="record the training picture's snapshots (snapshots.py)")
+    ap.add_argument("--n-snapshots", type=int, default=100)
+    ap.add_argument("--run-id", default="")
+    ap.add_argument("--commit", default="")
     a = ap.parse_args()
 
     ddp = "RANK" in os.environ
@@ -221,6 +225,38 @@ def main():
                                                          window=WINDOW, budget_questions=a.budget, seed=a.seed,
                                                          world=world, **cfg), indent=1))
 
+    rec_ = None
+    if a.snapshots and main_rank:
+        import snapshots as Sn
+        probe_order = np.random.default_rng(a.seed).permutation(train.n)
+        qps, p = [], 0
+        for _ in range(20):
+            bb, p = pack(train, probe_order, p, cfg["batch"] * world)
+            qps.append(bb["questions"])
+        total_steps = int(math.ceil(a.budget / np.mean(qps)))
+        rec_ = Sn.Recorder(net, pieces, a.data, out, total_steps, dev, a.run_id, a.commit, n_snapshots=a.n_snapshots)
+        if (rec_.out / "curve.json").exists():
+            rec_.curve = json.loads((rec_.out / "curve.json").read_text())
+        rec_.write_model_yaml(f"maths-{a.size}")
+        rec_.write_run_yaml(dict(expected_steps=total_steps, budget_questions=a.budget, batch_windows=cfg["batch"] * world))
+
+        def eval_fn(model_, sets):
+            import evaluate as Ev
+            model_.eval()
+            res = {}
+            for name, idx in sets.items():
+                sp = rec_.inter if name == "interpolate" else rec_.extra
+                g = Ev.greedy(model_, sp, idx, dev, 1)
+                L = Ev.losses(model_, sp, idx, dev)
+                acc = np.array([v[0] for v in g])
+                ar = sp.area_of_kind[sp.kind[idx]]
+                res[name] = {AREAS[w]: dict(accuracy=round(float(acc[ar == w].mean()), 4),
+                                            answer_loss=round(float(L[ar == w, 2].sum() / L[ar == w, 3].sum()), 4),
+                                            question_loss=round(float(L[ar == w, 0].sum() / L[ar == w, 1].sum()), 4))
+                             for w in np.unique(ar)}
+            model_.train()
+            return res
+
     gen = prefetch(batches(train, a.seed, state["epoch"], state["pos"], cfg["batch"], rank, world))
     log = open(out / "train_log.jsonl", "a") if main_rank else None
     last_ck, t0, p0 = time.time(), time.time(), 0
@@ -232,6 +268,9 @@ def main():
             os.replace(str(ck) + ".tmp", ck)
 
     while state["questions"] < a.budget:
+        snap = rec_ is not None and state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists()
+        if snap:
+            rec_.analyse(state["step"], net, state["pieces"], eval_fn)
         b, epoch, pos = next(gen)
         frac = state["questions"] / a.budget
         for g in opt.param_groups:
@@ -257,8 +296,13 @@ def main():
             all_losses.append(l.detach()); loss_sum += l.detach().sum()
         losses = torch.cat(all_losses)
         loss = loss_sum / n_scored
+        if snap:
+            grads = {n_: p_.grad.detach().float().norm().item() for n_, p_ in net.named_parameters() if p_.grad is not None}
+            before = {n_: p_.detach().float().clone() for n_, p_ in net.named_parameters()}
         gnorm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
         opt.step()
+        if snap:
+            rec_.tables(net, grads, before, min(1.0, 1.0 / max(float(gnorm), 1e-12)))
         nq = torch.tensor(b["questions"], device=dev)
         npieces = torch.tensor(int((b["doc"] < 1000).sum()), device=dev)
         if ddp:
@@ -278,6 +322,8 @@ def main():
                        minutes=(time.time() - t_start) / 60)
             t0, p0 = time.time(), state["pieces"]
             log.write(json.dumps(rec) + "\n"); log.flush()
+            if rec_ is not None and state["step"] % 100 == 0:
+                rec_.log_train(rec)
             print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec.items() if k != "a_loss_by_area"}), flush=True)
         if time.time() - last_ck > a.ckpt_minutes * 60:
             save(); last_ck = time.time()
@@ -288,6 +334,13 @@ def main():
     if main_rank:
         if done:
             torch.save({"model": net.state_dict(), "config": c.__dict__, "state": state}, out / "final.pt")
+            if rec_ is not None:
+                summary = rec_.finish(net)
+                rec_.write_run_yaml(dict(expected_steps=total_steps, steps=state["step"], pieces_read=state["pieces"],
+                                         questions_read=state["questions"], budget_questions=a.budget,
+                                         batch_windows=cfg["batch"] * world, snapshot_summary=summary))
+                (out / "picture_summary.json").write_text(json.dumps(summary, indent=1, default=str))
+                print("snapshots", json.dumps(summary, default=str)[:500], flush=True)
         (out / "state.json").write_text(json.dumps(dict(state, done=done), indent=1))
         print("stopped", state, "done" if done else "to resume", flush=True)
     if ddp:

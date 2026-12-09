@@ -18,6 +18,8 @@ try:
 except Exception:  # older torch
     HAVE_FLEX = False
 
+PLAIN_ATTENTION = False
+
 # The ladder (proposed, for Anurag's review). Parameters counted with params() below.
 SIZES = {
     "1m":   dict(n_layer=5,  d=128,  n_head=4),
@@ -72,6 +74,11 @@ class Attention(nn.Module):
             y = F.scaled_dot_product_attention(q, k, v, is_causal=(T > 1 and k.shape[2] == T))
         elif HAVE_FLEX and mask is not None and not isinstance(mask, torch.Tensor):
             y = flex_attention(q, k, v, block_mask=mask)
+        elif PLAIN_ATTENTION:  # written out, so forward-mode slopes work (snapshots only)
+            att = (q @ k.transpose(-2, -1)) / math.sqrt(self.hd)
+            m = mask if mask is not None else torch.ones(T, T, dtype=torch.bool, device=x.device).tril()
+            att = att.masked_fill(~m, float("-inf")).softmax(-1)
+            y = att @ v
         else:
             y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=mask is None)
         return self.out(y.transpose(1, 2).reshape(B, T, D))

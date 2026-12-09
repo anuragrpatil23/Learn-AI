@@ -36,3 +36,7 @@ Read this file at the start and after any compaction.
 - check_flex: flex vs dense mask 3.5e-06, compiled 3.0e-06 (scores up to 2.6).
 - B200 hosts are closed to acc_rg_HPIMS (LSF limit aims_limit); the two B200 trials were killed.
 - Plan sent to learn-ai-63 for Anurag (2026-12-08): the 1M run with snapshots as its own item; the dataset copy to Minerva, B200 access, the 6-hour chain, storage and keeping final models, and training on question pieces as decisions for him.
+
+## 3B trial waiting for a node (2026-12-08, evening)
+
+The 3b trial on 4 H100 (job 285004112) has waited about 1.5 h. No h100nvl host in the gpu or gpuexpress queues had 4 GPUs free; most had at most 1. Every job in a 3B chain needs a whole 4-GPU node, so the waits between jobs could make the calendar time much longer than the compute time. This goes to Anurag with the plan. Asked the partner to also run the trial on 2 H100 (GPUS=2 MICRO=2). Each GPU holds a full copy of the model either way, so 2 GPUs answer whether 3B fits in 80 GB without splitting the weights. The 4-GPU job stays queued to get the real speed.

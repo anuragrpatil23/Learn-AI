@@ -86,6 +86,8 @@ def pack(split, order, start, batch, rank=0, world=1):
             windows.append(cur); cur, used = [], 0
             continue
         cur.append(start + j); used += L; j += 1
+    if cur and len(windows) < batch * world:  # the look-ahead ran out with a window part-filled: keep it,
+        windows.append(cur)                    # or its questions are counted as read but never placed
     mine = windows[rank * batch:(rank + 1) * batch]
     x = np.zeros((batch, T), np.int64)
     y = np.full((batch, T), -1, np.int64)

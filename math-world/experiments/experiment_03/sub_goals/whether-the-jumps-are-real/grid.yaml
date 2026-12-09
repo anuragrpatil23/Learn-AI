@@ -4,7 +4,7 @@
 sub_goal: sg-5ca6d0
 kind: conditional
 needs: sg-6dba81
-pass: "an area whose accuracy rises by 20 points or more between two neighbouring sizes (proposed by Kai, for Anurag to confirm)"
+pass: {at_least: 1, what: "areas whose accuracy rises by 20 points or more between two neighbouring sizes (proposed by Kai, for Anurag to confirm)"}
 own:
   measure: "for each such area and pair of sizes: the rise in accuracy, the fall in answer loss, and the answer loss at the sizes between, if any"
   reads: [experiment/accuracy_by_area, experiment/loss_by_area]

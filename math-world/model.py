@@ -73,7 +73,7 @@ class Attention(nn.Module):
         elif HAVE_FLEX and mask is not None and not isinstance(mask, torch.Tensor):
             y = flex_attention(q, k, v, block_mask=mask)
         else:
-            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=mask is None)
         return self.out(y.transpose(1, 2).reshape(B, T, D))
 
 

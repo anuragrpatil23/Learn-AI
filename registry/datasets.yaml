@@ -48,3 +48,15 @@
     introspection's store, copied when the store was split by project (2026-11-27); the project's DATASET_ID.
   made_by:
     dataset: dat-f415d2
+- id: dat-ba8885
+  kind: downloaded
+  display_name: Mathematics Dataset v1.0
+  code_names:
+  - mathematics_dataset-v1.0
+  - deepmind-mathematics
+  version:
+    files:
+    - math-world/data/mathematics_dataset-v1.0.tar.gz (2,333,082,954 bytes, from gs://mathematics-dataset, last modified 2019-08-07), unpacked beside it (7.8 GB, not in git)
+  what: DeepMind's generated school-maths questions and answers (Saxton et al. 2019), 56 kinds in 8 areas; train-easy, train-medium and train-hard with 37,333,296 questions each; interpolate with 10,000 per kind (56 kinds); extrapolate with 10,000 per kind (15 kinds). Each file holds alternating lines, question then answer.
+  made_by:
+    source: https://storage.googleapis.com/mathematics-dataset/mathematics_dataset-v1.0.tar.gz

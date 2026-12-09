@@ -20,3 +20,12 @@ Read this file at the start and after any compaction.
 
 - The laptop would need about 32 hours for the 1M model's full budget, past the brief's 12-hour line, so the 1M run goes to a Minerva GPU.
 - Minerva queue: 6-hour cap per job, so long runs are chains of jobs that resume from `ckpt.pt`. One node per job (no multi-node launch in labbook). b200 hosts: 8 x B200 (~180 GB each); h100nvl: 4 x H100 80 GB.
+
+## 2026-12-08, the snapshots for the picture (sg-49b14d), built and tested on the laptop
+
+- `snapshots.py` (recorder inside `train.py --snapshots 1`) and `world.py` (counted shares, from the training set). Commits 6c040d1 and the next.
+- Test: 1m, 1,100,000 questions, 6 snapshots (scratch, not a run). Every check passed at every snapshot: shares add to 1 (float64), score slopes equal share - 1 and share, each piece's slopes add to the averaged slope, and the slow nudge on the 3 chosen weights matches the slope to 4 digits. Forward-mode slopes need attention written out (`model.PLAIN_ATTENTION`, snapshots only), as PyTorch's fused attention has no forward-mode slope.
+- A snapshot is about 1.0 MB (cap 2 MB). About 40 s each on the laptop (float64 on the CPU plus the 2,800-question curve evaluation).
+- world.json: 1.97 MB; 155 one-piece conditions; the 2-piece counts folded over their first piece give back the 1-piece counts exactly; none of the 20 held-back extrapolation questions occurs in training. 6.5 minutes over the 6.25 billion training pieces.
+- The drawn batch, chosen positions, chosen weights, held-back questions and curve evaluation set depend only on the seed (7) and the data, so world.json counted from the test run's run.yaml serves the real run too (to be checked: same run.yaml drawn batch).
+- Share of spread held by the 3 arrow directions in the test model: 0.29 (an untrained model; the real one will be read at the end).

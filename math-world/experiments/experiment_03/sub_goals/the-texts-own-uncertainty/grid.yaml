@@ -1,0 +1,6 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_03/sub_goals/the-texts-own-uncertainty/grid.yaml
+# Grid of sg-c4d3ce, the text's own uncertainty: the floor of the loss, worked out from the generator's program. Written by the thinking session; workers only fill runs.
+sub_goal: sg-c4d3ce
+kind: independent
+held: {date: 2026-12-08, why: "how to compute the floor from the generator is to be decided first; the generator needs old library versions"}

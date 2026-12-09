@@ -1,0 +1,77 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_03/grid.yaml
+# Experiment 3's grids. Source of truth: this file, in the vault, next to experiment.md.
+# Written by the thinking session from what Anurag agreed (2026-12-08); workers only fill runs.
+# The code repo's copies are written only by copy-grids.py. Convention: kai-workspace/sfresearch/
+# experiment-structure.md, "Grids".
+
+experiment: exp-936cac
+name: "How does a transformer that learns maths from text alone change as it grows?"
+
+dimensions:
+  change:
+    model_size:
+      name: Model size
+      shown_as: rows
+      values:
+        size_1m: {name: "1M parameters"}
+        size_10m: {name: "10M parameters"}
+        size_30m: {name: "30M parameters", what: "the paper's size"}
+        size_300m: {name: "300M parameters"}
+        size_3b: {name: "3B parameters"}
+        paper_transformer: {name: "The paper's transformer (30M)", from_paper: pa-d6f37e, what: "numbers from Saxton 2019, Section 4.2 and Figures 3 to 5; not a run"}
+    area:
+      name: Area
+      shown_as: columns
+      values:
+        algebra: {name: Algebra}
+        arithmetic: {name: Arithmetic}
+        calculus: {name: Calculus}
+        comparison: {name: Comparison}
+        measurement: {name: Measurement}
+        numbers: {name: Numbers}
+        polynomials: {name: Polynomials}
+        probability: {name: Probability}
+        all_kinds: {name: "All kinds", what: "the mean over every kind, as the paper's headline number"}
+    test_set:
+      name: Test set
+      shown_as: halves
+      values:
+        interpolate: {id: dat-ba8885, name: "Interpolation", what: "10,000 questions per kind, 56 kinds, like the training ones"}
+        extrapolate: {id: dat-ba8885, name: "Extrapolation", what: "10,000 questions per kind, 15 kinds, bigger than any in training; none for calculus or polynomials"}
+  same:
+    data: {name: "Training data", value: "the Mathematics Dataset v1.0 training set, train-easy, train-medium and train-hard mixed evenly", settings: {dataset: dat-ba8885}}
+    pieces_read: {name: "How much each model reads", value: "about 27 billion pieces, the paper's 500,000 batches of 1,024 questions in our menu; window, batch size and packing free (Anurag, 2026-12-08)"}
+    menu: {name: "Menu", value: "about 300 pieces: the template words, single letters, single digits, 18 symbols with the space (count_menu.py, 2026-12-08)"}
+    decoding: {name: "Decoding", value: "greedy, until the end mark"}
+    scoring: {name: "Scoring", value: "exact match of the whole answer"}
+    model_kind: {name: "Kind of model", value: "a transformer that reads left to right"}
+
+approaches:
+  apr-e56439:
+    name: "The size ladder"
+    dimension: model_size
+    home: sg-6dba81
+    rests_on: true
+    fixed: "one recipe at every size, scaled: the shapes, window, batch, learning-rate schedule and packing are proposed in the pair's plan and approved by Anurag before anything big runs; every size reads the same 27 billion pieces"
+    values: [size_1m, size_10m, size_30m, size_300m, size_3b]
+
+procedures:
+  scoring:
+    name: "Scoring"
+    covers: {model_size: [size_1m, size_10m, size_30m, size_300m, size_3b]}
+    reading: "each test question given alone, the answer generated greedily until the end mark, correct only on an exact match of the whole answer; loss read on the same questions, per piece, answer and question kept apart"
+
+grids:
+  accuracy_by_area:
+    title: "Exact-match accuracy, by area and size"
+    rows: {dimension: model_size, values: [size_1m, size_10m, size_30m, size_300m, size_3b]}
+    columns: {dimension: area, values: [algebra, arithmetic, calculus, comparison, measurement, numbers, polynomials, probability, all_kinds]}
+    halves: {dimension: test_set, values: [interpolate, extrapolate]}
+    measure: "of the test questions in the cell's kinds, how many answers match exactly, as the mean over the kinds' own shares"
+    procedures: [scoring]
+  loss_by_area:
+    title: "Loss per piece, by area and size"
+    inherits: accuracy_by_area
+    replaces:
+      measure: "mean loss per answer piece (counted with e) on the cell's questions; the question pieces' loss beside it"

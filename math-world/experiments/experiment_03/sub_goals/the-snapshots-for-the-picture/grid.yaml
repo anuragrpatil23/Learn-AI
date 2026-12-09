@@ -1,0 +1,9 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_03/sub_goals/the-snapshots-for-the-picture/grid.yaml
+# Grid of sg-49b14d, the snapshots for the picture: the training values the drawing needs, recorded during the runs. Written by the thinking session; workers only fill runs.
+sub_goal: sg-49b14d
+kind: independent
+own:
+  measure: "of the fields the design names, how many each size's snapshots hold, with the checks passing"
+  rows: {dimension: model_size, values: [size_1m, size_30m]}
+  note: "which sizes record snapshots is in the pair's plan; 1M and 30M are the starting proposal"

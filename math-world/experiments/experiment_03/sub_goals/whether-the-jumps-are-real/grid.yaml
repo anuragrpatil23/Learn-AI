@@ -1,0 +1,10 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_03/sub_goals/whether-the-jumps-are-real/grid.yaml
+# Grid of sg-5ca6d0, whether the jumps are real: where accuracy jumps between two sizes, does the loss jump too. Written by the thinking session; workers only fill runs.
+sub_goal: sg-5ca6d0
+kind: conditional
+needs: sg-6dba81
+pass: "an area whose accuracy rises by 20 points or more between two neighbouring sizes (proposed by Kai, for Anurag to confirm)"
+own:
+  measure: "for each such area and pair of sizes: the rise in accuracy, the fall in answer loss, and the answer loss at the sizes between, if any"
+  reads: [experiment/accuracy_by_area, experiment/loss_by_area]

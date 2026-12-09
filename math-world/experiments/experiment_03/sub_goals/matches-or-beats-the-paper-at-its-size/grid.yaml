@@ -1,0 +1,15 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_03/sub_goals/matches-or-beats-the-paper-at-its-size/grid.yaml
+# Grid of sg-94aca2, our model of the paper's size matches or beats the paper's transformer on both of its tests. Written by the thinking session; workers only fill runs.
+sub_goal: sg-94aca2
+kind: independent
+inherits: experiment/accuracy_by_area
+except:
+  model_size:
+  - {id: size_1m, why: "only the paper's size is compared"}
+  - {id: size_10m, why: "only the paper's size is compared"}
+  - {id: size_300m, why: "only the paper's size is compared"}
+  - {id: size_3b, why: "only the paper's size is compared"}
+own:
+  rows: [paper_transformer]
+pass: "matches or beats: our all-kinds accuracy at least the paper's on both test sets (about 76% and 50%)"

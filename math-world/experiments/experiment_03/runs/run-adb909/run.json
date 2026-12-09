@@ -1,0 +1,44 @@
+{
+  "id": "run-adb909",
+  "record": "run",
+  "experiment_id": "exp-936cac",
+  "sub_goal": "sg-6dba81",
+  "dimensions": {
+    "data": "the Mathematics Dataset v1.0 training set, train-easy, train-medium and train-hard mixed evenly",
+    "pieces_read": "about 27 billion pieces, the paper's 500,000 batches of 1,024 questions in our menu; window, batch size and packing free (Anurag, 2026-12-08)",
+    "menu": "about 300 pieces: the template words, single letters, single digits, 18 symbols with the space (count_menu.py, 2026-12-08)",
+    "decoding": "greedy, until the end mark",
+    "scoring": "exact match of the whole answer",
+    "model_kind": "a transformer that reads left to right",
+    "model_size": "size_30m",
+    "area": "all_kinds",
+    "test_set": "dat-ba8885"
+  },
+  "orig_run": null,
+  "jobs": [
+    "job-95c156"
+  ],
+  "reads": [],
+  "tag": "discarded",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "not yet understood",
+      "at": "2026-12-08T19:53:12-05:00",
+      "by": null,
+      "why": "speed trial, random pieces: pieces per second for size 30m"
+    },
+    {
+      "tag": "discarded",
+      "at": "2026-12-08T20:13:59-05:00",
+      "by": null,
+      "why": "set up in the wrong place: speed trials belong under the model ids (learn-ai-63, 2026-12-08)",
+      "session": null
+    }
+  ],
+  "why": "speed trial, random pieces: pieces per second for size 30m",
+  "session": null,
+  "made": "2026-12-08T19:53:12-05:00",
+  "tagged_at": "2026-12-08T20:13:59-05:00",
+  "tagged_by": null
+}

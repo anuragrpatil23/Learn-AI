@@ -338,6 +338,9 @@ def main():
         if done:
             torch.save({"model": net.state_dict(), "config": c.__dict__, "state": state}, out / "final.pt")
             if rec_ is not None:
+                if state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists():
+                    rec_.analyse(state["step"], net, state["pieces"], eval_fn)  # the end of training
+                    rec_.no_update(net)
                 summary = rec_.finish(net)
                 rec_.write_run_yaml(dict(expected_steps=total_steps, steps=state["step"], pieces_read=state["pieces"],
                                          questions_read=state["questions"], budget_questions=a.budget,

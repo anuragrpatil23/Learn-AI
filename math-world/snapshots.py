@@ -343,6 +343,17 @@ class Recorder:
                                       clip_scale=R4(clip_scale), entries=rec)
         self.flush()
 
+    def no_update(self, net):
+        """The last snapshot has no training step after it, so only the weights' sizes are recorded."""
+        if self.pending is None:
+            return
+        self.pending["tables"] = dict(note="the end of training: no update follows, so slope_size and change_size are empty",
+                                      clip_scale=None,
+                                      entries=[dict(table=n, slope_size=None, change_size=None,
+                                                    weight_size=R4(p.detach().float().norm().item()))
+                                               for n, p in net.named_parameters()])
+        self.flush()
+
     def flush(self):
         if self.pending is None:
             return

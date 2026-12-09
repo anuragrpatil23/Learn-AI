@@ -144,6 +144,7 @@ def evaluate(net, data, dev, per_kind_limit=0, pieces=None, seed=0, examples=10)
                                gold="".join(pieces[i] for i in q[s + 1:]),
                                reply="".join(pieces[i] for i in g[j][2]), correct=bool(g[j][0])))
         result[name] = dict(questions=int(len(idx)), safety_stops=int(sum(x[1] for x in g)),
+                            one_pass_disagree=int((acc.astype(float) != ls[:, 4]).sum()),  # cross-check with the curve's accuracy
                             per_area=per_area, per_kind=per_kind, examples=ex, seconds=round(time.time() - t, 1))
     return result
 

@@ -1,0 +1,298 @@
+"""Train one size of the ladder (learn-ai experiment 3).
+
+The model reads 512,000,000 questions (the paper's 500,000 batches of 1,024), which is
+about 27.5 billion pieces of text (28.6 billion with the <sep> and <end> marks). Each
+pass over the 112 million training questions is a fresh shuffle of all three parts
+(easy, medium, hard) together, so they are mixed evenly. Questions are packed whole
+into windows of 512 pieces; a question that doesn't fit starts the next window, and
+the rest of the window is padding, which is not counted and not scored. Every piece
+after the first of its question is scored (question pieces and answer pieces; the two
+losses are logged apart).
+
+Runs on one CUDA GPU, several with torchrun, Apple MPS, or CPU. Checkpoints every
+--ckpt-minutes and when --minutes runs out, and resumes from <out>/ckpt.pt.
+
+  python train.py --size 1m --data data/prepared --out runs/x [--minutes 350] [--max-steps N]
+"""
+import argparse, json, math, os, pathlib, queue, threading, time
+
+import numpy as np
+import torch
+import torch.distributed as dist
+import torch.nn.functional as F
+
+import model as Mo
+
+BUDGET_QUESTIONS = 512_000_000
+
+# Proposed settings per size (for Anurag's review): windows per step and peak learning rate.
+TRAIN = {
+    "1m":   dict(batch=128, lr=3e-3),
+    "10m":  dict(batch=128, lr=2e-3),
+    "30m":  dict(batch=128, lr=1e-3),
+    "300m": dict(batch=512, lr=4e-4),
+    "3b":   dict(batch=1024, lr=1.6e-4),
+}
+WINDOW = 512
+AREAS = ["algebra", "arithmetic", "calculus", "comparison", "measurement", "numbers", "polynomials", "probability"]
+
+
+class Synthetic:
+    """Random questions with the real data's lengths roughly (30 to 80 pieces), for speed trials only."""
+    def __init__(self, vocab, n=2_000_000, seed=0):
+        r = np.random.default_rng(seed)
+        lens = r.integers(30, 81, n)
+        self.offsets = np.concatenate([[0], np.cumsum(lens)])
+        self.tokens = r.integers(3, vocab, int(self.offsets[-1])).astype(np.uint16)
+        self.sep = (lens * 0.85).astype(np.int16)
+        self.kind = r.integers(0, 56, n).astype(np.uint8)
+        self.kinds = [f"{AREAS[i % 8]}__synthetic{i}" for i in range(56)]
+        self.area_of_kind = np.array([i % 8 for i in range(56)])
+        self.n = n
+
+    def question(self, i):
+        return self.tokens[self.offsets[i]:self.offsets[i + 1]]
+
+
+class Split:
+    def __init__(self, d):
+        d = pathlib.Path(d)
+        self.tokens = np.memmap(d / "tokens.bin", dtype=np.uint16, mode="r")
+        self.offsets = np.load(d / "offsets.npy")
+        self.sep = np.load(d / "sep.npy")
+        self.kind = np.load(d / "kind.npy")
+        self.kinds = json.loads((d / "kinds.json").read_text())
+        self.area_of_kind = np.array([AREAS.index(k.split("__")[0]) for k in self.kinds])
+        self.n = len(self.sep)
+
+    def question(self, i):
+        return np.asarray(self.tokens[self.offsets[i]:self.offsets[i + 1]])
+
+
+def pack(split, order, start, batch, rank=0, world=1):
+    """From position `start` in `order`, fill batch*world windows; this rank keeps its share.
+    Returns arrays and the new position."""
+    T = WINDOW
+    lens = split.offsets[order[start:start + batch * world * 20] + 1] - split.offsets[order[start:start + batch * world * 20]]
+    windows, cur, used, j = [], [], 0, 0
+    while len(windows) < batch * world:
+        if j >= len(lens):
+            break
+        L = int(lens[j])
+        if used + L > T:
+            windows.append(cur); cur, used = [], 0
+            continue
+        cur.append(start + j); used += L; j += 1
+    mine = windows[rank * batch:(rank + 1) * batch]
+    x = np.zeros((batch, T), np.int64)
+    y = np.full((batch, T), -1, np.int64)
+    doc = np.zeros((batch, T), np.int64)
+    part = np.zeros((batch, T), np.int8)      # 0 pad, 1 question piece target, 2 answer piece target
+    area = np.full((batch, T), -1, np.int64)
+    nq = 0
+    for b, w in enumerate(mine):
+        p = 0
+        for k, oi in enumerate(w):
+            qi = order[oi]
+            t = split.question(qi)
+            L = len(t)
+            x[b, p:p + L] = t
+            y[b, p:p + L - 1] = t[1:]
+            doc[b, p:p + L] = k + 1
+            s = int(split.sep[qi])
+            part[b, p:p + s] = 1          # predicting question pieces 2..s and <sep>
+            part[b, p + s:p + L - 1] = 2  # predicting answer pieces and <end>
+            area[b, p:p + L - 1] = split.area_of_kind[split.kind[qi]]
+            p += L
+            nq += 1
+        doc[b, p:] = 1000 + np.arange(T - p)  # each pad piece sees only itself
+    return dict(x=x, y=y, doc=doc, part=part, area=area, questions=nq), start + j
+
+
+def batches(split, seed, epoch, pos, batch, rank, world):
+    while True:
+        order = np.random.default_rng(seed + epoch).permutation(split.n)
+        while pos < split.n - batch * world * 20:
+            b, new = pack(split, order, pos, batch, rank, world)
+            yield b, epoch, new
+            pos = new
+        epoch, pos = epoch + 1, 0
+
+
+def prefetch(gen, n=8):
+    q = queue.Queue(n)
+
+    def work():
+        for item in gen:
+            q.put(item)
+    threading.Thread(target=work, daemon=True).start()
+    while True:
+        yield q.get()
+
+
+def lr_at(frac, peak, warm=0.01):
+    if frac < warm:
+        return peak * frac / warm
+    return peak * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, (frac - warm) / (1 - warm)))))
+
+
+def launch_if_needed():
+    """labbook starts one process; with --gpus N > 1 this process becomes torchrun for N workers."""
+    import sys
+    if "RANK" in os.environ or "--gpus" not in sys.argv:
+        return
+    n = int(sys.argv[sys.argv.index("--gpus") + 1])
+    if n > 1:
+        from torch.distributed.run import main as torchrun
+        torchrun(["--standalone", f"--nproc_per_node={n}", __file__] + sys.argv[1:])
+        sys.exit(0)
+
+
+def main():
+    launch_if_needed()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gpus", type=int, default=1)
+    ap.add_argument("--size", required=True)
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--minutes", type=float, default=1e9)
+    ap.add_argument("--ckpt-minutes", type=float, default=30)
+    ap.add_argument("--max-steps", type=int, default=0)
+    ap.add_argument("--batch", type=int, default=0)
+    ap.add_argument("--lr", type=float, default=0)
+    ap.add_argument("--seed", type=int, default=1234)
+    ap.add_argument("--compile", type=int, default=1)
+    ap.add_argument("--budget", type=int, default=BUDGET_QUESTIONS)
+    ap.add_argument("--micro", type=int, default=0, help="windows per forward pass (gradient accumulation); 0 = whole batch")
+    ap.add_argument("--synthetic", type=int, default=0, help="random pieces, for speed trials")
+    a = ap.parse_args()
+
+    ddp = "RANK" in os.environ
+    if ddp:
+        dist.init_process_group("nccl")
+        rank, world = dist.get_rank(), dist.get_world_size()
+        torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
+    else:
+        rank, world = 0, 1
+    dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if dev == "cuda":
+        dev = f"cuda:{torch.cuda.current_device()}"
+        torch.backends.cuda.matmul.allow_tf32 = True
+    out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    main_rank = rank == 0
+    t_start = time.time()
+
+    cfg = dict(TRAIN[a.size])
+    if a.batch: cfg["batch"] = a.batch
+    if a.lr: cfg["lr"] = a.lr
+    menu = json.loads(pathlib.Path(__file__).with_name("menu.json").read_text())
+    pieces = menu["pieces"]
+    c = Mo.Config(vocab=len(pieces), window=WINDOW, **Mo.SIZES[a.size])
+    torch.manual_seed(a.seed)
+    net = Mo.GPT(c).to(dev)
+    decay = [p for n, p in net.named_parameters() if p.dim() == 2 and "embed" not in n]
+    other = [p for n, p in net.named_parameters() if not (p.dim() == 2 and "embed" not in n)]
+    opt = torch.optim.AdamW([{"params": decay, "weight_decay": 0.1}, {"params": other, "weight_decay": 0.0}],
+                            lr=cfg["lr"], betas=(0.9, 0.95), eps=1e-8, fused=dev.startswith("cuda"))
+    state = dict(step=0, questions=0, pieces=0, epoch=0, pos=0)
+    ck = out / "ckpt.pt"
+    if ck.exists():
+        s = torch.load(ck, map_location=dev, weights_only=False)
+        net.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); state = s["state"]
+        if main_rank: print("resumed", state, flush=True)
+    fwd = torch.compile(net) if (a.compile and dev.startswith("cuda")) else net
+    if ddp:
+        fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()])
+    use_flex = dev.startswith("cuda")
+    amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
+
+    train = Synthetic(len(pieces)) if a.synthetic else Split(pathlib.Path(a.data) / "train")
+    if main_rank and not a.synthetic and not (out / "examples.json").exists():  # 10 examples of what the model is shown and trained to give
+        ex = []
+        order = np.random.default_rng(a.seed).permutation(train.n)[:10]
+        for qi in order:
+            t = train.question(int(qi)); s = int(train.sep[qi])
+            ex.append({"index": int(qi), "kind": train.kinds[train.kind[qi]],
+                       "shown": "".join(pieces[i] for i in t[:s + 1]),
+                       "trained_to_give": "".join(pieces[i] for i in t[s + 1:]),
+                       "pieces": [pieces[i] for i in t]})
+        (out / "examples.json").write_text(json.dumps(ex, indent=1))
+        (out / "config.json").write_text(json.dumps(dict(size=a.size, shape=Mo.SIZES[a.size], params=net.params(),
+                                                         window=WINDOW, budget_questions=a.budget, seed=a.seed,
+                                                         world=world, **cfg), indent=1))
+
+    gen = prefetch(batches(train, a.seed, state["epoch"], state["pos"], cfg["batch"], rank, world))
+    log = open(out / "train_log.jsonl", "a") if main_rank else None
+    last_ck, t0, p0 = time.time(), time.time(), 0
+
+    def save():
+        if main_rank:
+            torch.save({"model": net.state_dict(), "opt": opt.state_dict(), "state": state, "config": c.__dict__},
+                       str(ck) + ".tmp")
+            os.replace(str(ck) + ".tmp", ck)
+
+    while state["questions"] < a.budget:
+        b, epoch, pos = next(gen)
+        frac = state["questions"] / a.budget
+        for g in opt.param_groups:
+            g["lr"] = lr_at(frac, cfg["lr"])
+        B = b["x"].shape[0]
+        micro = a.micro or B
+        y_all = torch.from_numpy(b["y"]).to(dev)
+        n_scored = (y_all >= 0).sum()
+        opt.zero_grad(set_to_none=True)
+        all_losses, loss_sum = [], 0.0
+        for m0 in range(0, B, micro):
+            sl = slice(m0, m0 + micro)
+            x = torch.from_numpy(b["x"][sl]).to(dev, non_blocking=True)
+            y = y_all[sl]
+            mask = Mo.doc_mask(torch.from_numpy(b["doc"][sl]).to(dev), use_flex)
+            sync = (m0 + micro >= B) or not ddp
+            ctx = fwd.no_sync() if (ddp and not sync) else torch.enable_grad()
+            with ctx:
+                with amp:
+                    scores = fwd(x, mask)
+                l = F.cross_entropy(scores.float().view(-1, scores.shape[-1]), y.reshape(-1), ignore_index=-1, reduction="none")
+                (l.sum() / n_scored).backward()
+            all_losses.append(l.detach()); loss_sum += l.detach().sum()
+        losses = torch.cat(all_losses)
+        loss = loss_sum / n_scored
+        gnorm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        opt.step()
+        nq = torch.tensor(b["questions"], device=dev)
+        npieces = torch.tensor(int((b["doc"] < 1000).sum()), device=dev)
+        if ddp:
+            dist.all_reduce(nq); dist.all_reduce(npieces)
+        state["step"] += 1; state["questions"] += int(nq); state["pieces"] += int(npieces)
+        state["epoch"], state["pos"] = epoch, pos
+        if main_rank and (state["step"] % 100 == 0 or state["step"] <= 10):
+            part = torch.from_numpy(b["part"]).to(dev).view(-1)
+            area = torch.from_numpy(b["area"]).to(dev).view(-1)
+            l = losses.detach()
+            rec = dict(step=state["step"], questions=state["questions"], pieces=state["pieces"],
+                       loss=loss.item(), q_loss=l[part == 1].mean().item(), a_loss=l[part == 2].mean().item(),
+                       lr=opt.param_groups[0]["lr"], gnorm=float(gnorm),
+                       a_loss_by_area={AREAS[i]: l[(part == 2) & (area == i)].mean().item()
+                                       for i in range(8) if ((part == 2) & (area == i)).any()},
+                       pieces_per_s=(state["pieces"] - p0) / (time.time() - t0),
+                       minutes=(time.time() - t_start) / 60)
+            t0, p0 = time.time(), state["pieces"]
+            log.write(json.dumps(rec) + "\n"); log.flush()
+            print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec.items() if k != "a_loss_by_area"}), flush=True)
+        if time.time() - last_ck > a.ckpt_minutes * 60:
+            save(); last_ck = time.time()
+        if (time.time() - t_start) / 60 > a.minutes or (a.max_steps and state["step"] >= a.max_steps):
+            break
+    save()
+    done = state["questions"] >= a.budget
+    if main_rank:
+        if done:
+            torch.save({"model": net.state_dict(), "config": c.__dict__, "state": state}, out / "final.pt")
+        (out / "state.json").write_text(json.dumps(dict(state, done=done), indent=1))
+        print("stopped", state, "done" if done else "to resume", flush=True)
+    if ddp:
+        dist.destroy_process_group()
+
+
+if __name__ == "__main__":
+    main()

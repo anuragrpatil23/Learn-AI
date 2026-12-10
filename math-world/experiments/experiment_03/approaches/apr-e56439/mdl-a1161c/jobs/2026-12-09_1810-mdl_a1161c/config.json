@@ -1,0 +1,18 @@
+{
+ "size": "30m",
+ "shape": {
+  "n_layer": 10,
+  "d": 512,
+  "n_head": 8
+ },
+ "params": {
+  "total": 31660032,
+  "without_table": 31478784
+ },
+ "window": 512,
+ "budget_questions": 512000000,
+ "seed": 1234,
+ "world": 1,
+ "batch": 128,
+ "lr": 0.001
+}

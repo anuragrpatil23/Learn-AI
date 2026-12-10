@@ -6,7 +6,7 @@
   modeldiagram trim-vlm-dump  <run folder>/dump.pt --out <model folder>     (after the Minerva job, see vlm_job.py)
   modeldiagram check  <model folder> [<model folder> ...]
 
-The format is described in the vault at kai-workspace/universal/model-diagrams.md.
+The format is described in the vault at kai-workspace/sfresearch/how/learning/model-diagrams.md.
 """
 import argparse
 import datetime

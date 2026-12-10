@@ -1,6 +1,6 @@
 # model-diagrams
 
-`modeldiagram` writes a model in the vault's model-diagram format: its structure (`<model>.model.yaml`) and the real numbers for each input (`values/<input>.json`). The Textbooks tab in Thinking Space draws them in 3D. The format itself is described in the vault, at `kai-workspace/universal/model-diagrams.md`. The models it has written live at `lifeblood_systems/sfresearch/AI Synthesis/AI Exploration/Concepts/model-diagrams/`.
+`modeldiagram` writes a model in the vault's model-diagram format: its structure (`<model>.model.yaml`) and the real numbers for each input (`values/<input>.json`). The Textbooks tab in Thinking Space draws them in 3D. The format itself is described in the vault, at `kai-workspace/sfresearch/how/learning/model-diagrams.md`. The models it has written live at `lifeblood_systems/sfresearch/AI Synthesis/AI Exploration/Concepts/model-diagrams/`.
 
 ## Setup
 

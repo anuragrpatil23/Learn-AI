@@ -14,7 +14,7 @@ The arrows' three directions come from the final model's input table, so during 
 each snapshot keeps its raw arrows in <out>/picture_raw/<step>.npz, and finish() turns
 them into shadows once the run has ended.
 """
-import copy, json, math, pathlib
+import base64, copy, json, math, pathlib
 
 import numpy as np
 import torch
@@ -339,7 +339,7 @@ class Recorder:
         rec = []
         for name, p in net.named_parameters():
             g = grads.get(name)
-            rec.append(dict(table=name, slope_size=R4(g) if g is not None else None,
+            rec.append(dict(table=name, **table_place(name), slope_size=R4(g) if g is not None else None,
                             change_size=R4((p.detach().float() - before[name]).norm().item()),
                             weight_size=R4(p.detach().float().norm().item())))
         self.pending["tables"] = dict(note="slope_size: size (root of sum of squares) of the slope averaged over the training batch, before clipping; "
@@ -353,7 +353,7 @@ class Recorder:
             return
         self.pending["tables"] = dict(note="the end of training: no update follows, so slope_size and change_size are empty",
                                       clip_scale=None,
-                                      entries=[dict(table=n, slope_size=None, change_size=None,
+                                      entries=[dict(table=n, **table_place(n), slope_size=None, change_size=None,
                                                     weight_size=R4(p.detach().float().norm().item()))
                                                for n, p in net.named_parameters()])
         self.flush()
@@ -393,6 +393,26 @@ class Recorder:
         return dict(snapshots=len(list((self.out / "snapshots").glob("*.json"))), failed=self.failures, share_of_spread_held=held)
 
 
+_OP_OF = {"n1": "norm1", "n2": "norm2", "attn": "attn", "up": "mlp", "down": "mlp"}
+
+
+def table_place(name):
+    """Where a weight table sits in the run's .model.yaml: the op's id, and the 0-based block (None outside the blocks)."""
+    parts = name.split(".")
+    if parts[0] == "blocks":
+        return dict(op=_OP_OF[parts[2]], block=int(parts[1]))
+    return dict(op={"embed": "embed", "norm": "norm"}[parts[0]], block=None)
+
+
+def add_table_places(picture):
+    """Write op and block on every tables entry of snapshots already on disk (runs made before table_place existed)."""
+    for f in sorted((pathlib.Path(picture) / "snapshots").glob("*.json")):
+        d = json.loads(f.read_text())
+        for e in d.get("tables", {}).get("entries", []):
+            e.update(table_place(e["table"]))
+        f.write_text(json.dumps(d, separators=(",", ":")))
+
+
 def write_input_tables(raw, out):
     """The whole input table at every snapshot, for the picture's bar field: picture/input_table/<step>.f16,
     little-endian float16, one row per menu piece in menu order, row after row; index.json says the shape."""
@@ -404,13 +424,18 @@ def write_input_tables(raw, out):
             continue
         e = np.load(f)["embed"].astype(np.float32)
         step = int(f.name.split(".")[0])
-        e.astype("<f2").tofile(out / f"{step}.f16")
+        b = e.astype("<f2").tobytes()
+        (out / f"{step}.f16").write_bytes(b)
+        (out / f"{step}.json").write_text(json.dumps(dict(rows=e.shape[0], columns=e.shape[1], dtype="float16",
+                                                          base64=base64.b64encode(b).decode("ascii"))))
         steps.append(step); shape = list(e.shape); top = max(top, float(np.abs(e).max()))
     (out / "index.json").write_text(json.dumps(dict(
-        note="the input table (each menu piece's arrow) at each snapshot step; float16, little-endian, rows in menu order",
+        note="the input table (each menu piece's arrow) at each snapshot step; float16, little-endian, rows in menu order; "
+             "<step>.f16 holds the bytes, <step>.json the same bytes in standard base64 (for folders that serve text only)",
         rows=shape[0], columns=shape[1], dtype="float16", steps=steps, largest_size=round(top, 4)), indent=1))
 
 
 if __name__ == "__main__":
     import sys
     write_input_tables(sys.argv[1], sys.argv[2])  # python snapshots.py <out>/picture_raw <out>/picture
+    add_table_places(sys.argv[2])

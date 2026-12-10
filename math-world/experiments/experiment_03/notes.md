@@ -117,3 +117,13 @@ The Thinking Space engine asked for two changes to what a run writes, and snapsh
 ### 2026-12-09, evening: picture data lives in Learn-AI, not the vault
 
 Thinking Space moved diagram data out of the vault (Anurag's call). The vault keeps one page per run, `model-diagrams/training/<run>/<run>.md`, whose front matter `code: "Learn-AI:<path>"` names the picture folder. For this experiment the folder is `math-world/data/runs/<run>/picture`, which train.py already writes. So a finished run needs: its folder pulled to the laptop and hashes checked, `python snapshots.py <raw> <picture>` (base64 input table, op and block), landscape.py, and the vault page. Nothing is copied into the vault. `math-world/data/` is git-ignored, so only the desktop app draws runs.
+
+### 2026-12-09, night: real numbers from inside the model for the picture
+
+The drawing showed the model's inner steps flat, because the picture held no activations. `values_trace.py <run out dir>` now writes `picture/values/` in the model-diagram values format: one file per drawn question (72) per step whose full weights exist, plus block 0's weights per step. The first 1M run kept full weights only in final.pt, step 468,315, which is 72 steps after the last snapshot (468,243), so it has that one step, labelled as such. The reruns save weights at every snapshot, so they get every snapshot step. Checks:
+- The hand-written trace equals the model's own scores (relative gap under 1e-5).
+- A question traced alone equals the same question in its window (relative gap 5e-6).
+- The format's own checker finds 0 problems.
+- All 12 chosen positions are kept.
+
+At step 468,315, 32 of the 72 drawn questions are answered right. snapshots.py now also declares attn.q, attn.k, attn.v, mlp.pre and the three top-8 tensors in the run's model file, as GPT-2's has them. They were added by hand to the first 1M run's file.

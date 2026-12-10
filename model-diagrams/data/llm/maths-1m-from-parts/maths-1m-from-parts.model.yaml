@@ -1,5 +1,5 @@
 # maths-1m with its block "block" as one use of transformer-block, written by factorModelBlockBlock (Thinking Space, modelDiagramComposeBlock.ts) on 2026-12-09
-# from model-diagrams/training/maths-1m/maths-1m.model.yaml. Expanding it gives that file's model back.
+# from Learn-AI math-world/data/runs/maths-1m/picture/maths-1m.model.yaml. Expanding it gives that file's model back.
 # That file's source: {model: maths-1m, run: 2026-12-09_0708-mdl_ed89bc, generator_commit: 0f93197}
 # Do not edit by hand: change the source file or the function and run it again.
 source: {model: maths-1m, generator_commit: 0f93197}
@@ -15,6 +15,9 @@ tensors:
   - {id: norm.out, axes: [batch, tokens, width], role: activation}
   - {id: unembed.out, axes: [batch, tokens, vocab], role: activation, note: a score for every piece of the menu}
   - {id: output.out, axes: [batch, tokens, vocab], role: activation, note: the scores turned into shares that add up to one}
+  - {id: unembed.top, axes: [batch, tokens, vocab], role: activation, note: 'the scores, at the columns of the last question row''s top 8 pieces; values.labels names them'}
+  - {id: output.top, axes: [batch, tokens, vocab], role: activation, note: 'the shares, at the same 8 columns'}
+  - {id: unembed.top.weight, axes: [vocab, width], role: weight, note: the rows of the table for those 8 pieces}
 ops:
   - {id: tokens_in, name: The pieces, kind: input, in: [], out: [ids], weights: [], note: 'questions and answers cut into words, letters, digits and symbols'}
   - {id: embed, name: Piece to row, kind: embed, in: [ids], out: [embed.out], weights: [embed.weight]}

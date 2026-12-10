@@ -1,5 +1,5 @@
 # transformer-block, a part: the block "block" of maths-1m, written by factorModelBlockBlock (Thinking Space, modelDiagramComposeBlock.ts) on 2026-12-09
-# from model-diagrams/training/maths-1m/maths-1m.model.yaml. Every tensor, op, step and size is that file's; a caller sets the sizes with "with".
+# from Learn-AI math-world/data/runs/maths-1m/picture/maths-1m.model.yaml. Every tensor, op, step and size is that file's; a caller sets the sizes with "with".
 # That file's source: {model: maths-1m, run: 2026-12-09_0708-mdl_ed89bc, generator_commit: 0f93197}
 # Do not edit by hand: change the source file or the function and run it again.
 source: {model: transformer-block, generator_commit: 0f93197}
@@ -18,6 +18,9 @@ tensors:
   - {id: attn.q.weight, axes: [width, width], role: weight, note: rows 0 to width-1 of qkv}
   - {id: attn.k.weight, axes: [width, width], role: weight, note: the next width rows of qkv}
   - {id: attn.v.weight, axes: [width, width], role: weight, note: the last width rows of qkv}
+  - {id: attn.q, axes: [batch, tokens, width], role: activation, note: 'the queries: what each piece is looking for, after turning by place (rotary)'}
+  - {id: attn.k, axes: [batch, tokens, width], role: activation, note: 'the keys: what each piece offers, after turning by place (rotary)'}
+  - {id: attn.v, axes: [batch, tokens, width], role: activation, note: 'the values: what each piece passes on'}
   - {id: attn.scores, axes: [batch, heads, tokens, tokens], role: activation, note: 'each query against each key of its own question, earlier pieces only; queries and keys turned by their place (rotary)'}
   - {id: attn.weights, axes: [batch, heads, tokens, tokens], role: activation, note: each row of scores turned into weights that add up to one}
   - {id: attn.mixed, axes: [batch, tokens, width], role: activation}
@@ -25,6 +28,7 @@ tensors:
   - {id: attn.out, axes: [batch, tokens, width], role: activation, note: what attention adds to the stream}
   - {id: add1.out, axes: [batch, tokens, width], role: activation}
   - {id: mlp.up.weight, axes: [mlp_width, width], role: weight}
+  - {id: mlp.pre, axes: [batch, tokens, mlp_width], role: activation, note: 'the first layer''s sums, before the bend'}
   - {id: mlp.act, axes: [batch, tokens, mlp_width], role: activation, note: after the bend}
   - {id: mlp.down.weight, axes: [width, mlp_width], role: weight}
   - {id: mlp.out, axes: [batch, tokens, width], role: activation}

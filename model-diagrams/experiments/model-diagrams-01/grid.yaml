@@ -41,4 +41,15 @@ grids:
     rows: {dimension: trained_models, values: [mdl-ce4a4b]}
     columns: {dimension: dataset, values: [drawing_pictures]}
     measure: "of the tensors the drawing's spec names, how many the trimmed values hold under the spec's names, with modeldiagram check passing; and the four replies matching the run records (dots D with the hint, A without; squares D and D)"
+    cell:
+      keys:
+        tensors: {says: "tensors the drawing's spec names", kind: count}
+        held: {says: "of those, tensors the trimmed values hold under the spec's names, with modeldiagram check passing", kind: count}
+        replies_matching: {says: "of the four replies, those matching the run records (dots D with the hint, A without; squares D and D)", kind: count}
+      checks:
+        - says: "it can't count more tensors than the spec names"
+          rule: "held <= tensors"
+        - says: "there are four replies"
+          rule: "replies_matching <= 4"
+      display: "held of tensors"
     procedures: [traced_pass]

@@ -64,9 +64,21 @@ grids:
       values: [mdl-d8da06, mdl-b4151a, mdl-d9504f, mdl-3d954e, mdl-eed443, mdl-fb6631, trial_8192_lam0_2_20m, trial_8192_lam0_05_20m, trial_8192_lam0_8_20m]
     columns: {dimension: dataset, values: [fineweb_edu]}
     measure: "at the end of training, the share of the neurons' values not rebuilt (the rebuild error as a share of what there was to explain), and how many features are on per word"
+    cell:
+      keys:
+        unexplained: {says: "the share of the neurons' values not rebuilt at the end of training: the rebuild error as a share of what there was to explain, a fraction from 0 to 1, on a batch held out before training", kind: value}
+        features_on: {says: "the mean number of features on per word at the end of training, over the words of that held-out batch", kind: value}
     procedures: [train_and_read]
   features:
     title: "Whether its features mean one thing"
     inherits: rebuild
     replaces:
       measure: "the strongest feature for the word ' sky' (and for ' the') in a fixed prompt, and the tokens that fire it hardest, logged through training: whether they are all forms of the one word"
+      cell:
+        keys:
+          words: {says: "words followed through training in the fixed prompt: ' sky' and ' the'", kind: count}
+          single_meaning: {says: "of those, words whose strongest feature's hardest-firing tokens are all forms of the one word", kind: count}
+        checks:
+          - says: "it can't count more words than were followed"
+            rule: "single_meaning <= words"
+        display: "single_meaning of words"

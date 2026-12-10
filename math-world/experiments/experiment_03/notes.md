@@ -135,3 +135,21 @@ Thinking Space now keeps one description of every diagram file kind. Learn-AI ho
 - The first check found a real gap: a run started without job.py had no run id. It now defaults to the run folder's name, and the commit to "local".
 - An end-to-end laptop run (183 steps, 10 snapshots with weights, landscape, values at all 10 steps) gives 756 files with 0 mismatches.
 - `test_diagram_formats.py`: the copies equal the source, and every run picture on the machine matches. Both pass; each skips where what it needs is missing.
+
+### Overnight 2026-12-09/10: 1M rerun, 10M, 30M (Minerva side), DONE
+
+Started on Anurag's words as w-learn-ai-936cac quoted them: "sure we can rerun 1M" and "I want the 10M and 30M models trained by tomorrow morning". On 2026-12-10, learn-ai-63 said full 10M/30M runs were not approved; it was told they had already finished, so it can check with him.
+Code: b0e4995 or later, which saves weights at every snapshot. Trials passed first (records 828d8ae, 4a4495f). All jobs ran on gpuexpress, 1 H100 each. Records: b1b5c49.
+
+| model | train job | out (scratch learn-ai/runs/) | final.pt sha256 | interp all_kinds acc / answer loss | extrap all_kinds acc / answer loss |
+|---|---|---|---|---|---|
+| 1M | 285064801 | 2026-12-09_1804-mdl_ed89bc (500 MB) | 264634f8...ee77325 | 0.365 / 0.613 | 0.231 / 1.357 |
+| 10M | 285065057 | 2026-12-09_1810-mdl_3b82ad (3.8 GB) | 62830389...fcc041f | 0.619 / 0.317 | 0.396 / 1.151 |
+| 30M | 285065056 | 2026-12-09_1810-mdl_a1161c (12 GB) | fcc78333...fcd9a991 | 0.752 / 0.187 | 0.446 / 1.046 |
+
+Full hashes and per-area numbers are in each run.json and scores.json. Scoring jobs: mdl-ed89bc/jobs/2026-12-09_2034, mdl-3b82ad/jobs/2026-12-09_2311 and mdl-a1161c/jobs/2026-12-10_0300.
+- one_pass_disagree on interpolate: 1M 2, 10M 1, 30M 0. Extrapolate: 0 for all three.
+- Safety stops: 0, except 10 on 10M extrapolate.
+- 60% rule: 30M passes with 0.752 (paper about 76%). Nothing has started for 300M or 3B; that needs Anurag's yes.
+- 3B trial on 4 H100 (285062069, synthetic, MICRO=4): peak 73.4 GB per GPU, too short for a speed figure. On 2 H100 (MICRO=2): peak 68.7 GB, 27.3k pieces/s.
+- Weights are not yet copied to the laptop: w-learn-ai-936cac was unreachable on 2026-12-10. The first 1M run's folder is still kept.

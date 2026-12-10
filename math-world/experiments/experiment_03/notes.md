@@ -127,3 +127,11 @@ The drawing showed the model's inner steps flat, because the picture held no act
 - All 12 chosen positions are kept.
 
 At step 468,315, 32 of the 72 drawn questions are answered right. snapshots.py now also declares attn.q, attn.k, attn.v, mlp.pre and the three top-8 tensors in the run's model file, as GPT-2's has them. They were added by hand to the first 1M run's file.
+
+### 2026-12-10, early: every picture file is checked against the one description
+
+Thinking Space now keeps one description of every diagram file kind. Learn-AI holds copies in `registry/`, written only by `python3 ../Thinking-Space/scripts/diagram_formats.py copy registry`. `math-world/formats.py` checks each file before it is written, in snapshots.py, world.py, landscape.py and values_trace.py, and refuses NaN.
+- Snapshots written during training get their arrows only at the end, so mid-run they are checked with zero arrows in place; the first snapshot fails fast if anything else has drifted. At the end each snapshot is checked whole. final.pt is saved before the picture is finished, so a late failure cannot lose the trained weights.
+- The first check found a real gap: a run started without job.py had no run id. It now defaults to the run folder's name, and the commit to "local".
+- An end-to-end laptop run (183 steps, 10 snapshots with weights, landscape, values at all 10 steps) gives 756 files with 0 mismatches.
+- `test_diagram_formats.py`: the copies equal the source, and every run picture on the machine matches. Both pass; each skips where what it needs is missing.

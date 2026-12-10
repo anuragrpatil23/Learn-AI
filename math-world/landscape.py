@@ -24,6 +24,7 @@ import torch.nn.functional as F
 import yaml
 
 import evaluate as Ev
+import formats as Fm
 import model as Mo
 
 GRID = 31      # points along each side of the grid
@@ -122,7 +123,7 @@ def main(run):
         loss=[[round(float(v), 4) for v in r] for r in surface],
         answer_loss=[[round(float(v), 4) for v in r] for r in answer],
         path=path)
-    (run / "picture" / "landscape.json").write_text(json.dumps(out, separators=(",", ":")))
+    Fm.write_json("landscape", out, run / "picture" / "landscape.json")  # refuses NaN: a non-finite loss stops here
     print("landscape", dict(snapshots=len(steps), share_of_path_held=held,
                             min_loss=float(surface.min()), final_loss=path[-1]["loss"]))
 

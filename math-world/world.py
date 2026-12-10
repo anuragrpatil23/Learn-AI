@@ -16,6 +16,8 @@ import json, pathlib, sys, time
 import numpy as np
 import yaml
 
+import formats as Fm
+
 R4 = lambda v: float(f"{float(v):.4g}")
 CHUNK = 200_000_000
 
@@ -136,7 +138,7 @@ def main(run_yaml, data, out):
                  dataset="dat-ba8885 train-easy + train-medium + train-hard", start_mark=START, positions=positions, held_back=held,
                  check=dict(two_piece_folded_equals_one_piece=mismatch == 0, mismatched_entries=mismatch,
                             one_piece_conditions=int(len(need1))))
-    pathlib.Path(out).write_text(json.dumps(world, separators=(",", ":")))
+    Fm.write_json("world", world, out)
     print("check", world["check"], "held", [h["times_in_training"] for h in held], "size", pathlib.Path(out).stat().st_size)
 
 

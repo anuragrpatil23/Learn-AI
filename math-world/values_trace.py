@@ -23,6 +23,7 @@ import torch.nn.functional as F
 import yaml
 
 import model as Mo
+import formats as Fm
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "model-diagrams"))
 from modeldiagram.values import r4, drawn, keep, corner, row_lengths   # noqa: E402
@@ -234,7 +235,7 @@ def main(out):
             assert worst < 1e-5, f"step {step}: alone and in-window differ by {worst} (relative)"
             ww = {tid: dict(shape=list(t.shape), rows=keep(corner(t, axes[tid]), t.shape, "weight"))
                   for tid, t in block0_weights(net).items()}
-            (sd / "weights.json").write_text(json.dumps(dict(run_id=run_id, sha256=sha, slices=ww), separators=(",", ":")))
+            Fm.write_json("weights", dict(run_id=run_id, sha256=sha, slices=ww), sd / "weights.json")
             right = 0
             for qi, q in enumerate(db["questions"]):
                 w = db["windows"][q["window"]]
@@ -247,7 +248,7 @@ def main(out):
                 assert gap < 1e-5, f"trace differs from the model, q{qi}: relative gap {gap}"
                 v = trim(d, axes, pieces, ids, q["sep"] + 1, run_id, sha, W, must)
                 right += v["answered_right"]
-                (sd / f"q{qi}.json").write_text(json.dumps(v, separators=(",", ":"), ensure_ascii=False))
+                Fm.write_json("values", v, sd / f"q{qi}.json", ensure_ascii=False)
         written.append(dict(step=step, snapshot_step=step in snaps, source=src.name, sha256=sha,
                             answered_right=right, alone_vs_window_largest_gap=float(f"{worst:.2g}")))
         print(f"step {step}: {len(db['questions'])} questions, {right} answered right, window gap {worst:.1e}", flush=True)
@@ -262,9 +263,9 @@ def main(out):
         note += (f" This run saved full weights only at the end (final.pt, step {sources[0][0]}), so that is the only step; "
                  + ("it is also a snapshot step." if sources[0][0] in snaps else
                     f"it is not a snapshot step (the last snapshot is {max(snaps)})."))
-    (vdir / "index.json").write_text(json.dumps(dict(
+    (vdir / "index.json").write_text(json.dumps(Fm.checked("values_index", dict(
         note=note, steps=[w["step"] for w in written], questions=list(range(len(db["questions"]))),
-        step_details=written, block=0), indent=1))
+        step_details=written, block=0)), indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

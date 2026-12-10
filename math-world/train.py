@@ -243,7 +243,7 @@ def main():
             qps.append(bb["questions"])
         total_steps = int(math.ceil(a.budget / np.mean(qps)))
         save_w = a.weight_snapshots if a.weight_snapshots >= 0 else int(net.params()["total"] < 50_000_000)
-        rec_ = Sn.Recorder(net, pieces, a.data, out, total_steps, dev, a.run_id, a.commit, n_snapshots=a.n_snapshots,
+        rec_ = Sn.Recorder(net, pieces, a.data, out, total_steps, dev, a.run_id or out.name, a.commit or "local", n_snapshots=a.n_snapshots,
                            save_weights=bool(save_w))
         if (rec_.out / "curve.json").exists():
             rec_.curve = json.loads((rec_.out / "curve.json").read_text())

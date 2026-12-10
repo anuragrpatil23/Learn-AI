@@ -22,6 +22,7 @@ import torch.nn.functional as F
 from torch.func import functional_call, jvp
 
 import model as Mo
+import formats as Fm
 from train import AREAS, Split, WINDOW
 
 R4 = lambda v: float(f"{float(v):.4g}")
@@ -136,7 +137,7 @@ class Recorder:
                    chosen_positions=self.chosen, chosen_weights=self.weights,
                    held_back=[dict(h, text="".join(self.pieces[t] for t in h["pieces"])) for h in self.held],
                    **extra_fields)
-        (self.out / "run.yaml").write_text(yaml.safe_dump(run, sort_keys=False, width=200))
+        (self.out / "run.yaml").write_text(yaml.safe_dump(Fm.checked("run", run), sort_keys=False, width=200))
 
     def write_model_yaml(self, name):
         c = self.c
@@ -206,6 +207,8 @@ class Recorder:
                   "  - {id: norm, name: Final layer norm, text: 'At the end, each row is moved to average zero and scaled to spread one.'}",
                   f"  - {{id: unembed, name: Score per piece, text: 'Each final row is compared with every row of the piece table, giving a score for each of the {c.vocab} pieces.'}}",
                   "  - {id: output, name: Share of each piece, text: 'The scores are turned into shares that add up to one; the right next piece''s share is what training pushes up.'}"]
+        import yaml
+        Fm.checked("model", yaml.safe_load("\n".join(lines)))
         (self.out / f"{name}.model.yaml").write_text("\n".join(lines) + "\n")
 
     # ---------- per snapshot ----------
@@ -369,9 +372,14 @@ class Recorder:
         if self.pending is None:
             return
         p = self.out / "snapshots" / f"{self.pending['step']}.json"
-        p.write_text(json.dumps(self.pending, separators=(",", ":")))
+        # the arrows are added at the end (finish), once the three directions are fixed; until then the rest of the
+        # file is checked with zero arrows in their place, so a drift fails at the first snapshot, not after training
+        n = len(self.pieces)
+        Fm.checked("snapshot", dict(self.pending, arrows=dict(note="", share_of_spread_held=0.0, pieces=[[0.0] * 3] * n,
+                                                              chosen_outputs=[[0.0] * 3] * len(self.chosen))))
+        p.write_text(json.dumps(self.pending, separators=(",", ":"), allow_nan=False))
         self.pending = None
-        (self.out / "curve.json").write_text(json.dumps(self.curve, separators=(",", ":")))
+        Fm.write_json("curve", self.curve, self.out / "curve.json")
 
     def log_train(self, rec):
         self.curve["train"].append(dict(step=rec["step"], pieces_read=rec["pieces"], loss=R4(rec["loss"]),
@@ -396,7 +404,7 @@ class Recorder:
                                     "in which the final model's input table spreads the most (fixed for every snapshot)",
                                share_of_spread_held=R4(held), pieces=[[R4(v) for v in r] for r in e],
                                chosen_outputs=[[R4(v) for v in r] for r in o])
-            f.write_text(json.dumps(d, separators=(",", ":")))
+            Fm.write_json("snapshot", d, f)
         return dict(snapshots=len(list((self.out / "snapshots").glob("*.json"))), failed=self.failures, share_of_spread_held=held)
 
 
@@ -417,7 +425,7 @@ def add_table_places(picture):
         d = json.loads(f.read_text())
         for e in d.get("tables", {}).get("entries", []):
             e.update(table_place(e["table"]))
-        f.write_text(json.dumps(d, separators=(",", ":")))
+        Fm.write_json("snapshot", d, f)
 
 
 def write_input_tables(raw, out):
@@ -433,13 +441,14 @@ def write_input_tables(raw, out):
         step = int(f.name.split(".")[0])
         b = e.astype("<f2").tobytes()
         (out / f"{step}.f16").write_bytes(b)
-        (out / f"{step}.json").write_text(json.dumps(dict(rows=e.shape[0], columns=e.shape[1], dtype="float16",
-                                                          base64=base64.b64encode(b).decode("ascii"))))
+        Fm.write_json("input_table", dict(rows=e.shape[0], columns=e.shape[1], dtype="float16",
+                                          base64=base64.b64encode(b).decode("ascii")), out / f"{step}.json")
         steps.append(step); shape = list(e.shape); top = max(top, float(np.abs(e).max()))
-    (out / "index.json").write_text(json.dumps(dict(
+    idx = Fm.checked("input_table_index", dict(
         note="the input table (each menu piece's arrow) at each snapshot step; float16, little-endian, rows in menu order; "
              "<step>.f16 holds the bytes, <step>.json the same bytes in standard base64 (for folders that serve text only)",
-        rows=shape[0], columns=shape[1], dtype="float16", steps=steps, largest_size=round(top, 4)), indent=1))
+        rows=shape[0], columns=shape[1], dtype="float16", steps=steps, largest_size=round(top, 4)))
+    (out / "index.json").write_text(json.dumps(idx, indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

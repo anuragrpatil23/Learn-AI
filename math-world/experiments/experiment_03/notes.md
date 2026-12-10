@@ -113,3 +113,7 @@ The plan from here: a CUDA smoke test of the snapshot path (4 snapshots, 400 ste
 ### 2026-12-09, late: two fields for the drawing engine
 
 The Thinking Space engine asked for two changes to what a run writes, and snapshots.py now does both. Each weight table in a snapshot carries `op` and `block`, so the engine places a table on its part of the model without guessing from the name. The input table at each step is also written as `<step>.json` with the float16 bytes in base64, because a linked code folder can serve only text. Both are back-filled on the first 1M run's picture (`python snapshots.py <raw> <picture>`, which also runs add_table_places). Tonight's three runs started with the older code, so the same command is run on each when its folder comes back.
+
+### 2026-12-09, evening: picture data lives in Learn-AI, not the vault
+
+Thinking Space moved diagram data out of the vault (Anurag's call). The vault keeps one page per run, `model-diagrams/training/<run>/<run>.md`, whose front matter `code: "Learn-AI:<path>"` names the picture folder. For this experiment the folder is `math-world/data/runs/<run>/picture`, which train.py already writes. So a finished run needs: its folder pulled to the laptop and hashes checked, `python snapshots.py <raw> <picture>` (base64 input table, op and block), landscape.py, and the vault page. Nothing is copied into the vault. `math-world/data/` is git-ignored, so only the desktop app draws runs.

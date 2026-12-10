@@ -1,0 +1,47 @@
+# transformer-block, a part: the block "block" of maths-1m, written by factorModelBlockBlock (Thinking Space, modelDiagramComposeBlock.ts) on 2026-12-09
+# from model-diagrams/training/maths-1m/maths-1m.model.yaml. Every tensor, op, step and size is that file's; a caller sets the sizes with "with".
+# That file's source: {model: maths-1m, run: 2026-12-09_0708-mdl_ed89bc, generator_commit: 0f93197}
+# Do not edit by hand: change the source file or the function and run it again.
+source: {model: transformer-block, generator_commit: 0f93197}
+params: [batch, tokens, width, heads, mlp_width]
+inputs: [embed.out]
+outputs: [add2.out]
+axes: {batch: 8, tokens: 512, width: 128, heads: 4, mlp_width: 512}
+tensors:
+  - {id: embed.out, axes: [batch, tokens, width], role: activation}
+  - {id: norm1.weight, axes: [width], role: weight}
+  - {id: norm1.bias, axes: [width], role: weight}
+  - {id: norm1.out, axes: [batch, tokens, width], role: activation}
+  - {id: norm2.weight, axes: [width], role: weight}
+  - {id: norm2.bias, axes: [width], role: weight}
+  - {id: norm2.out, axes: [batch, tokens, width], role: activation}
+  - {id: attn.q.weight, axes: [width, width], role: weight, note: rows 0 to width-1 of qkv}
+  - {id: attn.k.weight, axes: [width, width], role: weight, note: the next width rows of qkv}
+  - {id: attn.v.weight, axes: [width, width], role: weight, note: the last width rows of qkv}
+  - {id: attn.scores, axes: [batch, heads, tokens, tokens], role: activation, note: 'each query against each key of its own question, earlier pieces only; queries and keys turned by their place (rotary)'}
+  - {id: attn.weights, axes: [batch, heads, tokens, tokens], role: activation, note: each row of scores turned into weights that add up to one}
+  - {id: attn.mixed, axes: [batch, tokens, width], role: activation}
+  - {id: attn.out.weight, axes: [width, width], role: weight}
+  - {id: attn.out, axes: [batch, tokens, width], role: activation, note: what attention adds to the stream}
+  - {id: add1.out, axes: [batch, tokens, width], role: activation}
+  - {id: mlp.up.weight, axes: [mlp_width, width], role: weight}
+  - {id: mlp.act, axes: [batch, tokens, mlp_width], role: activation, note: after the bend}
+  - {id: mlp.down.weight, axes: [width, mlp_width], role: weight}
+  - {id: mlp.out, axes: [batch, tokens, width], role: activation}
+  - {id: add2.out, axes: [batch, tokens, width], role: activation}
+ops:
+  - {id: in, kind: input, in: [], out: [embed.out], weights: []}
+  - {id: norm1, name: Layer norm, kind: norm, in: [embed.out], out: [norm1.out], weights: [norm1.weight, norm1.bias]}
+  - {id: attn, name: Attention, kind: attention, in: [norm1.out], out: [attn.out], weights: [attn.q.weight, attn.k.weight, attn.v.weight, attn.out.weight], mask: causal, heads: 4, kv_heads: 4, note: 'place given by turning queries and keys (rotary), not by an added table'}
+  - {id: add1, name: Add to the stream, kind: add, in: [embed.out, attn.out], out: [add1.out], weights: []}
+  - {id: norm2, name: Layer norm, kind: norm, in: [add1.out], out: [norm2.out], weights: [norm2.weight, norm2.bias]}
+  - {id: mlp, name: MLP + GELU, kind: mlp, in: [norm2.out], out: [mlp.out], weights: [mlp.up.weight, mlp.down.weight], act: GELU}
+  - {id: add2, name: Add to the stream, kind: add, in: [add1.out, mlp.out], out: [add2.out], weights: []}
+stream: [embed.out, add1.out, add2.out]
+steps:
+  - {id: norm1, name: Layer norm, text: 'Each row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: attn, name: Attention, text: 'Each piece makes a query, a key and a value; its query is compared with the keys of itself and the pieces before it in the same question, and it takes a weighted mix of their values. 4 heads do this side by side, each 32 numbers wide.'}
+  - {id: add1, name: Add to the stream, text: What attention found is added onto the stream.}
+  - {id: norm2, name: Layer norm, text: 'Each row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: mlp, name: MLP + GELU, text: 'Each row, on its own, is widened to 512 numbers, bent by GELU, and brought back to 128.'}
+  - {id: add2, name: Add to the stream, text: What the MLP found is added onto the stream.}

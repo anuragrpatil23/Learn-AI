@@ -1,0 +1,205 @@
+# Qwen/Qwen3.5-9B, a vlm, written by modeldiagram spec (Learn-AI/model-diagrams) on 2026-11-26.
+# Every shape is from one pass on the meta device (a picture of 60 x 48 patches, 825 tokens with the picture's rows from token 61); batch, tokens and patches vary with the input.
+# Do not edit by hand: change the generator and run it again.
+source: {model: Qwen/Qwen3.5-9B, revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a, generator_commit: 1a1fc44, date: '2026-11-26'}
+axes: {v_width: 1152, patches: 2880, patch_pixels: 1536, v_positions: 2304, v_heads: 16, v_head_width: 72, v_mlp_width: 4304, v_merged: 720, v_joined_width: 4608, width: 4096, batch: 1, tokens: 825, vocab: 248320, mem_key_heads: 16, mem_heads: 32, mem_key: 128, mem_value: 128, mem_key_width: 2048, mem_value_width: 4096, mem_conv_width: 8192, mlp_width: 12288, heads: 16, head_width: 256, kv_heads: 4, q_width: 4096, kv_width: 1024}
+tensors:
+  - {id: vis_patchify.weight, axes: [v_width, 3, 2, 16, 16], role: weight, note: 'one filter per output number, over 3x2x16x16 pixels'}
+  - {id: vis_patchify.bias, axes: [v_width], role: weight}
+  - {id: pixels, axes: [patches, patch_pixels], role: activation, note: each patch's pixels in one row}
+  - {id: vis_patchify.out, axes: [patches, v_width], role: activation}
+  - {id: vis_position.weight, axes: [v_positions, v_width], role: weight, note: 'one learnt row per place, blended from the four nearest for each patch'}
+  - {id: vis_position.out, axes: [patches, v_width], role: activation, note: the rows with their place added}
+  - {id: vis_position.rows, axes: [patches, v_width], role: activation, note: 'each patch''s place row, blended from the four nearest'}
+  - {id: vis_norm1.weight, axes: [v_width], role: weight}
+  - {id: vis_norm1.bias, axes: [v_width], role: weight}
+  - {id: vis_norm1.out, axes: [patches, v_width], role: activation}
+  - {id: vis_attn.q.weight, axes: [v_width, v_width], role: weight, note: rows 0 to 1151 of qkv}
+  - {id: vis_attn.q.bias, axes: [v_width], role: weight}
+  - {id: vis_attn.k.weight, axes: [v_width, v_width], role: weight, note: rows 1152 to 2303 of qkv}
+  - {id: vis_attn.k.bias, axes: [v_width], role: weight}
+  - {id: vis_attn.v.weight, axes: [v_width, v_width], role: weight, note: rows 2304 to 3455 of qkv}
+  - {id: vis_attn.v.bias, axes: [v_width], role: weight}
+  - {id: vis_attn.q, axes: [patches, v_width], role: activation, note: 'the queries: what each token is looking for'}
+  - {id: vis_attn.k, axes: [patches, v_width], role: activation, note: 'the keys: what each token offers'}
+  - {id: vis_attn.v, axes: [patches, v_width], role: activation, note: 'the values: what each token passes on'}
+  - {id: vis_attn.scores, axes: [1, v_heads, patches, patches], role: activation, note: each query against each key}
+  - {id: vis_attn.weights, axes: [1, v_heads, patches, patches], role: activation, note: each row of scores turned into weights that add up to one}
+  - {id: vis_attn.mixed, axes: [patches, v_width], role: activation, note: 'each token''s mix of values, the heads side by side'}
+  - {id: vis_attn.out.weight, axes: [v_width, v_width], role: weight}
+  - {id: vis_attn.out.bias, axes: [v_width], role: weight}
+  - {id: vis_attn.out, axes: [patches, v_width], role: activation, note: what attention adds to the stream}
+  - {id: vis_add1.out, axes: [patches, v_width], role: activation, note: the stream with what attention found added}
+  - {id: vis_norm2.weight, axes: [v_width], role: weight}
+  - {id: vis_norm2.bias, axes: [v_width], role: weight}
+  - {id: vis_norm2.out, axes: [patches, v_width], role: activation}
+  - {id: vis_mlp.pre, axes: [patches, v_mlp_width], role: activation, note: 'the first layer''s sums, before the bend'}
+  - {id: vis_mlp.up.weight, axes: [v_mlp_width, v_width], role: weight}
+  - {id: vis_mlp.up.bias, axes: [v_mlp_width], role: weight}
+  - {id: vis_mlp.act, axes: [patches, v_mlp_width], role: activation, note: after the bend}
+  - {id: vis_mlp.down.weight, axes: [v_width, v_mlp_width], role: weight}
+  - {id: vis_mlp.down.bias, axes: [v_width], role: weight}
+  - {id: vis_mlp.out, axes: [patches, v_width], role: activation, note: what the MLP adds to the stream}
+  - {id: vis_add2.out, axes: [patches, v_width], role: activation, note: the stream with what the MLP found added}
+  - {id: vis_after_blocks, axes: [patches, v_width], role: activation, note: the stream after all 27 blocks}
+  - {id: vis_norm.weight, axes: [v_width], role: weight}
+  - {id: vis_norm.bias, axes: [v_width], role: weight}
+  - {id: vis_norm.out, axes: [patches, v_width], role: activation}
+  - {id: vis_join.out, axes: [v_merged, v_joined_width], role: activation, note: each group of 4 neighbouring rows put side by side as one row}
+  - {id: vis_linear.weight, axes: [v_joined_width, v_joined_width], role: weight}
+  - {id: vis_linear.bias, axes: [v_joined_width], role: weight}
+  - {id: vis_linear.out, axes: [v_merged, v_joined_width], role: activation}
+  - {id: vis_act.out, axes: [v_merged, v_joined_width], role: activation}
+  - {id: vis_linear2.weight, axes: [width, v_joined_width], role: weight}
+  - {id: vis_linear2.bias, axes: [width], role: weight}
+  - {id: vis_linear2.out, axes: [v_merged, width], role: activation}
+  - {id: ids, axes: [batch, tokens], role: activation, note: 'the tokens, each a number; the picture''s rows are placeholders'}
+  - {id: embed.weight, axes: [vocab, width], role: weight, note: one row per token of the vocabulary}
+  - {id: embed.out, axes: [batch, tokens, width], role: activation}
+  - {id: join.out, axes: [batch, tokens, width], role: activation, note: 'the picture''s 720 rows put in place of its placeholders, from token 61'}
+  - {id: mem_norm1.weight, axes: [width], role: weight}
+  - {id: mem_norm1.out, axes: [batch, tokens, width], role: activation}
+  - {id: mem_memory.q, axes: [batch, tokens, mem_key_width], role: activation, note: 'what each token reads from the memory, after a short blur over the last few tokens'}
+  - {id: mem_memory.q.weight, axes: [mem_key_width, width], role: weight, note: rows 0 to 2047 of in_proj_qkv}
+  - {id: mem_memory.k, axes: [batch, tokens, mem_key_width], role: activation, note: 'where in the memory each token writes, after a short blur over the last few tokens'}
+  - {id: mem_memory.k.weight, axes: [mem_key_width, width], role: weight, note: rows 2048 to 4095 of in_proj_qkv}
+  - {id: mem_memory.v, axes: [batch, tokens, mem_value_width], role: activation, note: 'what each token writes, after a short blur over the last few tokens'}
+  - {id: mem_memory.v.weight, axes: [mem_value_width, width], role: weight, note: rows 4096 to 8191 of in_proj_qkv}
+  - {id: mem_memory.conv.weight, axes: [mem_conv_width, 1, 4], role: weight, note: 'a blur over the last 4 tokens, one per channel of q, k and v'}
+  - {id: mem_memory.gate, axes: [batch, tokens, mem_value_width], role: activation, note: how much of each head's reading to let through}
+  - {id: mem_memory.gate.weight, axes: [mem_value_width, width], role: weight}
+  - {id: mem_memory.write, axes: [batch, tokens, mem_heads], role: activation, note: 'how strongly each token writes, per head (before the sigmoid)'}
+  - {id: mem_memory.write.weight, axes: [mem_heads, width], role: weight}
+  - {id: mem_memory.fade, axes: [batch, tokens, mem_heads], role: activation, note: 'how much the memory fades at each token, per head (before the softplus)'}
+  - {id: mem_memory.fade.weight, axes: [mem_heads, width], role: weight}
+  - {id: mem_memory.fade_scale, axes: [mem_heads], role: weight, note: 'A_log: each head''s fading rate, as a log'}
+  - {id: mem_memory.fade_bias, axes: [mem_heads], role: weight}
+  - {id: mem_memory.norm.weight, axes: [mem_value], role: weight, note: 'each head''s reading is scaled by its root mean square, then by these'}
+  - {id: mem_memory.state, axes: [batch, mem_heads, mem_key, mem_value], role: activation, note: 'the running memory after the last token: one square of numbers per head'}
+  - {id: mem_memory.mixed, axes: [batch, tokens, mem_value_width], role: activation, note: 'each token''s reading from the memory, normed and gated'}
+  - {id: mem_memory.out.weight, axes: [width, mem_value_width], role: weight}
+  - {id: mem_memory.out, axes: [batch, tokens, width], role: activation, note: what the memory adds to the stream}
+  - {id: mem_add1.out, axes: [batch, tokens, width], role: activation, note: the stream with what the memory found added}
+  - {id: mem_norm2.weight, axes: [width], role: weight}
+  - {id: mem_norm2.out, axes: [batch, tokens, width], role: activation}
+  - {id: mem_mlp.pre, axes: [batch, tokens, mlp_width], role: activation, note: 'the gate layer''s sums, before the bend'}
+  - {id: mem_mlp.up, axes: [batch, tokens, mlp_width], role: activation, note: the up layer's sums}
+  - {id: mem_mlp.gate.weight, axes: [mlp_width, width], role: weight}
+  - {id: mem_mlp.up.weight, axes: [mlp_width, width], role: weight}
+  - {id: mem_mlp.act, axes: [batch, tokens, mlp_width], role: activation, note: 'after the bend, times the up layer'}
+  - {id: mem_mlp.down.weight, axes: [width, mlp_width], role: weight}
+  - {id: mem_mlp.out, axes: [batch, tokens, width], role: activation, note: what the MLP adds to the stream}
+  - {id: mem_add2.out, axes: [batch, tokens, width], role: activation, note: the stream with what the MLP found added}
+  - {id: att_in, axes: [batch, tokens, width], role: activation, note: the stream entering block 4}
+  - {id: att_norm1.weight, axes: [width], role: weight}
+  - {id: att_norm1.out, axes: [batch, tokens, width], role: activation}
+  - {id: att_attn.q.weight, axes: [q_width, width], role: weight, note: the query half of q_proj (each head's first 256 rows)}
+  - {id: att_attn.gate.weight, axes: [q_width, width], role: weight, note: the gate half of q_proj (each head's second 256 rows)}
+  - {id: att_attn.k.weight, axes: [kv_width, width], role: weight}
+  - {id: att_attn.v.weight, axes: [kv_width, width], role: weight}
+  - {id: att_attn.q_norm.weight, axes: [head_width], role: weight, note: 'each head''s query is scaled by its root mean square, then by these'}
+  - {id: att_attn.k_norm.weight, axes: [head_width], role: weight, note: 'each head''s key is scaled by its root mean square, then by these'}
+  - {id: att_attn.q, axes: [batch, tokens, q_width], role: activation, note: 'the queries: what each token is looking for'}
+  - {id: att_attn.gate, axes: [batch, tokens, q_width], role: activation, note: how much of each head's result to let through}
+  - {id: att_attn.k, axes: [batch, tokens, kv_width], role: activation, note: 'the keys: what each token offers'}
+  - {id: att_attn.v, axes: [batch, tokens, kv_width], role: activation, note: 'the values: what each token passes on'}
+  - {id: att_attn.scores, axes: [batch, heads, tokens, tokens], role: activation, note: 'each query against each key, the later keys masked'}
+  - {id: att_attn.weights, axes: [batch, heads, tokens, tokens], role: activation, note: each row of scores turned into weights that add up to one}
+  - {id: att_attn.mixed, axes: [batch, tokens, q_width], role: activation, note: 'each token''s mix of values, the heads side by side, after the gate'}
+  - {id: att_attn.out.weight, axes: [width, q_width], role: weight}
+  - {id: att_attn.out, axes: [batch, tokens, width], role: activation, note: what attention adds to the stream}
+  - {id: att_add1.out, axes: [batch, tokens, width], role: activation, note: the stream with what attention found added}
+  - {id: att_norm2.weight, axes: [width], role: weight}
+  - {id: att_norm2.out, axes: [batch, tokens, width], role: activation}
+  - {id: att_mlp.pre, axes: [batch, tokens, mlp_width], role: activation, note: 'the gate layer''s sums, before the bend'}
+  - {id: att_mlp.up, axes: [batch, tokens, mlp_width], role: activation, note: the up layer's sums}
+  - {id: att_mlp.gate.weight, axes: [mlp_width, width], role: weight}
+  - {id: att_mlp.up.weight, axes: [mlp_width, width], role: weight}
+  - {id: att_mlp.act, axes: [batch, tokens, mlp_width], role: activation, note: 'after the bend, times the up layer'}
+  - {id: att_mlp.down.weight, axes: [width, mlp_width], role: weight}
+  - {id: att_mlp.out, axes: [batch, tokens, width], role: activation, note: what the MLP adds to the stream}
+  - {id: att_add2.out, axes: [batch, tokens, width], role: activation, note: the stream with what the MLP found added}
+  - {id: after_blocks, axes: [batch, tokens, width], role: activation, note: the stream after all 32 blocks}
+  - {id: norm.weight, axes: [width], role: weight}
+  - {id: norm.out, axes: [batch, tokens, width], role: activation}
+  - {id: unembed.weight, axes: [vocab, width], role: weight, note: one row per token of the vocabulary}
+  - {id: unembed.out, axes: [batch, tokens, vocab], role: activation, note: a score for every token}
+  - {id: output.out, axes: [batch, tokens, vocab], role: activation, note: the scores turned into chances that add up to one}
+  - {id: unembed.top, axes: [batch, tokens, vocab], role: activation, note: 'the scores, at the columns of the last row''s top 8 tokens; values.labels names them'}
+  - {id: output.top, axes: [batch, tokens, vocab], role: activation, note: 'the chances, at the same 8 columns'}
+  - {id: unembed.top.weight, axes: [vocab, width], role: weight, note: the rows of the table for those 8 tokens}
+ops:
+  - {id: vis_picture_in, name: The picture, kind: input, in: [], out: [pixels], weights: [], note: 'the picture, cut into patches'}
+  - {id: tokens_in, name: The tokens, kind: input, in: [], out: [ids], weights: [], note: the text with one placeholder token per picture row}
+  - {id: vis_patchify, name: Patch to row, kind: patchify, in: [pixels], out: [vis_patchify.out], weights: [vis_patchify.weight, vis_patchify.bias]}
+  - {id: vis_position, name: Add each patch's place, kind: position, in: [vis_patchify.out], out: [vis_position.out], weights: [vis_position.weight]}
+  - {id: vis_norm1, name: Layer norm, kind: norm, in: [vis_position.out], out: [vis_norm1.out], weights: [vis_norm1.weight, vis_norm1.bias], block: vis, note: 'centred, then scaled to spread one'}
+  - {id: vis_attn, name: 'Attention, no mask', kind: attention, in: [vis_norm1.out], out: [vis_attn.out], weights: [vis_attn.q.weight, vis_attn.q.bias, vis_attn.k.weight, vis_attn.k.bias, vis_attn.v.weight, vis_attn.v.bias, vis_attn.out.weight, vis_attn.out.bias], block: vis, note: queries and keys are turned by their place (rotary) before they are compared, mask: none, heads: 16}
+  - {id: vis_add1, name: Add to the stream, kind: add, in: [vis_position.out, vis_attn.out], out: [vis_add1.out], weights: [], block: vis}
+  - {id: vis_norm2, name: Layer norm, kind: norm, in: [vis_add1.out], out: [vis_norm2.out], weights: [vis_norm2.weight, vis_norm2.bias], block: vis, note: 'centred, then scaled to spread one'}
+  - {id: vis_mlp, name: MLP + GELU, kind: mlp, in: [vis_norm2.out], out: [vis_mlp.out], weights: [vis_mlp.up.weight, vis_mlp.up.bias, vis_mlp.down.weight, vis_mlp.down.bias], block: vis, act: GELU}
+  - {id: vis_add2, name: Add to the stream, kind: add, in: [vis_add1.out, vis_mlp.out], out: [vis_add2.out], weights: [], block: vis}
+  - {id: vis_norm, name: Layer norm before the hand-over, kind: norm, in: [vis_after_blocks], out: [vis_norm.out], weights: [vis_norm.weight, vis_norm.bias], note: 'centred, then scaled to spread one'}
+  - {id: vis_join, name: Join four patches, kind: join, in: [vis_norm.out], out: [vis_join.out], weights: [], note: 4 neighbouring patches become one row}
+  - {id: vis_linear, name: Hand-over layer 1, kind: linear, in: [vis_join.out], out: [vis_linear.out], weights: [vis_linear.weight, vis_linear.bias]}
+  - {id: vis_act, name: Bend (GELU), kind: act, in: [vis_linear.out], out: [vis_act.out], weights: [], act: GELU}
+  - {id: vis_linear2, name: To the language model's width, kind: linear, in: [vis_act.out], out: [vis_linear2.out], weights: [vis_linear2.weight, vis_linear2.bias]}
+  - {id: embed, name: Token to row, kind: embed, in: [ids], out: [embed.out], weights: [embed.weight]}
+  - {id: join, name: Into the sequence, kind: join, in: [embed.out, vis_linear2.out], out: [join.out], weights: [], note: the picture's rows go in among the words}
+  - {id: mem_norm1, name: RMS norm, kind: norm, in: [join.out], out: [mem_norm1.out], weights: [mem_norm1.weight], block: mem, note: scaled by the root of its mean square}
+  - {id: mem_memory, name: Running memory, kind: memory, in: [mem_norm1.out], out: [mem_memory.out], weights: [mem_memory.q.weight, mem_memory.k.weight, mem_memory.v.weight, mem_memory.conv.weight, mem_memory.gate.weight, mem_memory.write.weight, mem_memory.fade.weight, mem_memory.fade_scale, mem_memory.fade_bias, mem_memory.norm.weight, mem_memory.out.weight], block: mem, state: [batch, mem_heads, mem_key, mem_value]}
+  - {id: mem_add1, name: Add to the stream, kind: add, in: [join.out, mem_memory.out], out: [mem_add1.out], weights: [], block: mem}
+  - {id: mem_norm2, name: RMS norm, kind: norm, in: [mem_add1.out], out: [mem_norm2.out], weights: [mem_norm2.weight], block: mem, note: scaled by the root of its mean square}
+  - {id: mem_mlp, name: Gated MLP + SiLU, kind: mlp, in: [mem_norm2.out], out: [mem_mlp.out], weights: [mem_mlp.gate.weight, mem_mlp.up.weight, mem_mlp.down.weight], block: mem, act: SiLU, gated: true}
+  - {id: mem_add2, name: Add to the stream, kind: add, in: [mem_add1.out, mem_mlp.out], out: [mem_add2.out], weights: [], block: mem}
+  - {id: att_norm1, name: RMS norm, kind: norm, in: [att_in], out: [att_norm1.out], weights: [att_norm1.weight], block: att, note: scaled by the root of its mean square}
+  - {id: att_attn, name: Gated attention, kind: attention, in: [att_norm1.out], out: [att_attn.out], weights: [att_attn.q.weight, att_attn.gate.weight, att_attn.k.weight, att_attn.v.weight, att_attn.q_norm.weight, att_attn.k_norm.weight, att_attn.out.weight], block: att, note: queries and keys are turned by their place (rotary) before they are compared, mask: causal, heads: 16, kv_heads: 4}
+  - {id: att_add1, name: Add to the stream, kind: add, in: [att_in, att_attn.out], out: [att_add1.out], weights: [], block: att}
+  - {id: att_norm2, name: RMS norm, kind: norm, in: [att_add1.out], out: [att_norm2.out], weights: [att_norm2.weight], block: att, note: scaled by the root of its mean square}
+  - {id: att_mlp, name: Gated MLP + SiLU, kind: mlp, in: [att_norm2.out], out: [att_mlp.out], weights: [att_mlp.gate.weight, att_mlp.up.weight, att_mlp.down.weight], block: att, act: SiLU, gated: true}
+  - {id: att_add2, name: Add to the stream, kind: add, in: [att_add1.out, att_mlp.out], out: [att_add2.out], weights: [], block: att}
+  - {id: norm, name: Final RMS norm, kind: norm, in: [after_blocks], out: [norm.out], weights: [norm.weight], note: scaled by the root of its mean square}
+  - {id: unembed, name: Score per token, kind: unembed, in: [norm.out], out: [unembed.out], weights: [unembed.weight], note: 'its own table, not the token table'}
+  - {id: output, name: Chance of each token, kind: output, in: [unembed.out], out: [output.out], weights: [], note: softmax}
+blocks:
+  - {id: vis, name: Vision block, ops: [vis_norm1, vis_attn, vis_add1, vis_norm2, vis_mlp, vis_add2], repeat: 27}
+  - {id: mem, name: Running-memory block, ops: [mem_norm1, mem_memory, mem_add1, mem_norm2, mem_mlp, mem_add2], repeat: 24, pattern: 'blocks 1 to 3, 5 to 7, and so on, 29 to 31'}
+  - {id: att, name: Attention block, ops: [att_norm1, att_attn, att_add1, att_norm2, att_mlp, att_add2], repeat: 8, pattern: 'every fourth block, from block 4 (4, 8, ..., 32)'}
+stream: [join.out, mem_add1.out, mem_add2.out, att_in, att_add1.out, att_add2.out, after_blocks]
+streams: {vision: [vis_position.out, vis_add1.out, vis_add2.out, vis_after_blocks]}
+steps:
+  - {id: vis_picture_in, name: The picture, text: 'The picture is cut into squares of 16 by 16 pixels, 2 frames deep, 2,880 of them here, each one a row of 1,536 numbers.'}
+  - {id: tokens_in, name: The tokens, text: 'The text is cut into tokens, which are words or pieces of words, and each token is a number from 0 to 248,319.'}
+  - {id: vis_patchify, name: Patch to row, text: 'Each patch''s 1,536 pixel numbers go through one layer and come out as 1,152 numbers.'}
+  - {id: vis_position, name: Add each patch's place, text: 'Each patch gets a learnt row for where it sits in the picture, and it is added on.'}
+  - {id: vis_norm1, name: Layer norm, text: 'Each patch''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: vis_attn, name: 'Attention, no mask', text: 'Each patch makes a query, a key and a value; its query is compared with the keys of every patch in the picture, before or after it, and it takes a weighted mix of their values. 16 heads do this side by side, each 72 numbers wide. Queries and keys are first turned by their place, so a comparison knows how far apart two are.'}
+  - {id: vis_add1, name: Add to the stream, text: 'What attention found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: vis_norm2, name: Layer norm, text: 'Each patch''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: vis_mlp, name: MLP + GELU, text: 'Each patch''s row, on its own, is widened to 4,304 numbers, bent by GELU, and brought back to 1,152.'}
+  - {id: vis_add2, name: Add to the stream, text: 'What the MLP found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: vis, name: Vision block, text: 'These steps run 27 times, one block after another, each with its own weights.'}
+  - {id: vis_norm, name: Layer norm before the hand-over, text: 'Before the hand-over, each patch''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: vis_join, name: Join four patches, text: 'Each group of 4 neighbouring patches, 2 by 2, is put side by side as one row of 4,608, so the picture''s 2,880 rows become 720.'}
+  - {id: vis_linear, name: Hand-over layer 1, text: 'One layer takes each row from 4,608 numbers to 4,608.'}
+  - {id: vis_act, name: Bend (GELU), text: Every number is bent by GELU.}
+  - {id: vis_linear2, name: To the language model's width, text: 'One layer takes each row from 4,608 numbers to 4,096.'}
+  - {id: embed, name: Token to row, text: 'Each token picks its own row of 4,096 numbers from a table with one row for each of the 248,320 tokens.'}
+  - {id: join, name: Into the sequence, text: 'The picture''s 720 rows take the places of its placeholder tokens, from token 61 on, so words and picture go through the language model as one line of tokens.'}
+  - {id: mem_norm1, name: RMS norm, text: 'Each token''s row is divided by its root mean square, so its size is about one, then scaled by this norm''s own 4,096 weights.'}
+  - {id: mem_memory, name: Running memory, text: 'Instead of looking back at every token, this block keeps a running memory: 32 squares of 128 by 128 numbers. Each token lets the memory fade a little, writes into it, and reads from it, so the work per token stays the same however long the text gets.'}
+  - {id: mem_add1, name: Add to the stream, text: 'What the memory found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: mem_norm2, name: RMS norm, text: 'Each token''s row is divided by its root mean square, so its size is about one, then scaled by this norm''s own 4,096 weights.'}
+  - {id: mem_mlp, name: Gated MLP + SiLU, text: 'Each token''s row, on its own, goes through two layers of 12,288; one is bent by SiLU and used as a gate on the other, and the result is brought back to 4,096.'}
+  - {id: mem_add2, name: Add to the stream, text: 'What the MLP found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: mem, name: Running-memory block, text: 'These steps are 24 of the 32 blocks, blocks 1 to 3, 5 to 7, and so on, 29 to 31; each has its own weights.'}
+  - {id: att_norm1, name: RMS norm, text: 'Each token''s row is divided by its root mean square, so its size is about one, then scaled by this norm''s own 4,096 weights.'}
+  - {id: att_attn, name: Gated attention, text: 'Each token makes a query, a key and a value; its query is compared with the keys of itself and every token before it, and it takes a weighted mix of their values. 16 heads do this side by side, each 256 numbers wide. The 16 heads share 4 sets of keys and values. Queries and keys are first turned by their place, so a comparison knows how far apart two are. A gate then decides how much of each head''s result gets through.'}
+  - {id: att_add1, name: Add to the stream, text: 'What attention found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: att_norm2, name: RMS norm, text: 'Each token''s row is divided by its root mean square, so its size is about one, then scaled by this norm''s own 4,096 weights.'}
+  - {id: att_mlp, name: Gated MLP + SiLU, text: 'Each token''s row, on its own, goes through two layers of 12,288; one is bent by SiLU and used as a gate on the other, and the result is brought back to 4,096.'}
+  - {id: att_add2, name: Add to the stream, text: 'What the MLP found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: att, name: Attention block, text: 'These steps are 8 of the 32 blocks, every fourth block, from block 4 (4, 8, ..., 32); each has its own weights.'}
+  - {id: norm, name: Final RMS norm, text: 'At the end, each token''s row is divided by its root mean square, so its size is about one, then scaled by this norm''s own 4,096 weights.'}
+  - {id: unembed, name: Score per token, text: 'Each token''s final row is compared with each row of its own table of 248,320, giving a score for each of the 248,320 tokens.'}
+  - {id: output, name: Chance of each token, text: 'The scores are turned into chances that add up to one, and the most likely token is the next word.'}

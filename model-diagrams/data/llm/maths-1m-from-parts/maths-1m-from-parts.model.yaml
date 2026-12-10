@@ -1,0 +1,32 @@
+# maths-1m with its block "block" as one use of transformer-block, written by factorModelBlockBlock (Thinking Space, modelDiagramComposeBlock.ts) on 2026-12-09
+# from model-diagrams/training/maths-1m/maths-1m.model.yaml. Expanding it gives that file's model back.
+# That file's source: {model: maths-1m, run: 2026-12-09_0708-mdl_ed89bc, generator_commit: 0f93197}
+# Do not edit by hand: change the source file or the function and run it again.
+source: {model: maths-1m, generator_commit: 0f93197}
+axes: {batch: 8, tokens: 512, vocab: 354, width: 128, heads: 4, head_width: 32, mlp_width: 512}
+tensors:
+  - {id: ids, axes: [batch, tokens], role: activation, note: 'the text, cut into pieces of the menu, each a number'}
+  - {id: embed.weight, axes: [vocab, width], role: weight, note: one row per piece of the menu}
+  - {id: embed.out, axes: [batch, tokens, width], role: activation}
+  - {id: add2.out, axes: [batch, tokens, width], role: activation}
+  - {id: after_blocks, axes: [batch, tokens, width], role: activation, note: the stream after all 5 blocks}
+  - {id: norm.weight, axes: [width], role: weight}
+  - {id: norm.bias, axes: [width], role: weight}
+  - {id: norm.out, axes: [batch, tokens, width], role: activation}
+  - {id: unembed.out, axes: [batch, tokens, vocab], role: activation, note: a score for every piece of the menu}
+  - {id: output.out, axes: [batch, tokens, vocab], role: activation, note: the scores turned into shares that add up to one}
+ops:
+  - {id: tokens_in, name: The pieces, kind: input, in: [], out: [ids], weights: [], note: 'questions and answers cut into words, letters, digits and symbols'}
+  - {id: embed, name: Piece to row, kind: embed, in: [ids], out: [embed.out], weights: [embed.weight]}
+  - {id: block, name: Block, kind: use, model: transformer-block, with: {batch: batch, tokens: tokens, width: width, heads: heads, mlp_width: mlp_width}, in: [embed.out], out: [add2.out], repeat: 5}
+  - {id: norm, name: Final layer norm, kind: norm, in: [after_blocks], out: [norm.out], weights: [norm.weight, norm.bias]}
+  - {id: unembed, name: Score per piece, kind: unembed, in: [norm.out], out: [unembed.out], weights: [embed.weight], note: 'the same table as the piece table, used the other way'}
+  - {id: output, name: Share of each piece, kind: output, in: [unembed.out], out: [output.out], weights: [], note: softmax}
+stream: [embed.out, add2.out, after_blocks]
+steps:
+  - {id: tokens_in, name: The pieces, text: 'Each question and its answer are cut into pieces: whole words, single letters, single digits and single symbols, 354 in all.'}
+  - {id: embed, name: Piece to row, text: Each piece picks its own row of 128 numbers from a table with one row for each piece.}
+  - {id: block, name: Block, text: 'These steps run 5 times, one block after another, each with its own weights.'}
+  - {id: norm, name: Final layer norm, text: 'At the end, each row is moved to average zero and scaled to spread one.'}
+  - {id: unembed, name: Score per piece, text: 'Each final row is compared with every row of the piece table, giving a score for each of the 354 pieces.'}
+  - {id: output, name: Share of each piece, text: The scores are turned into shares that add up to one; the right next piece's share is what training pushes up.}

@@ -1,0 +1,81 @@
+# gpt2, a llm, written by modeldiagram spec (Learn-AI/model-diagrams) on 2026-11-26.
+# Every shape is from one pass on the meta device (batch 3, 11 tokens); batch, tokens and patches vary with the input.
+# Do not edit by hand: change the generator and run it again.
+source: {model: gpt2, revision: 607a30d783dfa663caf39e06633721c8d4cfcd7e, generator_commit: 5a64ef8, date: '2026-11-26'}
+axes: {batch: 3, tokens: 11, vocab: 50257, width: 768, positions: 1024, heads: 12, head_width: 64, mlp_width: 3072}
+tensors:
+  - {id: ids, axes: [batch, tokens], role: activation, note: 'the tokens, each a number'}
+  - {id: embed.weight, axes: [vocab, width], role: weight, note: one row per token of the vocabulary}
+  - {id: embed.out, axes: [batch, tokens, width], role: activation}
+  - {id: position.weight, axes: [positions, width], role: weight, note: one learnt row per place}
+  - {id: position.out, axes: [batch, tokens, width], role: activation, note: the rows with their place added}
+  - {id: position.rows, axes: [batch, tokens, width], role: activation, note: each token's row of the place table}
+  - {id: norm1.weight, axes: [width], role: weight}
+  - {id: norm1.bias, axes: [width], role: weight}
+  - {id: norm1.out, axes: [batch, tokens, width], role: activation}
+  - {id: attn.q.weight, axes: [width, width], role: weight, note: columns 0 to 767 of c_attn}
+  - {id: attn.q.bias, axes: [width], role: weight}
+  - {id: attn.k.weight, axes: [width, width], role: weight, note: columns 768 to 1535 of c_attn}
+  - {id: attn.k.bias, axes: [width], role: weight}
+  - {id: attn.v.weight, axes: [width, width], role: weight, note: columns 1536 to 2303 of c_attn}
+  - {id: attn.v.bias, axes: [width], role: weight}
+  - {id: attn.q, axes: [batch, tokens, width], role: activation, note: 'the queries: what each token is looking for'}
+  - {id: attn.k, axes: [batch, tokens, width], role: activation, note: 'the keys: what each token offers'}
+  - {id: attn.v, axes: [batch, tokens, width], role: activation, note: 'the values: what each token passes on'}
+  - {id: attn.scores, axes: [batch, heads, tokens, tokens], role: activation, note: 'each query against each key, the later keys masked'}
+  - {id: attn.weights, axes: [batch, heads, tokens, tokens], role: activation, note: each row of scores turned into weights that add up to one}
+  - {id: attn.mixed, axes: [batch, tokens, width], role: activation, note: 'each token''s mix of values, the heads side by side'}
+  - {id: attn.out.weight, axes: [width, width], role: weight}
+  - {id: attn.out.bias, axes: [width], role: weight}
+  - {id: attn.out, axes: [batch, tokens, width], role: activation, note: what attention adds to the stream}
+  - {id: add1.out, axes: [batch, tokens, width], role: activation, note: the stream with what attention found added}
+  - {id: norm2.weight, axes: [width], role: weight}
+  - {id: norm2.bias, axes: [width], role: weight}
+  - {id: norm2.out, axes: [batch, tokens, width], role: activation}
+  - {id: mlp.pre, axes: [batch, tokens, mlp_width], role: activation, note: 'the first layer''s sums, before the bend'}
+  - {id: mlp.up.weight, axes: [mlp_width, width], role: weight}
+  - {id: mlp.up.bias, axes: [mlp_width], role: weight}
+  - {id: mlp.act, axes: [batch, tokens, mlp_width], role: activation, note: after the bend}
+  - {id: mlp.down.weight, axes: [width, mlp_width], role: weight}
+  - {id: mlp.down.bias, axes: [width], role: weight}
+  - {id: mlp.out, axes: [batch, tokens, width], role: activation, note: what the MLP adds to the stream}
+  - {id: add2.out, axes: [batch, tokens, width], role: activation, note: the stream with what the MLP found added}
+  - {id: after_blocks, axes: [batch, tokens, width], role: activation, note: the stream after all 12 blocks}
+  - {id: norm.weight, axes: [width], role: weight}
+  - {id: norm.bias, axes: [width], role: weight}
+  - {id: norm.out, axes: [batch, tokens, width], role: activation}
+  - {id: unembed.out, axes: [batch, tokens, vocab], role: activation, note: a score for every token}
+  - {id: output.out, axes: [batch, tokens, vocab], role: activation, note: the scores turned into chances that add up to one}
+  - {id: unembed.top, axes: [batch, tokens, vocab], role: activation, note: 'the scores, at the columns of the last row''s top 8 tokens; values.labels names them'}
+  - {id: output.top, axes: [batch, tokens, vocab], role: activation, note: 'the chances, at the same 8 columns'}
+  - {id: unembed.top.weight, axes: [vocab, width], role: weight, note: the rows of the table for those 8 tokens}
+ops:
+  - {id: tokens_in, name: The tokens, kind: input, in: [], out: [ids], weights: [], note: 'the text, cut into tokens'}
+  - {id: embed, name: Token to row, kind: embed, in: [ids], out: [embed.out], weights: [embed.weight]}
+  - {id: position, name: Add each token's place, kind: position, in: [embed.out], out: [position.out], weights: [position.weight]}
+  - {id: norm1, name: Layer norm, kind: norm, in: [position.out], out: [norm1.out], weights: [norm1.weight, norm1.bias], block: block, note: 'centred, then scaled to spread one'}
+  - {id: attn, name: Attention, kind: attention, in: [norm1.out], out: [attn.out], weights: [attn.q.weight, attn.q.bias, attn.k.weight, attn.k.bias, attn.v.weight, attn.v.bias, attn.out.weight, attn.out.bias], block: block, mask: causal, heads: 12}
+  - {id: add1, name: Add to the stream, kind: add, in: [position.out, attn.out], out: [add1.out], weights: [], block: block}
+  - {id: norm2, name: Layer norm, kind: norm, in: [add1.out], out: [norm2.out], weights: [norm2.weight, norm2.bias], block: block, note: 'centred, then scaled to spread one'}
+  - {id: mlp, name: MLP + GELU, kind: mlp, in: [norm2.out], out: [mlp.out], weights: [mlp.up.weight, mlp.up.bias, mlp.down.weight, mlp.down.bias], block: block, act: GELU}
+  - {id: add2, name: Add to the stream, kind: add, in: [add1.out, mlp.out], out: [add2.out], weights: [], block: block}
+  - {id: norm, name: Final layer norm, kind: norm, in: [after_blocks], out: [norm.out], weights: [norm.weight, norm.bias], note: 'centred, then scaled to spread one'}
+  - {id: unembed, name: Score per token, kind: unembed, in: [norm.out], out: [unembed.out], weights: [embed.weight], note: 'the same table as the token table, used the other way'}
+  - {id: output, name: Chance of each token, kind: output, in: [unembed.out], out: [output.out], weights: [], note: softmax}
+blocks:
+  - {id: block, name: Block, ops: [norm1, attn, add1, norm2, mlp, add2], repeat: 12}
+stream: [position.out, add1.out, add2.out, after_blocks]
+steps:
+  - {id: tokens_in, name: The tokens, text: 'The text is cut into tokens, which are words or pieces of words, and each token is a number from 0 to 50,256.'}
+  - {id: embed, name: Token to row, text: 'Each token picks its own row of 768 numbers from a table with one row for each of the 50,257 tokens.'}
+  - {id: position, name: Add each token's place, text: 'A second table has one row of 768 for each place in the line, up to 1,024, and each token''s place row is added on, so the order of the words is known.'}
+  - {id: norm1, name: Layer norm, text: 'Each token''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: attn, name: Attention, text: 'Each token makes a query, a key and a value; its query is compared with the keys of itself and every token before it, and it takes a weighted mix of their values. 12 heads do this side by side, each 64 numbers wide.'}
+  - {id: add1, name: Add to the stream, text: 'What attention found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: norm2, name: Layer norm, text: 'Each token''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: mlp, name: MLP + GELU, text: 'Each token''s row, on its own, is widened to 3,072 numbers, bent by GELU, and brought back to 768.'}
+  - {id: add2, name: Add to the stream, text: 'What the MLP found is added onto the stream, so the stream keeps what it had and gains this.'}
+  - {id: block, name: Block, text: 'These steps run 12 times, one block after another, each with its own weights.'}
+  - {id: norm, name: Final layer norm, text: 'At the end, each token''s row is moved to average zero and scaled to spread one, then given this norm''s own scale and shift.'}
+  - {id: unembed, name: Score per token, text: 'Each token''s final row is compared with every row of the token table, giving a score for each of the 50,257 tokens.'}
+  - {id: output, name: Chance of each token, text: 'The scores are turned into chances that add up to one, and the most likely token is the next word.'}

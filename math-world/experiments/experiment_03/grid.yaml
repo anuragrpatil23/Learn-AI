@@ -69,9 +69,29 @@ grids:
     columns: {dimension: area, values: [algebra, arithmetic, calculus, comparison, measurement, numbers, polynomials, probability, all_kinds]}
     halves: {dimension: test_set, values: [interpolate, extrapolate]}
     measure: "of the test questions in the cell's kinds, how many answers match exactly, as the mean over the kinds' own shares"
+    cell:
+      keys:
+        questions: {says: "test questions scored in the cell's kinds", kind: count}
+        accuracy: {says: "exact-match accuracy: each kind's share of answers matching exactly, the mean over the cell's kinds, in percent", kind: value}
+      checks:
+        - says: "accuracy is a percent, at least 0"
+          rule: "accuracy >= 0"
+        - says: "accuracy is a percent, at most 100"
+          rule: "accuracy <= 100"
+      display: "accuracy"
     procedures: [scoring]
   loss_by_area:
     title: "Loss per piece, by area and size"
     inherits: accuracy_by_area
     replaces:
       measure: "mean loss per answer piece (counted with e) on the cell's questions; the question pieces' loss beside it"
+      cell:
+        keys:
+          answer_pieces: {says: "answer pieces scored on the cell's questions", kind: count}
+          answer_loss: {says: "the mean loss per answer piece over answer_pieces, -ln of the share on the right piece, counted with e", kind: value}
+          question_pieces: {says: "question pieces scored on the cell's questions", kind: count}
+          question_loss: {says: "the mean loss per question piece over question_pieces, counted with e", kind: value}
+        checks:
+          - says: "a loss is never below 0"
+            rule: "answer_loss >= 0"
+        display: "answer_loss"

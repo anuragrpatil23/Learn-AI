@@ -7,3 +7,12 @@ own:
   measure: "of the fields the design names, how many each size's snapshots hold, with the checks passing"
   rows: {dimension: model_size, values: [mdl-ed89bc, mdl-a1161c]}
   note: "which sizes record snapshots is in the pair's plan; 1M and 30M are the starting proposal"
+
+cell:
+  keys:
+    fields: {says: "fields the design names for one size's snapshots", kind: count}
+    held: {says: "of those fields, how many the size's snapshots hold with the checks passing", kind: count}
+  checks:
+    - says: "it can't hold more fields than the design names"
+      rule: "held <= fields"
+  display: "held of fields"

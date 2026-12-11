@@ -9,4 +9,4 @@ torch==2.14.1+cu130
 numpy==2.5.5
 # pyyaml: labbook reads experiment pages and grids with it
 pyyaml==6.0.4
-labbook @ git+https://github.com/anuragrpatil23/labbook.git@a2d495505c89bfcd7b334bdf4c2b99da6fa049ec
+labbook @ git+https://github.com/anuragrpatil23/labbook.git@ae4f6feab85abcad4331ce476fab59a7e97ebeec

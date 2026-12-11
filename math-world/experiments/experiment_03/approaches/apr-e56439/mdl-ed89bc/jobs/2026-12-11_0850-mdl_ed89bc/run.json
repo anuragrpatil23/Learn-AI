@@ -1,0 +1,206 @@
+{
+ "id": "job-6e0ef0",
+ "trained_model_id": "mdl-ed89bc",
+ "experiment_id": "exp-936cac",
+ "part": null,
+ "kind": "trial",
+ "condition": {
+  "model_size": "mdl-ed89bc"
+ },
+ "status": "done",
+ "status_reason": null,
+ "status_at": "2026-12-11T08:50:35-05:00",
+ "submitted": "2026-12-11T08:50:05-05:00",
+ "job": "285257219",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "trial of labbook ae4f6fe in the learn-ai venv: does gpu-use.json land beside job.out (1M score_job, PER_KIND=2)",
+ "session": "1f151373-d725-432f-9b04-5688e2becd6a",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "eb180f6f72e4f3d36b51b3db1ec878945baa2b06",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-50e4a9",
+ "model_kind": "pipeline",
+ "started": "2026-12-11T08:50:09-05:00",
+ "code": {
+  "commit": "eb180f6f72e4f3d36b51b3db1ec878945baa2b06",
+  "dirty": false,
+  "remote": "https://github.com/anuragrpatil23/Learn-AI.git",
+  "imported": {
+   "job": "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/job.py"
+  }
+ },
+ "command": "python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/score_job.py",
+ "settings": {
+  "CKPT": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1804-mdl_ed89bc/final.pt",
+  "PER_KIND": "2"
+ },
+ "models": {},
+ "inputs": {},
+ "machine": {
+  "host": "lg02e08",
+  "gpu": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "job": "285257219"
+ },
+ "python": "3.12.5",
+ "packages": {
+  "nvidia-cublas": "13.1.1.3",
+  "fsspec": "2026.9.0",
+  "sympy": "1.14.0",
+  "nvidia-cuda-runtime": "13.0.96",
+  "Jinja2": "3.1.6",
+  "nvidia-nvjitlink": "13.5.79",
+  "pip": "26.3",
+  "nvidia-cufile": "1.15.1.6",
+  "nvidia-cuda-nvrtc": "13.0.88",
+  "nvidia-cuda-cupti": "13.0.85",
+  "nvidia-cusparse": "12.6.3.3",
+  "nvidia-cufft": "12.0.0.61",
+  "setuptools": "84.2.1",
+  "nvidia-nvtx": "13.0.85",
+  "torch": "2.14.1+cu130",
+  "cuda-bindings": "13.5.1",
+  "networkx": "3.7",
+  "nvidia-nvshmem-cu13": "3.4.5",
+  "nvidia-cusolver": "12.0.4.66",
+  "nvidia-curand": "10.4.0.35",
+  "cuda-pathfinder": "1.9.1",
+  "labbook": "0.1.0+ae4f6feab85a",
+  "mpmath": "1.3.0",
+  "PyYAML": "6.0.4",
+  "filelock": "4.3.3",
+  "cuda-toolkit": "13.0.3.0",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "typing_extensions": "4.16.0",
+  "MarkupSafe": "3.0.4",
+  "numpy": "2.5.5",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "triton": "3.8.0",
+  "nvidia-nccl-cu13": "2.30.7"
+ },
+ "finished": "2026-12-11T08:50:34-05:00",
+ "minutes": 0.4,
+ "results": {
+  "evaluate_exit_status": 0,
+  "ckpt": {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1804-mdl_ed89bc/final.pt",
+   "size": 4137408,
+   "sha256": "264634f828d74228357da9ad0610cb9e098578edd08ecb53754bdeb99ee77325"
+  },
+  "data": "/sc/arion/scratch/patila06/datasets/dat-ba8885/prepared",
+  "per_kind": 2,
+  "scores": "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-ed89bc/jobs/2026-12-11_0850-mdl_ed89bc/scores.json",
+  "interpolate": {
+   "questions": 112,
+   "safety_stops": 0,
+   "one_pass_disagree": 0,
+   "seconds": 8.4,
+   "per_area": {
+    "algebra": {
+     "accuracy": 0.3125,
+     "answer_loss": 0.6590474336197457,
+     "question_loss": 0.9495112928265964
+    },
+    "arithmetic": {
+     "accuracy": 0.3888888888888889,
+     "answer_loss": 0.5671463050631002,
+     "question_loss": 1.1889092554867753
+    },
+    "calculus": {
+     "accuracy": 0.5,
+     "answer_loss": 0.273043514619133,
+     "question_loss": 0.8590692727114263
+    },
+    "comparison": {
+     "accuracy": 0.75,
+     "answer_loss": 0.19668290927618215,
+     "question_loss": 0.915560340650496
+    },
+    "measurement": {
+     "accuracy": 0.25,
+     "answer_loss": 0.3457726692073645,
+     "question_loss": 0.7584990913986314
+    },
+    "numbers": {
+     "accuracy": 0.38235294117647056,
+     "answer_loss": 0.7323233686551495,
+     "question_loss": 1.0510588618866354
+    },
+    "polynomials": {
+     "accuracy": 0.3125,
+     "answer_loss": 0.7542696780476916,
+     "question_loss": 0.8285245454956517
+    },
+    "probability": {
+     "accuracy": 0.25,
+     "answer_loss": 0.40920687037886994,
+     "question_loss": 0.5876769418313781
+    },
+    "all_kinds": {
+     "accuracy": 0.4107142857142857,
+     "answer_loss": 0.5801760765833058,
+     "question_loss": 0.9737043570556894
+    }
+   }
+  },
+  "extrapolate": {
+   "questions": 30,
+   "safety_stops": 0,
+   "one_pass_disagree": 0,
+   "seconds": 0.5,
+   "per_area": {
+    "algebra": {
+     "accuracy": 0.0,
+     "answer_loss": 0.5795327544212341,
+     "question_loss": 1.4713202582465277
+    },
+    "arithmetic": {
+     "accuracy": 0.16666666666666666,
+     "answer_loss": 1.8971247871015509,
+     "question_loss": 1.8825093760262037
+    },
+    "comparison": {
+     "accuracy": 0.16666666666666666,
+     "answer_loss": 0.9584607418132514,
+     "question_loss": 1.206818868657732
+    },
+    "measurement": {
+     "accuracy": 0.0,
+     "answer_loss": 0.9413003592655577,
+     "question_loss": 1.6880905774174904
+    },
+    "numbers": {
+     "accuracy": 0.5,
+     "answer_loss": 3.640385086880997,
+     "question_loss": 2.1834643105549656
+    },
+    "probability": {
+     "accuracy": 0.0,
+     "answer_loss": 2.857881635427475,
+     "question_loss": 2.712283749304085
+    },
+    "all_kinds": {
+     "accuracy": 0.16666666666666666,
+     "answer_loss": 1.9183665004235195,
+     "question_loss": 1.8577613211675024
+    }
+   }
+  },
+  "peak_gpu_mib": {
+   "0": 1725
+  },
+  "gpus": {
+   "0": "NVIDIA H100 80GB HBM3 (81559 MiB)"
+  },
+  "wall_minutes": 0.42
+ }
+}

@@ -94,7 +94,8 @@
   },
   {
    "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_3b82ad/final.pt",
-   "size": 39837832
+   "size": 39837832,
+   "sha256": "6283038976cf53d0512723e85f4ef9bc6ac1dfb3921a2983d5abde105fcc041f"
   }
  ],
  "finished": "2026-12-09T23:06:35-05:00",

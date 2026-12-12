@@ -1,0 +1,33 @@
+{
+ "noise_scale": [],
+ "short_runs": [
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2126-mdl_ed89bc/batch128-lr3e-3",
+   "batch": 128,
+   "lr": 0.003,
+   "steps": 183,
+   "pieces": 11165506,
+   "loss": 1.4666656142828647,
+   "question_loss": 1.4157532316859454,
+   "answer_loss": 1.844727019208101,
+   "accuracy": 0.06696428571428571
+  },
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2126-mdl_ed89bc/batch64-lr3e-3",
+   "batch": 64,
+   "lr": 0.003,
+   "steps": 366,
+   "pieces": 11165506,
+   "loss": 1.288310587990262,
+   "question_loss": 1.2448790521023776,
+   "answer_loss": 1.6108212747485753,
+   "accuracy": 0.07767857142857143
+  }
+ ],
+ "exit_statuses": [
+  0,
+  0,
+  0
+ ],
+ "wall_minutes": 1.45
+}

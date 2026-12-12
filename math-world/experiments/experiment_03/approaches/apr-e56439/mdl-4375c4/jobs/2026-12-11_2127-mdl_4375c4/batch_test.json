@@ -1,0 +1,56 @@
+{
+ "noise_scale": [],
+ "short_runs": [
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2045-mdl_4375c4",
+   "batch": 512,
+   "lr": 0.0004,
+   "steps": 595,
+   "pieces": 145196336,
+   "loss": 1.015895737495936,
+   "question_loss": 0.9961603710005335,
+   "answer_loss": 1.1607583385366351,
+   "accuracy": 0.10289285714285715
+  },
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch512-lr8e-4",
+   "batch": 512,
+   "lr": 0.0008,
+   "steps": 595,
+   "pieces": 145196336,
+   "loss": 1.0219575597763813,
+   "question_loss": 0.9972652860209984,
+   "answer_loss": 1.2032051187029946,
+   "accuracy": 0.09407142857142857
+  },
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch128-lr2e-4",
+   "batch": 128,
+   "lr": 0.0002,
+   "steps": 2379,
+   "pieces": 145135862,
+   "loss": 0.9080514229589267,
+   "question_loss": 0.9285649923656086,
+   "answer_loss": 0.7574766149576088,
+   "accuracy": 0.23314285714285715
+  },
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch128-lr4e-4",
+   "batch": 128,
+   "lr": 0.0004,
+   "steps": 2379,
+   "pieces": 145135862,
+   "loss": 0.9051961081181402,
+   "question_loss": 0.9262640333730057,
+   "answer_loss": 0.7505521874358562,
+   "accuracy": 0.2359642857142857
+  }
+ ],
+ "exit_statuses": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "wall_minutes": 48.25
+}

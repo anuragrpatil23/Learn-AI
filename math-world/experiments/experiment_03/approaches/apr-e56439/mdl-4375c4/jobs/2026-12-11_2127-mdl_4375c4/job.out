@@ -1,0 +1,99 @@
+compiled at 53 s
+data ready at 53 s
+{"step": 1, "questions": 4397, "pieces": 244805, "loss": 5.9194, "q_loss": 5.903, "a_loss": 6.0416, "lr": 0.0, "gnorm": 96.8957, "pieces_per_s": 52466.2897, "minutes": 1.0023}
+{"step": 2, "questions": 8822, "pieces": 489276, "loss": 5.9173, "q_loss": 5.9009, "a_loss": 6.0369, "lr": 0.0, "gnorm": 96.6802, "pieces_per_s": 166194.8551, "minutes": 1.0268}
+{"step": 3, "questions": 13151, "pieces": 733469, "loss": 6.6997, "q_loss": 6.5209, "a_loss": 8.0517, "lr": 0.0, "gnorm": 129.6284, "pieces_per_s": 171545.6544, "minutes": 1.0506}
+{"step": 4, "questions": 17498, "pieces": 976770, "loss": 5.1741, "q_loss": 5.2459, "a_loss": 4.6218, "lr": 0.0, "gnorm": 55.6805, "pieces_per_s": 170967.704, "minutes": 1.0743}
+{"step": 5, "questions": 21869, "pieces": 1220809, "loss": 4.3396, "q_loss": 4.3568, "a_loss": 4.2098, "lr": 0.0001, "gnorm": 19.8252, "pieces_per_s": 171838.7357, "minutes": 1.098}
+{"step": 6, "questions": 26228, "pieces": 1464816, "loss": 4.9114, "q_loss": 4.802, "a_loss": 5.741, "lr": 0.0001, "gnorm": 32.9865, "pieces_per_s": 171231.4698, "minutes": 1.1217}
+{"step": 7, "questions": 30644, "pieces": 1709466, "loss": 3.9955, "q_loss": 3.9281, "a_loss": 4.4981, "lr": 0.0001, "gnorm": 12.9499, "pieces_per_s": 172127.4596, "minutes": 1.1454}
+{"step": 8, "questions": 34973, "pieces": 1953541, "loss": 4.0356, "q_loss": 4.0576, "a_loss": 3.8701, "lr": 0.0001, "gnorm": 9.6201, "pieces_per_s": 171845.4769, "minutes": 1.1691}
+{"step": 9, "questions": 39369, "pieces": 2198131, "loss": 3.9433, "q_loss": 3.9748, "a_loss": 3.7043, "lr": 0.0001, "gnorm": 8.7765, "pieces_per_s": 171923.286, "minutes": 1.1928}
+{"step": 10, "questions": 43783, "pieces": 2443081, "loss": 3.6409, "q_loss": 3.64, "a_loss": 3.6478, "lr": 0.0001, "gnorm": 5.1199, "pieces_per_s": 172191.5101, "minutes": 1.2165}
+{"step": 100, "questions": 437152, "pieces": 24409191, "loss": 1.3627, "q_loss": 1.3098, "a_loss": 1.7729, "lr": 0.0008, "gnorm": 0.8498, "pieces_per_s": 170392.1823, "minutes": 3.3651}
+{"step": 200, "questions": 873932, "pieces": 48800750, "loss": 1.1799, "q_loss": 1.1422, "a_loss": 1.4626, "lr": 0.0007, "gnorm": 0.4733, "pieces_per_s": 169207.7508, "minutes": 5.7676}
+{"step": 300, "questions": 1312146, "pieces": 73216163, "loss": 1.0751, "q_loss": 1.044, "a_loss": 1.31, "lr": 0.0005, "gnorm": 0.2961, "pieces_per_s": 171078.8669, "minutes": 8.1462}
+{"step": 400, "questions": 1749057, "pieces": 97618535, "loss": 1.0082, "q_loss": 0.9813, "a_loss": 1.2062, "lr": 0.0003, "gnorm": 0.1758, "pieces_per_s": 170940.8624, "minutes": 10.5254}
+{"step": 500, "questions": 2186168, "pieces": 122014537, "loss": 0.9862, "q_loss": 0.9639, "a_loss": 1.1542, "lr": 0.0001, "gnorm": 0.1517, "pieces_per_s": 170930.3678, "minutes": 12.9041}
+checkpoint at step 595: training paused 0.9 s
+stopped {'step': 595, 'questions': 2601965, 'pieces': 145196336, 'epoch': 0, 'pos': 2601965} done
+compiled at 20 s
+data ready at 20 s
+{"step": 1, "questions": 1087, "pieces": 60873, "loss": 5.9188, "q_loss": 5.9028, "a_loss": 6.0387, "lr": 0.0, "gnorm": 97.065, "pieces_per_s": 19455.7365, "minutes": 0.4365}
+{"step": 2, "questions": 2171, "pieces": 122299, "loss": 5.9234, "q_loss": 5.9071, "a_loss": 6.0483, "lr": 0.0, "gnorm": 98.4201, "pieces_per_s": 172740.5964, "minutes": 0.4425}
+{"step": 3, "questions": 3307, "pieces": 183958, "loss": 5.4127, "q_loss": 5.3706, "a_loss": 5.7197, "lr": 0.0, "gnorm": 86.9385, "pieces_per_s": 173534.7556, "minutes": 0.4484}
+{"step": 4, "questions": 4397, "pieces": 244805, "loss": 4.7655, "q_loss": 4.6813, "a_loss": 5.3812, "lr": 0.0, "gnorm": 43.2123, "pieces_per_s": 170912.2695, "minutes": 0.4543}
+{"step": 5, "questions": 5510, "pieces": 306074, "loss": 4.6104, "q_loss": 4.5152, "a_loss": 5.293, "lr": 0.0, "gnorm": 93.7699, "pieces_per_s": 171420.4221, "minutes": 0.4603}
+{"step": 6, "questions": 6626, "pieces": 367277, "loss": 4.1324, "q_loss": 4.0652, "a_loss": 4.611, "lr": 0.0, "gnorm": 46.0837, "pieces_per_s": 171616.5181, "minutes": 0.4662}
+{"step": 7, "questions": 7716, "pieces": 428106, "loss": 4.0593, "q_loss": 4.0438, "a_loss": 4.1736, "lr": 0.0, "gnorm": 50.5834, "pieces_per_s": 169896.53, "minutes": 0.4722}
+{"step": 8, "questions": 8822, "pieces": 489276, "loss": 3.9327, "q_loss": 3.9307, "a_loss": 3.9471, "lr": 0.0, "gnorm": 40.9794, "pieces_per_s": 171422.79, "minutes": 0.4781}
+{"step": 9, "questions": 9907, "pieces": 550761, "loss": 3.6673, "q_loss": 3.6473, "a_loss": 3.8183, "lr": 0.0, "gnorm": 20.2581, "pieces_per_s": 171650.9094, "minutes": 0.4841}
+{"step": 10, "questions": 10984, "pieces": 611444, "loss": 3.7526, "q_loss": 3.6908, "a_loss": 4.2375, "lr": 0.0, "gnorm": 48.4719, "pieces_per_s": 170007.9283, "minutes": 0.49}
+{"step": 100, "questions": 109433, "pieces": 6101408, "loss": 1.5962, "q_loss": 1.5369, "a_loss": 2.05, "lr": 0.0001, "gnorm": 11.0294, "pieces_per_s": 169676.2928, "minutes": 1.0293}
+{"step": 200, "questions": 218660, "pieces": 12203247, "loss": 1.1768, "q_loss": 1.1386, "a_loss": 1.4582, "lr": 0.0002, "gnorm": 1.3184, "pieces_per_s": 170712.8028, "minutes": 1.625}
+{"step": 300, "questions": 328109, "pieces": 18310430, "loss": 1.067, "q_loss": 1.0306, "a_loss": 1.3378, "lr": 0.0002, "gnorm": 0.6049, "pieces_per_s": 170763.6265, "minutes": 2.2211}
+{"step": 400, "questions": 437152, "pieces": 24409191, "loss": 1.0038, "q_loss": 0.9851, "a_loss": 1.1453, "lr": 0.0002, "gnorm": 0.4536, "pieces_per_s": 170491.2654, "minutes": 2.8173}
+{"step": 500, "questions": 546352, "pieces": 30508933, "loss": 0.9852, "q_loss": 0.972, "a_loss": 1.0884, "lr": 0.0002, "gnorm": 0.474, "pieces_per_s": 170505.5307, "minutes": 3.4135}
+{"step": 600, "questions": 655508, "pieces": 36605620, "loss": 0.9463, "q_loss": 0.9401, "a_loss": 0.9929, "lr": 0.0002, "gnorm": 0.3246, "pieces_per_s": 170246.1226, "minutes": 4.0104}
+{"step": 700, "questions": 764837, "pieces": 42703949, "loss": 0.935, "q_loss": 0.9346, "a_loss": 0.9385, "lr": 0.0002, "gnorm": 0.3205, "pieces_per_s": 170367.7824, "minutes": 4.607}
+{"step": 800, "questions": 873932, "pieces": 48800750, "loss": 0.9376, "q_loss": 0.9397, "a_loss": 0.9227, "lr": 0.0002, "gnorm": 0.29, "pieces_per_s": 170316.7297, "minutes": 5.2036}
+{"step": 900, "questions": 983671, "pieces": 54906553, "loss": 0.9217, "q_loss": 0.9232, "a_loss": 0.9101, "lr": 0.0002, "gnorm": 0.2918, "pieces_per_s": 170579.494, "minutes": 5.8002}
+{"step": 1000, "questions": 1093141, "pieces": 61008636, "loss": 0.9123, "q_loss": 0.9178, "a_loss": 0.8684, "lr": 0.0001, "gnorm": 0.2401, "pieces_per_s": 170292.4087, "minutes": 6.3974}
+{"step": 1100, "questions": 1202614, "pieces": 67115415, "loss": 0.907, "q_loss": 0.9189, "a_loss": 0.8165, "lr": 0.0001, "gnorm": 0.2582, "pieces_per_s": 170533.3964, "minutes": 6.9942}
+{"step": 1200, "questions": 1312146, "pieces": 73216163, "loss": 0.8943, "q_loss": 0.9003, "a_loss": 0.848, "lr": 0.0001, "gnorm": 0.2671, "pieces_per_s": 170312.5601, "minutes": 7.5912}
+{"step": 1300, "questions": 1421369, "pieces": 79317362, "loss": 0.8953, "q_loss": 0.9069, "a_loss": 0.8098, "lr": 0.0001, "gnorm": 0.2346, "pieces_per_s": 170509.1912, "minutes": 8.1876}
+{"step": 1400, "questions": 1530693, "pieces": 85420452, "loss": 0.8891, "q_loss": 0.9045, "a_loss": 0.771, "lr": 0.0001, "gnorm": 0.2186, "pieces_per_s": 170547.3569, "minutes": 8.784}
+{"step": 1500, "questions": 1639682, "pieces": 91519600, "loss": 0.8792, "q_loss": 0.898, "a_loss": 0.7415, "lr": 0.0001, "gnorm": 0.2585, "pieces_per_s": 170209.0581, "minutes": 9.3812}
+{"step": 1600, "questions": 1749057, "pieces": 97618535, "loss": 0.873, "q_loss": 0.8916, "a_loss": 0.736, "lr": 0.0001, "gnorm": 0.2116, "pieces_per_s": 170298.8466, "minutes": 9.9781}
+{"step": 1700, "questions": 1858520, "pieces": 103717309, "loss": 0.881, "q_loss": 0.9031, "a_loss": 0.727, "lr": 0.0001, "gnorm": 0.2357, "pieces_per_s": 170131.4413, "minutes": 10.5756}
+{"step": 1800, "questions": 1967655, "pieces": 109817534, "loss": 0.8636, "q_loss": 0.8796, "a_loss": 0.7435, "lr": 0.0001, "gnorm": 0.2269, "pieces_per_s": 170444.1643, "minutes": 11.1721}
+{"step": 1900, "questions": 2076758, "pieces": 115914773, "loss": 0.8614, "q_loss": 0.8803, "a_loss": 0.718, "lr": 0.0, "gnorm": 0.2119, "pieces_per_s": 170280.823, "minutes": 11.7689}
+{"step": 2000, "questions": 2186168, "pieces": 122014537, "loss": 0.8597, "q_loss": 0.8843, "a_loss": 0.6725, "lr": 0.0, "gnorm": 0.1904, "pieces_per_s": 169580.8773, "minutes": 12.3684}
+{"step": 2100, "questions": 2295619, "pieces": 128111928, "loss": 0.86, "q_loss": 0.8855, "a_loss": 0.6707, "lr": 0.0, "gnorm": 0.2227, "pieces_per_s": 170422.2884, "minutes": 12.9647}
+{"step": 2200, "questions": 2405300, "pieces": 134217911, "loss": 0.8589, "q_loss": 0.8811, "a_loss": 0.6917, "lr": 0.0, "gnorm": 0.1984, "pieces_per_s": 170640.4694, "minutes": 13.561}
+{"step": 2300, "questions": 2514643, "pieces": 140318340, "loss": 0.86, "q_loss": 0.8853, "a_loss": 0.6654, "lr": 0.0, "gnorm": 0.2054, "pieces_per_s": 170411.9244, "minutes": 14.1577}
+checkpoint at step 2379: training paused 0.9 s
+stopped {'step': 2379, 'questions': 2600882, 'pieces': 145135862, 'epoch': 0, 'pos': 2600882} done
+compiled at 22 s
+data ready at 22 s
+{"step": 1, "questions": 1087, "pieces": 60873, "loss": 5.9188, "q_loss": 5.9028, "a_loss": 6.0387, "lr": 0.0, "gnorm": 97.065, "pieces_per_s": 19325.8774, "minutes": 0.4709}
+{"step": 2, "questions": 2171, "pieces": 122299, "loss": 5.9234, "q_loss": 5.9071, "a_loss": 6.0483, "lr": 0.0, "gnorm": 98.4201, "pieces_per_s": 173010.875, "minutes": 0.4768}
+{"step": 3, "questions": 3307, "pieces": 183958, "loss": 5.0023, "q_loss": 4.9378, "a_loss": 5.4724, "lr": 0.0, "gnorm": 63.5754, "pieces_per_s": 173413.6222, "minutes": 0.4827}
+{"step": 4, "questions": 4397, "pieces": 244805, "loss": 4.9964, "q_loss": 4.8812, "a_loss": 5.839, "lr": 0.0, "gnorm": 123.0659, "pieces_per_s": 171010.0729, "minutes": 0.4887}
+{"step": 5, "questions": 5510, "pieces": 306074, "loss": 4.2139, "q_loss": 4.1383, "a_loss": 4.7564, "lr": 0.0, "gnorm": 61.0839, "pieces_per_s": 172125.0537, "minutes": 0.4946}
+{"step": 6, "questions": 6626, "pieces": 367277, "loss": 4.2577, "q_loss": 4.2692, "a_loss": 4.176, "lr": 0.0, "gnorm": 57.9989, "pieces_per_s": 172301.3231, "minutes": 0.5005}
+{"step": 7, "questions": 7716, "pieces": 428106, "loss": 4.1303, "q_loss": 4.1554, "a_loss": 3.9461, "lr": 0.0, "gnorm": 40.533, "pieces_per_s": 170767.933, "minutes": 0.5064}
+{"step": 8, "questions": 8822, "pieces": 489276, "loss": 3.703, "q_loss": 3.6815, "a_loss": 3.8631, "lr": 0.0, "gnorm": 15.841, "pieces_per_s": 170875.1203, "minutes": 0.5124}
+{"step": 9, "questions": 9907, "pieces": 550761, "loss": 4.0832, "q_loss": 3.997, "a_loss": 4.7328, "lr": 0.0, "gnorm": 58.7221, "pieces_per_s": 171045.3479, "minutes": 0.5184}
+{"step": 10, "questions": 10984, "pieces": 611444, "loss": 3.909, "q_loss": 3.8257, "a_loss": 4.5625, "lr": 0.0, "gnorm": 45.4263, "pieces_per_s": 170330.6993, "minutes": 0.5243}
+{"step": 100, "questions": 109433, "pieces": 6101408, "loss": 1.4384, "q_loss": 1.3831, "a_loss": 1.8623, "lr": 0.0002, "gnorm": 2.5873, "pieces_per_s": 169800.5194, "minutes": 1.0632}
+{"step": 200, "questions": 218660, "pieces": 12203247, "loss": 1.1387, "q_loss": 1.1037, "a_loss": 1.3962, "lr": 0.0003, "gnorm": 0.7197, "pieces_per_s": 169973.0656, "minutes": 1.6615}
+{"step": 300, "questions": 328109, "pieces": 18310430, "loss": 1.0578, "q_loss": 1.0221, "a_loss": 1.3236, "lr": 0.0004, "gnorm": 0.436, "pieces_per_s": 170118.7366, "minutes": 2.2598}
+{"step": 400, "questions": 437152, "pieces": 24409191, "loss": 1.0145, "q_loss": 0.9902, "a_loss": 1.199, "lr": 0.0004, "gnorm": 0.4121, "pieces_per_s": 169697.2933, "minutes": 2.8588}
+{"step": 500, "questions": 546352, "pieces": 30508933, "loss": 0.988, "q_loss": 0.9734, "a_loss": 1.102, "lr": 0.0004, "gnorm": 0.3889, "pieces_per_s": 169770.1869, "minutes": 3.4577}
+{"step": 600, "questions": 655508, "pieces": 36605620, "loss": 0.9492, "q_loss": 0.9421, "a_loss": 1.0038, "lr": 0.0004, "gnorm": 0.2558, "pieces_per_s": 169770.7864, "minutes": 4.0562}
+{"step": 700, "questions": 764837, "pieces": 42703949, "loss": 0.939, "q_loss": 0.9386, "a_loss": 0.9422, "lr": 0.0004, "gnorm": 0.2744, "pieces_per_s": 169687.136, "minutes": 4.6552}
+{"step": 800, "questions": 873932, "pieces": 48800750, "loss": 0.9379, "q_loss": 0.9391, "a_loss": 0.9294, "lr": 0.0003, "gnorm": 0.2308, "pieces_per_s": 169458.0427, "minutes": 5.2548}
+{"step": 900, "questions": 983671, "pieces": 54906553, "loss": 0.9187, "q_loss": 0.92, "a_loss": 0.9082, "lr": 0.0003, "gnorm": 0.2513, "pieces_per_s": 169682.4818, "minutes": 5.8545}
+{"step": 1000, "questions": 1093141, "pieces": 61008636, "loss": 0.9162, "q_loss": 0.9207, "a_loss": 0.8799, "lr": 0.0003, "gnorm": 0.2206, "pieces_per_s": 169481.7347, "minutes": 6.4546}
+{"step": 1100, "questions": 1202614, "pieces": 67115415, "loss": 0.9133, "q_loss": 0.9244, "a_loss": 0.8287, "lr": 0.0003, "gnorm": 0.2971, "pieces_per_s": 170043.4107, "minutes": 7.0531}
+{"step": 1200, "questions": 1312146, "pieces": 73216163, "loss": 0.8959, "q_loss": 0.9011, "a_loss": 0.8563, "lr": 0.0002, "gnorm": 0.2378, "pieces_per_s": 169560.8679, "minutes": 7.6528}
+{"step": 1300, "questions": 1421369, "pieces": 79317362, "loss": 0.8954, "q_loss": 0.9064, "a_loss": 0.814, "lr": 0.0002, "gnorm": 0.2065, "pieces_per_s": 169481.8604, "minutes": 8.2528}
+{"step": 1400, "questions": 1530693, "pieces": 85420452, "loss": 0.8902, "q_loss": 0.9054, "a_loss": 0.7734, "lr": 0.0002, "gnorm": 0.166, "pieces_per_s": 169997.7354, "minutes": 8.8511}
+{"step": 1500, "questions": 1639682, "pieces": 91519600, "loss": 0.8795, "q_loss": 0.8969, "a_loss": 0.752, "lr": 0.0002, "gnorm": 0.2164, "pieces_per_s": 170066.905, "minutes": 9.4489}
+{"step": 1600, "questions": 1749057, "pieces": 97618535, "loss": 0.873, "q_loss": 0.891, "a_loss": 0.7403, "lr": 0.0001, "gnorm": 0.1519, "pieces_per_s": 169613.2985, "minutes": 10.0482}
+{"step": 1700, "questions": 1858520, "pieces": 103717309, "loss": 0.8807, "q_loss": 0.9014, "a_loss": 0.736, "lr": 0.0001, "gnorm": 0.1773, "pieces_per_s": 169779.6405, "minutes": 10.6469}
+{"step": 1800, "questions": 1967655, "pieces": 109817534, "loss": 0.8613, "q_loss": 0.8775, "a_loss": 0.7399, "lr": 0.0001, "gnorm": 0.1758, "pieces_per_s": 170275.4914, "minutes": 11.2439}
+{"step": 1900, "questions": 2076758, "pieces": 115914773, "loss": 0.8605, "q_loss": 0.8792, "a_loss": 0.7184, "lr": 0.0001, "gnorm": 0.1486, "pieces_per_s": 170151.0095, "minutes": 11.8412}
+{"step": 2000, "questions": 2186168, "pieces": 122014537, "loss": 0.8573, "q_loss": 0.8829, "a_loss": 0.6624, "lr": 0.0001, "gnorm": 0.1284, "pieces_per_s": 169695.4232, "minutes": 12.4403}
+{"step": 2100, "questions": 2295619, "pieces": 128111928, "loss": 0.859, "q_loss": 0.8838, "a_loss": 0.6745, "lr": 0.0001, "gnorm": 0.168, "pieces_per_s": 170262.7298, "minutes": 13.0371}
+{"step": 2200, "questions": 2405300, "pieces": 134217911, "loss": 0.8562, "q_loss": 0.8798, "a_loss": 0.6787, "lr": 0.0, "gnorm": 0.1317, "pieces_per_s": 170268.9919, "minutes": 13.6348}
+{"step": 2300, "questions": 2514643, "pieces": 140318340, "loss": 0.8569, "q_loss": 0.8826, "a_loss": 0.66, "lr": 0.0, "gnorm": 0.1383, "pieces_per_s": 170227.0238, "minutes": 14.2321}
+checkpoint at step 2379: training paused 0.9 s
+stopped {'step': 2379, 'questions': 2600882, 'pieces': 145135862, 'epoch': 0, 'pos': 2600882} done
+{"out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2045-mdl_4375c4", "batch": 512, "lr": 0.0004, "steps": 595, "pieces": 145196336, "loss": 1.015895737495936, "question_loss": 0.9961603710005335, "answer_loss": 1.1607583385366351, "accuracy": 0.10289285714285715}
+{"out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch512-lr8e-4", "batch": 512, "lr": 0.0008, "steps": 595, "pieces": 145196336, "loss": 1.0219575597763813, "question_loss": 0.9972652860209984, "answer_loss": 1.2032051187029946, "accuracy": 0.09407142857142857}
+{"out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch128-lr2e-4", "batch": 128, "lr": 0.0002, "steps": 2379, "pieces": 145135862, "loss": 0.9080514229589267, "question_loss": 0.9285649923656086, "answer_loss": 0.7574766149576088, "accuracy": 0.23314285714285715}
+{"out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2127-mdl_4375c4/batch128-lr4e-4", "batch": 128, "lr": 0.0004, "steps": 2379, "pieces": 145135862, "loss": 0.9051961081181402, "question_loss": 0.9262640333730057, "answer_loss": 0.7505521874358562, "accuracy": 0.2359642857142857}
+
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-4375c4/jobs/2026-12-11_2127-mdl_4375c4

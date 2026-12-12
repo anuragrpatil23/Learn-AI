@@ -11,10 +11,10 @@ number of pieces, in short runs that each go through the whole learning-rate sch
 
 Settings (KEY=value on labbook request):
   SIZE      the size to test
-  CONFIGS   batch:lr,batch:lr,...  in windows per step and peak learning rate
+  CONFIGS   batch:lr+batch:lr+...  in windows per step and peak learning rate ("+", as bsub splits on commas)
   BUDGET    questions each short run reads
   WARM MICRO DATA   as in job.py
-  ALSO      out folders of finished short runs with the same BUDGET, to score beside these (comma between)
+  ALSO      out folders of finished short runs with the same BUDGET, to score beside these ("+" between)
   NOISE     a trained run's folder with picture_raw/<step>.weights.npz (optional)
   PER_KIND  held-out questions per kind (default 500)
 """
@@ -91,9 +91,9 @@ def main():
     rng = np.random.default_rng(5)
     idx = np.concatenate([rng.choice(np.where(test.kind == k)[0], int(s.get("PER_KIND", 500)), replace=False)
                           for k in range(len(test.kinds))])
-    outs = [pathlib.Path(p) for p in s.get("ALSO", "").split(",") if p]
+    outs = [pathlib.Path(p) for p in s.get("ALSO", "").split("+") if p]
     code = 0
-    for c in [None] * len(outs) + s["CONFIGS"].split(","):
+    for c in [None] * len(outs) + s["CONFIGS"].split("+"):
         if c is None:
             out = outs.pop(0)
         else:

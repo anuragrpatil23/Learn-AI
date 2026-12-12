@@ -31,7 +31,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 FLAGS = {
     "SIZE": "--size", "GPUS": "--gpus", "MICRO": "--micro", "MAX_STEPS": "--max-steps",
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
-    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
+    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "ATTENTION": "--attention",
+    "COMPILE_MODE": "--compile-mode", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
     "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram", "WEIGHT_SNAPSHOTS": "--weight-snapshots",
 }  # fmt: skip

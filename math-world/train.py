@@ -228,6 +228,8 @@ def main():
     ap.add_argument("--lr", type=float, default=0)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--compile", type=int, default=1)
+    ap.add_argument("--attention", default="flex", choices=["flex", "dense"], help="same walls, two ways to compute (speed_test.py)")
+    ap.add_argument("--compile-mode", default="default")
     ap.add_argument("--budget", type=int, default=BUDGET_QUESTIONS)
     ap.add_argument("--micro", type=int, default=0, help="windows per forward pass (gradient accumulation); 0 = whole batch")
     ap.add_argument("--synthetic", type=int, default=0, help="random pieces, for speed trials")
@@ -282,10 +284,10 @@ def main():
         s = torch.load(ck, map_location=dev, weights_only=False)
         net.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); state = s["state"]
         if main_rank: print("resumed", state, flush=True)
-    fwd = torch.compile(net) if (a.compile and dev.startswith("cuda")) else net
+    fwd = torch.compile(net, mode=a.compile_mode) if (a.compile and dev.startswith("cuda")) else net
     if ddp:
         fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()])
-    use_flex = dev.startswith("cuda")
+    use_flex = dev.startswith("cuda") and a.attention == "flex"
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
 
     if a.compile and dev.startswith("cuda") and not ddp:  # compile on made-up questions while the data loads

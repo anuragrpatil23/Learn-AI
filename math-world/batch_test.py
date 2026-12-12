@@ -64,60 +64,78 @@ def noise_scale(net, split, dev, groups=192, windows=32, seed=99):
     return (spread * per_group / signal if signal > 0 else float("inf")), per_group / windows
 
 
+def measure_noise(folder, data):
+    """One line of JSON per saved step: the noise scale of a trained run, from early to late."""
+    net, st = Ev.load(folder / "final.pt", "cuda")
+    test = Split(data / "interpolate", ram=True)
+    files = sorted((folder / "picture_raw").glob("*.weights.npz"), key=lambda p: int(p.name.split(".")[0]))
+    steps = np.array([int(f.name.split(".")[0]) for f in files])
+    for share in (0.005, 0.02, 0.1, 0.3, 0.6, 1.0):
+        f = files[int(np.abs(steps - share * st["step"]).argmin())]
+        w = np.load(f)
+        net.load_state_dict({n: torch.from_numpy(w[n]).to("cuda") for n in net.state_dict()})
+        b, per_window = noise_scale(net, test, "cuda")
+        yield dict(step=int(f.name.split(".")[0]), share_of_training=share, pieces=b, windows=b / per_window)
+
+
+def score(outs, data, per_kind):
+    """One line of JSON per finished short run, all on the same held-out questions."""
+    test = Split(data / "interpolate", ram=True)
+    rng = np.random.default_rng(5)
+    idx = np.concatenate([rng.choice(np.where(test.kind == k)[0], per_kind, replace=False) for k in range(len(test.kinds))])
+    for out in outs:
+        net, st = Ev.load(out / "final.pt", "cuda")
+        L = Ev.losses(net, test, idx, "cuda")
+        conf = json.loads((out / "config.json").read_text())
+        yield dict(out=str(out), batch=conf["batch"], lr=conf["lr"], steps=st["step"], pieces=st["pieces"],
+                   loss=float((L[:, 0] + L[:, 2]).sum() / (L[:, 1] + L[:, 3]).sum()),
+                   question_loss=float(L[:, 0].sum() / L[:, 1].sum()),
+                   answer_loss=float(L[:, 2].sum() / L[:, 3].sum()), accuracy=float(L[:, 4].mean()))
+
+
+def child(*args):
+    """A step in its own process. The cluster's GPUs take one process at a time (CUDA's exclusive mode), so this
+    parent never touches the GPU; a test that did made its own training runs fail (2026-12-11, req-a54d61)."""
+    r = subprocess.run([sys.executable, str(HERE / "batch_test.py"), *args], cwd=HERE, stdout=subprocess.PIPE, text=True)
+    print(r.stdout, flush=True)
+    return r.returncode, [json.loads(line) for line in r.stdout.splitlines() if line.startswith("{")]
+
+
 def main():
+    if len(sys.argv) > 1:  # a child: noise <data> <run folder>, or score <data> <per kind> <out folders>
+        what, data, rest = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3:]
+        lines = (measure_noise(pathlib.Path(rest[0]), data) if what == "noise"
+                 else score([pathlib.Path(p) for p in rest[1:]], data, int(rest[0])))
+        for line in lines:
+            print(json.dumps(line), flush=True)
+        return
     from labbook import Run
     s = {k: os.environ[k] for k in ("SIZE", "CONFIGS", "BUDGET", "WARM", "MICRO", "DATA", "ALSO", "NOISE", "PER_KIND")
          if os.environ.get(k)}
     run = Run("exp-936cac", settings=s)
     run_dir = pathlib.Path(run.dir)
     scratch = pathlib.Path("/sc/arion/scratch") / os.environ.get("USER", "patila06") / "learn-ai/runs" / run_dir.name
-    dev, started = "cuda", time.time()
-    res = {"noise_scale": [], "short_runs": []}
-
-    test = Split(pathlib.Path(s["DATA"]) / "interpolate", ram=True)
+    started, codes, res = time.time(), [], {"noise_scale": [], "short_runs": []}
     if s.get("NOISE"):
-        net, st = Ev.load(pathlib.Path(s["NOISE"]) / "final.pt", dev)
-        files = sorted((pathlib.Path(s["NOISE"]) / "picture_raw").glob("*.weights.npz"), key=lambda p: int(p.name.split(".")[0]))
-        steps = np.array([int(f.name.split(".")[0]) for f in files])
-        for share in (0.005, 0.02, 0.1, 0.3, 0.6, 1.0):
-            f = files[int(np.abs(steps - share * st["step"]).argmin())]
-            w = np.load(f)
-            net.load_state_dict({n: torch.from_numpy(w[n]).to(dev) for n in net.state_dict()})
-            b, per_window = noise_scale(net, test, dev)
-            res["noise_scale"].append(dict(step=int(f.name.split(".")[0]), share_of_training=share, pieces=b, windows=b / per_window))
-            print(json.dumps(res["noise_scale"][-1]), flush=True)
-        del net
-
-    rng = np.random.default_rng(5)
-    idx = np.concatenate([rng.choice(np.where(test.kind == k)[0], int(s.get("PER_KIND", 500)), replace=False)
-                          for k in range(len(test.kinds))])
-    outs = [pathlib.Path(p) for p in s.get("ALSO", "").split("+") if p]
-    code = 0
-    for c in [None] * len(outs) + s["CONFIGS"].split("+"):
-        if c is None:
-            out = outs.pop(0)
-        else:
-            batch, lr = c.split(":")
-            out = scratch / f"batch{batch}-lr{lr}"
-            torch.cuda.empty_cache()
-            code = subprocess.call([sys.executable, str(HERE / "train.py"), "--size", s["SIZE"], "--data", s["DATA"],
-                                    "--out", str(out), "--batch", batch, "--lr", lr, "--budget", s["BUDGET"],
-                                    "--warm", s.get("WARM", "0.1"), "--micro", s.get("MICRO", "0")], cwd=HERE)
-            if code:
-                break
-        net, st = Ev.load(out / "final.pt", dev)
-        L = Ev.losses(net, test, idx, dev)
-        conf = json.loads((out / "config.json").read_text())
-        res["short_runs"].append(dict(out=str(out), batch=conf["batch"], lr=conf["lr"], steps=st["step"], pieces=st["pieces"],
-                                      loss=float((L[:, 0] + L[:, 2]).sum() / (L[:, 1] + L[:, 3]).sum()),
-                                      question_loss=float(L[:, 0].sum() / L[:, 1].sum()),
-                                      answer_loss=float(L[:, 2].sum() / L[:, 3].sum()), accuracy=float(L[:, 4].mean())))
-        print(json.dumps(res["short_runs"][-1]), flush=True)
-        del net
-        (run_dir / "batch_test.json").write_text(json.dumps(res, indent=1))
-    res["exit_status"], res["wall_minutes"] = code, round((time.time() - started) / 60, 2)
+        code, res["noise_scale"] = child("noise", s["DATA"], s["NOISE"])
+        codes.append(code)
+    outs = [p for p in s.get("ALSO", "").split("+") if p]
+    for c in s["CONFIGS"].split("+"):
+        batch, lr = c.split(":")
+        out = scratch / f"batch{batch}-lr{lr}"
+        codes.append(subprocess.call([sys.executable, str(HERE / "train.py"), "--size", s["SIZE"], "--data", s["DATA"],
+                                      "--out", str(out), "--batch", batch, "--lr", lr, "--budget", s["BUDGET"],
+                                      "--warm", s.get("WARM", "0.1"), "--micro", s.get("MICRO", "0")], cwd=HERE))
+        if codes[-1]:
+            break
+        outs.append(str(out))
+    if outs:
+        code, res["short_runs"] = child("score", s["DATA"], s.get("PER_KIND", "500"), *outs)
+        codes.append(code)
+    res["exit_statuses"], res["wall_minutes"] = codes, round((time.time() - started) / 60, 2)
+    (run_dir / "batch_test.json").write_text(json.dumps(res, indent=1))
     run.finish(res)
-    sys.exit(code)
+    sys.exit(max(codes))
 
 
 if __name__ == "__main__":

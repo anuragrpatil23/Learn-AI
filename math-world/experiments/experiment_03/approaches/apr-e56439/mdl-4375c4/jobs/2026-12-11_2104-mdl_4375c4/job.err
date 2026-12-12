@@ -1,0 +1,34 @@
+labbook: import check skipped modules whose __file__ or __path__ can't be read: torch.classes
+/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/attention/flex_attention.py:2596: UserWarning: flex_attention called without torch.compile() - this will use an unfused implementation that materializes the full scores matrix instead of generating a fused kernel.
+
+SOLUTION: Use torch.compile(flex_attention)(...)
+
+If you want to debug your score_mod/mask_mod, you can set:
+torch.nn.attention.flex_attention._FLEX_ATTENTION_DISABLE_COMPILE_DEBUG = True
+
+This will allow you to use print statements or breakpoints. Note: This doesn't work with the backwards pass and may produce incorrect results.
+  _warn_once(
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 452, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 274, in main
+    net = Mo.GPT(c).to(dev)
+          ^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 46 (CUDA_ERROR_DEVICE_UNAVAILABLE) from cuDevicePrimaryCtxRetain
+
+
+labbook: import check skipped modules whose __file__ or __path__ can't be read: torch.classes

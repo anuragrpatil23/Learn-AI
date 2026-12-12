@@ -1,0 +1,158 @@
+{
+ "id": "job-e028b7",
+ "trained_model_id": "mdl-4375c4",
+ "experiment_id": "exp-936cac",
+ "part": null,
+ "kind": "full",
+ "condition": {
+  "model_size": "mdl-4375c4"
+ },
+ "status": "failed",
+ "status_reason": "exited with status 1 on lg02e08",
+ "status_at": "2026-12-11T21:12:20-05:00",
+ "submitted": "2026-12-11T21:04:56-05:00",
+ "job": "285281501",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "300M batch-size test at f7519d5: three short runs plus the trial, noise scale from the 30M weights; picks BATCH and LR for the 300M full run",
+ "session": "1f151373-d725-432f-9b04-5688e2becd6a",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "3e52d55c599d870f6ac41fa66011422e29f322eb",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-a54d61",
+ "model_kind": "pipeline",
+ "started": "2026-12-11T21:06:43-05:00",
+ "code": {
+  "commit": "3e52d55c599d870f6ac41fa66011422e29f322eb",
+  "dirty": false,
+  "remote": "https://github.com/anuragrpatil23/Learn-AI.git",
+  "imported": {
+   "model": "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/model.py",
+   "train": "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py",
+   "evaluate": "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/evaluate.py"
+  },
+  "imports_skipped": {
+   "torch.classes": "TypeError: '_ClassNamespace' object is not iterable"
+  }
+ },
+ "command": "python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/batch_test.py",
+ "settings": {
+  "SIZE": "300m",
+  "CONFIGS": "512:8e-4+128:2e-4+128:4e-4",
+  "BUDGET": "2600000",
+  "WARM": "0.1",
+  "MICRO": "64",
+  "DATA": "/sc/arion/scratch/patila06/datasets/dat-ba8885/prepared",
+  "ALSO": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2045-mdl_4375c4",
+  "NOISE": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c"
+ },
+ "models": {},
+ "inputs": {},
+ "machine": {
+  "host": "lg02e08",
+  "gpu": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "job": "285281501"
+ },
+ "python": "3.12.5",
+ "packages": {
+  "nvidia-cublas": "13.1.1.3",
+  "fsspec": "2026.9.0",
+  "sympy": "1.14.0",
+  "nvidia-cuda-runtime": "13.0.96",
+  "Jinja2": "3.1.6",
+  "nvidia-nvjitlink": "13.5.79",
+  "pip": "26.3",
+  "nvidia-cufile": "1.15.1.6",
+  "nvidia-cuda-nvrtc": "13.0.88",
+  "nvidia-cuda-cupti": "13.0.85",
+  "nvidia-cusparse": "12.6.3.3",
+  "nvidia-cufft": "12.0.0.61",
+  "setuptools": "84.2.1",
+  "nvidia-nvtx": "13.0.85",
+  "torch": "2.14.1+cu130",
+  "cuda-bindings": "13.5.1",
+  "networkx": "3.7",
+  "nvidia-nvshmem-cu13": "3.4.5",
+  "nvidia-cusolver": "12.0.4.66",
+  "nvidia-curand": "10.4.0.35",
+  "cuda-pathfinder": "1.9.1",
+  "labbook": "0.1.0+ae4f6feab85a",
+  "mpmath": "1.3.0",
+  "PyYAML": "6.0.4",
+  "filelock": "4.3.3",
+  "cuda-toolkit": "13.0.3.0",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "typing_extensions": "4.16.0",
+  "MarkupSafe": "3.0.4",
+  "numpy": "2.5.5",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "triton": "3.8.0",
+  "nvidia-nccl-cu13": "2.30.7"
+ },
+ "finished": "2026-12-11T21:12:18-05:00",
+ "minutes": 5.6,
+ "results": {
+  "noise_scale": [
+   {
+    "step": 2270,
+    "share_of_training": 0.005,
+    "pieces": 21285.137976285132,
+    "windows": 45.58492008664678
+   },
+   {
+    "step": 9828,
+    "share_of_training": 0.02,
+    "pieces": 18385.6509775123,
+    "windows": 39.375287653040225
+   },
+   {
+    "step": 48620,
+    "share_of_training": 0.1,
+    "pieces": 29260.76488415775,
+    "windows": 62.665773198397964
+   },
+   {
+    "step": 141161,
+    "share_of_training": 0.3,
+    "pieces": 61723.46249375173,
+    "windows": 132.18890609887777
+   },
+   {
+    "step": 274804,
+    "share_of_training": 0.6,
+    "pieces": 74562.39807525372,
+    "windows": 159.68517382955653
+   },
+   {
+    "step": 468315,
+    "share_of_training": 1.0,
+    "pieces": 134812.75267324972,
+    "windows": 288.7192257864574
+   }
+  ],
+  "short_runs": [
+   {
+    "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2045-mdl_4375c4",
+    "batch": 512,
+    "lr": 0.0004,
+    "steps": 595,
+    "pieces": 145196336,
+    "loss": 1.015895737495936,
+    "question_loss": 0.9961603710005335,
+    "answer_loss": 1.1607583385366351,
+    "accuracy": 0.10289285714285715
+   }
+  ],
+  "exit_status": 1,
+  "wall_minutes": 5.58
+ }
+}

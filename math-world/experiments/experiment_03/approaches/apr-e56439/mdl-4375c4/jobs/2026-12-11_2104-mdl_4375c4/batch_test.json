@@ -1,0 +1,53 @@
+{
+ "noise_scale": [
+  {
+   "step": 2270,
+   "share_of_training": 0.005,
+   "pieces": 21285.137976285132,
+   "windows": 45.58492008664678
+  },
+  {
+   "step": 9828,
+   "share_of_training": 0.02,
+   "pieces": 18385.6509775123,
+   "windows": 39.375287653040225
+  },
+  {
+   "step": 48620,
+   "share_of_training": 0.1,
+   "pieces": 29260.76488415775,
+   "windows": 62.665773198397964
+  },
+  {
+   "step": 141161,
+   "share_of_training": 0.3,
+   "pieces": 61723.46249375173,
+   "windows": 132.18890609887777
+  },
+  {
+   "step": 274804,
+   "share_of_training": 0.6,
+   "pieces": 74562.39807525372,
+   "windows": 159.68517382955653
+  },
+  {
+   "step": 468315,
+   "share_of_training": 1.0,
+   "pieces": 134812.75267324972,
+   "windows": 288.7192257864574
+  }
+ ],
+ "short_runs": [
+  {
+   "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-11_2045-mdl_4375c4",
+   "batch": 512,
+   "lr": 0.0004,
+   "steps": 595,
+   "pieces": 145196336,
+   "loss": 1.015895737495936,
+   "question_loss": 0.9961603710005335,
+   "answer_loss": 1.1607583385366351,
+   "accuracy": 0.10289285714285715
+  }
+ ]
+}

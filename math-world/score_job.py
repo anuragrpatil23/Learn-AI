@@ -52,7 +52,9 @@ def main():
     if settings.get("PER_KIND", "0") != "0":
         args += ["--per-kind", settings["PER_KIND"]]
     print("score_job:", " ".join(args), flush=True)
-    ckpt_record = {"path": str(ckpt), "size": ckpt.stat().st_size, "sha256": sha256(ckpt)}
+    ckpt_record = {"path": str(ckpt), "size": ckpt.stat().st_size}
+    hasher = threading.Thread(target=lambda: ckpt_record.update(sha256=sha256(ckpt)))
+    hasher.start()  # beside the scoring, so the GPU doesn't wait for it
 
     peak, names, stop = {}, {}, threading.Event()
     sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop), daemon=True)
@@ -61,6 +63,7 @@ def main():
     code = subprocess.call(args, cwd=HERE)
     stop.set()
     sampler.join(timeout=30)
+    hasher.join()
 
     results = {"evaluate_exit_status": code, "ckpt": ckpt_record, "data": data,
                "per_kind": int(settings.get("PER_KIND", "0")), "scores": str(out)}

@@ -153,3 +153,11 @@ Full hashes and per-area numbers are in each run.json and scores.json. Scoring j
 - 60% rule: 30M passes with 0.752 (paper about 76%). Nothing has started for 300M or 3B; that needs Anurag's yes.
 - 3B trial on 4 H100 (285062069, synthetic, MICRO=4): peak 73.4 GB per GPU, too short for a speed figure. On 2 H100 (MICRO=2): peak 68.7 GB, 27.3k pieces/s.
 - Weights are not yet copied to the laptop: w-learn-ai-936cac was unreachable on 2026-12-10. The first 1M run's folder is still kept.
+
+## 2026-12-11, 300M: the 80% rule, and the code made ready for it
+
+Brief (vault): `briefs/2026-12-11-300m-one-gpu.md`. Anurag approved 300M on 2026-12-11 on one H100, every job at least 80% GPU-busy (`average_busy_percent` in gpu-use.json, counted from Python's start to its end, a sample every 30 s). 3B is not approved. The laptop side is a new session under the same name.
+
+- train.py: checkpoints are copied off the GPU and written in a thread, hourly by default (was 30 minutes, with training stopped while writing). The training pieces are read while the model is built and compiled. An error in the data thread now stops the run; before, it would have left the GPU waiting for ever. `--warm` sets the share of the budget spent warming up (default 0.01, as before).
+- evaluate.py: prompts and windows are prepared in a thread while the GPU works, the per-question sums are made on the GPU, and the greedy batch is limited by the attention cache's size (24 GB), as 4,096 questions at 300M in float32 would need about 80 GB. Finished rows are dropped from the batch. Checked against the old code on the 1M model on the laptop, 4,260 questions: every reply the same, every one-pass verdict the same, losses within 1e-4 per question.
+- batch_test.py: short runs of the whole schedule on the same number of pieces, scored on the same held-out questions, plus the noise scale of the trained 30M model from early to late in training. On the 1M final weights the noise scale is about 90 windows (42,000 pieces), steady when the sample is doubled.

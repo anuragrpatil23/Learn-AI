@@ -16,7 +16,7 @@ import torch
 import torch.nn.functional as F
 
 import model as Mo
-from train import AREAS, Split, WINDOW, pack
+from train import AREAS, Split, WINDOW, pack, prefetch
 
 SAFETY_STOP = 100
 
@@ -42,68 +42,90 @@ def losses(net, split, idx, dev, batch=64):
     the most likely piece each time, so it follows the right answer for as long as each pick is right, and
     the first wrong pick makes the answer wrong. One pass instead of one pass per answer piece."""
     use_flex = dev.startswith("cuda")
-    out = np.zeros((len(idx), 5))
-    order = np.asarray(idx)
-    pos = 0
-    while pos < len(order):
-        b, new = pack(split, np.concatenate([order, order[:batch * 20]]), pos, batch)
-        new = min(new, len(order))
+    n = len(idx)
+    order = np.concatenate([np.asarray(idx), np.asarray(idx)[:batch * 20]])
+
+    def windows():  # packed in a thread, while the GPU works on the batch before
+        pos = 0
+        while pos < n:
+            b, new = pack(split, order, pos, batch)
+            # each piece's question, as a place in `order`: pack fills windows in order, numbering from 1 in each
+            doc = b["doc"]
+            real = doc < 1000
+            count = np.where(real, doc, 0).max(1)
+            first = pos + np.concatenate([[0], np.cumsum(count)[:-1]])
+            b["q"] = np.where(real, first[:, None] + doc - 1, 0)
+            yield b
+            pos = new
+    # float64 sums where the device has them (MPS has not)
+    total = torch.zeros((len(order), 5), device=dev, dtype=torch.float32 if dev.startswith("mps") else torch.float64)
+    for b in prefetch(windows()):
         x = torch.from_numpy(b["x"]).to(dev)
         y = torch.from_numpy(b["y"]).to(dev)
         mask = Mo.doc_mask(torch.from_numpy(b["doc"]).to(dev), use_flex)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=BF16 and dev.startswith("cuda")):
             s = net(x, mask)
-        l = F.cross_entropy(s.float().view(-1, s.shape[-1]), y.view(-1), ignore_index=-1, reduction="none").view(y.shape).cpu().numpy()
-        hit = (s.argmax(-1) == y).cpu().numpy()
-        # walk the windows in the same order pack filled them
-        k = pos
-        for w in range(b["x"].shape[0]):
-            doc, part = b["doc"][w], b["part"][w]
-            real = doc[doc < 1000]
-            for d in range(1, (real.max() if len(real) else 0) + 1):
-                if k >= new:
-                    break
-                sel = doc == d
-                lq, la = l[w][sel & (part == 1)], l[w][sel & (part == 2)]
-                out[k] = (lq.sum(), len(lq), la.sum(), len(la), float(hit[w][sel & (part == 2)].all()))
-                k += 1
-        pos = new
+        l = F.cross_entropy(s.float().view(-1, s.shape[-1]), y.view(-1), ignore_index=-1, reduction="none")
+        hit = (s.argmax(-1) == y).view(-1)
+        part = torch.from_numpy(b["part"]).to(dev).view(-1)
+        qa, an = (part == 1).to(total.dtype), (part == 2).to(total.dtype)
+        l = l.to(total.dtype)
+        total.index_add_(0, torch.from_numpy(b["q"]).to(dev).view(-1),
+                         torch.stack([l * qa, qa, l * an, an, hit * an], 1))
+    out = total[:n].cpu().numpy().astype(np.float64)
+    out[:, 4] = out[:, 4] == out[:, 3]  # right at every answer position
     return out
 
 
 @torch.no_grad()
-def greedy(net, split, idx, dev, end, batch=4096):
-    """Per question: (correct, reached safety stop, generated piece ids)."""
+def greedy(net, split, idx, dev, end, batch=4096, cache_gb=24):
+    """Per question: (correct, reached safety stop, generated piece ids).
+
+    Questions with prompts of one length go together, as many at once as `batch` and `cache_gb` (the attention
+    cache, sized for the prompt plus 40 pieces) allow. Rows that have said <end> are dropped once they are
+    half of the batch."""
     res = [None] * len(idx)
     by_len = collections.defaultdict(list)
     for j, qi in enumerate(idx):
         by_len[int(split.sep[qi]) + 1].append(j)
-    for P, js in by_len.items():
-        for c0 in range(0, len(js), batch):
-            chunk = js[c0:c0 + batch]
-            qs = [split.question(int(idx[j])) for j in chunk]
-            prompt = torch.tensor(np.stack([q[:P] for q in qs]).astype(np.int64), device=dev)
-            cache = [dict() for _ in net.blocks]
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=BF16 and dev.startswith("cuda")):
-                s = net(prompt, cache=cache, start=0)
-                nxt = s[:, -1].argmax(-1)
-                gen = [nxt]
-                done = nxt == end
-                for t in range(1, SAFETY_STOP):
-                    if bool(done.all()):
-                        break
-                    s = net(nxt[:, None], cache=cache, start=P + t - 1)
-                    nxt = s[:, -1].argmax(-1)
-                    gen.append(nxt)
-                    done |= nxt == end
-            g = torch.stack(gen, 1).cpu().numpy()
-            for r, j in enumerate(chunk):
-                row = g[r].tolist()
-                stopped = end not in row
-                if not stopped:
-                    row = row[:row.index(end) + 1]
-                gold = qs[r][P:].tolist()  # answer pieces and <end>
-                res[j] = (row == gold, stopped, row)
+    c = net.c
+
+    def chunks():  # prompts stacked in a thread, while the GPU works on the chunk before
+        for P, js in by_len.items():
+            m = max(1, min(batch, int(cache_gb * 1e9 / (c.n_layer * 2 * c.d * 4 * (P + 40)))))
+            for c0 in range(0, len(js), m):
+                chunk = js[c0:c0 + m]
+                qs = [split.question(int(idx[j])) for j in chunk]
+                yield P, chunk, qs, np.stack([q[:P] for q in qs]).astype(np.int64)
+
+    for P, chunk, qs, prompt in prefetch(chunks()):
+        cache = [dict() for _ in net.blocks]
+        gen = torch.full((len(chunk), SAFETY_STOP), -1, dtype=torch.long, device=dev)
+        rows = torch.arange(len(chunk), device=dev)  # which question each remaining row is
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=BF16 and dev.startswith("cuda")):
+            nxt = net(torch.from_numpy(prompt).to(dev), cache=cache, start=0)[:, -1].argmax(-1)
+            gen[rows, 0] = nxt
+            done = nxt == end
+            for t in range(1, SAFETY_STOP):
+                left = len(rows) - int(done.sum())
+                if left == 0:
+                    break
+                if left <= len(rows) // 2:
+                    keep = (~done).nonzero()[:, 0]
+                    rows, nxt, done = rows[keep], nxt[keep], done[keep]
+                    for k in cache:
+                        k["k"], k["v"] = k["k"][keep], k["v"][keep]
+                nxt = net(nxt[:, None], cache=cache, start=P + t - 1)[:, -1].argmax(-1)
+                gen[rows, t] = nxt
+                done |= nxt == end
+        g = gen.cpu().numpy()
+        for r, j in enumerate(chunk):
+            row = g[r].tolist()
+            stopped = end not in row
+            if not stopped:
+                row = row[:row.index(end) + 1]
+            gold = qs[r][P:].tolist()  # answer pieces and <end>
+            res[j] = (row == gold, stopped, row)
     return res
 
 
@@ -129,7 +151,7 @@ def evaluate(net, data, dev, per_kind_limit=0, pieces=None, seed=0, examples=10)
     end = 1
     result = {}
     for name in ("interpolate", "extrapolate"):
-        split = Split(pathlib.Path(data) / name)
+        split = Split(pathlib.Path(data) / name, ram=True)
         if per_kind_limit:
             r = np.random.default_rng(seed)
             idx = np.concatenate([r.choice(np.where(split.kind == k)[0], per_kind_limit, replace=False)

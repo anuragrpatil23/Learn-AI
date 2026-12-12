@@ -5,7 +5,7 @@ environment variables, so this reads them, starts train.py with the matching fla
 memory while it runs, and writes the run's record (run.json) with labbook.
 
 Settings (KEY=value on labbook request; all optional except SIZE):
-  SIZE GPUS MICRO MAX_STEPS SYNTHETIC DATA MINUTES CKPT_MINUTES BATCH LR SEED COMPILE BUDGET
+  SIZE GPUS MICRO MAX_STEPS SYNTHETIC DATA MINUTES CKPT_MINUTES WARM BATCH LR SEED COMPILE BUDGET
       passed to train.py as --size, --gpus, ... (see train.py)
   OUT        where train.py writes checkpoints and its log; default
              /sc/arion/scratch/$USER/learn-ai/runs/<this job's folder name>. A chain of jobs that
@@ -31,7 +31,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FLAGS = {
     "SIZE": "--size", "GPUS": "--gpus", "MICRO": "--micro", "MAX_STEPS": "--max-steps",
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
-    "CKPT_MINUTES": "--ckpt-minutes", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
+    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
     "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram", "WEIGHT_SNAPSHOTS": "--weight-snapshots",
 }  # fmt: skip

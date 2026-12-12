@@ -54,12 +54,25 @@ class Synthetic:
         return self.tokens[self.offsets[i]:self.offsets[i + 1]]
 
 
+def read_to_memory(path, dtype=np.uint16, block=1 << 28):
+    """A whole file into memory, in blocks read outside Python's lock, so compiling can go on meanwhile."""
+    a = np.empty(os.path.getsize(path) // np.dtype(dtype).itemsize, dtype)
+    view, at = memoryview(a).cast("B"), 0
+    with open(path, "rb", buffering=0) as f:
+        while at < len(view):
+            n = f.readinto(view[at:at + block])
+            if not n:
+                raise EOFError(path)
+            at += n
+    return a
+
+
 class Split:
     def __init__(self, d, ram=False):
         d = pathlib.Path(d)
         # ram: read all pieces into memory once. Reading questions in shuffled order straight from the file
         # is slow on the cluster's shared disk (each question is a small read at a random place).
-        self.tokens = (np.fromfile(d / "tokens.bin", dtype=np.uint16) if ram
+        self.tokens = (read_to_memory(d / "tokens.bin") if ram
                        else np.memmap(d / "tokens.bin", dtype=np.uint16, mode="r"))
         self.offsets = np.load(d / "offsets.npy")
         self.sep = np.load(d / "sep.npy")
@@ -125,14 +138,61 @@ def batches(split, seed, epoch, pos, batch, rank, world):
 
 
 def prefetch(gen, n=8):
+    """The generator's items, prepared ahead in a thread. Its end and its errors are passed on, so a fault
+    in the data stops the run instead of leaving the GPU waiting."""
     q = queue.Queue(n)
 
     def work():
-        for item in gen:
-            q.put(item)
+        try:
+            for item in gen:
+                q.put((item, None, False))
+            q.put((None, None, True))
+        except BaseException as e:
+            q.put((None, e, True))
     threading.Thread(target=work, daemon=True).start()
     while True:
-        yield q.get()
+        item, err, end = q.get()
+        if err is not None:
+            raise err
+        if end:
+            return
+        yield item
+
+
+def on_cpu(x):
+    """A copy of a (nested) state in ordinary memory, unaffected by later steps."""
+    if isinstance(x, torch.Tensor):
+        return x.detach().to("cpu", copy=True)
+    if isinstance(x, dict):
+        return {k: on_cpu(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(on_cpu(v) for v in x)
+    return x
+
+
+class Saver:
+    """Writes checkpoints in a thread: training stops only while the state is copied off the GPU."""
+    def __init__(self, path):
+        self.path, self.thread, self.error = str(path), None, None
+
+    def _write(self, s):
+        try:
+            torch.save(s, self.path + ".tmp")
+            os.replace(self.path + ".tmp", self.path)
+        except BaseException as e:
+            self.error = e
+
+    def wait(self):
+        if self.thread is not None:
+            self.thread.join()
+            self.thread = None
+        if self.error is not None:
+            raise self.error
+
+    def save(self, s):
+        self.wait()
+        self.thread = threading.Thread(target=self._write, args=(on_cpu(s),))
+        self.thread.start()
 
 
 def lr_at(frac, peak, warm=0.01):
@@ -161,7 +221,8 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--minutes", type=float, default=1e9)
-    ap.add_argument("--ckpt-minutes", type=float, default=30)
+    ap.add_argument("--ckpt-minutes", type=float, default=60)
+    ap.add_argument("--warm", type=float, default=0.01, help="share of the budget over which the learning rate rises")
     ap.add_argument("--max-steps", type=int, default=0)
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--lr", type=float, default=0)
@@ -200,6 +261,15 @@ def main():
     menu = json.loads(pathlib.Path(__file__).with_name("menu.json").read_text())
     pieces = menu["pieces"]
     c = Mo.Config(vocab=len(pieces), window=WINDOW, **Mo.SIZES[a.size])
+    loaded = {}
+
+    def load_data():
+        try:
+            loaded["train"] = Synthetic(len(pieces)) if a.synthetic else Split(pathlib.Path(a.data) / "train", ram=bool(a.ram))
+        except BaseException as e:
+            loaded["error"] = e
+    loader = threading.Thread(target=load_data, daemon=True)
+    loader.start()  # the data is read while the model is built and compiled
     torch.manual_seed(a.seed)
     net = Mo.GPT(c).to(dev)
     decay = [p for n, p in net.named_parameters() if p.dim() == 2 and "embed" not in n]
@@ -218,7 +288,20 @@ def main():
     use_flex = dev.startswith("cuda")
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
 
-    train = Synthetic(len(pieces)) if a.synthetic else Split(pathlib.Path(a.data) / "train", ram=bool(a.ram))
+    if a.compile and dev.startswith("cuda") and not ddp:  # compile on made-up questions while the data loads
+        wb, _ = pack(Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, a.micro or cfg["batch"])
+        wmask = Mo.doc_mask(torch.from_numpy(wb["doc"]).to(dev), use_flex)
+        with amp:
+            ws = fwd(torch.from_numpy(wb["x"]).to(dev), wmask)
+        F.cross_entropy(ws.float().view(-1, ws.shape[-1]), torch.from_numpy(wb["y"]).to(dev).view(-1), ignore_index=-1).backward()
+        opt.zero_grad(set_to_none=True)
+        del ws, wmask, wb
+        if main_rank: print(f"compiled at {time.time() - t_start:.0f} s", flush=True)
+    loader.join()
+    if "error" in loaded:
+        raise loaded["error"]
+    train = loaded["train"]
+    if main_rank: print(f"data ready at {time.time() - t_start:.0f} s", flush=True)
     if main_rank and not a.synthetic and not (out / "examples.json").exists():  # 10 examples of what the model is shown and trained to give
         ex = []
         order = np.random.default_rng(a.seed).permutation(train.n)[:10]
@@ -231,7 +314,7 @@ def main():
         (out / "examples.json").write_text(json.dumps(ex, indent=1))
         (out / "config.json").write_text(json.dumps(dict(size=a.size, shape=Mo.SIZES[a.size], params=net.params(),
                                                          window=WINDOW, budget_questions=a.budget, seed=a.seed,
-                                                         world=world, **cfg), indent=1))
+                                                         world=world, warm=a.warm, **cfg), indent=1))
 
     rec_ = None
     if a.snapshots and main_rank:
@@ -270,11 +353,13 @@ def main():
     log = open(out / "train_log.jsonl", "a") if main_rank else None
     last_ck, t0, p0 = time.time(), time.time(), 0
 
+    saver = Saver(ck)
+
     def save():
         if main_rank:
-            torch.save({"model": net.state_dict(), "opt": opt.state_dict(), "state": state, "config": c.__dict__},
-                       str(ck) + ".tmp")
-            os.replace(str(ck) + ".tmp", ck)
+            t = time.time()
+            saver.save({"model": net.state_dict(), "opt": opt.state_dict(), "state": state, "config": c.__dict__})
+            print(f"checkpoint at step {state['step']}: training paused {time.time() - t:.1f} s", flush=True)
 
     while state["questions"] < a.budget:
         snap = rec_ is not None and state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists()
@@ -283,7 +368,7 @@ def main():
         b, epoch, pos = next(gen)
         frac = state["questions"] / a.budget
         for g in opt.param_groups:
-            g["lr"] = lr_at(frac, cfg["lr"])
+            g["lr"] = lr_at(frac, cfg["lr"], a.warm)
         B = b["x"].shape[0]
         micro = a.micro or B
         y_all = torch.from_numpy(b["y"]).to(dev)
@@ -358,6 +443,7 @@ def main():
                 print("snapshots", json.dumps(summary, default=str)[:500], flush=True)
         (out / "state.json").write_text(json.dumps(dict(state, done=done), indent=1))
         print("stopped", state, "done" if done else "to resume", flush=True)
+    saver.wait()
     if ddp:
         dist.destroy_process_group()
 

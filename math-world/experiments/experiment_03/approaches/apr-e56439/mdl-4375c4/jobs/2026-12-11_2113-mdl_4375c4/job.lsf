@@ -1,0 +1,144 @@
+#!/bin/bash
+# The job script for every project, from labbook (it was introspection's jobs/run.lsf). labbook
+# submit fills in the fields in double braces from the project's project.env, keeps the filled copy in the
+# run folder as job.lsf, and gives it to bsub; options given to labbook submit override these.
+#BSUB -J lb-learn-ai-job-046908
+#BSUB -P acc_rg_HPIMS
+#BSUB -q gpuexpress
+#BSUB -R "select[h100nvl||b200] span[hosts=1] rusage[mem=64000]"
+#BSUB -n 8
+#BSUB -gpu num=1
+#BSUB -W 30
+#BSUB -o /dev/null
+
+# In the new layout the job gets its run's id and the checkout, and no path to its run folder,
+# because the level the run is in can move while the job is queued or running. LSF's own report
+# then goes to <checkout>/.labbook/jobs/<run id>.out and .err, which never move.
+if [ -z "$LABBOOK_REPO" ] || [ -z "$LABBOOK_RUN_DIR$LABBOOK_RUN_ID" ]; then
+    echo "submit with labbook submit, so the logs land in the run folder" >&2
+    exit 1
+fi
+
+module load python/3.12.5
+unset PYTHONPATH
+source /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/activate
+# the code given to this job (the checkout, or its snapshot) comes first for every Python process
+# it starts, ahead of an editable install that points elsewhere; Run checks where it came from
+export PYTHONPATH="$LABBOOK_REPO"
+if [ -n "$LABBOOK_RUN_ID" ]; then
+    # job.out and job.err: the run folder is found now, by its id. Once they are open they
+    # follow the folder when it is renamed. When it moves in between, find it again.
+    opened=""
+    for try in 1 2 3 4 5; do
+        run_dir=$(labbook where "$LABBOOK_RUN_ID" --repo "$LABBOOK_CHECKOUT") || continue
+        if { exec 3>>"$run_dir/job.out" && exec 4>>"$run_dir/job.err"; } 2>/dev/null; then
+            opened=1
+            break
+        fi
+    done
+    if [ -z "$opened" ]; then
+        echo "can't find the folder of $LABBOOK_RUN_ID in $LABBOOK_CHECKOUT" >&2
+        exit 1
+    fi
+    exec >&3 2>&4 3>&- 4>&-
+fi
+# The model (and dataset) come from their shared copies, which labbook submit checked, read
+# from MODEL_PATH and DATASET_PATH. The job never writes there and never deletes them. HF_HOME is
+# a folder of the job's own, deleted at the end, so nothing Hugging Face writes lands in a copy
+# or in the home folder; with everything offline, anything that tried to download would fail.
+# A pipeline (MODEL_KIND=pipeline) is the project's own code and has no shared copy.
+if [ "$MODEL_KIND" != pipeline ]; then
+    case "$MODEL_PATH" in
+        /sc/arion/scratch/patila06/models/?*) ;;
+        *) echo "MODEL_PATH is not a shared model copy: '$MODEL_PATH'" >&2; exit 1 ;;
+    esac
+    [ -d "$MODEL_PATH" ] || { echo "the shared model copy is missing: '$MODEL_PATH'" >&2; exit 1; }
+fi
+if [ -n "$DATASET_PATH" ] && [ ! -d "$DATASET_PATH" ]; then
+    echo "the shared dataset copy is missing: '$DATASET_PATH'" >&2
+    exit 1
+fi
+job_home=/sc/arion/scratch/patila06/hf-home/$LSB_JOBID
+mkdir -p "$job_home"
+export HF_HOME="$job_home"
+export HF_HUB_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+# A pack (LABBOOK_PACK, labbook.packrun): MODULE is labbook.packrun, which runs each job of the
+# pack as its own process and sets each one's status; its requests to the engine go here.
+if [ -n "$LABBOOK_PACK" ]; then
+    export LABBOOK_PACK_WORK="$job_home/pack"
+fi
+
+# The run's status in its run.json (labbook status): running once the job starts; done or failed
+# when it ends, with the reason. A status that cannot be written never stops the job.
+mark() {
+    labbook status "${LABBOOK_RUN_ID:-$LABBOOK_RUN_DIR}" "$@" --job "$LSB_JOBID" \
+        || echo "could not set the status of ${LABBOOK_RUN_ID:-$LABBOOK_RUN_DIR}" >&2
+}
+signalled=""
+child=""
+sampler=""
+gpu_file="$job_home/gpu-use.json"
+
+# How busy the job kept its GPUs (labbook gpu-use): the sampler stops when the job ends and
+# writes its summary, which is copied into the job folder as gpu-use.json. It never stops the
+# job: anything that goes wrong here only means no gpu-use.json.
+save_gpu_use() {
+    [ -n "$sampler" ] || return 0
+    kill -TERM "$sampler" 2>/dev/null
+    wait "$sampler" 2>/dev/null
+    sampler=""
+    [ -s "$gpu_file" ] || { echo "no GPU use was recorded" >&2; return 0; }
+    gpu_dir="$LABBOOK_RUN_DIR"
+    if [ -n "$LABBOOK_RUN_ID" ]; then
+        gpu_dir=$(labbook where "$LABBOOK_RUN_ID" --repo "$LABBOOK_CHECKOUT" 2>/dev/null) || gpu_dir=""
+    fi
+    if [ -z "$gpu_dir" ] || ! cp "$gpu_file" "$gpu_dir/gpu-use.json" 2>/dev/null; then
+        echo "could not save gpu-use.json in the job folder" >&2
+    fi
+    return 0
+}
+
+cleanup() {
+    code=$?
+    trap - EXIT TERM USR2 INT
+    [ -n "$child" ] && kill "$child" 2>/dev/null && wait "$child" 2>/dev/null
+    save_gpu_use
+    # only the job's own HF_HOME; the shared copies are never deleted by a job
+    case "$job_home" in /sc/arion/scratch/patila06/hf-home/?*) rm -rf "$job_home" ;; esac
+    if [ -n "$LABBOOK_PACK" ]; then
+        # each job of the pack has its own status, set by labbook.packrun; any it could not set
+        # (killed outright) is failed here, and a job that ended is never changed
+        if [ -n "$signalled" ]; then
+            why="stopped by the scheduler on $(hostname) ($signalled: time limit or bkill)"
+        else
+            why="the pack ended (status $code on $(hostname)) before this job did"
+        fi
+        labbook pack-settle "$why" || echo "could not settle the jobs of the pack" >&2
+    elif [ -n "$signalled" ]; then
+        mark failed --reason "stopped by the scheduler on $(hostname) ($signalled: time limit or bkill)"
+    elif [ "$code" -eq 0 ]; then
+        mark done
+    else
+        mark failed --reason "exited with status $code on $(hostname)"
+    fi
+}
+trap cleanup EXIT
+trap 'echo "job got a signal to stop"; signalled=SIGTERM; exit 143' TERM
+trap 'echo "job got a signal to stop"; signalled=SIGUSR2; exit 143' USR2
+trap 'echo "job got a signal to stop"; signalled=SIGINT; exit 143' INT
+
+# LABBOOK_REPO is the code: the checkout the job was submitted from, or its snapshot at the
+# commit (SNAPSHOT=1), when LABBOOK_RUN_DIR is the run folder's absolute path in the checkout
+cd "$LABBOOK_REPO" || exit 1
+mark running
+labbook gpu-use "$gpu_file" </dev/null >/dev/null 2>&1 &
+sampler=$!
+# in the background, so a signal reaches the trap at once instead of after python ends
+python -m "$MODULE" &
+child=$!
+wait "$child"
+status=$?
+child=""
+exit $status

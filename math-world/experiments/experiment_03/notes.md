@@ -174,3 +174,5 @@ Brief (vault): `briefs/2026-12-11-300m-one-gpu.md`. Anurag approved 300M on 2026
 - The laptop lost its Minerva login about 21:00 CST; it needs Anurag's MFA. The final weights can't be copied here until it is back.
 - The full run started 2026-12-11 22:30 EST on lg02e15 (LSF 285283208). At 30 minutes: 169.3k pieces/s, steady; loss 0.830 at step 4,800; one nvidia-smi reading of 90% busy (the average comes in gpu-use.json at the end). Expected end about 21:30 EST on 2026-12-13.
 - When it ends, asked of the partner: final.pt hashed and copied to work; a scoring trial with PER_KIND=1000 (the new large-batch decoding has not run on CUDA at 300M); the full scoring only if that is at least 80% busy. No deletions until the laptop copy is checked.
+
+- Kept weights on work (2026-12-11): /sc/arion/work/patila06/PersonalGit/learn-ai-weights/<maths-1m-rerun|maths-10m|maths-30m>/ hold final.pt and config.json, copied from scratch; each final.pt checked: 264634f8...ee77325, 62830389...fcc041f, fcc78333...fcd9a991 (full values in the overnight table and run.json big_files). maths-300m follows when its run ends. Nothing on scratch moved or deleted.

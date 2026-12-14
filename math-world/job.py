@@ -32,7 +32,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FLAGS = {
     "SIZE": "--size", "GPUS": "--gpus", "MICRO": "--micro", "MAX_STEPS": "--max-steps",
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
-    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "KEEP_HOURS": "--keep-hours", "FINAL_CKPT": "--final-ckpt", "ATTENTION": "--attention",
+    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "KEEP_HOURS": "--keep-hours", "STALL_SECONDS": "--stall-seconds", "FINAL_CKPT": "--final-ckpt", "ATTENTION": "--attention",
     "COMPILE_MODE": "--compile-mode", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
     "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram", "WEIGHT_SNAPSHOTS": "--weight-snapshots",

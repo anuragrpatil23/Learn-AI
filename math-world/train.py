@@ -267,7 +267,7 @@ def main():
     ap.add_argument("--weight-snapshots", type=int, default=-1,
                     help="save every weight at every snapshot for the loss surface (1/0; default: only under 50M parameters)")
     ap.add_argument("--ram", type=int, default=1, help="read the training pieces into memory (12.5 GB per process)")
-    ap.add_argument("--stall-seconds", type=float, default=600, help="stop if no step finishes for this long")
+    ap.add_argument("--stall-seconds", type=float, default=300, help="stop if no step finishes for this long")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--commit", default="")
     a = ap.parse_args()
@@ -286,6 +286,8 @@ def main():
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     main_rank = rank == 0
     t_start = time.time()
+    # Startup is watched too: compiling and loading took 80 to 110 s at 3B. Reading a 36 GB checkpoint needs longer.
+    dog = Watchdog(900 if (out / "ckpt.pt").exists() else min(240, a.stall_seconds))
 
     cfg = dict(TRAIN[a.size])
     if a.batch: cfg["batch"] = a.batch
@@ -418,7 +420,7 @@ def main():
             saver.save({"model": net.state_dict(), "opt": opt.state_dict(), "state": state, "config": c.__dict__})
             print(f"checkpoint at step {state['step']}: training paused {time.time() - t:.1f} s", flush=True)
 
-    dog = Watchdog(min(180, a.stall_seconds))  # the first step: everything is compiled already
+    dog.step(min(120, a.stall_seconds))  # the first step: everything is compiled already
     while state["questions"] < a.budget:
         snap = rec_ is not None and state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists()
         if snap:

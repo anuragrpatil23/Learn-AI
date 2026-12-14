@@ -1,0 +1,19 @@
+{
+ "size": "3b",
+ "shape": {
+  "n_layer": 38,
+  "d": 2560,
+  "n_head": 20
+ },
+ "params": {
+  "total": 2989742080,
+  "without_table": 2988835840
+ },
+ "window": 512,
+ "budget_questions": 1200000,
+ "seed": 1234,
+ "world": 4,
+ "warm": 0.1,
+ "batch": 64,
+ "lr": 0.00012
+}

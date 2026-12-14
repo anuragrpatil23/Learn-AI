@@ -1,0 +1,6 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0007-mdl_9676c4 --size 3b --gpus 4 --micro 8 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --ckpt-minutes 8 --warm 0.1 --final-ckpt 0 --batch 64 --lr 1.2e-4 --compile 1 --budget 1200000
+compiled at 102 s
+data ready at 110 s
+{"step": 1, "questions": 2171, "pieces": 122299, "loss": 6.3709, "q_loss": 6.4465, "a_loss": 5.7686, "lr": 0.0, "gnorm": 205.4366, "pieces_per_s": 27295.6793, "minutes": 1.9615}
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-9676c4/jobs/2026-12-14_0007-mdl_9676c4
+{"train_exit_status": 1, "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0007-mdl_9676c4", "steps": 1, "pieces_per_s_after_warmup": null, "warmup_windows": [], "peak_gpu_mib": {"0": 81059, "1": 81077, "2": 81075, "3": 81075}, "busy_percent_by_gpu": {"0": 0.7, "1": 3.1, "2": 4.8, "3": 2.5}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)", "1": "NVIDIA H100 80GB HBM3 (81559 MiB)", "2": "NVIDIA H100 80GB HBM3 (81559 MiB)", "3": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 2.46, "last_loss": 6.370908260345459}

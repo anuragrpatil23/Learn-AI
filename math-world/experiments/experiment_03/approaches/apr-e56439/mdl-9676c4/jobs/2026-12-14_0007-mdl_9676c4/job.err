@@ -1,0 +1,323 @@
+W1214 00:07:28.817000 477966 torch/distributed/run.py:982] 
+W1214 00:07:28.817000 477966 torch/distributed/run.py:982] *****************************************
+W1214 00:07:28.817000 477966 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 00:07:28.817000 477966 torch/distributed/run.py:982] *****************************************
+[rank0]:[W1214 00:09:36.403034489 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 78446592, total: 85017493504).
+[rank2]:[W1214 00:09:36.448726325 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 83886080 bytes (free: 55377920, total: 85017493504).
+[rank1]:[W1214 00:09:36.451027861 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 83886080 bytes (free: 80543744, total: 85017493504).
+[rank3]:[W1214 00:09:36.482521627 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 83886080 bytes (free: 55377920, total: 85017493504).
+[rank0]:[W1214 00:09:36.517714509 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 85017493504).
+[rank0]:[W1214 00:09:36.518008819 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 85017493504).
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 480, in <module>
+[rank0]:     main()
+[rank0]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 398, in main
+[rank0]:     scores = fwd(x, mask)
+[rank0]:              ^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1891, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1716, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 563, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+[rank0]:     result = fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/model.py", line 129, in forward
+[rank0]:     def forward(self, idx, mask=None, cache=None, start=0):
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank0]:     return compiled_fn(full_args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank0]:     result = _codegen_runtime_wrapper(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 12, in _runtime_wrapper
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank0]:     return f(*args)
+[rank0]:            ^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank0]:     return CompiledFunction._fwd_fn(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 3, in _compiled_forward
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+[rank0]:     return self.current_callable(inputs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/torchinductor_patila06/4a/c4an3sxretcspyfjuodt4ewcx2ddpmwrvrclw3vdohmfkdhh4kxs.py", line 5058, in call
+[rank0]:     buf998 = empty_strided_cuda((8, 512, 2560), (1310720, 2560, 1), torch.bfloat16)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 20.81 MiB is free. Including non-PyTorch memory, this process has 79.15 GiB memory in use. Of the allocated memory 74.63 GiB is allocated by PyTorch, and 2.96 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank2]:[W1214 00:09:36.608870050 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 52428800 bytes (free: 5046272, total: 85017493504).
+[rank2]:[W1214 00:09:36.609057295 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 52428800 bytes (free: 5046272, total: 85017493504).
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 480, in <module>
+[rank2]:     main()
+[rank2]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 398, in main
+[rank2]:     scores = fwd(x, mask)
+[rank2]:              ^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1891, in forward
+[rank2]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank2]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1716, in _run_ddp_forward
+[rank2]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 563, in __call__
+[rank2]:     return super().__call__(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+[rank2]:     result = fn(*args, **kwargs)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank2]:     return self._call_impl(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank2]:     return forward_call(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/model.py", line 129, in forward
+[rank2]:     def forward(self, idx, mask=None, cache=None, start=0):
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank2]:     return fn(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank2]:     return compiled_fn(full_args)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank2]:     result = _codegen_runtime_wrapper(
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 12, in _runtime_wrapper
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank2]:     return f(*args)
+[rank2]:            ^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank2]:     return CompiledFunction._fwd_fn(
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 3, in _compiled_forward
+[rank2]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+[rank2]:     return self.current_callable(inputs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/tmp/torchinductor_patila06/ba/cbaitzcznwpwollnz3akmzxcrwrlgiyuqkjvr7bj3urfklntktjt.py", line 5065, in call
+[rank2]:     buf997 = empty_strided_cuda((2560, 10240), (1, 2560), torch.bfloat16)
+[rank2]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 2 has a total capacity of 79.18 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 74.65 GiB is allocated by PyTorch, and 2.96 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank1]:[W1214 00:09:36.669299004 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 52428800 bytes (free: 2949120, total: 85017493504).
+[rank1]:[W1214 00:09:36.669644731 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 52428800 bytes (free: 2949120, total: 85017493504).
+[rank3]:[W1214 00:09:36.673978599 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 52428800 bytes (free: 5046272, total: 85017493504).
+[rank3]:[W1214 00:09:36.674202400 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 52428800 bytes (free: 5046272, total: 85017493504).
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 480, in <module>
+[rank3]:     main()
+[rank3]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 398, in main
+[rank3]:     scores = fwd(x, mask)
+[rank3]:              ^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1891, in forward
+[rank3]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank3]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1716, in _run_ddp_forward
+[rank3]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 563, in __call__
+[rank3]:     return super().__call__(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+[rank3]:     result = fn(*args, **kwargs)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank3]:     return self._call_impl(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank3]:     return forward_call(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/model.py", line 129, in forward
+[rank3]:     def forward(self, idx, mask=None, cache=None, start=0):
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank3]:     return fn(*args, **kwargs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank3]:     return compiled_fn(full_args)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank3]:     result = _codegen_runtime_wrapper(
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 12, in _runtime_wrapper
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank3]:     return f(*args)
+[rank3]:            ^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank3]:     return CompiledFunction._fwd_fn(
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 3, in _compiled_forward
+[rank3]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+[rank3]:     return self.current_callable(inputs)
+[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/tmp/torchinductor_patila06/ds/cdsasgygrvavsrwfmkxom3um7dd26u7n6osmzavituvu3m2amgo2.py", line 5065, in call
+[rank3]:     buf997 = empty_strided_cuda((2560, 10240), (1, 2560), torch.bfloat16)
+[rank3]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 3 has a total capacity of 79.18 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this process has 79.16 GiB memory in use. Of the allocated memory 74.65 GiB is allocated by PyTorch, and 2.96 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 480, in <module>
+[rank1]:     main()
+[rank1]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 398, in main
+[rank1]:     scores = fwd(x, mask)
+[rank1]:              ^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1891, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1716, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 563, in __call__
+[rank1]:     return super().__call__(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+[rank1]:     result = fn(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/model.py", line 129, in forward
+[rank1]:     def forward(self, idx, mask=None, cache=None, start=0):
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+[rank1]:     return compiled_fn(full_args)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+[rank1]:     result = _codegen_runtime_wrapper(
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 12, in _runtime_wrapper
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 118, in g
+[rank1]:     return f(*args)
+[rank1]:            ^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 3521, in forward
+[rank1]:     return CompiledFunction._fwd_fn(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(compiled_function_forward)", line 3, in _compiled_forward
+[rank1]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+[rank1]:     return self.current_callable(inputs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/tmp/torchinductor_patila06/kg/ckgv3nhm63nv4tnmrecqyncg2p7cxrqcirmh5cqvd2pw7bfyle4i.py", line 5065, in call
+[rank1]:     buf997 = empty_strided_cuda((2560, 10240), (1, 2560), torch.bfloat16)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 1 has a total capacity of 79.18 GiB of which 2.81 MiB is free. Including non-PyTorch memory, this process has 79.17 GiB memory in use. Of the allocated memory 74.65 GiB is allocated by PyTorch, and 2.96 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+W1214 00:09:39.038000 477966 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 478054 closing signal SIGTERM
+W1214 00:09:39.040000 477966 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 478055 closing signal SIGTERM
+W1214 00:09:39.040000 477966 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 478056 closing signal SIGTERM
+E1214 00:09:39.518000 477966 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 478053) of binary: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 480, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 217, in main
+    launch_if_needed()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 212, in launch_if_needed
+    torchrun(["--standalone", f"--nproc_per_node={n}", __file__] + sys.argv[1:])
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-14_00:09:39
+  host      : lg02e11.chimera.hpc.mssm.edu
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 478054) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-14_00:09:39
+  host      : lg02e11.chimera.hpc.mssm.edu
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 478055) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-14_00:09:39
+  host      : lg02e11.chimera.hpc.mssm.edu
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 478056) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-14_00:09:39
+  host      : lg02e11.chimera.hpc.mssm.edu
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 478053) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

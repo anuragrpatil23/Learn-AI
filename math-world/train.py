@@ -14,7 +14,14 @@ Runs on one CUDA GPU, several with torchrun, Apple MPS, or CPU. Checkpoints ever
 
   python train.py --size 1m --data data/prepared --out runs/x [--minutes 350] [--max-steps N]
 """
-import argparse, json, math, os, pathlib, queue, threading, time
+import argparse, json, math, os, pathlib, queue, tempfile, threading, time
+
+if "RANK" in os.environ:
+    # Several GPUs: each process compiles for itself, in its own folder, without helper processes. On 2026-12-14 one of
+    # four waited for ever on a helper's result while the other three waited for it. Set before torch is imported.
+    os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
+    os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", os.path.join(
+        tempfile.gettempdir(), f"torchinductor_{os.environ.get('USER', 'user')}_rank{os.environ['RANK']}"))
 
 import numpy as np
 import torch
@@ -201,6 +208,26 @@ def lr_at(frac, peak, warm=0.01):
     return peak * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, (frac - warm) / (1 - warm)))))
 
 
+class Watchdog:
+    """Ends the process when no step has finished for `limit` seconds, so that a hang frees the GPUs instead of
+    holding them idle. The job can then be resumed from the last checkpoint."""
+    def __init__(self, limit):
+        self.limit, self.last, self.on = limit, time.time(), True
+        threading.Thread(target=self._watch, daemon=True).start()
+
+    def step(self, limit=None):
+        self.last, self.limit = time.time(), limit or self.limit
+
+    def _watch(self):
+        while self.on:
+            if time.time() - self.last > self.limit:
+                import faulthandler, sys
+                print(f"no step finished for {self.limit:.0f} s: stopping", file=sys.stderr, flush=True)
+                faulthandler.dump_traceback()  # where each thread was waiting
+                os._exit(3)
+            time.sleep(1)
+
+
 def launch_if_needed():
     """labbook starts one process; with --gpus N > 1 this process becomes torchrun for N workers."""
     import sys
@@ -240,6 +267,7 @@ def main():
     ap.add_argument("--weight-snapshots", type=int, default=-1,
                     help="save every weight at every snapshot for the loss surface (1/0; default: only under 50M parameters)")
     ap.add_argument("--ram", type=int, default=1, help="read the training pieces into memory (12.5 GB per process)")
+    ap.add_argument("--stall-seconds", type=float, default=600, help="stop if no step finishes for this long")
     ap.add_argument("--run-id", default="")
     ap.add_argument("--commit", default="")
     a = ap.parse_args()
@@ -311,14 +339,12 @@ def main():
             F.cross_entropy(ws.float().view(-1, ws.shape[-1]), torch.from_numpy(wb["y"]).to(dev).view(-1), ignore_index=-1).backward()
             del ws, wmask
         zero()
-        if dev.startswith("cuda"):  # will it fit once the optimizer's two tables are there? if not, smaller passes
+        if dev.startswith("cuda"):  # will it fit once the optimizer's two tables are there? if not, stop here
             size = torch.cuda.get_device_properties(torch.cuda.current_device()).total_memory
             need = torch.cuda.max_memory_allocated() + 2 * sum(p.numel() * p.element_size() for p in net.parameters())
             if main_rank: print(f"memory: needs about {need / 2**30:.1f} of {size / 2**30:.1f} GiB", flush=True)
-            if need > 0.93 * size and (a.micro or cfg["batch"]) > 1:
-                a.micro = (a.micro or cfg["batch"]) // 2
-                print(f"too tight: {a.micro} windows per pass instead", flush=True)
-                torch.cuda.empty_cache()
+            if need > 0.93 * size:  # say so now, not after the first step; a new size here would mean compiling again
+                raise RuntimeError(f"{a.micro or cfg['batch']} windows per pass would not fit safely: lower MICRO")
         if main_rank: print(f"compiled at {time.time() - t_start:.0f} s", flush=True)
     ck = out / "ckpt.pt"
     if ck.exists():
@@ -392,6 +418,7 @@ def main():
             saver.save({"model": net.state_dict(), "opt": opt.state_dict(), "state": state, "config": c.__dict__})
             print(f"checkpoint at step {state['step']}: training paused {time.time() - t:.1f} s", flush=True)
 
+    dog = Watchdog(min(180, a.stall_seconds))  # the first step: everything is compiled already
     while state["questions"] < a.budget:
         snap = rec_ is not None and state["step"] in rec_.steps and not (rec_.out / "snapshots" / f"{state['step']}.json").exists()
         if snap:
@@ -444,6 +471,7 @@ def main():
             dist.all_reduce(nq); dist.all_reduce(npieces)
         state["step"] += 1; state["questions"] += int(nq); state["pieces"] += int(npieces)
         state["epoch"], state["pos"] = epoch, pos
+        dog.step(a.stall_seconds)
         if main_rank and dev.startswith("cuda") and state["step"] in (2, 50):
             print(f"GPU memory at most {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB in use, "
                   f"{torch.cuda.max_memory_reserved() / 2**30:.1f} GiB held", flush=True)
@@ -473,6 +501,7 @@ def main():
             save(); last_ck = time.time()
         if (time.time() - t_start) / 60 > a.minutes or (a.max_steps and state["step"] >= a.max_steps):
             break
+    dog.on = False
     done = state["questions"] >= a.budget
     if a.final_ckpt or not done:
         save()

@@ -1,0 +1,349 @@
+W1214 00:14:22.264000 1911490 torch/distributed/run.py:982] 
+W1214 00:14:22.264000 1911490 torch/distributed/run.py:982] *****************************************
+W1214 00:14:22.264000 1911490 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 00:14:22.264000 1911490 torch/distributed/run.py:982] *****************************************
+W1214 00:27:33.357000 1911490 torch/distributed/elastic/agent/server/api.py:753] Received 2 death signal, shutting down workers
+W1214 00:27:33.360000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911533 closing signal SIGINT
+W1214 00:27:33.361000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911534 closing signal SIGINT
+W1214 00:27:33.361000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911535 closing signal SIGINT
+W1214 00:27:33.361000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911536 closing signal SIGINT
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2094, in run
+[rank0]:     while self.step():
+[rank0]:           ^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1747, in step
+[rank0]:     self.dispatch_table[inst.opcode](self, inst)
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+[rank0]:     self._return(inst)
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+[rank0]:     all_stack_locals_metadata = self.output.compile_subgraph(
+[rank0]:                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+[rank0]:     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+[rank0]:                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+[rank0]:     compiled_fn = self.call_user_compiler(gm, example_inputs)
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+[rank0]:     return self._call_user_compiler(gm, example_inputs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+[rank0]:     compiled_fn = compiler_fn(gm, example_inputs)
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/backends/distributed.py", line 641, in compile_fn
+[rank0]:     submod_compiler.run(*example_inputs)
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/fx/interpreter.py", line 197, in run
+[rank0]:     self.env[node] = self.run_node(node)
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/backends/distributed.py", line 339, in run_node
+[rank0]:     compiled_submod_real = self.compile_submod(real_mod, new_args, kwargs)
+[rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/backends/distributed.py", line 250, in compile_submod
+[rank0]:     self.compiler(input_mod, args, **self.compiler_configs),
+[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+[rank0]:     compiled_gm = compiler_fn(gm, example_inputs)
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/__init__.py", line 2905, in __call__
+[rank0]:     return compile_fx(
+[rank0]:            ^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+[rank0]:     return _maybe_wrap_and_compile_fx_main(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+[rank0]:     return _compile_fx_main(
+[rank0]:            ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 3309, in _compile_fx_main
+[rank0]:     return dynamo_common.aot_autograd(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/backends/common.py", line 150, in __call__
+[rank0]:     cg = aot_module_simplified(
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1250, in aot_module_simplified
+[rank0]:     compiled_fn, _ = aot_stage2_compile(
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+[rank0]:     return aot_stage2_autograd(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2511, in aot_stage2_autograd
+[rank0]:     fwd_output_strides, compiled_fw_func = _aot_stage2b_fw_compile(
+[rank0]:                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2292, in _aot_stage2b_fw_compile
+[rank0]:     return _aot_stage2b_compile_forward_or_inference(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2843, in _aot_stage2b_compile_forward_or_inference
+[rank0]:     compiled_fw_func = compiler(fw_module, adjusted_flat_args)
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/schemas.py", line 1504, in __call__
+[rank0]:     output_code = self.compiler_fn(gm, example_inputs)
+[rank0]:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 3166, in fw_compiler_base
+[rank0]:     return compile_fx_forward(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 2753, in compile_fx_forward
+[rank0]:     result = inner_compile(
+[rank0]:              ^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 919, in compile_fx_inner
+[rank0]:     compiled_graph = wrap_compiler_debug(
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/repro/after_aot.py", line 325, in debug_wrapper
+[rank0]:     inner_compiled_fn = compiler_fn(gm, example_inputs)
+[rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1169, in _compile_fx_inner
+[rank0]:     mb_compiled_graph = fx_codegen_and_compile(
+[rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 2001, in fx_codegen_and_compile
+[rank0]:     return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1749, in codegen_and_compile
+[rank0]:     compiled_module = graph.compile_to_module()
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3060, in compile_to_module
+[rank0]:     return self._compile_to_module()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3070, in _compile_to_module
+[rank0]:     mod = self._compile_to_module_lines(wrapper_code)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/graph.py", line 3146, in _compile_to_module_lines
+[rank0]:     mod = PyCodeCache.load_by_key_path(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/codecache.py", line 4820, in load_by_key_path
+[rank0]:     mod = _reload_python_module(key, path, set_sys_modules=set_sys_modules)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/runtime/compile_tasks.py", line 37, in _reload_python_module
+[rank0]:     exec(code, mod.__dict__, mod.__dict__)
+[rank0]:   File "/tmp/torchinductor_patila06/uo/cuorqk6oymre5ztf4ftyg7nktjkmr4j5ujdbkbtrhm7seemg6bdh.py", line 179, in <module>
+[rank0]:     async_compile.wait(globals())
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/async_compile.py", line 912, in wait
+[rank0]:     self._wait_futures(scope)
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/async_compile.py", line 942, in _wait_futures
+[rank0]:     kernel = result.result(timeout=wait_timeout)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/codecache.py", line 5508, in result
+[rank0]:     return self.result_fn()
+[rank0]:            ^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_inductor/async_compile.py", line 547, in get_result
+[rank0]:     kernel, elapsed_us = task.result()
+[rank0]:                          ^^^^^^^^^^^^^
+[rank0]:   File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+[rank0]:     self._condition.wait(timeout)
+[rank0]:   File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/threading.py", line 355, in wait
+[rank0]:     waiter.acquire()
+[rank0]: KeyboardInterrupt
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 503, in <module>
+[rank0]:     main()
+[rank0]:   File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 418, in main
+[rank0]:     scores = fwd(x, mask)
+[rank0]:              ^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1891, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/parallel/distributed.py", line 1716, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 563, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+[rank0]:     result = fn(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2643, in __call__
+[rank0]:     hijacked_callback(frame, cache_entry, self.hooks, frame_state),
+[rank0]:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2333, in __call__
+[rank0]:     result = self._inner_convert(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 778, in __call__
+[rank0]:     result = _compile(
+[rank0]:              ^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2116, in _compile
+[rank0]:     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+[rank0]:                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 114, in wrapper_function
+[rank0]:     return function(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+[rank0]:     result = _compile_inner(code, one_graph, hooks)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+[rank0]:     dynamo_output = compile_frame(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+[rank0]:     bytecode, tracer_output = transform_code_object(code, transform)
+[rank0]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+[rank0]:     tracer_output = transformations(instructions, code_options)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1569, in transform
+[rank0]:     tracer_output = trace_frame(
+[rank0]:                     ^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 369, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+[rank0]:     run_tracer()
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+[rank0]:     tracer.run()
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2152, in run
+[rank0]:     self.output.pop_tx()
+[rank0]:   File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_dynamo/output_graph.py", line 1505, in pop_tx
+[rank0]:     def pop_tx(self) -> "InstructionTranslatorBase":
+
+[rank0]: KeyboardInterrupt
+W1214 00:27:42.367000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911533 closing signal SIGTERM
+--- Logging error ---
+Traceback (most recent call last):
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 745, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 923, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1911490 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 754, in run
+    self._shutdown(e.sigval, timeout=self._shutdown_timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 537, in _shutdown
+    self._pcontext.close(death_sig, timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 661, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 1040, in _close
+    handler.proc.wait(time_to_wait)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1911490 got signal: 15
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_logging/_internal.py", line 1095, in emit
+    stream.write(msg + self.terminator)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1911490 got signal: 15
+Call stack:
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 503, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 217, in main
+    launch_if_needed()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 212, in launch_if_needed
+    torchrun(["--standalone", f"--nproc_per_node={n}", __file__] + sys.argv[1:])
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 377, in launch_agent
+    result = agent.run()
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 759, in run
+    self._shutdown(timeout=self._shutdown_timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 537, in _shutdown
+    self._pcontext.close(death_sig, timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 661, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 1028, in _close
+    logger.warning(
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/logging/__init__.py", line 1551, in warning
+    self._log(WARNING, msg, args, **kwargs)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/logging/__init__.py", line 1684, in _log
+    self.handle(record)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/logging/__init__.py", line 1700, in handle
+    self.callHandlers(record)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/logging/__init__.py", line 1762, in callHandlers
+    hdlr.handle(record)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/logging/__init__.py", line 1028, in handle
+    self.emit(record)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/_logging/_internal.py", line 1100, in emit
+    self.handleError(record)
+Message: 'Sending process %s closing signal %s'
+Arguments: (1911533, 'SIGTERM')
+W1214 00:27:42.411000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911534 closing signal SIGTERM
+W1214 00:27:42.411000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911535 closing signal SIGTERM
+W1214 00:27:42.411000 1911490 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 1911536 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 745, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 923, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1911490 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 503, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 217, in main
+    launch_if_needed()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py", line 212, in launch_if_needed
+    torchrun(["--standalone", f"--nproc_per_node={n}", __file__] + sys.argv[1:])
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 377, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 754, in run
+    self._shutdown(e.sigval, timeout=self._shutdown_timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 537, in _shutdown
+    self._pcontext.close(death_sig, timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 661, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 1040, in _close
+    handler.proc.wait(time_to_wait)
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1911490 got signal: 15

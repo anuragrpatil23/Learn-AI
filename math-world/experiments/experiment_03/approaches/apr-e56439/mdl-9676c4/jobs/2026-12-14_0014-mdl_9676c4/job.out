@@ -1,0 +1,9 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0014-mdl_9676c4 --size 3b --gpus 4 --micro 8 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --ckpt-minutes 8 --warm 0.1 --final-ckpt 0 --batch 64 --lr 1.2e-4 --compile 1 --budget 1200000
+memory: needs about 77.1 of 79.2 GiB
+too tight: 4 windows per pass insteadtoo tight: 4 windows per pass instead
+
+too tight: 4 windows per pass instead
+too tight: 4 windows per pass instead
+compiled at 79 s
+data ready at 79 s
+job got a signal to stop

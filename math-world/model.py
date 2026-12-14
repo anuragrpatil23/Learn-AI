@@ -67,10 +67,18 @@ class Attention(nn.Module):
         q, k, v = self.qkv(x).view(B, T, 3, self.h, self.hd).permute(2, 0, 3, 1, 4)
         q, k = apply_rotary(q, cos, sin), apply_rotary(k, cos, sin)
         if cache is not None:  # generation: append to the cache, attend to everything in it
-            if "k" in cache:
-                k = torch.cat([cache["k"], k], 2)
-                v = torch.cat([cache["v"], v], 2)
-            cache["k"], cache["v"] = k, v
+            # room is set aside once, with 40 places to spare: growing by one piece at a time left the GPU's memory
+            # full of cast-off copies (76.8 GB at 300M)
+            n = cache.get("n", 0)
+            if n == 0 or n + T > cache["k"].shape[2]:
+                for name, t in (("k", k), ("v", v)):
+                    room = t.new_empty(B, self.h, n + T + 40, self.hd)
+                    if n:
+                        room[:, :, :n] = cache[name][:, :, :n]
+                    cache[name] = room
+            cache["k"][:, :, n:n + T], cache["v"][:, :, n:n + T] = k, v
+            cache["n"] = n + T
+            k, v = cache["k"][:, :, :n + T], cache["v"][:, :, :n + T]
             y = F.scaled_dot_product_attention(q, k, v, is_causal=(T > 1 and k.shape[2] == T))
         elif HAVE_FLEX and mask is not None and not isinstance(mask, torch.Tensor):
             y = flex_attention(q, k, v, block_mask=mask)

@@ -16,6 +16,7 @@ results in run.json: pieces_per_s after warm-up (mean of the 100-step windows af
 all GPUs together), the steps it covers, peak GPU memory per GPU (nvidia-smi, MiB, the whole
 process's use, cache included), the GPU names, and train.py's exit status.
 """
+import collections
 import json
 import os
 import pathlib
@@ -31,7 +32,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FLAGS = {
     "SIZE": "--size", "GPUS": "--gpus", "MICRO": "--micro", "MAX_STEPS": "--max-steps",
     "SYNTHETIC": "--synthetic", "DATA": "--data", "MINUTES": "--minutes",
-    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "ATTENTION": "--attention",
+    "CKPT_MINUTES": "--ckpt-minutes", "WARM": "--warm", "KEEP_HOURS": "--keep-hours", "FINAL_CKPT": "--final-ckpt", "ATTENTION": "--attention",
     "COMPILE_MODE": "--compile-mode", "BATCH": "--batch", "LR": "--lr", "SEED": "--seed",
     "COMPILE": "--compile", "BUDGET": "--budget",
     "SNAPSHOTS": "--snapshots", "N_SNAPSHOTS": "--n-snapshots", "RAM": "--ram", "WEIGHT_SNAPSHOTS": "--weight-snapshots",
@@ -39,12 +40,15 @@ FLAGS = {
 WARM_STEP = 100
 
 
-def sample_gpus(peak, names, stop):
-    """Every 2 s, keep each visible GPU's highest memory use (MiB) in peak, by its index."""
+def sample_gpus(peak, names, stop, busy=None, path=None):
+    """Every 2 s, keep each visible GPU's highest memory use (MiB) in peak, by its index. With `busy`, also each
+    GPU's average busy share, as [mean percent, samples, mean over the last 10 minutes], written to `path` every
+    minute so a long job can be checked while it runs."""
+    recent, wrote = {}, 0.0
     while not stop.is_set():
         try:
             rows = subprocess.run(
-                ["nvidia-smi", "--query-gpu=index,name,memory.used,memory.total",
+                ["nvidia-smi", "--query-gpu=index,name,memory.used,memory.total,utilization.gpu",
                  "--format=csv,noheader,nounits"],
                 capture_output=True, text=True, timeout=20, check=False,
             ).stdout.splitlines()
@@ -52,10 +56,18 @@ def sample_gpus(peak, names, stop):
             rows = []
         for row in rows:
             parts = [p.strip() for p in row.split(",")]
-            if len(parts) == 4 and parts[2].isdigit():
+            if len(parts) == 5 and parts[2].isdigit():
                 i = parts[0]
                 names[i] = f"{parts[1]} ({parts[3]} MiB)"
                 peak[i] = max(peak.get(i, 0), int(parts[2]))
+                if busy is not None and parts[4].isdigit():
+                    mean, n, _ = busy.get(i, (0.0, 0, 0.0))
+                    last = recent.setdefault(i, collections.deque(maxlen=300))
+                    last.append(int(parts[4]))
+                    busy[i] = [mean + (last[-1] - mean) / (n + 1), n + 1, sum(last) / len(last)]
+        if path is not None and time.time() - wrote > 60:
+            path.write_text(json.dumps({"busy_percent_samples_last10min": busy, "peak_mib": peak}))
+            wrote = time.time()
         stop.wait(2)
 
 
@@ -80,7 +92,8 @@ def main():
     print("job:", " ".join(args), flush=True)
 
     peak, names, stop = {}, {}, threading.Event()
-    sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop), daemon=True)
+    busy = {}
+    sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop, busy, run_dir / "gpu-busy-live.json"), daemon=True)
     sampler.start()
     started = time.time()
     code = subprocess.call(args, cwd=HERE)
@@ -112,6 +125,7 @@ def main():
         "warmup_windows": [r["step"] for r in warm],
         "pieces_per_s_by_window": {r["step"]: r["pieces_per_s"] for r in log},
         "peak_gpu_mib": peak,
+        "busy_percent_by_gpu": {i: round(b[0], 1) for i, b in busy.items()},
         "gpus": names,
         "wall_minutes": round((time.time() - started) / 60, 2),
         "last_loss": log[-1]["loss"] if log else None,

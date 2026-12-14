@@ -25,13 +25,13 @@ import model as Mo
 
 BUDGET_QUESTIONS = 512_000_000
 
-# Proposed settings per size (for Anurag's review): windows per step and peak learning rate.
+# Proposed settings per size (for Anurag's review): windows per step on EACH GPU and peak learning rate.
 TRAIN = {
     "1m":   dict(batch=128, lr=3e-3),
     "10m":  dict(batch=128, lr=2e-3),
     "30m":  dict(batch=128, lr=1e-3),
     "300m": dict(batch=512, lr=4e-4),
-    "3b":   dict(batch=1024, lr=1.6e-4),
+    "3b":   dict(batch=64, lr=1.2e-4),  # per GPU: 256 windows a step on 4
 }
 WINDOW = 512
 AREAS = ["algebra", "arithmetic", "calculus", "comparison", "measurement", "numbers", "polynomials", "probability"]
@@ -222,6 +222,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--minutes", type=float, default=1e9)
     ap.add_argument("--ckpt-minutes", type=float, default=60)
+    ap.add_argument("--keep-hours", type=float, default=0, help="also keep an older checkpoint, ckpt-keep.pt, renewed this often (0: no)")
+    ap.add_argument("--final-ckpt", type=int, default=1, help="0: no checkpoint when the budget is done, only final.pt (trials)")
     ap.add_argument("--warm", type=float, default=0.01, help="share of the budget over which the learning rate rises")
     ap.add_argument("--max-steps", type=int, default=0)
     ap.add_argument("--batch", type=int, default=0)
@@ -273,7 +275,11 @@ def main():
     loader = threading.Thread(target=load_data, daemon=True)
     loader.start()  # the data is read while the model is built and compiled
     torch.manual_seed(a.seed)
-    net = Mo.GPT(c).to(dev)
+    if a.size == "3b" and dev.startswith("cuda"):  # 3 billion random numbers are made on the GPU, not by each process on the CPU
+        with torch.device(dev):
+            net = Mo.GPT(c)
+    else:
+        net = Mo.GPT(c).to(dev)
     decay = [p for n, p in net.named_parameters() if p.dim() == 2 and "embed" not in n]
     other = [p for n, p in net.named_parameters() if not (p.dim() == 2 and "embed" not in n)]
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": 0.1}, {"params": other, "weight_decay": 0.0}],
@@ -281,16 +287,16 @@ def main():
     state = dict(step=0, questions=0, pieces=0, epoch=0, pos=0)
     ck = out / "ckpt.pt"
     if ck.exists():
-        s = torch.load(ck, map_location=dev, weights_only=False)
+        # read from the file piece by piece, and let go: a second copy of the weights on the GPU would not fit at 3B
+        s = torch.load(str(ck), map_location="cpu", weights_only=False, mmap=True)
         net.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); state = s["state"]
+        del s
         if main_rank: print("resumed", state, flush=True)
     fwd = torch.compile(net, mode=a.compile_mode) if (a.compile and dev.startswith("cuda")) else net
-    if ddp:
-        fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()])
     use_flex = dev.startswith("cuda") and a.attention == "flex"
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
 
-    if a.compile and dev.startswith("cuda") and not ddp:  # compile on made-up questions while the data loads
+    if a.compile and dev.startswith("cuda"):  # compile on made-up questions while the data loads
         wb, _ = pack(Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, a.micro or cfg["batch"])
         wmask = Mo.doc_mask(torch.from_numpy(wb["doc"]).to(dev), use_flex)
         with amp:
@@ -299,6 +305,8 @@ def main():
         opt.zero_grad(set_to_none=True)
         del ws, wmask, wb
         if main_rank: print(f"compiled at {time.time() - t_start:.0f} s", flush=True)
+    if ddp:  # the slopes live in the buffers the GPUs exchange, not beside them: 12 GB less per GPU at 3B
+        fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()], gradient_as_bucket_view=True)
     loader.join()
     if "error" in loaded:
         raise loaded["error"]
@@ -356,6 +364,7 @@ def main():
     last_ck, t0, p0 = time.time(), time.time(), 0
 
     saver = Saver(ck)
+    last_keep, bad = time.time(), 0
 
     def save():
         if main_rank:
@@ -396,7 +405,17 @@ def main():
             grads = {n_: p_.grad.detach().float().norm().item() for n_, p_ in net.named_parameters() if p_.grad is not None}
             before = {n_: p_.detach().float().clone() for n_, p_ in net.named_parameters()}
         gnorm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
-        opt.step()
+        # a step with a broken slope is skipped (every GPU has the same slopes, so they agree); ten in a row stop the
+        # run, with the last good checkpoint untouched
+        if math.isfinite(float(gnorm)):
+            opt.step()
+            bad = 0
+        else:
+            bad += 1
+            if main_rank: print(f"step {state['step']}: slope not finite, step skipped ({bad} in a row)", flush=True)
+            if bad >= 10:
+                saver.wait()
+                raise RuntimeError("ten steps in a row without a finite slope")
         if snap:
             rec_.tables(net, grads, before, min(1.0, 1.0 / max(float(gnorm), 1e-12)))
         nq = torch.tensor(b["questions"], device=dev)
@@ -422,11 +441,18 @@ def main():
                 rec_.log_train(rec)
             print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec.items() if k != "a_loss_by_area"}), flush=True)
         if time.time() - last_ck > a.ckpt_minutes * 60:
+            if main_rank and a.keep_hours and time.time() - last_keep > a.keep_hours * 3600 and ck.exists():
+                saver.wait()  # ckpt.pt is whole; a second name for it keeps it when the next one takes its place
+                keep = out / "ckpt-keep.pt"
+                keep.unlink(missing_ok=True)
+                os.link(ck, keep)
+                last_keep = time.time()
             save(); last_ck = time.time()
         if (time.time() - t_start) / 60 > a.minutes or (a.max_steps and state["step"] >= a.max_steps):
             break
-    save()
     done = state["questions"] >= a.budget
+    if a.final_ckpt or not done:
+        save()
     if main_rank:
         if done:
             torch.save({"model": net.state_dict(), "config": c.__dict__, "state": state}, out / "final.pt")

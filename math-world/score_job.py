@@ -57,7 +57,8 @@ def main():
     hasher.start()  # beside the scoring, so the GPU doesn't wait for it
 
     peak, names, stop = {}, {}, threading.Event()
-    sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop), daemon=True)
+    busy = {}
+    sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop, busy, run_dir / "gpu-busy-live.json"), daemon=True)
     sampler.start()
     started = time.time()
     code = subprocess.call(args, cwd=HERE)
@@ -74,6 +75,7 @@ def main():
             results[name] = {k: s.get(k) for k in ("questions", "safety_stops", "one_pass_disagree",
                                                    "seconds", "per_area")}
     results["peak_gpu_mib"] = peak
+    results["busy_percent_by_gpu"] = {i: round(b[0], 1) for i, b in busy.items()}
     results["gpus"] = names
     results["wall_minutes"] = round((time.time() - started) / 60, 2)
     run.finish(results)

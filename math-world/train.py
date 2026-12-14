@@ -285,6 +285,41 @@ def main():
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": 0.1}, {"params": other, "weight_decay": 0.0}],
                             lr=cfg["lr"], betas=(0.9, 0.95), eps=1e-8, fused=dev.startswith("cuda"))
     state = dict(step=0, questions=0, pieces=0, epoch=0, pos=0)
+    fwd = torch.compile(net, mode=a.compile_mode) if (a.compile and dev.startswith("cuda")) else net
+    use_flex = dev.startswith("cuda") and a.attention == "flex"
+    amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
+
+    if ddp:
+        # The slopes live in the buffers the GPUs exchange, not beside them: 12 GB less per GPU at 3B. That holds only
+        # if they are zeroed in place (see zero() below): after set_to_none, the passes before the exchange would
+        # gather their slopes in new tensors beside the buffers (the 3B trial of 2026-12-14 ran out of memory so).
+        fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()], gradient_as_bucket_view=True)
+
+    def zero():
+        opt.zero_grad(set_to_none=not ddp)
+
+    if ddp or (a.compile and dev.startswith("cuda")):
+        # Compile on made-up questions while the data loads. With several GPUs, twice: they lay out their exchange
+        # buffers anew at the second pass, and that has to happen before the optimizer's tables fill the memory.
+        wb, _ = pack(Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, a.micro or cfg["batch"])
+        for _ in range(2 if ddp else 1):
+            opt.zero_grad(set_to_none=True)
+            if dev.startswith("cuda"): torch.cuda.reset_peak_memory_stats()
+            wmask = Mo.doc_mask(torch.from_numpy(wb["doc"]).to(dev), use_flex)
+            with amp:
+                ws = fwd(torch.from_numpy(wb["x"]).to(dev), wmask)
+            F.cross_entropy(ws.float().view(-1, ws.shape[-1]), torch.from_numpy(wb["y"]).to(dev).view(-1), ignore_index=-1).backward()
+            del ws, wmask
+        zero()
+        if dev.startswith("cuda"):  # will it fit once the optimizer's two tables are there? if not, smaller passes
+            size = torch.cuda.get_device_properties(torch.cuda.current_device()).total_memory
+            need = torch.cuda.max_memory_allocated() + 2 * sum(p.numel() * p.element_size() for p in net.parameters())
+            if main_rank: print(f"memory: needs about {need / 2**30:.1f} of {size / 2**30:.1f} GiB", flush=True)
+            if need > 0.93 * size and (a.micro or cfg["batch"]) > 1:
+                a.micro = (a.micro or cfg["batch"]) // 2
+                print(f"too tight: {a.micro} windows per pass instead", flush=True)
+                torch.cuda.empty_cache()
+        if main_rank: print(f"compiled at {time.time() - t_start:.0f} s", flush=True)
     ck = out / "ckpt.pt"
     if ck.exists():
         # read from the file piece by piece, and let go: a second copy of the weights on the GPU would not fit at 3B
@@ -292,21 +327,6 @@ def main():
         net.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); state = s["state"]
         del s
         if main_rank: print("resumed", state, flush=True)
-    fwd = torch.compile(net, mode=a.compile_mode) if (a.compile and dev.startswith("cuda")) else net
-    use_flex = dev.startswith("cuda") and a.attention == "flex"
-    amp = torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else torch.autocast("cpu", enabled=False)
-
-    if a.compile and dev.startswith("cuda"):  # compile on made-up questions while the data loads
-        wb, _ = pack(Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, a.micro or cfg["batch"])
-        wmask = Mo.doc_mask(torch.from_numpy(wb["doc"]).to(dev), use_flex)
-        with amp:
-            ws = fwd(torch.from_numpy(wb["x"]).to(dev), wmask)
-        F.cross_entropy(ws.float().view(-1, ws.shape[-1]), torch.from_numpy(wb["y"]).to(dev).view(-1), ignore_index=-1).backward()
-        opt.zero_grad(set_to_none=True)
-        del ws, wmask, wb
-        if main_rank: print(f"compiled at {time.time() - t_start:.0f} s", flush=True)
-    if ddp:  # the slopes live in the buffers the GPUs exchange, not beside them: 12 GB less per GPU at 3B
-        fwd = torch.nn.parallel.DistributedDataParallel(fwd, device_ids=[torch.cuda.current_device()], gradient_as_bucket_view=True)
     loader.join()
     if "error" in loaded:
         raise loaded["error"]
@@ -384,7 +404,7 @@ def main():
         micro = a.micro or B
         y_all = torch.from_numpy(b["y"]).to(dev)
         n_scored = (y_all >= 0).sum()
-        opt.zero_grad(set_to_none=True)
+        zero()
         all_losses, loss_sum = [], 0.0
         for m0 in range(0, B, micro):
             sl = slice(m0, m0 + micro)
@@ -424,6 +444,9 @@ def main():
             dist.all_reduce(nq); dist.all_reduce(npieces)
         state["step"] += 1; state["questions"] += int(nq); state["pieces"] += int(npieces)
         state["epoch"], state["pos"] = epoch, pos
+        if main_rank and dev.startswith("cuda") and state["step"] in (2, 50):
+            print(f"GPU memory at most {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB in use, "
+                  f"{torch.cuda.max_memory_reserved() / 2**30:.1f} GiB held", flush=True)
         if main_rank and (state["step"] % 100 == 0 or state["step"] <= 10):
             part = torch.from_numpy(b["part"]).to(dev).view(-1)
             area = torch.from_numpy(b["area"]).to(dev).view(-1)

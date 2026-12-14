@@ -1,0 +1,51 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0043-mdl_a1161c --size 30m --gpus 2 --micro 64 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --warm 0.1 --final-ckpt 0 --batch 128 --lr 1e-3 --compile 1 --budget 7000000
+memory: needs about 7.5 of 79.2 GiB
+compiled at 64 s
+data ready at 64 s
+{"step": 1, "questions": 2171, "pieces": 122299, "loss": 5.9117, "q_loss": 5.9155, "a_loss": 5.8831, "lr": 0.0, "gnorm": 35.4659, "pieces_per_s": 41304.2708, "minutes": 1.1656}
+GPU memory at most 7.4 GiB in use, 7.9 GiB held
+{"step": 2, "questions": 4397, "pieces": 244805, "loss": 5.9143, "q_loss": 5.9151, "a_loss": 5.9084, "lr": 0.0, "gnorm": 34.8092, "pieces_per_s": 1715187.8689, "minutes": 1.1668}
+{"step": 3, "questions": 6626, "pieces": 367277, "loss": 5.6657, "q_loss": 5.6513, "a_loss": 5.7687, "lr": 0.0, "gnorm": 32.8251, "pieces_per_s": 1753262.2479, "minutes": 1.1679}
+{"step": 4, "questions": 8822, "pieces": 489276, "loss": 5.2259, "q_loss": 5.1859, "a_loss": 5.5206, "lr": 0.0, "gnorm": 25.7432, "pieces_per_s": 1755418.1974, "minutes": 1.1691}
+{"step": 5, "questions": 10984, "pieces": 611444, "loss": 4.8144, "q_loss": 4.7428, "a_loss": 5.3534, "lr": 0.0, "gnorm": 15.4618, "pieces_per_s": 1747055.8409, "minutes": 1.1703}
+{"step": 6, "questions": 13151, "pieces": 733469, "loss": 4.5798, "q_loss": 4.4872, "a_loss": 5.2434, "lr": 0.0, "gnorm": 12.5138, "pieces_per_s": 1759625.4787, "minutes": 1.1714}
+{"step": 7, "questions": 15337, "pieces": 855142, "loss": 4.3651, "q_loss": 4.275, "a_loss": 5.0352, "lr": 0.0, "gnorm": 10.641, "pieces_per_s": 1756899.2426, "minutes": 1.1726}
+{"step": 8, "questions": 17498, "pieces": 976770, "loss": 4.1844, "q_loss": 4.1185, "a_loss": 4.7038, "lr": 0.0, "gnorm": 7.0065, "pieces_per_s": 1751227.423, "minutes": 1.1737}
+{"step": 9, "questions": 19671, "pieces": 1098638, "loss": 4.0895, "q_loss": 4.0317, "a_loss": 4.5333, "lr": 0.0, "gnorm": 8.6029, "pieces_per_s": 1722312.8083, "minutes": 1.1749}
+{"step": 10, "questions": 21869, "pieces": 1220809, "loss": 3.9448, "q_loss": 3.8807, "a_loss": 4.4293, "lr": 0.0, "gnorm": 5.9101, "pieces_per_s": 1745914.1595, "minutes": 1.1761}
+GPU memory at most 7.4 GiB in use, 7.9 GiB held
+{"step": 100, "questions": 218660, "pieces": 12203247, "loss": 1.4835, "q_loss": 1.4339, "a_loss": 1.8689, "lr": 0.0003, "gnorm": 3.1963, "pieces_per_s": 1779897.1032, "minutes": 1.2789}
+{"step": 200, "questions": 437152, "pieces": 24409191, "loss": 1.1355, "q_loss": 1.0999, "a_loss": 1.4208, "lr": 0.0006, "gnorm": 0.6344, "pieces_per_s": 1779193.2802, "minutes": 1.3932}
+{"step": 300, "questions": 655508, "pieces": 36605620, "loss": 1.0775, "q_loss": 1.0485, "a_loss": 1.2975, "lr": 0.0009, "gnorm": 0.518, "pieces_per_s": 1620117.0925, "minutes": 1.5187}
+{"step": 400, "questions": 873932, "pieces": 48800750, "loss": 1.0089, "q_loss": 0.9995, "a_loss": 1.0816, "lr": 0.001, "gnorm": 0.3296, "pieces_per_s": 1788810.3654, "minutes": 1.6323}
+{"step": 500, "questions": 1093141, "pieces": 61008636, "loss": 0.986, "q_loss": 0.9791, "a_loss": 1.0389, "lr": 0.001, "gnorm": 0.3551, "pieces_per_s": 1776915.0231, "minutes": 1.7468}
+{"step": 600, "questions": 1312146, "pieces": 73216163, "loss": 0.9563, "q_loss": 0.9546, "a_loss": 0.9694, "lr": 0.001, "gnorm": 0.2176, "pieces_per_s": 1785739.0368, "minutes": 1.8608}
+{"step": 700, "questions": 1530693, "pieces": 85420452, "loss": 0.928, "q_loss": 0.93, "a_loss": 0.9134, "lr": 0.001, "gnorm": 0.1732, "pieces_per_s": 1712980.3976, "minutes": 1.9795}
+{"step": 800, "questions": 1749057, "pieces": 97618535, "loss": 0.9217, "q_loss": 0.9248, "a_loss": 0.8988, "lr": 0.0009, "gnorm": 0.2582, "pieces_per_s": 1771034.7505, "minutes": 2.0943}
+{"step": 900, "questions": 1967655, "pieces": 109817534, "loss": 0.9164, "q_loss": 0.9176, "a_loss": 0.9076, "lr": 0.0009, "gnorm": 0.1779, "pieces_per_s": 1707348.3439, "minutes": 2.2134}
+{"step": 1000, "questions": 2186168, "pieces": 122014537, "loss": 0.9122, "q_loss": 0.9163, "a_loss": 0.8794, "lr": 0.0009, "gnorm": 0.1581, "pieces_per_s": 1777350.9487, "minutes": 2.3278}
+{"step": 1100, "questions": 2405300, "pieces": 134217911, "loss": 0.8848, "q_loss": 0.9007, "a_loss": 0.7699, "lr": 0.0008, "gnorm": 0.1222, "pieces_per_s": 1785290.7384, "minutes": 2.4417}
+{"step": 1200, "questions": 2623711, "pieces": 146416812, "loss": 0.8812, "q_loss": 0.8945, "a_loss": 0.7812, "lr": 0.0008, "gnorm": 0.1547, "pieces_per_s": 1773252.5594, "minutes": 2.5564}
+{"step": 1300, "questions": 2842267, "pieces": 158621446, "loss": 0.8891, "q_loss": 0.9048, "a_loss": 0.7744, "lr": 0.0008, "gnorm": 0.1503, "pieces_per_s": 1778901.7442, "minutes": 2.6707}
+{"step": 1400, "questions": 3060967, "pieces": 170819265, "loss": 0.8765, "q_loss": 0.8922, "a_loss": 0.7616, "lr": 0.0007, "gnorm": 0.1826, "pieces_per_s": 1773618.3105, "minutes": 2.7853}
+{"step": 1500, "questions": 3279176, "pieces": 183023463, "loss": 0.8736, "q_loss": 0.8927, "a_loss": 0.729, "lr": 0.0007, "gnorm": 0.1007, "pieces_per_s": 1733333.7833, "minutes": 2.9027}
+{"step": 1600, "questions": 3498099, "pieces": 195218602, "loss": 0.8639, "q_loss": 0.8863, "a_loss": 0.7037, "lr": 0.0006, "gnorm": 0.1339, "pieces_per_s": 1775670.1781, "minutes": 3.0171}
+{"step": 1700, "questions": 3716765, "pieces": 207422441, "loss": 0.8515, "q_loss": 0.8754, "a_loss": 0.6698, "lr": 0.0006, "gnorm": 0.116, "pieces_per_s": 1784321.539, "minutes": 3.1311}
+{"step": 1800, "questions": 3935682, "pieces": 219628090, "loss": 0.8623, "q_loss": 0.8878, "a_loss": 0.668, "lr": 0.0005, "gnorm": 0.1406, "pieces_per_s": 1728408.5899, "minutes": 3.2488}
+{"step": 1900, "questions": 4154068, "pieces": 231827358, "loss": 0.8648, "q_loss": 0.8873, "a_loss": 0.6913, "lr": 0.0005, "gnorm": 0.111, "pieces_per_s": 1765723.0487, "minutes": 3.364}
+{"step": 2000, "questions": 4373065, "pieces": 244032747, "loss": 0.8562, "q_loss": 0.8821, "a_loss": 0.6616, "lr": 0.0004, "gnorm": 0.1244, "pieces_per_s": 1776896.5805, "minutes": 3.4785}
+{"step": 2100, "questions": 4591835, "pieces": 256233531, "loss": 0.8499, "q_loss": 0.8801, "a_loss": 0.6307, "lr": 0.0004, "gnorm": 0.1263, "pieces_per_s": 1782226.2688, "minutes": 3.5926}
+{"step": 2200, "questions": 4810279, "pieces": 268433442, "loss": 0.8377, "q_loss": 0.8683, "a_loss": 0.6028, "lr": 0.0003, "gnorm": 0.1051, "pieces_per_s": 1767032.8726, "minutes": 3.7076}
+{"step": 2300, "questions": 5029178, "pieces": 280639389, "loss": 0.8496, "q_loss": 0.8792, "a_loss": 0.6347, "lr": 0.0003, "gnorm": 0.0961, "pieces_per_s": 1720386.7278, "minutes": 3.8259}
+{"step": 2400, "questions": 5248043, "pieces": 292845008, "loss": 0.8422, "q_loss": 0.8691, "a_loss": 0.6397, "lr": 0.0003, "gnorm": 0.0852, "pieces_per_s": 1773188.8181, "minutes": 3.9406}
+{"step": 2500, "questions": 5466771, "pieces": 305045879, "loss": 0.8337, "q_loss": 0.8695, "a_loss": 0.5651, "lr": 0.0002, "gnorm": 0.0882, "pieces_per_s": 1779119.9701, "minutes": 4.0549}
+{"step": 2600, "questions": 5685796, "pieces": 317256426, "loss": 0.8311, "q_loss": 0.8613, "a_loss": 0.6036, "lr": 0.0002, "gnorm": 0.0916, "pieces_per_s": 1771786.6009, "minutes": 4.1698}
+{"step": 2700, "questions": 5904097, "pieces": 329459974, "loss": 0.8262, "q_loss": 0.8571, "a_loss": 0.582, "lr": 0.0002, "gnorm": 0.0848, "pieces_per_s": 1778839.0211, "minutes": 4.2841}
+{"step": 2800, "questions": 6122673, "pieces": 341655199, "loss": 0.8281, "q_loss": 0.8627, "a_loss": 0.5717, "lr": 0.0001, "gnorm": 0.0755, "pieces_per_s": 1777131.3728, "minutes": 4.3985}
+{"step": 2900, "questions": 6341099, "pieces": 353854222, "loss": 0.8178, "q_loss": 0.8554, "a_loss": 0.5221, "lr": 0.0001, "gnorm": 0.0891, "pieces_per_s": 1778975.2434, "minutes": 4.5128}
+{"step": 3000, "questions": 6559762, "pieces": 366055791, "loss": 0.8256, "q_loss": 0.861, "a_loss": 0.5568, "lr": 0.0001, "gnorm": 0.0913, "pieces_per_s": 1775953.2137, "minutes": 4.6273}
+{"step": 3100, "questions": 6778010, "pieces": 378254400, "loss": 0.8181, "q_loss": 0.8529, "a_loss": 0.5517, "lr": 0.0001, "gnorm": 0.0881, "pieces_per_s": 1779582.6065, "minutes": 4.7415}
+{"step": 3200, "questions": 6996623, "pieces": 390452281, "loss": 0.8181, "q_loss": 0.8583, "a_loss": 0.5233, "lr": 0.0001, "gnorm": 0.0866, "pieces_per_s": 1686927.7683, "minutes": 4.862}
+stopped {'step': 3202, 'questions': 7001012, 'pieces': 390696326, 'epoch': 0, 'pos': 7001012} done
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-a1161c/jobs/2026-12-14_0043-mdl_a1161c
+{"train_exit_status": 0, "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0043-mdl_a1161c", "steps": 3200, "pieces_per_s_after_warmup": 1760195.3804780599, "warmup_windows": [200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200], "peak_gpu_mib": {"0": 9371, "1": 9371}, "busy_percent_by_gpu": {"0": 53.9, "1": 55.6}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)", "1": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 5.21, "last_loss": 0.8180649280548096}

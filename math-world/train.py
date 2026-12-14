@@ -329,10 +329,11 @@ def main():
         opt.zero_grad(set_to_none=not ddp)
 
     if ddp or (a.compile and dev.startswith("cuda")):
-        # Compile on made-up questions while the data loads. With several GPUs, twice: they lay out their exchange
-        # buffers anew at the second pass, and that has to happen before the optimizer's tables fill the memory.
+        # Compile on made-up questions while the data loads. With several GPUs, three times: they lay out their
+        # exchange buffers anew at the second pass, which has to happen before the optimizer's tables fill the memory, and
+        # for a moment holds 12 GB more at 3B. The third pass is like every later one, so the memory is read from that.
         wb, _ = pack(Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, a.micro or cfg["batch"])
-        for _ in range(2 if ddp else 1):
+        for _ in range(3 if ddp else 1):
             opt.zero_grad(set_to_none=True)
             if dev.startswith("cuda"): torch.cuda.reset_peak_memory_stats()
             wmask = Mo.doc_mask(torch.from_numpy(wb["doc"]).to(dev), use_flex)

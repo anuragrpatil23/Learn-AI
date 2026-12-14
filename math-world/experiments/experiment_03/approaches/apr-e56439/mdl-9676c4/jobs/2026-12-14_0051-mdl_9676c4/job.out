@@ -1,0 +1,26 @@
+job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/train.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0051-mdl_9676c4 --size 3b --gpus 4 --micro 4 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --ckpt-minutes 8 --warm 0.1 --final-ckpt 0 --batch 64 --lr 1.2e-4 --compile 1 --budget 1200000
+memory: needs about 69.4 of 79.2 GiB
+compiled at 71 s
+data ready at 71 s
+{"step": 1, "questions": 2171, "pieces": 122299, "loss": 6.3709, "q_loss": 6.4466, "a_loss": 5.7687, "lr": 0.0, "gnorm": 205.4389, "pieces_per_s": 25695.0017, "minutes": 1.3236}
+GPU memory at most 58.2 GiB in use, 58.9 GiB held
+{"step": 2, "questions": 4397, "pieces": 244805, "loss": 6.3673, "q_loss": 6.4477, "a_loss": 5.7934, "lr": 0.0, "gnorm": 203.304, "pieces_per_s": 69483.8826, "minutes": 1.353}
+{"step": 3, "questions": 6626, "pieces": 367277, "loss": 11.6735, "q_loss": 11.3362, "a_loss": 14.0198, "lr": 0.0, "gnorm": 357.0619, "pieces_per_s": 70557.3384, "minutes": 1.3819}
+{"step": 4, "questions": 8822, "pieces": 489276, "loss": 5.5628, "q_loss": 5.4832, "a_loss": 6.1826, "lr": 0.0, "gnorm": 259.683, "pieces_per_s": 71168.1859, "minutes": 1.4105}
+{"step": 5, "questions": 10984, "pieces": 611444, "loss": 6.0809, "q_loss": 6.1534, "a_loss": 5.5383, "lr": 0.0, "gnorm": 200.5886, "pieces_per_s": 68302.9285, "minutes": 1.4403}
+{"step": 6, "questions": 13151, "pieces": 733469, "loss": 5.4612, "q_loss": 5.4505, "a_loss": 5.5405, "lr": 0.0, "gnorm": 72.7157, "pieces_per_s": 69337.9473, "minutes": 1.4697}
+{"step": 7, "questions": 15337, "pieces": 855142, "loss": 7.9543, "q_loss": 7.7828, "a_loss": 9.2622, "lr": 0.0, "gnorm": 125.1204, "pieces_per_s": 56342.939, "minutes": 1.5056}
+{"step": 8, "questions": 17498, "pieces": 976770, "loss": 5.9894, "q_loss": 6.0105, "a_loss": 5.8234, "lr": 0.0, "gnorm": 50.3821, "pieces_per_s": 69043.6671, "minutes": 1.535}
+{"step": 9, "questions": 19671, "pieces": 1098638, "loss": 5.1945, "q_loss": 5.1884, "a_loss": 5.241, "lr": 0.0, "gnorm": 31.1773, "pieces_per_s": 54287.92, "minutes": 1.5724}
+{"step": 10, "questions": 21869, "pieces": 1220809, "loss": 5.2379, "q_loss": 5.1334, "a_loss": 6.0095, "lr": 0.0, "gnorm": 54.9526, "pieces_per_s": 69386.6541, "minutes": 1.6018}
+GPU memory at most 58.2 GiB in use, 58.9 GiB held
+{"step": 100, "questions": 218660, "pieces": 12203247, "loss": 1.4595, "q_loss": 1.4088, "a_loss": 1.8591, "lr": 0.0001, "gnorm": 1.7896, "pieces_per_s": 67652.9892, "minutes": 4.3073}
+{"step": 200, "questions": 437152, "pieces": 24409191, "loss": 1.1803, "q_loss": 1.1446, "a_loss": 1.4815, "lr": 0.0001, "gnorm": 1.5071, "pieces_per_s": 66911.9667, "minutes": 7.3476}
+checkpoint at step 264: training paused 8.6 s
+{"step": 300, "questions": 655508, "pieces": 36605620, "loss": 1.087, "q_loss": 1.0588, "a_loss": 1.2839, "lr": 0.0001, "gnorm": 0.6649, "pieces_per_s": 64026.5245, "minutes": 10.5225}
+{"step": 400, "questions": 873932, "pieces": 48800750, "loss": 1.0394, "q_loss": 1.0153, "a_loss": 1.2373, "lr": 0.0, "gnorm": 0.4573, "pieces_per_s": 67646.0864, "minutes": 13.5271}
+{"step": 500, "questions": 1093141, "pieces": 61008636, "loss": 1.0292, "q_loss": 1.004, "a_loss": 1.2186, "lr": 0.0, "gnorm": 0.3048, "pieces_per_s": 67036.8308, "minutes": 16.5622}
+checkpoint at step 529: training paused 8.7 s
+stopped {'step': 549, 'questions': 1200428, 'pieces': 66993650, 'epoch': 0, 'pos': 1200428} done
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI/math-world/experiments/experiment_03/approaches/apr-e56439/mdl-9676c4/jobs/2026-12-14_0051-mdl_9676c4
+{"train_exit_status": 0, "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-14_0051-mdl_9676c4", "steps": 500, "pieces_per_s_after_warmup": 66405.3521120398, "warmup_windows": [200, 300, 400, 500], "peak_gpu_mib": {"0": 61901, "1": 61903, "2": 61903, "3": 61903}, "busy_percent_by_gpu": {"0": 81.0, "1": 79.1, "2": 83.3, "3": 78.9}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)", "1": "NVIDIA H100 80GB HBM3 (81559 MiB)", "2": "NVIDIA H100 80GB HBM3 (81559 MiB)", "3": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 18.65, "last_loss": 1.0291780233383179}

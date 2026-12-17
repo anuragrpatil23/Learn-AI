@@ -67,7 +67,7 @@ Our 1M here is `maths-1m-rerun`. Single-digit first number, share right:
 - DeepMind: 0.337 interpolate, 0.292 extrapolate (0.6B: 0.237, 0.223; our 30M: 0.758, 0.451). It beats the 30M on two kinds of the 71: comparison__sort_more (0.46 against 0.14), and the level-set probability kind on longer samples (0.07 against 0.05, too small a gap to mean anything).
 - After the sign-free prompt, `+`, `-` and `*` are 99% or more in every spelling, one or two digits. It never drops the first number on them. Whole-number division is 100% everywhere.
 - 2 by 2 digit products: 88%, against 66% for 0.6B and 73% for the 30M.
-- "4 -3" falls to 83% (67 of 81) after solved sums written tight; every other case of `-` is 98.8% or more.
+- "4 -3" falls to 83% (67 of 81) after solved sums written tight; every other case of `-` is 98.8% or more. All 14 wrong replies are on sums with a negative answer, and all are minus the two numbers added: "1 -3" gives -4.
 - Division that doesn't come out whole is still mostly written as a decimal. Some never end ("0.333..."), so they reach the 100-piece stop and count as wrong.
 
 ## The home network (2026-12-17)

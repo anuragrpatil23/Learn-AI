@@ -180,6 +180,6 @@ Not settled. A likely part of it: two-digit numbers rely less on the space. Swap
 
 ### Not finished
 
-- No neurons traced. The neurons of layer 3 at the end mark matter together (0.80), but none is singled out.
+- The neurons of layer 3 at the end mark matter together (0.80). The map session followed this up on "What is" sums with plus: the fix is spread out, with 15% right from the best single neuron, 68% from the top 10 and 98% from the top 50 (`interp/neuron_question_mark.py`). What those neurons compute is not traced.
 - The two-digit path is only partly traced.
 - Only the 30M model was looked at.

@@ -372,3 +372,30 @@ cuDNN, the H100's default attention, is set up anew for each batch shape. Both p
 LSF 287640732, code fa54715, 1.6 minutes. It finished one part, the start on the 25,000 in-range questions (72.6 s), then ran out of GPU memory on the next part's first tries. An error in the scorer's batching (w-learn-ai-bceb77-rl): with one attempt per question, up to 20,480 prompts were read at once beside the 40 GB cache. Now a batch reads at most 131,072 places of prompts; for the job's real questions that comes to about 13.5 GB, worked out by hand, beside a 30 GB cache. A second attempt waits for Anurag's yes.
 
 **The full run uses 0d2a4c5,** the code the second diagnosis ran, not the later scorer commits. Its trainer code is the same as trial 4's; only the shape change is new, and the diagnosis ran that on an H100.
+
+## The full run: RL on the 30M model, 400 steps (2026-12-17)
+
+job-31bf57, req-37e6e9, LSF 287640980, code 0d2a4c5, 25.2 minutes, folder `approaches/apr-bb5d62/mdl-857d0c/jobs/2026-12-17_0304-mdl_857d0c`. Anurag's mix, 4,096 problems a step, 16 attempts, learning rate 1e-5.
+
+- **GPU busy:** 86.6% at the 10-minute check, 88.8% over the whole job, 90.8% in the last 10 minutes; 92% by the queue.
+- **Memory:** 52 GB at most, no warnings. One generator failure, asked again.
+- **Seconds a step, last third:** 3.29 = sampling 1.53 + update 1.76. 0.92 hours per 1,000 steps.
+- **Weights:** `final.pt` in scratch `learn-ai/runs/2026-12-17_0304-mdl_857d0c`, sha256 b0dc5bef...73ea839c, with `ckpt.pt` beside it. Not yet copied to work or the laptop.
+
+Share of training attempts right. The first column is the start on its own at the same level, from the early check (120 problems a level, before the generator was finished, so rough):
+
+| kind (top level) | the start, same level | steps 101-150 | steps 251-300 | last 4 steps | groups drawn | all right | all wrong |
+|---|---|---|---|---|---|---|---|
+| add_sub_multiple (8) | 0.19 | 0.614 | 0.743 | 0.800 | 573,600 | 270,467 | 75,695 |
+| mul_div_multiple (8) | 0.62 | 0.887 | 0.905 | 0.905 | 573,600 | 474,904 | 34,200 |
+| sort (7) | 0.91 | | | 0.995 | 164,000 | 159,614 | 213 |
+| probability, level set (5) | 0.94 | | | 0.996 | 164,000 | 157,938 | 358 |
+| probability, sequence (5) | 0.94 | | | 0.995 | 164,000 | 157,949 | 300 |
+
+- Every kind reached its top level: the probability kinds by step 9, sort by 13, mul_div by 15, add_sub by 91.
+- For the `reachable` grid: every kind starts at level 1, so its start rate (first 4 steps, 0.993 to 0.999) is on far easier problems than its end rate. The two can't be read as a change.
+- add_sub at level 8: groups with no right attempt fell from 17.7% (steps 101-150) to 9.3% (351-400), still falling slowly. mul_div has levelled off at about 0.91, with 5% of its groups all wrong.
+- KL to the start rose to 0.64 and is levelling off. The spread of shares (entropy) fell from 0.170 to 0.149.
+- The slope grew from about 4 to 13, with a peak of 40, and is cut to 1 each step. No harm seen; worth watching in a longer run.
+
+These are rewards on training problems. Whether the model gained new skill, or only became steadier, needs the scoring against the start.

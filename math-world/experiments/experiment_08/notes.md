@@ -71,3 +71,14 @@ job-a1a837, LSF 287640052, code e9f7789, 12.2 minutes, record at 7bea8f0 on exp-
 Anurag, through learn-ai-63: "lets do a", one more 12-minute check with the fix, then the full run on the same condition.
 
 **Changed:** `feed.py` makes the batches in a process of its own. Torch uses 1 CPU thread. The log times each part of a step (`ms_a_step`) and, on the GPU, the time inside steps and between them (`gpu_ms_a_step`). `gpu-samples.csv` holds the busy share twice a second. `--bench`, for checks only, ends with the same step repeated on one batch that stays on the GPU, and a profile of 5 steps. Batches are always 128 x 512, so new shapes are not a cause here. On the laptop: the same weights as before after 211 steps, and the loop, restart and bad-slope tests pass again. If either process is killed, the other ends.
+
+## The second check passed, and the full run is submitted (2026-12-17)
+
+job-02dee9, LSF 287640604, code d5174b2, record at dfc0ba7 on exp-002a74. **Busy 97.7% over the last 10 minutes and 92.3% over the job,** both up to the one-batch comparison at the end. 1.07 million pieces a second, 19% above the first trial.
+
+- On the GPU a step takes 56.4 ms, with 0.18 ms between steps. One batch kept on the GPU gave 56.2 ms, so feeding costs almost nothing now. Making batches in the training program was the cause.
+- Loss at step 3,500 was 0.8617, against 0.8583 and 0.8594 before. That is noise: the three jobs read the same pieces at every logged step, the separate process gives the same batches as a direct draw (80 of 80), and the mean loss over steps 2,000 to 3,800 is 0.8789, 0.8793 and 0.8786.
+- mem=64000 in project.env reserves about 500 GB, since LSF multiplies it by the 8 slots (cc-minerva). Whether the kill limit is per job or per slot is not known, so a lower value waits for a later trial.
+- Experiment 4 found that new batch shapes left its GPU idle, with cuDNN attention; switching that off gave 94 to 95% busy. Not our case in training, but worth using when scoring, where lengths vary.
+
+**The full tended run:** req-b753b9, run folder `/sc/arion/scratch/patila06/learn-ai/runs/tended-30m-1`, EVERY=30000 MINUTES=645, -W 660. About 7.4 hours expected, snapshots about 28 minutes apart.

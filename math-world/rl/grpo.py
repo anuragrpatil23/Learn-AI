@@ -11,7 +11,7 @@ Checkpoints load in evaluate.py and score.py like any final.pt. A stopped run re
 
   python rl/grpo.py --ckpt data/runs/maths-30m/final.pt --out <dir> --kinds arithmetic__add_sub_multiple --steps 300
 """
-import argparse, collections, json, math, os, pathlib, sys, time
+import argparse, collections, functools, json, math, os, pathlib, sys, time
 
 import numpy as np
 import torch
@@ -165,7 +165,7 @@ def save(path, net, config, state, **more):
     os.replace(str(path) + ".tmp", path)
 
 
-def main():
+def parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True, help="the starting model (final.pt)")
     ap.add_argument("--out", required=True)
@@ -200,8 +200,20 @@ def main():
     ap.add_argument("--cache-gb", type=float, default=24)
     ap.add_argument("--ckpt-steps", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1234)
-    a = ap.parse_args()
+    return ap
 
+
+def make_feed(a, kinds):
+    """The problems' source, put together in the process that makes them."""
+    source = Pr.StandIn() if a.source == "standin" else Pr.Generator(a.source)
+    exclude = {d["question"] for name in ["interpolate", "extrapolate"] + [x for x in a.exclude.split(",") if x]
+               for d in Pr.read_set(name)}
+    return Pr.Feed(source, Pr.Levels(kinds, source.top, a.start_level), kinds, a.problems, a.seed, exclude,
+                   [x for x in a.held_out.split(",") if x], {x.split(":")[0]: float(x.split(":")[1]) for x in a.shares.split(",") if x})
+
+
+def main():
+    a = parser().parse_args()
     dev = device()
     amp = dev == "cuda"
     torch.set_float32_matmul_precision("high")
@@ -212,10 +224,8 @@ def main():
     source = Pr.StandIn() if a.source == "standin" else Pr.Generator(a.source)
     kinds = list(source.m.TRAIN_KINDS) if a.kinds == "all" else [k for k in a.kinds.split(",") if k]
     levels = Pr.Levels(kinds, source.top, a.start_level, a.low, a.high, a.need, bool(a.hold_levels))
-    exclude = {d["question"] for name in ["interpolate", "extrapolate"] + [x for x in a.exclude.split(",") if x]
-               for d in Pr.read_set(name)}
-    feed = Pr.Feed(source, levels, kinds, a.problems, a.seed, exclude, [x for x in a.held_out.split(",") if x],
-                   {x.split(":")[0]: float(x.split(":")[1]) for x in a.shares.split(",") if x})
+    feed = Pr.Apart(functools.partial(make_feed, a, kinds), levels)
+    pieces = Pr.Cutter().pieces
 
     ref, _ = load(a.ckpt, dev)
     net, _ = load(a.ckpt, dev)
@@ -231,8 +241,9 @@ def main():
         levels.load(s["levels"])
         step, spent = s["state"]["rl_steps"], s["state"]["seconds"]
         print(f"resumed at step {step}", flush=True)
+    feed.start(step)
     (out / "config.json").write_text(json.dumps(dict(vars(a), device=dev, cores=cores(), torch_threads=torch.get_num_threads(),
-                                                     torch_threads_by_default=threads_before, excluded_questions=len(exclude),
+                                                     torch_threads_by_default=threads_before,
                                                      params=net.params()), indent=1))
     log = open(out / "rl_log.jsonl", "a")
     gen = torch.Generator(device=dev)
@@ -261,7 +272,7 @@ def main():
             prof.__enter__()
         rate = s["right"].mean(1)
         if step == 0:
-            (out / "examples_first.json").write_text(json.dumps(examples(probs, s, kinds, feed.cut.pieces), indent=1))
+            (out / "examples_first.json").write_text(json.dumps(examples(probs, s, kinds, pieces), indent=1))
         per = {}
         for k in kinds:
             sel = np.array([p["kind"] == k for p in probs])
@@ -284,7 +295,7 @@ def main():
         step += 1
         line = dict(step=step, reward=round(float(rate.mean()), 4), skipped_all_right=int((rate == 1).sum()),
                     skipped_all_wrong=int((rate == 0).sum()), kept=int(use.sum()), never_ended=int(s["stopped"].sum()),
-                    opt_steps=steps, **{k: round(v, 6) for k, v in stats.items()}, kinds=per, dropped=feed.dropped,
+                    opt_steps=steps, **{k: round(v, 6) for k, v in stats.items()}, kinds=per, dropped=feed.dropped, generator_failed=feed.failed, excluded=feed.excluded, began=round(t0, 2),
                     wait_s=round(t1 - t0, 3), sample_s=round(t2 - t1, 3), update_s=round(t3 - t2, 3),
                     sampling={n: round(v, 3) for n, v in s["work"].items()}, **gpu_memory())
         log.write(json.dumps(line) + "\n")
@@ -298,7 +309,7 @@ def main():
         if step % a.ckpt_steps == 0:
             keep("ckpt.pt")
     if probs is not None:
-        (out / "examples.json").write_text(json.dumps(examples(probs, s, kinds, feed.cut.pieces), indent=1))
+        (out / "examples.json").write_text(json.dumps(examples(probs, s, kinds, pieces), indent=1))
     keep("ckpt.pt")
     if step >= a.steps:
         keep("final.pt")

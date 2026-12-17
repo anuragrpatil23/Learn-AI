@@ -23,7 +23,7 @@ An instruction with a mistake in it changes nothing; log.md says what was wrong.
 
 --rule worst-quarter is arm 3: the job writes the instruction itself at each snapshot, by rule() below.
 """
-import argparse, contextlib, json, math, os, pathlib, signal, sys, threading, time
+import argparse, collections, contextlib, json, os, pathlib, signal, sys, threading, time
 
 T0 = time.time()
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -140,7 +140,7 @@ class Tending:
             return False
         self.keep["instructions"] = n
         append(self.run / "followed.jsonl", dict(instruction=n, step=where["step"]))
-        ins, result = {}, dict(ok=True)
+        ins, result = {}, dict(ok=True, waited_s=round(time.time() - f.stat().st_mtime, 1))
         try:
             ins = json.loads(f.read_text())
             if set(ins) - FIELDS or not all(ins.get(k) for k in ("by", "saw", "why")):
@@ -267,17 +267,28 @@ def main():
     fwd = torch.compile(net) if cuda else net
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if cuda else torch.autocast("cpu", enabled=False)
 
-    def loss_of(b):
-        mask = Mo.doc_mask(torch.from_numpy(b["doc"]).to(dev), cuda)
-        y = torch.from_numpy(b["y"]).to(dev)
+    # The GPU is never waited for inside a step, so the next step is always lined up before it needs it. Batches are
+    # made ready in the data thread, in pinned memory: a copy from ordinary memory waits for all of the GPU's work.
+    def ready(b):
+        arrays = dict(x=b["x"], y=b["y"], doc=b["doc"], answer=(b["part"] == 2) & (b["y"] >= 0), kind=np.maximum(b["kind_at"], 0))
+        t = {k: torch.from_numpy(v) for k, v in arrays.items()}
+        b["t"] = {k: v.pin_memory() for k, v in t.items()} if cuda else t
+        b["n_pieces"] = int((b["doc"] < 1000).sum())
+        return b
+
+    def to_gpu(t):
+        return {k: v.to(dev, non_blocking=True) for k, v in t.items()}
+
+    def loss_of(t):
+        mask, y = Mo.doc_mask(t["doc"], cuda), t["y"]
         with amp:
-            scores = fwd(torch.from_numpy(b["x"]).to(dev), mask)
+            scores = fwd(t["x"], mask)
         l = F.cross_entropy(scores.float().view(-1, scores.shape[-1]), y.view(-1), ignore_index=-1, reduction="none")
         return l, l.sum() / (y >= 0).sum()
 
     if cuda:  # compile on made-up questions while the data loads
         wb, _ = T.pack(T.Synthetic(len(pieces), n=20_000), np.arange(20_000), 0, B)
-        loss_of(wb)[1].backward()
+        loss_of({k: torch.from_numpy(wb[k]).to(dev) for k in ("x", "y", "doc")})[1].backward()
         opt.zero_grad(set_to_none=True)
     t_compiled = time.time() - T0
     loader.join()
@@ -286,11 +297,12 @@ def main():
     mx, keep = loaded["mix"], state["keep"]
     meter, tend = loaded["meter"], Tending(run, net, opt, mx, dev, keep)
     tend.again = again
-    gen = T.prefetch(mx.batches(state["data"], B, a.seed))
+    gen = T.prefetch((ready(b), s) for b, s in mx.batches(state["data"], B, a.seed))
     saver = T.Saver(ck)
     names, K = list(net.named_parameters()), len(mx.kinds)
     by_kind, sums = np.zeros(K, np.int64), torch.zeros(2, K, device=dev)
-    t_start, t0, p0, last_ck, bad, snap_s, writers = time.time(), time.time(), state["pieces"], time.time(), 0, 0.0, []
+    t_start, t0, p0, last_ck, bad, snap_s, writers = time.time(), time.time(), state["pieces"], time.time(), torch.zeros((), device=dev), 0.0, []
+    ahead, waits = collections.deque(), dict(data=0.0, gpu=0.0)
     print(f"from {state['pieces']:,} pieces; compiled {t_compiled:.0f} s, ready {time.time() - T0:.0f} s", flush=True)
 
     def where():
@@ -336,38 +348,47 @@ def main():
             dog.step(200)
         if state["step"] % 10 == 0 and tend.next_instruction(where()):
             dog.step(200)
+        t = time.time()
         b, data_state = next(gen)
+        waits["data"] += time.time() - t
+        on = to_gpu(b["t"])
         lr = T.lr_at(share, cfg["lr"], a.warm) * keep["lr"]
         for g in opt.param_groups:
             g["lr"] = lr
         opt.zero_grad(set_to_none=True)
-        l, loss = loss_of(b)
+        l, loss = loss_of(on)
         loss.backward()
         if keep["train"] is not None:  # the others keep still; leaving them in the graph avoids compiling anew
             for n, p in names:
                 if not n.startswith(tuple(keep["train"])):
                     p.grad = None
         gnorm = torch.nn.utils.clip_grad_norm_([p for _, p in names if p.grad is not None], 1.0)
-        if math.isfinite(float(gnorm)):
-            opt.step(); bad = 0
-        else:
-            bad += 1
-            print(f"step {state['step']}: slope not finite, step skipped ({bad} in a row)", flush=True)
-            if bad >= 10:
-                raise RuntimeError("ten steps in a row without a finite slope; the last checkpoint is untouched")
-        state["step"] += 1; state["questions"] += b["questions"]; state["pieces"] += int((b["doc"] < 1000).sum())
+        # a slope that isn't finite becomes a slope of zero, without asking the GPU; how many in a row is read below
+        bad = (bad + 1) * ~torch.isfinite(gnorm)
+        for _, p in names:
+            if p.grad is not None:
+                p.grad.nan_to_num_(0.0, 0.0, 0.0)
+        opt.step()
+        if cuda:  # at most 3 steps lined up
+            ahead.append(torch.cuda.Event()); ahead[-1].record()
+            if len(ahead) > 3:
+                t = time.time(); ahead.popleft().synchronize(); waits["gpu"] += time.time() - t
+        state["step"] += 1; state["questions"] += b["questions"]; state["pieces"] += b["n_pieces"]
         state["pool_questions"] += b["from_pools"]; state["data"] = data_state
         by_kind += b["kinds"]
-        answer = torch.from_numpy(((b["part"] == 2) & (b["y"] >= 0)).reshape(-1)).to(dev, non_blocking=True)
-        at = torch.from_numpy(np.maximum(b["kind_at"], 0).reshape(-1)).to(dev, non_blocking=True)
+        answer, at = on["answer"].view(-1), on["kind"].view(-1)
         sums[0].index_add_(0, at, l.detach() * answer); sums[1].index_add_(0, at, answer.float())
         dog.step(200)
         if state["step"] % 100 == 0:
+            if float(bad) >= 10:
+                raise RuntimeError("ten steps or more in a row without a finite slope; the last checkpoint is untouched")
             tot, n = sums.tolist()
             sums.zero_()
             losses = {k: round(x / m, 4) for k, x, m in zip(mx.kinds, tot, n) if m}
             rec = dict(**where(), loss=loss.item(), a_loss=sum(tot) / max(sum(n), 1), lr=lr, gnorm=float(gnorm), pool_questions=state["pool_questions"],
-                       pieces_per_s=round((state["pieces"] - p0) / (time.time() - t0)), minutes=round((time.time() - T0) / 60, 2))
+                       pieces_per_s=round((state["pieces"] - p0) / (time.time() - t0)), minutes=round((time.time() - T0) / 60, 2),
+                       waited_s={k: round(v, 2) for k, v in waits.items()})  # for data (the GPU may be idle), for the GPU (it is busy)
+            waits.update(data=0.0, gpu=0.0)
             t0, p0 = time.time(), state["pieces"]
             append(run / "train_log.jsonl", dict(**rec, a_loss_by_kind=losses))
             tmp = run / "status.tmp"

@@ -1,0 +1,40 @@
+{
+ "name": "L8_resid_8192",
+ "features": 8192,
+ "live": 8192,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.001,
+  0.001,
+  0.002,
+  0.004,
+  0.008
+ ],
+ "best_neuron_correlation": [
+  0.08,
+  0.137,
+  0.232,
+  0.38,
+  0.578
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 60,
+  "0.8": 209,
+  "0.7": 439,
+  "0.5": 1139
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 40,
+  "0.8": 139,
+  "0.7": 315,
+  "0.5": 865
+ },
+ "closest_other_feature_cos": [
+  0.193,
+  0.21,
+  0.24,
+  0.291,
+  0.356
+ ]
+}

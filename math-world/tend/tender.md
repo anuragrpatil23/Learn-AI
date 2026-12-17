@@ -18,11 +18,12 @@ Training never waits for you. Every 30,000 steps (about 33 minutes) it saves `sn
 
 1. **Look, however you want.** `measure.json` (accuracy per kind on held-out questions), `replies.json` (what it wrote) and `map.json` are a start, not a list to work through. Ask your own questions with `look.py` (interp/hooks.py on any snapshot) and `fresh.py`.
 2. **Decide.** Doing nothing is a fine decision. Write it down as a note (an instruction with only by, saw and why).
-3. **Tell the run** with `tell.py`. What an instruction may hold is at the top of `live.py`: the mix, new questions, the learning rate, what trains, an edit, going back to one of the newest 4 snapshots. It holds until you change it.
-   Anything heavy (making a pool, checking hundreds of cases) goes in `scripts/<name>.py` in the run folder: the job runs it on spare cores and leaves `<name>.out` (top of `side.py`). A few questions at a time are fine on the login node.
+3. **Tell the run.** Write the instruction by hand as `instructions/next.tmp`, then rename it to the next number, such as `004.json`. What an instruction may hold is at the top of `live.py`: the mix, new questions, the learning rate, what trains, an edit, going back to one of the newest 4 snapshots. It holds until you change it.
+   Nothing of yours runs on the login node beyond reading and writing files; `tell.py` and the like are for scripts. Every look at the model, every pool and every check is a script, `scripts/<name>.py` in the run folder: the job runs it on its spare cores and leaves `<name>.out` (top of `side.py`).
+   Expect noise. With 250 probes a kind, one kind moves about 3 points by chance; with 75 sums a spelling, about 5. Compare with what else moved before you credit yourself.
 4. **Say why.** `saw`, `concluded` and `why` go into the run's `log.md`, which is a result in itself. Write what you noticed even where you did nothing, and what you expect to see at the next snapshot. Then check it there.
 
-You are the only one who decides; nothing undoes a harmful instruction for you. The model has moved on since the snapshot you looked at, so write an edit as a function of the weights (`edits/x.py`), not as fixed values.
+You are the only one who decides; nothing undoes a harmful instruction for you. Going back to a snapshot undoes every edit made since it; the mix, learning rate and what trains stay as they are. The model has moved on since the snapshot you looked at, so write an edit as a function of the weights (`edits/x.py`), not as fixed values.
 
 ## What you may not do
 

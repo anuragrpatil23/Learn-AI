@@ -1,0 +1,7 @@
+[W1217 02:16:38.595923995 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2086666240 bytes (free: 888078336, total: 85019590656).
+[W1217 02:16:39.485987663 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2273312768 bytes (free: 1659830272, total: 85019590656).
+[W1217 02:16:40.320322353 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2436890624 bytes (free: 1997471744, total: 85019590656).
+USDT:2026-12-17 02:17:20 1145915:1145915 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 02:17:22 1145915:1145915 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 02:17:32 1145915:1145915 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 02:17:38 1145915:1145915 SyncActivityProfilerHandler.cpp:46] profiler_stop

@@ -10,6 +10,7 @@ Settings (KEY=value on labbook request):
   EXCLUDE  jsonl test sets never trained on; default data/new_tests/all.jsonl (the job stops if it is missing)
   the rest: grpo.py's flags in capitals, such as KINDS LR STEPS MINUTES PROBLEMS CACHE_GB. A list is written with +, as
          a comma would split LSF's own list of settings. SOURCE defaults to zone (the fixed generator), KINDS to all.
+  BENCH  1: run rl/bench.py (where a step's time goes) with the same flags, instead of training
   ZONE_WORKERS is read by the generator itself.
 """
 import json
@@ -70,7 +71,7 @@ def read_log(log):
 
 
 def main():
-    settings = {k: os.environ[k] for k in KEYS + ["OUT", "ZONE_WORKERS"] if os.environ.get(k)}
+    settings = {k: os.environ[k] for k in KEYS + ["OUT", "ZONE_WORKERS", "BENCH"] if os.environ.get(k)}
     if "CKPT" not in settings:
         sys.exit("rl_job: CKPT is required (the weights RL starts from)")
     use = {**DEFAULTS, **settings}
@@ -78,7 +79,8 @@ def main():
     run_dir = pathlib.Path(run.dir)
     scratch = pathlib.Path("/sc/arion/scratch") / os.environ.get("USER", "patila06") / "learn-ai"
     out = pathlib.Path(settings.get("OUT") or scratch / "runs" / run_dir.name)
-    args = [sys.executable, str(HERE / "rl" / "grpo.py"), "--out", str(out)]
+    bench = settings.get("BENCH") == "1"
+    args = [sys.executable, str(HERE / "rl" / ("bench.py" if bench else "grpo.py")), "--out", str(out)]
     for key in KEYS:
         if key in use:
             args += ["--" + key.lower().replace("_", "-"), use[key].replace("+", ",")]
@@ -94,7 +96,7 @@ def main():
     stop.set()
     sampler.join(timeout=30)
     hasher.join()
-    for name in ("rl_log.jsonl", "config.json", "examples_first.json", "examples.json", "profile-sampling.txt", "profile-update.txt"):
+    for name in ("rl_log.jsonl", "config.json", "examples_first.json", "examples.json", "profile-sampling.txt", "profile-update.txt", "bench.json"):
         if (out / name).exists():
             shutil.copy(out / name, run_dir / name)
     log = [json.loads(l) for l in (out / "rl_log.jsonl").read_text().splitlines()] if (out / "rl_log.jsonl").exists() else []

@@ -1,0 +1,63 @@
+{
+ "name": "L5_mlp_8192",
+ "features": 8192,
+ "live": 8122,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.0,
+  0.001,
+  0.001,
+  0.003,
+  0.008
+ ],
+ "best_neuron_correlation": [
+  0.172,
+  0.242,
+  0.367,
+  0.599,
+  0.827
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 324,
+  "0.8": 951,
+  "0.7": 1495,
+  "0.5": 2644
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 263,
+  "0.8": 819,
+  "0.7": 1215,
+  "0.5": 1687
+ },
+ "neurons_per_feature": [
+  1.94,
+  8.556,
+  36.174,
+  90.988,
+  172.871
+ ],
+ "share_on_top_neuron": [
+  0.036,
+  0.06,
+  0.117,
+  0.298,
+  0.713
+ ],
+ "features_on_one_neuron": 638,
+ "features_over_10_neurons": 5932,
+ "features_per_neuron": [
+  2.0,
+  3.0,
+  5.0,
+  9.0,
+  13.0
+ ],
+ "closest_other_feature_cos": [
+  0.177,
+  0.209,
+  0.261,
+  0.331,
+  0.417
+ ]
+}

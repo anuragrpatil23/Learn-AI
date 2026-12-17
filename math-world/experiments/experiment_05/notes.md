@@ -189,7 +189,7 @@ Not settled. A likely part of it: two-digit numbers rely less on the space. Swap
 
 ## Superposition: sparse autoencoders (w-learn-ai-c03fc5-sae, 2026-12-17)
 
-**In one paragraph:** the features are mostly packed together, and a minority have a neuron to themselves. Each layer has 2,048 MLP neurons. Given room for 4,096 features, the autoencoder used nearly all of them on every layer tried (4,073 on layer 1, 4,094 on layer 5, 3,977 on layer 8). Only 1% of the features on layer 1, 15% on layer 5 and 9% on layer 8 point along a single neuron. In a test where every neuron really was its own feature, the same method put 39% on a single neuron, and where the axes meant nothing it put 0%. The middle feature is spread over about 71 neurons on layer 1, 14 on layer 5 and 18 on layer 8. Asking the question the other way gives the same answer: of 31 plain facts about a piece of text, such as "this is a plus", no single neuron picks out any of them well, while all the neurons of a layer read together pick out 14 to 26 of them.
+**In one paragraph:** the features are mostly packed together, and a minority have a neuron to themselves. Each layer has 2,048 MLP neurons. Given room for 4,096 features, the autoencoder used nearly all of them on every layer tried (4,073 on layer 1, 4,094 on layer 5, 3,977 on layer 8). Only 1% of the features on layer 1, 15% on layer 5 and 9% on layer 8 point along a single neuron. In a test where every neuron really was its own feature, the same method put 39% on a single neuron, and where the axes meant nothing it put 0%. The middle feature is spread over about 71 neurons on layer 1, 14 on layer 5 and 18 on layer 8. At 8,192 features about 31% of layer 5's neurons, 19% of layer 8's and 2% of layer 1's have a feature of their own. Asking the question the other way gives the same answer: of 31 plain facts about a piece of text, such as "this is a plus", no single neuron picks out any of them well, while all the neurons of a layer read together pick out 14 to 26 of them.
 
 Code: `interp/sae.py` (training), `sae_count.py` (counts, labels, known facts), `sae_use.py` (two checks inside the model), `sae_summary.py` (the table). Run with `.venv-train/bin/python` and `DYLD_LIBRARY_PATH` unset; `interp/out/sae/run.sh` and `control.sh` train everything. Outputs: `interp/out/sae/`, starting with `summary.json`. Autoencoder weights: `data/interp/sae/` (not in git). Layers, neurons and features count from 0.
 
@@ -212,12 +212,18 @@ Code: `interp/sae.py` (training), `sae_count.py` (counts, labels, known facts), 
 | 5 neurons | 4,096 | 4,094 | 0.87 | 0.946 |
 | 8 neurons | 2,048 | 2,043 | 0.88 | 0.971 |
 | 8 neurons | 4,096 | 3,977 | 0.90 | 0.983 |
+| 1 neurons | 8,192 | 7,728 | 0.98 | 0.998 |
+| 5 neurons | 8,192 | 8,114 | 0.88 | 0.944 |
+| 8 neurons | 8,192 | 6,916 | 0.91 | 0.986 |
 | 1 residual | 1,024 | 1,024 | 0.95 | 0.994 |
 | 1 residual | 4,096 | 4,086 | 0.98 | 0.999 |
 | 5 residual | 1,024 | 1,024 | 0.86 | 0.980 |
 | 5 residual | 4,096 | 4,096 | 0.92 | 0.994 |
 | 8 residual | 1,024 | 1,024 | 0.84 | 0.995 |
 | 8 residual | 4,096 | 4,096 | 0.89 | 0.997 |
+| 1 residual | 8,192 | 7,819 | 0.99 | 0.999 |
+| 5 residual | 8,192 | 8,190 | 0.93 | 0.996 |
+| 8 residual | 8,192 | 8,192 | 0.90 | 0.998 |
 
 ### Features against neurons (4,096 features, 2,048 neurons)
 
@@ -231,6 +237,15 @@ Code: `interp/sae.py` (training), `sae_count.py` (counts, labels, known facts), 
 
 - The features do lean on the neurons: 14 is far from 686. So a typical feature is a small group of neurons, not a direction unrelated to them.
 - By firing pattern instead of direction, 396 of layer 5's 4,094 features track one neuron closely (correlation 0.9 or more), and 70 on layer 1 and 400 on layer 8.
+- **The neurons with a feature of their own stop growing in number as the dictionary grows.** This count depends least on the size we chose:
+
+| layer | 2,048 features | 4,096 | 8,192 | share of the 2,048 neurons, at 8,192 |
+|---|---|---|---|---|
+| 1 | 15 | 28 | 51 | 2% |
+| 5 | 412 | 619 | 638 | 31% |
+| 8 | 248 | 357 | 380 | 19% |
+
+  (Layer 1 is still growing, from very few.) The share of features on one neuron falls with size for the same reason: at 8,192 it is 0.7%, 8% and 6%, and the middle feature is spread over 84, 36 and 34 neurons.
 - **The number of features in use is a floor, not a count.** Every dictionary filled up, and the control with random axes also used 3,601, so "twice as many features as neurons" is partly the size we chose.
 
 ### 31 known facts, one neuron against the whole layer
@@ -276,6 +291,6 @@ All 81 one-digit sums, "What is 4 + 3?" (right 1.00) against "What is 4+3?" (rig
 
 ### Not finished
 
-- The third dictionary size, 8,192 features, was still training when this was written.
+- The controls were run on layer 5 at 4,096 features only. The labels, known facts and 4+3 checks also use the 4,096 size.
 - One random start per autoencoder, so how much the counts move between starts isn't known.
 - Labels were checked by eye only for a few dozen features.

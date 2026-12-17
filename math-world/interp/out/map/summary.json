@@ -1,0 +1,128 @@
+{
+ "questions": 4200,
+ "pieces": 249320,
+ "even_look": {
+  "question": {
+   "itself": 0.067,
+   "the previous piece": 0.067,
+   "two pieces back": 0.058,
+   "three pieces back": 0.052,
+   "the first piece": 0.067,
+   "the same piece earlier": 0.155,
+   "the piece after an earlier copy of this one": 0.155,
+   "earlier digits of its own number": 0.145,
+   "the first digit of its own number": 0.061,
+   "digits of other numbers": 0.227,
+   "the first digit of other numbers": 0.121,
+   "operators": 0.206,
+   "the space before a number": 0.079,
+   "other spaces": 0.224,
+   "<sep>": 0.0,
+   "words": 0.146,
+   "single letters": 0.112,
+   "brackets, commas and stops": 0.117
+  },
+  "answer": {
+   "itself": 0.023,
+   "the previous piece": 0.023,
+   "two pieces back": 0.023,
+   "three pieces back": 0.023,
+   "the first piece": 0.023,
+   "the same piece earlier": 0.083,
+   "the piece after an earlier copy of this one": 0.083,
+   "earlier digits of its own number": 0.07,
+   "the first digit of its own number": 0.026,
+   "digits of other numbers": 0.303,
+   "the first digit of other numbers": 0.125,
+   "operators": 0.176,
+   "the space before a number": 0.065,
+   "other spaces": 0.168,
+   "<sep>": 0.022,
+   "words": 0.109,
+   "single letters": 0.099,
+   "brackets, commas and stops": 0.103
+  }
+ },
+ "neuron_groups_by_layer": [
+  {
+   "one piece": 648,
+   "what came just before": 365,
+   "what comes next": 68,
+   "a kind of place": 258,
+   "mixed": 6,
+   "silent": 703
+  },
+  {
+   "one piece": 654,
+   "what came just before": 421,
+   "what comes next": 141,
+   "a kind of place": 699,
+   "mixed": 42,
+   "silent": 91
+  },
+  {
+   "one piece": 589,
+   "what came just before": 387,
+   "what comes next": 186,
+   "a kind of place": 759,
+   "mixed": 120,
+   "silent": 7
+  },
+  {
+   "one piece": 419,
+   "what came just before": 299,
+   "what comes next": 232,
+   "a kind of place": 861,
+   "mixed": 233,
+   "silent": 4
+  },
+  {
+   "one piece": 367,
+   "what came just before": 226,
+   "what comes next": 202,
+   "a kind of place": 926,
+   "mixed": 327,
+   "silent": 0
+  },
+  {
+   "one piece": 318,
+   "what came just before": 282,
+   "what comes next": 120,
+   "a kind of place": 900,
+   "mixed": 428,
+   "silent": 0
+  },
+  {
+   "one piece": 323,
+   "what came just before": 136,
+   "what comes next": 121,
+   "a kind of place": 1076,
+   "mixed": 392,
+   "silent": 0
+  },
+  {
+   "one piece": 263,
+   "what came just before": 146,
+   "what comes next": 161,
+   "a kind of place": 1261,
+   "mixed": 217,
+   "silent": 0
+  },
+  {
+   "one piece": 210,
+   "what came just before": 145,
+   "what comes next": 384,
+   "a kind of place": 1152,
+   "mixed": 157,
+   "silent": 0
+  },
+  {
+   "one piece": 241,
+   "what came just before": 234,
+   "what comes next": 627,
+   "a kind of place": 879,
+   "mixed": 67,
+   "silent": 0
+  }
+ ]
+}

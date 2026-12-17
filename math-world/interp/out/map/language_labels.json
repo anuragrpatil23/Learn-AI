@@ -1,0 +1,182 @@
+[
+ {
+  "layer": 0,
+  "index": 1940,
+  "rule_label": "on '-' (20 of 20), on an operator (20); in arithmetic: add sub multiple (12)",
+  "note": "the minus sign of a negative number added on, as in '24 + -74'"
+ },
+ {
+  "layer": 0,
+  "index": 1108,
+  "rule_label": "on ',' (20 of 20), just before space (20); in algebra: sequence next term (17)",
+  "note": "the comma between the numbers of a sequence, after a long number"
+ },
+ {
+  "layer": 0,
+  "index": 2029,
+  "rule_label": "just after '9' (20 of 20), on the second digit of a number (20)",
+  "note": "the second digit of a number that starts with 9"
+ },
+ {
+  "layer": 1,
+  "index": 1976,
+  "rule_label": "on 'Let' (17 of 20), on a word (20)",
+  "note": "'Let' at the start of a new sentence"
+ },
+ {
+  "layer": 1,
+  "index": 1140,
+  "rule_label": "on an operator touching the number before it (11 of 20)",
+  "note": "a decimal point after a one-digit number, mostly in multiplication"
+ },
+ {
+  "layer": 1,
+  "index": 60,
+  "rule_label": "just before '<sep>' (20 of 20); in numbers: lcm composed (20)",
+  "note": "the full stop or question mark that ends a common-denominator question"
+ },
+ {
+  "layer": 1,
+  "index": 1805,
+  "rule_label": "on the space before an operator (10 of 20)",
+  "note": "what follows a lone letter when it is divided, as in 'x/(-143)'"
+ },
+ {
+  "layer": 2,
+  "index": 956,
+  "rule_label": "on ')' (19 of 20)",
+  "note": "the bracket closing a small negative number, as in '(-6)'"
+ },
+ {
+  "layer": 2,
+  "index": 1938,
+  "rule_label": "on the space after a number (17 of 20), just before '-' (14)",
+  "note": "the end of a term with a power, as in '391*t**2', just before the next sign"
+ },
+ {
+  "layer": 3,
+  "index": 1332,
+  "rule_label": "on a one-digit number (20 of 20); in arithmetic: simplify surd (16)",
+  "note": "a one-digit number that opens a bracket or a count, as in '((5 + '"
+ },
+ {
+  "layer": 3,
+  "index": 106,
+  "rule_label": "just after '.' (15 of 20)",
+  "note": "the space after a sentence that ended in a long number"
+ },
+ {
+  "layer": 3,
+  "index": 322,
+  "rule_label": "on an operator touching the number before it (20 of 20), on '*' (20)",
+  "note": "the '*' after a leading 2 or -2 in a definition, as in 'b(i) = 2*i'"
+ },
+ {
+  "layer": 4,
+  "index": 1921,
+  "rule_label": "just before '=' (15 of 20), on the space after a number (15)",
+  "note": "the space before '=' when the left side has just ended in a number"
+ },
+ {
+  "layer": 4,
+  "index": 1009,
+  "rule_label": "just after '*' (15 of 20), on a single letter (15)",
+  "note": "a letter used as a power, as in 'a**b'"
+ },
+ {
+  "layer": 5,
+  "index": 1021,
+  "rule_label": "on a digit (19 of 20)",
+  "note": "a digit inside a square root or an early number of a sequence"
+ },
+ {
+  "layer": 6,
+  "index": 887,
+  "rule_label": "on space (16 of 20)",
+  "note": "just after a term that is zero, as in '+ 0 - '"
+ },
+ {
+  "layer": 6,
+  "index": 745,
+  "rule_label": "just after '*' (20 of 20)",
+  "note": "the power that follows a letter with a coefficient, as in '3*y**5'"
+ },
+ {
+  "layer": 7,
+  "index": 568,
+  "rule_label": "on the answer (15 of 20)",
+  "note": "the power of the first term while writing a sequence's formula, and some answer digits"
+ },
+ {
+  "layer": 8,
+  "index": 1822,
+  "rule_label": "on '2' (20 of 20), on the first digit of a number (20)",
+  "note": "a 2 opening the first number after 'What is'"
+ },
+ {
+  "layer": 8,
+  "index": 541,
+  "rule_label": "just before '1' (19 of 20), on the answer (16)",
+  "note": "in an answer, the place where the next piece is a 1"
+ },
+ {
+  "layer": 8,
+  "index": 7,
+  "rule_label": "on the answer (18 of 20)",
+  "note": "inside an answer, mostly in lists of prime factors"
+ },
+ {
+  "layer": 9,
+  "index": 857,
+  "rule_label": "just before '-' (20 of 20), on the space before an operator (20)",
+  "note": "the place just before a minus sign; it waits for '-'"
+ },
+ {
+  "layer": 9,
+  "index": 882,
+  "rule_label": "on '*' (20 of 20), just after '*' (20)",
+  "note": "the second '*' of a power, where the power's digit comes next; it raises 2 and 3"
+ },
+ {
+  "layer": 9,
+  "index": 679,
+  "rule_label": "just after '.' (20 of 20), on space (20)",
+  "note": "the space after a sentence when a sorting question comes next; it raises 'Put' and 'Sort'"
+ },
+ {
+  "layer": 3,
+  "index": 623,
+  "rule_label": "on '.' (20 of 20), just after '0' (15)",
+  "note": "picked: the decimal point after one leading digit, as in '0.7'; also fires a little on the '+' in '4+3'"
+ },
+ {
+  "layer": 8,
+  "index": 1640,
+  "rule_label": "on the second digit of a number (19 of 20)",
+  "note": "picked: the second digit of the first number after 'What is'; also fires on the 3 in '4+3'"
+ },
+ {
+  "layer": 9,
+  "index": 1294,
+  "rule_label": "on a digit (20 of 20)",
+  "note": "picked: digits inside the first number after 'What is'"
+ },
+ {
+  "layer": 9,
+  "index": 1103,
+  "rule_label": "just before space (20 of 20)",
+  "note": "picked: places where a space comes next"
+ },
+ {
+  "layer": 6,
+  "index": 753,
+  "rule_label": "on the space before a number (19 of 20), on space (19)",
+  "note": "picked: the space between a sign and a long number, as in '+ 6105'"
+ },
+ {
+  "layer": 0,
+  "index": 1649,
+  "rule_label": "on the space before an operator (20 of 20)",
+  "note": "picked: the space before a sign that follows a lone letter, as in 'q - 11'"
+ }
+]

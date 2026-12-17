@@ -1,0 +1,77 @@
+{
+ "tight, untouched": {
+  "right": 0.056,
+  "says_b": 0.931,
+  "right_logprob": -10.17
+ },
+ "spaced, untouched": {
+  "right": 1.0,
+  "says_b": 0.014,
+  "right_logprob": -0.0
+ },
+ "3.623 at +": {
+  "right": 0.056,
+  "says_b": 0.931,
+  "right_logprob": -10.32
+ },
+ "8.1640 at b": {
+  "right": 0.056,
+  "says_b": 0.931,
+  "right_logprob": -10.12
+ },
+ "both": {
+  "right": 0.056,
+  "says_b": 0.931,
+  "right_logprob": -10.28
+ },
+ "all 150 stand-out neurons": {
+  "right": 0.194,
+  "says_b": 0.778,
+  "right_logprob": -6.68
+ },
+ "every neuron at op, layers 0-2": {
+  "right": 0.028,
+  "says_b": 0.958,
+  "right_logprob": -12.17
+ },
+ "every neuron at op, layers 3-5": {
+  "right": 0.056,
+  "says_b": 0.875,
+  "right_logprob": -10.36
+ },
+ "every neuron at op, layers 6-9": {
+  "right": 0.056,
+  "says_b": 0.903,
+  "right_logprob": -10.0
+ },
+ "every neuron at b, layers 0-2": {
+  "right": 0.069,
+  "says_b": 0.917,
+  "right_logprob": -8.23
+ },
+ "every neuron at b, layers 3-5": {
+  "right": 0.125,
+  "says_b": 0.764,
+  "right_logprob": -7.81
+ },
+ "every neuron at b, layers 6-9": {
+  "right": 0.056,
+  "says_b": 0.917,
+  "right_logprob": -9.67
+ },
+ "every neuron at sep, layers 0-2": {
+  "right": 0.056,
+  "says_b": 0.917,
+  "right_logprob": -9.92
+ },
+ "every neuron at sep, layers 3-5": {
+  "right": 0.069,
+  "says_b": 0.917,
+  "right_logprob": -9.41
+ },
+ "every neuron at sep, layers 6-9": {
+  "right": 1.0,
+  "says_b": 0.014,
+  "right_logprob": -0.0
+ }
+}

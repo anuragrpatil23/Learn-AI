@@ -432,23 +432,26 @@ def main():
             loss_of(on)[1].backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
-        for part, n in (("alone", a.bench), ("profile", 5)):
-            if cuda: torch.cuda.synchronize()
-            t = time.time()
-            if part == "alone":
-                for _ in range(n):
-                    one(); dog.step(200)
-                launched = time.time() - t
+        try:
+            for part, n in (("alone", a.bench), ("profile", 5)):
                 if cuda: torch.cuda.synchronize()
-                print(f"BENCH alone from {time.strftime('%Y/%m/%d %H:%M:%S', time.localtime(t))} to {time.strftime('%H:%M:%S')}: {n} steps on one batch, "
-                      f"{(time.time() - t) / n * 1000:.1f} ms a step, launched in {launched / n * 1000:.1f}", flush=True)
-            else:
-                from torch.profiler import ProfilerActivity, profile
-                with profile(activities=[ProfilerActivity.CPU] + ([ProfilerActivity.CUDA] if cuda else [])) as prof:
+                t = time.time()
+                if part == "alone":
                     for _ in range(n):
-                        one()
-                (run / "bench-profile.txt").write_text(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=40) + "\n"
-                                                       + (prof.key_averages().table(sort_by="self_cuda_time_total", row_limit=25) if cuda else ""))
+                        one(); dog.step(200)
+                    launched = time.time() - t
+                    if cuda: torch.cuda.synchronize()
+                    print(f"BENCH alone from {time.strftime('%Y/%m/%d %H:%M:%S', time.localtime(t))} to {time.strftime('%H:%M:%S')}: {n} steps on one batch, "
+                          f"{(time.time() - t) / n * 1000:.1f} ms a step, launched in {launched / n * 1000:.1f}", flush=True)
+                else:
+                    from torch.profiler import ProfilerActivity, profile
+                    with profile(activities=[ProfilerActivity.CPU] + ([ProfilerActivity.CUDA] if cuda else [])) as prof:
+                        for _ in range(n):
+                            one()
+                    (run / "bench-profile.txt").write_text(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=40) + "\n"
+                                                           + (prof.key_averages().table(sort_by="self_device_time_total", row_limit=25) if cuda else ""))
+        except Exception as e:  # the run itself is already saved
+            print(f"BENCH failed: {type(e).__name__}: {e}", flush=True)
     feeder.close()
     dog.on = False
     (run / "state.json").write_text(json.dumps(dict(**where(), questions=state["questions"], pool_questions=state["pool_questions"], done=done,

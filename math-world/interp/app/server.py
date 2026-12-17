@@ -132,6 +132,21 @@ def answer(L, scale, qa, qb):
     return b"".join([struct.pack("<I", len(text)), text] + [t.contiguous().numpy().astype("<f4").tobytes() for *_, t in arrays])
 
 
+def family(L, scale, members):
+    """Stimulus mode: one family of questions. Per member, every neuron's peak over the question's pieces and <sep>,
+    over its layer's full-brightness level. Sent as answer() does: JSON, then float32 of member, layer, neuron."""
+    with LOCK, torch.no_grad():
+        infos, peaks = [], []
+        for q in members:
+            info, arrays, _, _ = scan(L, q)
+            infos.append({k: info[k] for k in ("question", "answer")})
+            level = torch.tensor(scale["neuron_scale"], device=L.dev)[:, None]
+            peaks.append((arrays["mlp"][:info["nq"]].amax(0).clamp(min=0) / level).cpu())
+    text = json.dumps(dict(members=infos)).encode()
+    text += b" " * (-len(text) % 4)
+    return struct.pack("<I", len(text)) + text + torch.stack(peaks).contiguous().numpy().astype("<f4").tobytes()
+
+
 def calibrate(L):
     """What counts as fully bright, per layer: the level only 1 neuron in 1,000 passes (and 1 head in 100), over the
     real training questions in examples.json. Fixed at the start, so the same brightness means the same number in
@@ -218,8 +233,13 @@ def handler(L, scale, labels):
         def do_GET(self):
             u = urlparse(self.path)
             q = {k: v[0] for k, v in parse_qs(u.query).items()}
-            if u.path == "/":
-                self.send((HERE / "page.html").read_bytes(), "text/html; charset=utf-8")
+            pages = {"/": HERE / "page.html", "/flat": HERE / "flat.html"}
+            files = {"/three.min.js": HERE / "three.min.js", "/layout_function.json": OUT / "app" / "layout_function.json",
+                     "/layout_structure.json": OUT / "app" / "layout_structure.json"}
+            if u.path in pages:
+                self.send(pages[u.path].read_bytes(), "text/html; charset=utf-8")
+            elif u.path in files and files[u.path].exists():
+                self.send(files[u.path].read_bytes(), "text/javascript" if u.path.endswith("js") else "application/json")
             elif u.path == "/api/labels":
                 s = labels.summary()
                 self.send({"same": True} if q.get("have") == s["version"] else s)
@@ -231,6 +251,8 @@ def handler(L, scale, labels):
         def do_POST(self):
             try:
                 ask = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                if self.path == "/api/family":
+                    return self.send(family(L, scale, [str(q) for q in ask["members"]][:12]), "application/octet-stream")
                 a, b = str(ask.get("a", "")).strip(), str(ask.get("b", "")).strip()
                 if not a:
                     raise BadQuestion("Type a question first.")

@@ -1,328 +1,268 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scanner: the 30M maths model</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Inside a 30M maths model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="three.min.js"></script>
 <style>
-:root{
-  --bg:#f6f7f9; --panel:#ffffff; --fg:#161a22; --muted:#5a6473; --rule:#d8dce4; --off:#eceef2;
-  --u:#b8620f; --v:#2a63c2; --d:#7b2d8e;
-  --u1:#f3c08a; --u2:#dd8327; --u3:#6e3300; --v1:#a3c2f0; --v2:#3b76d6; --v3:#0f3272; --d1:#d3afdd; --d2:#8d3fa0; --d3:#3d0f49;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0f1218; --panel:#171b24; --fg:#e7eaf0; --muted:#9aa4b4; --rule:#2b313d; --off:#1c2029;
-  --u:#f0a050; --v:#7aa9f5; --d:#c896ea;
-  --u1:#85470f; --u2:#f0a050; --u3:#ffeed6; --v1:#254a8a; --v2:#5b93ee; --v3:#dfebff; --d1:#5d3a75; --d2:#c896ea; --d3:#f7eaff; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0f1218; --panel:#171b24; --fg:#e7eaf0; --muted:#9aa4b4; --rule:#2b313d; --off:#1c2029;
-  --u:#f0a050; --v:#7aa9f5; --d:#c896ea;
-  --u1:#85470f; --u2:#f0a050; --u3:#ffeed6; --v1:#254a8a; --v2:#5b93ee; --v3:#dfebff; --d1:#5d3a75; --d2:#c896ea; --d3:#f7eaff; color-scheme:dark }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
-.wrap{max-width:1640px;margin:0 auto;padding:22px 22px 60px;display:flex;flex-direction:column;gap:16px}
-h1{margin:0;font-size:24px;line-height:1.2;font-weight:600} h2{margin:0 0 6px;font-size:14px;font-weight:600}
-p{margin:0} .muted{color:var(--muted)} .small{font-size:13px} .mono{font-family:var(--mono)}
-header p{max-width:92ch;color:var(--muted);margin-top:5px}
-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 300px}
-input{font:16px var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:8px 10px;width:100%}
-button{font:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:7px 12px;cursor:pointer}
-button:hover{border-color:var(--muted)} button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-button.go{background:var(--fg);color:var(--bg);border-color:var(--fg);padding:9px 18px}
-.tries{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .tries button{font:13px var(--mono);padding:4px 8px}
-#error{color:var(--u);font-weight:600} #error:empty{display:none}
-.answers{display:flex;flex-wrap:wrap;gap:14px}
-.answer{flex:1 1 380px;background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:12px 14px;border-top:3px solid var(--u2)}
-.answer.b{border-top-color:var(--v2)}
-.answer .q{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere} .answer .a{font:600 27px/1.3 var(--mono);overflow-wrap:anywhere}
-.steps{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px var(--mono);margin-top:4px;max-height:130px;overflow:auto}
-.steps b{color:var(--fg)} .steps span{color:var(--muted);white-space:pre}
-.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center} .group{display:flex;gap:6px}
-.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
-.ramp{display:inline-block;width:80px;height:10px;border-radius:2px;vertical-align:middle;margin:0 5px}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
-.scan{min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:7px}
-.top{position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--rule);border-radius:7px 7px 0 0;padding-top:8px}
-canvas{display:block;width:100%;cursor:crosshair}
-aside{position:sticky;top:0;max-height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:11px 13px}
-table{border-collapse:collapse;width:100%;font-size:13px} td{padding:2px 4px 2px 0;vertical-align:top} td.n{font-family:var(--mono);white-space:nowrap} #headcard td:first-child,#pincard td:first-child{width:90px}
-tr.pick{cursor:pointer} tr.pick:hover td{background:var(--off)} tr.pick:focus-visible{outline:2px solid var(--v)}
-.share{display:grid;grid-template-columns:62px 1fr 46px;gap:7px;align-items:center;font:13px var(--mono);margin:2px 0}
-.share i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--u2);min-width:1px} .share.b i{background:var(--v2)}
-.share span:last-child{text-align:right}
-.cu{color:var(--u);font-weight:600} .cv{color:var(--v);font-weight:600}
-#tip{position:fixed;z-index:9;pointer-events:none;background:var(--panel);border:1px solid var(--muted);border-radius:6px;padding:7px 10px;font-size:13px;max-width:320px;box-shadow:0 4px 16px #0004;display:none}
-.ex{font:12.5px/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;margin-top:3px} .ex mark{background:var(--u2);color:#161a22;border-radius:2px;padding:0 2px}
-#empty{padding:60px;text-align:center;color:var(--muted)}
-@media (max-width:1050px){.main{grid-template-columns:1fr} aside{position:static;max-height:none} .scan{overflow-x:auto} .top{position:static} canvas{min-width:980px}}
-</style></head><body><div class="wrap">
-<header><h1>Watch the maths model light up</h1>
-<p>Type a question. Every one of the model's 20,480 neurons and 80 heads is drawn, as bright as it fires at each piece of the text. Add a second question and only what differs between the two lights up, which is how a brain scan picture is made.</p></header>
-
-<form id="form">
-  <label>Question<input id="a" value="What is 4 + 3?" autocomplete="off" spellcheck="false"></label>
-  <label>Compare with (leave empty for one question)<input id="b" value="What is 4+3?" autocomplete="off" spellcheck="false"></label>
-  <button class="go" id="go">Scan</button>
-</form>
-<div class="tries small"><span class="muted">Try</span><span id="tries" class="tries"></span></div>
-<p id="error" role="alert"></p>
-<div class="answers" id="answers" aria-live="polite"></div>
-
-<div class="bar" id="controls" hidden>
-  <div class="group" id="views"></div>
-  <div class="group"><button id="prev" aria-label="Previous piece">Back</button><button id="play">Play</button><button id="next" aria-label="Next piece">Next</button></div>
-  <div class="key" id="key"></div>
-</div>
-<div class="main">
-  <div class="scan">
-    <div id="empty">Starting the scan.</div>
-    <div class="top" id="topbox" hidden><canvas id="big" tabindex="0" aria-label="Every neuron and head at the chosen piece. Left and right arrow keys step through the pieces."></canvas></div>
-    <canvas id="all" aria-label="Every piece from top to bottom, every layer from left to right"></canvas>
+/* A dark room with one glowing object. The room stays dark in both themes, as a scanner's screen does. */
+:root{--fg:#e9ecf2;--muted:#98a1b2;--faint:#39414f;--warm:#ffab4a;--cool:#6cc5ff;--card:rgba(10,13,19,.72);color-scheme:dark;
+ --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box} html,body{height:100%;margin:0} body{background:#030509;color:var(--fg);font:14px/1.5 var(--sans);overflow:hidden}
+#room{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none} #room:active{cursor:grabbing}
+h1{position:fixed;left:30px;top:25px;margin:0;font:400 12.5px var(--sans);letter-spacing:.3em;color:var(--fg);opacity:.86;pointer-events:none}
+button{font:13.5px var(--sans);color:var(--muted);background:none;border:0;padding:5px 9px;border-radius:4px;cursor:pointer;white-space:nowrap;text-align:left} button:hover,button[aria-pressed=true],button[aria-expanded=true]{color:var(--fg)}
+button[aria-pressed=true]{background:rgba(160,180,215,.14)} button:focus-visible,input:focus-visible{outline:1.5px solid var(--cool);outline-offset:2px}
+#controls{position:fixed;left:20px;bottom:22px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#more{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:8px;background:var(--card);backdrop-filter:blur(14px);margin-left:2px} #more div{display:flex;gap:1px} #more label{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13.5px;padding:4px 9px}
+input[type=range]{width:104px;accent-color:#c9d2e2;height:14px}
+#time{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(760px,calc(100vw - 470px));height:118px;cursor:pointer;touch-action:none}
+#ladder{position:fixed;right:30px;top:50%;transform:translateY(-50%);width:148px;font:12.5px/1 var(--mono);transition:opacity .5s}
+#ladder p{font:12.5px/1.4 var(--sans);color:var(--muted);margin:0 0 12px;text-align:right} #ladder div{display:grid;grid-template-columns:1fr 18px;gap:10px;align-items:center;height:23px;text-align:right;transition:opacity .35s;white-space:nowrap} #ladder div>span:last-child{color:var(--muted)} #ladder div.on>span:last-child{color:var(--fg)}
+#answer{position:fixed;right:30px;top:20px;text-align:right;font-family:var(--mono);transition:opacity .6s} #answer div{display:flex;justify-content:flex-end;gap:14px;align-items:baseline} #answer b{font-weight:300;font-size:30px;line-height:1.25;max-width:40vw;overflow:hidden;text-overflow:ellipsis} #answer small{font-size:12.5px;color:var(--muted)}
+.w{color:var(--warm)} .c{color:var(--cool)} .q{color:var(--muted)}
+#ask{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:4;display:flex;gap:14px;align-items:baseline;transition:opacity .4s} #ask input{width:236px;background:none;border:0;border-bottom:1px solid var(--faint);padding:4px 2px 6px;color:var(--fg);font:300 17px var(--mono)} #ask input:focus{outline:0;border-color:var(--muted)} #ask input::placeholder{color:#7d879a} .pair #a{color:var(--warm)} .pair #b{color:var(--cool)}
+#card{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);z-index:3;width:min(600px,calc(100vw - 40px));text-align:center;background:var(--card);backdrop-filter:blur(14px);border-radius:9px;padding:15px 24px 12px;transition:opacity .5s;pointer-events:none} #card p{margin:0;font-size:17px;line-height:1.45;font-weight:300} #card small{display:block;margin-top:7px;color:var(--muted);font-size:12.5px}
+#tip{position:fixed;z-index:6;pointer-events:none;max-width:300px;background:var(--card);backdrop-filter:blur(14px);border-radius:6px;padding:8px 12px;font-size:13px;line-height:1.45;opacity:0;transition:opacity .15s} #tip b{font-weight:500} .ex{font:12px/1.6 var(--mono);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere} .ex b{color:var(--warm)}
+.tune{display:flex;align-items:flex-end;gap:4px;height:50px;margin-top:8px} .tune i{flex:1;min-width:12px;border-radius:2px 2px 0 0;font:11px var(--mono)} .names{display:flex;gap:4px;font:11px var(--mono);color:var(--muted)} .names span{flex:1;min-width:12px;text-align:center;white-space:pre}
+#help{position:fixed;inset:0;margin:auto;z-index:8;width:min(620px,calc(100vw - 40px));height:fit-content;max-height:84vh;overflow:auto;background:rgba(10,13,19,.93);border-radius:10px;padding:24px 30px} #help p{margin:0 0 11px}
+#legend{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);display:flex;gap:20px;font:14px var(--mono);white-space:pre} #legend span{display:flex;flex-direction:column;align-items:center;gap:3px} #legend i{width:22px;height:3px;border-radius:2px}
+#say{position:fixed;left:50%;top:76px;transform:translateX(-50%);color:var(--warm);z-index:4} .off{opacity:0!important;pointer-events:none!important} [hidden]{display:none!important}
+@media(max-width:900px){#time{width:calc(100vw - 30px);bottom:60px} #ladder{display:none} #ask{top:56px;flex-wrap:wrap;width:calc(100vw - 40px)} h1{letter-spacing:.16em}}
+</style></head><body>
+<canvas id="room" tabindex="0" aria-label="The model in 3D. Drag to turn it, scroll to move closer."></canvas>
+<h1>INSIDE A 30M MATHS MODEL</h1>
+<form id="ask" class="off"><input id="a" aria-label="Question" spellcheck="false" autocomplete="off" value="What is 4 + 3?"><input id="b" aria-label="A second question to compare with" placeholder="compare with another" spellcheck="false" autocomplete="off"><button id="go">Ask</button></form>
+<div id="say" role="alert"></div>
+<div id="answer" class="off" aria-live="polite"></div>
+<div id="ladder" class="off"></div>
+<div id="card" class="off" aria-live="polite"><p></p><small></small></div>
+<canvas id="time" class="off" aria-label="The text, piece by piece. Click a piece to see the model there."></canvas>
+<div id="legend" hidden></div>
+<div id="controls">
+  <div id="more" hidden>
+    <div id="views"><button data-view="structure" aria-pressed="true">Structure</button><button data-view="function">Function</button><button data-view="slices">Slices</button></div>
+    <div><button id="contrast">4 + 3 against 4+3</button><button id="circuit" aria-pressed="false" title="Light the seven heads that carry the first number">Circuit</button></div>
+    <div id="families"></div>
+    <label>Threshold<input type="range" id="thr" min="0.02" max="0.9" step="0.01" value="0.16"></label>
+    <div><button id="slow" aria-pressed="false">Slow motion</button><button id="spin" aria-pressed="true">Turning</button></div>
+    <div><button id="tourb">Tour</button><button id="helpb">Help</button><button id="full">Full screen</button></div>
   </div>
-  <aside id="side" hidden>
-    <div class="card" id="nextcard"></div>
-    <div class="card" id="headcard"></div>
-    <div class="card" id="pincard"></div>
-    <div class="card" id="brightcard"></div>
-  </aside>
+  <div style="display:flex"><button id="ctl" aria-expanded="false" style="letter-spacing:.16em;font-size:12px">CONTROLS</button><button id="play">Pause</button><button id="again">Replay</button></div>
 </div>
-<p class="small muted" id="foot"></p>
-</div><div id="tip"></div>
+<div id="help" hidden></div><div id="tip"></div>
 <script>
-const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const vis=p=>p===' '?'␣':p, pct=s=>s>=.9995?'100%':s<.001?'<0.1%':(s*100).toFixed(s<.1?1:0)+'%';
-const TRIES=[['What is 4 + 3?','What is 4+3?'],['What is 15+3?','What is 5+3?'],['What is 4 +3?','What is 4+3?'],['What is 9 - 2?','What is 9-2?'],['Solve 2*x + 6 = 0 for x.',''],['Is 91 a prime number?','']];
-// D: the last scan. view: 'diff', 0 or 1. rows: pairs of places (in question A, in question B).
-let D=null, view=0, rows=[], sel=0, shown=0, head=null, pin=null, hover=null, timer=null, L={neurons:{},heads:{},circuit:{},version:''}, detail={};
-const COLS=32, LINES=64, X0=172, GAP=12, ROW=26;
-let W=0, CW=80, dpr=1, big={}, scanImage=null;
+'use strict';
+const $=id=>document.getElementById(id),P=new URLSearchParams(location.search),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vis=p=>p===' '?'␣':p==='<sep>'?'=':p==='<end>'?'stop':p,pct=s=>s<.001?'<0.1%':(s*100).toFixed(s<.1?1:0)+'%',clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const Ln=10,N=2048,H=8,CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ------------------------------------------------------------------ the body: where every neuron sits
+const DEPTH=.37, zOf=l=>(l-4.5)*DEPTH, wide=l=>Math.sqrt(1-Math.pow(zOf(l)/2.2,2)), RX=1.16,RY=1.04;
+const count=Ln*N, pS=new Float32Array(count*3),pF=new Float32Array(count*3),pG=new Float32Array(count*3),aL=new Float32Array(count),aK=new Float32Array(count),aR=new Float32Array(count).fill(-1);
+const gridX=l=>(l%5-2)*1.16,gridY=l=>l<5?.56:-.56;
+function slab(u,v,l,i,out,j){const e=wide(l);out[j]=u*RX*e;out[j+1]=v*RY*e;out[j+2]=zOf(l)+(((i*7919)%101)/101-.5)*.055}
+for(let l=0;l<Ln;l++)for(let k=0;k<N;k++){const i=l*N+k,r=.965*Math.sqrt((k+.5)/N),a=k*2.399963;aL[i]=l;aK[i]=k;slab(r*Math.cos(a),r*Math.sin(a),l,k,pS,i*3);slab(r*Math.cos(a),r*Math.sin(a),l,k,pF,i*3);
+  pG[i*3]=gridX(l)+r*Math.cos(a)*.53;pG[i*3+1]=gridY(l)+r*Math.sin(a)*.5;pG[i*3+2]=0}
+const hS=new Float32Array(Ln*H*3),hG=new Float32Array(Ln*H*3),hL=new Float32Array(Ln*H),hK=new Float32Array(Ln*H);
+for(let l=0;l<Ln;l++)for(let h=0;h<H;h++){const i=l*H+h,a=Math.PI/2-(h+.5)/H*Math.PI*2,e=wide(l);hL[i]=l;hK[i]=h;hS[i*3]=Math.cos(a)*(RX*e+.075);hS[i*3+1]=Math.sin(a)*(RY*e+.075);hS[i*3+2]=zOf(l);hG[i*3]=gridX(l)+Math.cos(a)*.565;hG[i*3+1]=gridY(l)+Math.sin(a)*.53;hG[i*3+2]=0}
 
-// ---------- colour
-let ramps={};
-function readColours(){
-  const s=getComputedStyle(document.documentElement), get=n=>s.getPropertyValue('--'+n).trim();
-  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-  const make=k=>{const st=[rgb(get('off')),rgb(get(k+'1')),rgb(get(k+'2')),rgb(get(k+'3'))], at=[0,.3,.65,1], out=new Uint8Array(256*3);
-    for(let i=0;i<256;i++){const t=i/255; let j=0; while(j<2&&t>at[j+1])j++; const f=(t-at[j])/(at[j+1]-at[j]);
-      for(let c=0;c<3;c++)out[i*3+c]=st[j][c]+(st[j+1][c]-st[j][c])*f} return out};
-  ramps={u:make('u'),v:make('v'),d:make('d'),off:get('off'),fg:get('fg'),muted:get('muted'),rule:get('rule'),panel:get('panel'),
-    U:get('u2'),V:get('v2'),P:get('d2')};
-}
-const css=(r,t)=>{const i=Math.round(Math.min(1,Math.max(0,t))*255)*3;return `rgb(${r[i]},${r[i+1]},${r[i+2]})`};
-const curve=t=>Math.pow(Math.min(1,t),isDiff()?.85:.6); // lifts the faint ones so they can be seen; less so for differences
-const gradient=k=>`linear-gradient(90deg,${[0,.1,.25,.5,.75,1].map(t=>css(ramps[k],t)).join(',')})`;
+if(!document.createElement('canvas').getContext('webgl2')){$('say').textContent='This browser has its 3D graphics switched off, so nothing can be drawn. Quit the browser fully and open it again, or check that "Use graphics acceleration when available" is on in its settings. Another browser also works.';$('say').style.cssText='top:40%;width:min(560px,90vw);text-align:center;font-size:17px';throw new Error('no WebGL 2')}
+const gl3=new THREE.WebGLRenderer({canvas:$('room'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:P.has('still')});gl3.autoClear=false;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.05,60);
+const dataTex=(w,h,a)=>{const t=new THREE.DataTexture(a,w,h,THREE.RedFormat,THREE.FloatType);t.internalFormat='R32F';t.needsUpdate=true;return t};
+const U={uFn:{value:0},uGrid:{value:0},uFront:{value:99},uPrev:{value:0},uCur:{value:0},uThr:{value:.16},uPx:{value:1},uFocus:{value:5},uAp:{value:.011},uTune:{value:0},uRegion:{value:-1},uLayer:{value:-1},uLive:{value:0},uTime:{value:0},uPale:{value:0},uBody:{value:1}};
+const VS=`attribute vec3 pF,pG,tune;attribute float l,k,reg;uniform sampler2D data;uniform float uFn,uGrid,uFront,uPrev,uCur,uThr,uPx,uFocus,uAp,uTune,uRegion,uLayer,uLive,uPale,isHead,base;varying vec3 col;varying float soft;
+vec3 heat(float x){return x<.4?mix(vec3(.30,.012,.004),vec3(.95,.13,.012),x/.4):x<.75?mix(vec3(.95,.13,.012),vec3(1.,.50,.06),(x-.4)/.35):mix(vec3(1.,.50,.06),vec3(1.,.90,.62),min(1.,(x-.75)/.45));}
+vec3 cold(float x){return x<.4?mix(vec3(.004,.04,.30),vec3(.015,.24,.95),x/.4):x<.75?mix(vec3(.015,.24,.95),vec3(.10,.62,1.),(x-.4)/.35):mix(vec3(.10,.62,1.),vec3(.72,.95,1.),min(1.,(x-.75)/.45));}
+void main(){
+  vec3 p=mix(mix(position,pF,uFn),pG,uGrid);
+  float a=texelFetch(data,ivec2(int(k),int(uPrev)*10+int(l)),0).r,b=texelFetch(data,ivec2(int(k),int(uCur)*10+int(l)),0).r;
+  float past=uFront-l,v=mix(a,b,smoothstep(0.,1.1,past)),flare=1.+1.1*exp(-max(past-.6,0.)*.9)*smoothstep(0.,.6,past);
+  float m=min(abs(v),1.45),on=smoothstep(uThr,uThr+.12,m)*uLive,x=m;
+  vec3 c=v>=0.?heat(x*.74):cold(x*.74); if(isHead>.5)c=mix(c,vec3(.62,.72,.9)*(.35+x),uPale);
+  float I=on*(.40+1.15*m*m+1.1*m)*flare; if(isHead>.5)I*=mix(.42,.16,uPale);
+  vec3 rest=isHead>.5?vec3(.26,.34,.46)*.22:vec3(.15,.23,.36)*.085; 
+  float lay=uLayer<-.5?1.:mix(.12,1.25,1.-min(1.,abs(uLayer-l)*.9));
+  float tm=max(tune.r,max(tune.g,tune.b));
+  col=mix(rest*(1.-.6*min(1.,on))+c*I,isHead>.5?rest:rest*.5+tune*1.5,uTune);
+  if(uRegion>-.5&&abs(reg-uRegion)<.5)col=isHead>.5?col*1.6+vec3(1.5,1.8,2.1):col*1.7+vec3(.16,.20,.27);
+  col*=lay; on=mix(on*min(1.5,m+.35),isHead>.5?0.:smoothstep(.1,1.,tm),uTune);
+  vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;float d=-q.z;
+  float s=base*(1.+.55*on+.5*on*m), blur=min(.11,abs(d-uFocus)*uAp*(1.-uGrid)), S=s+blur;
+  float px=S*uPx/d;col*=(s*s)/(S*S)*min(1.,px*px/6.);col*=mix(1.,exp(-max(0.,d-uFocus)*.20),1.-uGrid);gl_PointSize=max(px,2.4);soft=blur/S;}`;
+const FS=`varying vec3 col;varying float soft;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float g=exp(-d*d*4.6)+.55*exp(-d*d*26.)*(1.-soft);gl_FragColor=vec4(col*g*(1.-d*d*d*d),1.);}`;
+function cloud(p,f,g,l,k,r,head,base){const geo=new THREE.BufferGeometry();for(const [n,a,s] of [['position',p,3],['pF',f,3],['pG',g,3],['l',l,1],['k',k,1],['reg',r,1],['tune',new Float32Array(p.length),3]])geo.setAttribute(n,new THREE.BufferAttribute(a,s));
+  const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{...U,data:{value:dataTex(head?H:N,Ln,new Float32Array((head?H:N)*Ln))},uRegion:head?{value:-1}:U.uRegion,isHead:{value:head},base:{value:base}},blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,depthTest:false,depthWrite:false,transparent:true});
+  const o=new THREE.Points(geo,m);o.frustumCulled=false;scene.add(o);return o}
+const cells=cloud(pS,pF,pG,aL,aK,aR,0,.026),nodes=cloud(hS,hS,hG,hL,hK,new Float32Array(Ln*H).fill(-1),1,.052);
+// The grey anatomy: a thin sheet for each layer, and a faint outer body. They carry no data; they give the light something to sit in.
+const sheets=[];for(let l=0;l<Ln;l++){const m=new THREE.ShaderMaterial({uniforms:{...U,me:{value:l},apart:{value:0}},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,
+  vertexShader:`varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 q;uniform float me,uFront,uLayer,uLive,apart,uGrid;void main(){float d=length(q)*1.04;if(d>1.04)discard;float w=fwidth(d);float rim=1.-smoothstep(w*.8,w*2.2,abs(d-1.));float edge=smoothstep(.55,1.,d)*step(d,1.);
+    float f=uFront-me-.1,pass=exp(-f*f*2.6)*uLive;float sel=uLayer<-.5?1.:mix(.12,1.6,1.-min(1.,abs(uLayer-me)*.9));
+    vec3 c=vec3(.30,.39,.52)*(rim*.045+edge*.010+.0022)*sel+vec3(.75,.84,1.)*pass*(rim*.26+edge*.028+.004);c+=vec3(.82,.88,1.)*apart*rim*.10;gl_FragColor=vec4(c,1.);}`});
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);scene.add(s);sheets.push(s)}
+const bodyShape=(()=>{const g=new THREE.SphereGeometry(1,260,190),p=g.attributes.position,fr=x=>x-Math.floor(x),hash=(x,y,z)=>fr(Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453),s=x=>x*x*(3-2*x);
+  const noise=(x,y,z)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),a=s(x-X),b=s(y-Y),c=s(z-Z);let v=0;for(let i=0;i<8;i++){const u=i&1,w=i>>1&1,q=i>>2;v+=hash(X+u,Y+w,Z+q)*(u?a:1-a)*(w?b:1-b)*(q?c:1-c)}return v};
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),ax=Math.abs(x),side=x<0?13:0; // two halves, each with its own winding folds
+    let X=x*1.40,Y=y*1.27,Z=z*2.16;const w=2.2,q=[ax*1.3*w+side,Y*w,Z*w*.9],t=1.5,u=noise(q[0]*.9+7,q[1]*.9,q[2]*.9)*t,v=noise(q[0]*.9,q[1]*.9+17,q[2]*.9)*t,k=noise(q[0]*.9,q[1]*.9,q[2]*.9+29)*t;
+    const ridge=Math.abs(noise(q[0]*1.5+u*1.6,q[1]*1.5+v*1.6,q[2]*1.5+k*1.6)-.5)*2,groove=Math.exp(-ridge*ridge*15),cleft=Math.exp(-x*x*520)*Math.max(0,Math.min(1,y*2+.6));let f=1.03-groove*.036-cleft*.09;if(y<-.35)f*=1-(-.35-y)*.10;p.setXYZ(i,X*f,Y*f,Z*f)}
+  g.computeVertexNormals();return g})();
+const body=new THREE.Mesh(bodyShape,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,
+  vertexShader:`varying vec3 n,e;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;e=-q.xyz;gl_Position=projectionMatrix*q;}`,
+  fragmentShader:`varying vec3 n,e;uniform float uBody;void main(){vec3 N=normalize(n);float c=abs(dot(N,normalize(e))),f=pow(1.-c,3.);float key=pow(max(0.,dot(N,normalize(vec3(-.35,.85,.4)))),3.);
+   gl_FragColor=vec4((vec3(.17,.26,.42)*(f*.062+pow(1.-c,1.2)*.004)+vec3(.16,.22,.32)*key*.012)*uBody,1.);}`}));scene.add(body);
 
-// ---------- reading the scan
-const isDiff=()=>view==='diff', one=()=>view==='diff'?0:view;
-const tone=()=>view===1?'v':'u';
-const N=()=>D.neurons, run=k=>D.runs[k], arr=(name,k)=>D.data[name+k];
-const both=r=>rows[r][0]!=null&&rows[r][1]!=null;
-function neuron(r,l,n){const [i,j]=rows[r], at=p=>(p*D.layers+l)*N()+n;
-  if(!isDiff()){const p=rows[r][view];return arr('mlp',view)[at(p)]}
-  return i==null||j==null?null:arr('mlp',0)[at(i)]-arr('mlp',1)[at(j)]}
-function headSize(r,l,h){
-  if(!isDiff())return arr('head',view)[(rows[r][view]*D.layers+l)*D.heads+h];
-  return both(r)?arr('headdiff',0)[(r*D.layers+l)*D.heads+h]:null}
-function stream(r,l){
-  if(!isDiff())return arr('res',view)[rows[r][view]*D.layers+l];
-  return both(r)?arr('resdiff',0)[r*D.layers+l]:null}
-function look(k,l,h,i,j){const T=run(k).pieces.length;return arr('att',k)[((l*D.heads+h)*T+i)*T+j]}
-// how much row r looks at row s. In the difference view: A's share minus B's, a piece the other lacks counting as 0.
-function looks(r,s,l,h){
-  const part=k=>rows[r][k]==null||rows[s][k]==null?0:look(k,l,h,rows[r][k],rows[s][k]);
-  return isDiff()?part(0)-part(1):part(view)}
-const pieceOf=(r,k)=>rows[r][k]==null?null:vis(run(k).pieces[rows[r][k]]);
-function nameOf(r){if(!isDiff())return pieceOf(r,view);const a=pieceOf(r,0),b=pieceOf(r,1);return a===b?a:a==null?b:b==null?a:a+' | '+b}
-const isAnswer=r=>[0,1].some(k=>D.runs[k]&&rows[r][k]!=null&&(isDiff()||k===view)&&rows[r][k]>=run(k).nq);
-const sepRow=()=>rows.findIndex(x=>{const k=x[one()]!=null?one():1-one();return D.runs[k]&&x[k]===run(k).nq-1});
+// ------------------------------------------------------------------ the lens: bloom, tone, grain
+const orth=new THREE.OrthographicCamera(-1,1,1,-1,0,1),flat=new THREE.Scene(),screen=new THREE.Mesh(new THREE.PlaneGeometry(2,2));screen.frustumCulled=false;flat.add(screen);
+const pass=(f,u)=>new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;'+f});
+const down=pass(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,u).rgb*4.;for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,u+o*px*.5).rgb*2.+texture2D(t,u+o*px*1.5).rgb;}gl_FragColor=vec4(c/16.,1.);}`,{t:{value:null},px:{value:new THREE.Vector2()}});
+const up=pass(`uniform sampler2D t,s;uniform vec2 px;uniform float k;void main(){vec3 c=vec3(0);for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)c+=texture2D(t,u+vec2(x,y)*px).rgb*float((2-abs(x))*(2-abs(y)));gl_FragColor=vec4(texture2D(s,u).rgb+c/16.*k,1.);}`,{t:{value:null},s:{value:null},px:{value:new THREE.Vector2()},k:{value:.86}});
+const develop=pass(`uniform sampler2D t,b;uniform float time,asp;void main(){vec2 c=(u-.5)*vec2(asp,1.);vec3 x=texture2D(t,u).rgb+texture2D(b,u).rgb*.30;
+  x+=vec3(.0042,.0062,.0105)*(1.-smoothstep(0.,.95,length(c)));x*=1.-.42*smoothstep(.35,1.1,length(c));x*=1.12;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(1./2.2));
+  float g=fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor=vec4(x+g*.022,1.);}`,{t:{value:null},b:{value:null},time:{value:0},asp:{value:1}});
+let full,mipA=[],mipB=[],W=1,Hh=1,ratio=Math.min(2,devicePixelRatio||1);
+const rt=(w,h)=>new THREE.WebGLRenderTarget(Math.max(1,w|0),Math.max(1,h|0),{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false});
+function size(){W=innerWidth;Hh=innerHeight;gl3.setPixelRatio(ratio);gl3.setSize(W,Hh,false);const w=W*ratio,h=Hh*ratio;for(const r of [full,...mipA,...mipB])r&&r.dispose();full=rt(w,h);mipA=[];mipB=[];for(let i=1;i<=6;i++){mipA.push(rt(w/2**i,h/2**i));mipB.push(rt(w/2**i,h/2**i))}
+  cam.aspect=W/Hh;cam.updateProjectionMatrix();U.uPx.value=h/(2*Math.tan(cam.fov*Math.PI/360));develop.uniforms.asp.value=W/Hh;const c=$('time');c.width=c.clientWidth*2;c.height=c.clientHeight*2}
+function blit(m,to){screen.material=m;gl3.setRenderTarget(to);gl3.render(flat,orth)}
+function render(){gl3.setRenderTarget(full);gl3.setClearColor(0,1);gl3.clear();gl3.render(scene,cam);let from=full;
+  for(const r of mipA){down.uniforms.t.value=from.texture;down.uniforms.px.value.set(1/from.width,1/from.height);blit(down,r);from=r}
+  for(let i=4;i>=0;i--){up.uniforms.t.value=from.texture;up.uniforms.px.value.set(1/from.width,1/from.height);up.uniforms.s.value=mipA[i].texture;blit(up,mipB[i]);from=mipB[i]}
+  develop.uniforms.t.value=full.texture;develop.uniforms.b.value=from.texture;develop.uniforms.time.value=U.uTime.value;blit(develop,null)}
 
-// ---------- asking
-async function scan(a,b,play=true){
-  $('error').textContent=''; $('go').disabled=true; $('go').textContent='Scanning';
-  try{
-    const res=await fetch('/api/run',{method:'POST',body:JSON.stringify({a,b})});
-    if(!res.ok)throw new Error((await res.json()).error);
-    const buf=await res.arrayBuffer(), n=new DataView(buf).getUint32(0,true);
-    D=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))); D.data={};
-    for(const x of D.blobs)D.data[x.name+x.run]=new Float32Array(buf,4+n+x.at*4,x.n);
-    pin=null; setView(D.runs.length>1?'diff':0);
-    for(const id of ['controls','topbox','side'])$(id).hidden=false; $('empty').hidden=true;
-    layout(); pickHead(); drawAnswers(); if(play)playAll(); else redraw();
-  }catch(e){$('error').textContent=e instanceof TypeError&&/fetch/i.test(e.message)?'The server is not answering. Start it with interp/app/run.sh.':e.message}
-  $('go').disabled=false; $('go').textContent='Scan';
-}
-function setView(v){
-  stop(); view=v;
-  rows=v==='diff'?D.rows:run(v).pieces.map((_,i)=>v===0?[i,null]:[null,i]);
-  shown=rows.length; sel=sepRow(); hover=null;
-  $('views').innerHTML=D.runs.length<2?'':[['diff','Only what differs'],[0,'First question'],[1,'Second question']].map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
-  for(const b of $('views').children)b.onclick=()=>{setView(b.dataset.v==='diff'?'diff':+b.dataset.v);pickHead();layout();redraw()};
-  const full='full brightness is the level 1 neuron in 1,000 reaches in that layer';
-  $('key').innerHTML=v==='diff'
-   ?`<span>neurons: <span class="cv">fires more in the second</span><i class="ramp" style="background:${gradient('v').replace('90deg','270deg')};margin-right:0;border-radius:2px 0 0 2px"></i><i class="ramp" style="background:${gradient('u')};margin-left:0;border-radius:0 2px 2px 0"></i><span class="cu">more in the first</span></span><span>heads: what they write differs by<i class="ramp" style="background:${gradient('d')}"></i>a lot</span>`
-   :`<span>silent<i class="ramp" style="background:${gradient(tone())}"></i>firing hard <span class="muted">(${full})</span></span>`;
-}
-function pickHead(){ // the head that writes the most (or differs the most) where the answer is decided
-  let best=-1; for(let l=0;l<D.layers;l++)for(let h=0;h<D.heads;h++){const v=headSize(sel,l,h)/D.head_scale[l]; if(v>best){best=v;head={l,h}}}
-}
-function drawAnswers(){
-  $('answers').innerHTML=D.runs.map((r,k)=>`<section class="answer ${k?'b':''}"><div class="q">${esc(r.question)}</div><div class="a">${esc(r.answer)||'(nothing)'}</div>
-    <div class="small muted">Each piece it wrote, with its top three choices${r.ended?'':'. It had not stopped after 100 pieces'}${r.spelled.length?'. Spelled out letter by letter, not words it knows: '+esc(r.spelled.join(', ')):''}</div>
-    <div class="steps">${r.top.slice(r.nq-1).map(t=>`<div>${t.slice(0,3).map(([p,s],i)=>i?`<span>  ${esc(vis(p))} ${pct(s)}</span>`:`<b>${esc(vis(p))} ${pct(s)}</b>`).join('')}</div>`).join('')}</div></section>`).join('');
-}
+// ------------------------------------------------------------------ the camera: eased, with weight
+const view={th:-1.22,ph:1.2,d:8,x:0,y:0,z:0},aim={...view};let turning=!CALM,drag=null,glide=3;
+const look_=(o,g=1.5)=>{Object.assign(aim,o);glide=g};
+function camera(dt){if(turning&&!drag&&U.uGrid.value<.01&&!hover)aim.th+=dt*.05*Math.cos(U.uTime.value*.11);const k=1-Math.exp(-dt*(drag?16:glide));for(const a in view)view[a]+=(aim[a]-view[a])*k;
+  const s=Math.sin(view.ph);cam.position.set(view.x+view.d*s*Math.sin(view.th),view.y+view.d*Math.cos(view.ph),view.z+view.d*s*Math.cos(view.th)*-1);cam.lookAt(view.x,view.y,view.z);cam.updateMatrixWorld();U.uFocus.value=view.d-.35}
 
-// ---------- drawing
-function layout(){
-  if(!D)return; dpr=window.devicePixelRatio||1; W=$('all').clientWidth||$('all').parentElement.clientWidth;
-  CW=Math.floor((W-X0-14-GAP*(D.layers-1))/D.layers/8)*8;
-  big={heads:34,neurons:58,cell:3,h:LINES*3}; big.stream=big.neurons+big.h+16; big.total=big.stream+36;
-  size($('big'),big.total); size($('all'),rows.length*ROW+16); buildScan();
-}
-function size(c,h){c.style.height=h+'px';c.width=Math.round(W*dpr);c.height=Math.round(h*dpr)}
-const colX=l=>X0+l*(CW+GAP);
-function paint(img,o,v,scale){ // one pixel, coloured by value
-  let r=ramps[tone()]; if(isDiff()){r=v>0?ramps.u:ramps.v;v=Math.abs(v)}
-  const i=Math.round(curve(Math.max(0,v||0)/scale)*255)*3; img[o]=r[i];img[o+1]=r[i+1];img[o+2]=r[i+2];img[o+3]=255}
-const layerTile=document.createElement('canvas');
-function buildScan(){ // the whole scan once, at the screen's own pixels; redraws then only copy it
-  const w=Math.round(CW*dpr), h=Math.round(17*dpr); scanImage=document.createElement('canvas');
-  scanImage.width=$('all').width; scanImage.height=$('all').height; const g=scanImage.getContext('2d');
-  const level=new Float32Array(w*h), im=g.createImageData(w,h);
-  for(let r=0;r<rows.length;r++)for(let l=0;l<D.layers;l++){
-    level.fill(0); const s=D.neuron_scale[l], live=!isDiff()||both(r);
-    if(live)for(let n=0;n<N();n++){const v=neuron(r,l,n); if(Math.abs(v)<s*.02||(!isDiff()&&v<0))continue;
-      const x0=Math.floor((n%COLS)*w/COLS), x1=Math.max(x0+1,Math.floor((n%COLS+1)*w/COLS)), y0=Math.min(h-Math.ceil(1.5*dpr),Math.floor(Math.floor(n/COLS)*h/LINES));
-      for(let y=y0;y<y0+Math.ceil(1.5*dpr);y++)for(let x=x0;x<x1;x++)if(Math.abs(v)>Math.abs(level[y*w+x]))level[y*w+x]=v}
-    for(let i=0;i<w*h;i++)paint(im.data,i*4,level[i],s);
-    const x=Math.round(colX(l)*dpr), y=Math.round((8+r*ROW)*dpr); g.globalAlpha=1;
-    if(live)g.putImageData(im,x,y+Math.round(6*dpr));
-    if(live)for(let k=0;k<D.heads;k++){g.fillStyle=headColour(r,l,k);g.fillRect(x+Math.round(k*w/8),y,Math.round(w/8)-dpr,Math.round(5*dpr))}
-  }
-}
-const headColour=(r,l,h)=>{const v=headSize(r,l,h);return css(ramps[isDiff()?'d':tone()],v==null?0:curve(v/D.head_scale[l]))};
-function text(g,s,x,y,o={}){g.font=`${o.bold?600:400} ${o.size||12}px ${o.mono?'"IBM Plex Mono",Menlo,monospace':'"IBM Plex Sans",system-ui,sans-serif'}`;g.fillStyle=o.fill||ramps.muted;g.textAlign=o.align||'left';
-  if(o.max)while(s.length>2&&g.measureText(s).width>o.max)s=s.slice(0,-2)+'…'; g.fillText(s,x,y)}
-function ring(g,x,y,w,h,c,lw=1.5){g.strokeStyle=c;g.lineWidth=lw;g.strokeRect(x-lw/2,y-lw/2,w+lw,h+lw)}
+// ------------------------------------------------------------------ a scan
+let D=null,rows=[],t=0,total=1,starts=[],spans=[],playing=false,speed=1,mode='one',labels={neurons:{},heads:{},circuit:{},version:''},layout=null,hover=null,tune=null,detail={},asked=0;
+const two=()=>D&&D.runs.length>1,arr=(n,k)=>D.data[n+k],at_=(r,k)=>rows[r][k],paired=r=>at_(r,0)!=null&&(!two()||at_(r,1)!=null);
+const raw=(k,r,l,n)=>arr('mlp',k)[(at_(r,k)*Ln+l)*N+n];
+async function ask(a,b='',{play=true}={}){
+  const me=++asked;$('say').textContent='';$('a').value=a;$('b').value=b;$('ask').classList.toggle('pair',!!b);
+  try{const res=await fetch('/api/run',{method:'POST',body:JSON.stringify({a,b})});if(!res.ok)throw new Error((await res.json()).error);const buf=await res.arrayBuffer();if(me!==asked)return;
+    const n=new DataView(buf).getUint32(0,true),d=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));d.data={};for(const x of d.blobs)d.data[x.name+x.run]=new Float32Array(buf,4+n+x.at*4,x.n);
+    D=d;d.id=me;hover=null;rows=d.rows||d.runs[0].pieces.map((_,i)=>[i]);mode='one';tune=null;$('legend').hidden=true;load();
+    const first=firstAnswer(),q=clamp(9/first,.16,.72);spans=rows.map((_,r)=>r<first?(r===first-1?1.5:q):clamp(9/(rows.length-first),.3,1.5));spans.push(1.6);starts=[];let s=.25;for(const x of spans){starts.push(s);s+=x}total=s;
+    t=play&&!CALM?0:total;playing=play&&!CALM;for(const id of ['answer','ladder','time'])$(id).classList.remove('off');$('answer').dataset.k=$('ladder').dataset.k='';
+    const odd=d.runs.flatMap(r=>r.spelled);if(odd.length)$('say').textContent='Read letter by letter, not words it knows: '+odd.join(', ');return true
+  }catch(e){if(me===asked)$('say').textContent=/fetch/i.test(e.message)?'The server is not answering. Start it with interp/app/run.sh, then ask again.':e.message}}
+const firstAnswer=()=>rows.findIndex(x=>D.runs.some((r,k)=>x[k]===r.nq-1))+1;
+function load(){ // rows 1..R are the pieces, row 0 is rest, row R+1 the strongest moment of each neuron over the whole text
+  const R=rows.length,n=new Float32Array((R+2)*Ln*N),h=new Float32Array((R+2)*Ln*H),sn=D.neuron_scale,sh=D.head_scale,pk=(R+1)*Ln;
+  for(let r=0;r<R;r++)if(paired(r))for(let l=0;l<Ln;l++){const o=((r+1)*Ln+l)*N,m=(pk+l)*N;
+    for(let k=0;k<N;k++){const v=(two()?raw(0,r,l,k)-raw(1,r,l,k):Math.max(0,raw(0,r,l,k)))/sn[l];n[o+k]=v;if(Math.abs(v)*.72>Math.abs(n[m+k]))n[m+k]=v*.72}
+    for(let k=0;k<H;k++){const v=(two()?arr('headdiff',0)[(r*Ln+l)*H+k]:arr('head',0)[(at_(r,0)*Ln+l)*H+k])/sh[l];h[((r+1)*Ln+l)*H+k]=v*.9;h[(pk+l)*H+k]=Math.max(h[(pk+l)*H+k],v*.9)}}
+  for(const [o,w,a] of [[cells,N,n],[nodes,H,h]]){o.material.uniforms.data.value.dispose();o.material.uniforms.data.value=dataTex(w,(R+2)*Ln,a)}U.uPale.value=two()?1:0}
+function moment(){let r=0;while(r<starts.length-1&&t>=starts[r+1])r++;return {r,front:clamp((t-starts[r])/spans[r],0,1.0)*(Ln+2.2)-.6}} // r=rows.length: the whole text
+const jump=r=>{t=Math.min(total,starts[r]+spans[r]*.985);playing=false};
+const apart=(r,l)=>{const s=k=>arr('res',k)[at_(r,k)*Ln+l];return arr('resdiff',0)[r*Ln+l]/((s(0)+s(1))/2)};
 
-function drawBig(){
-  const g=$('big').getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,big.total); g.imageSmoothingEnabled=false;
-  text(g,'Reading',14,20); text(g,nameOf(sel),14,42,{size:20,bold:1,mono:1,fill:ramps.fg,max:X0-58});
-  text(g,`piece ${sel+1} of ${rows.length}`,14,61); if(isDiff()&&!both(sel))['only in the '+(rows[sel][0]==null?'second':'first')+',','so nothing to compare'].forEach((s,i)=>text(g,s,14,84+i*16));
-  if(sel===sepRow())['the mark that ends','the question; what it','writes next is the','start of the answer'].forEach((s,i)=>text(g,s,14,96+i*16));
-  text(g,'heads',X0-10,big.heads+12,{align:'right'}); text(g,'neurons',X0-10,big.neurons+12,{align:'right'});
-  text(g,isDiff()?'streams differ by':'size of the stream',X0-10,big.stream,{align:'right'}); text(g,'if it stopped here',X0-10,big.stream+24,{align:'right'});
-  const rings=circuitAt(), live=!isDiff()||both(sel); let most=1;
-  for(let l=0;l<D.layers;l++)most=Math.max(most,live?streamShare(l):0);
-  for(let l=0;l<D.layers;l++){
-    const x=colX(l); text(g,'layer '+l,x,20,{bold:1,fill:ramps.fg});
-    for(let h=0;h<D.heads;h++){const w=CW/8; g.fillStyle=headColour(sel,l,h); g.fillRect(x+h*w,big.heads,w-1,16);
-      if(rings.heads[l+'.'+h])ring(g,x+h*w,big.heads,w-1,16,ramps.fg,1);
-      if(head&&head.l===l&&head.h===h)ring(g,x+h*w,big.heads,w-1,16,ramps.P,2.5)}
-    layerTile.width=COLS;layerTile.height=LINES; const t=layerTile.getContext('2d'), im=t.createImageData(COLS,LINES);
-    for(let n=0;n<N();n++)paint(im.data,n*4,live?neuron(sel,l,n):0,D.neuron_scale[l]); t.putImageData(im,0,0);
-    g.drawImage(layerTile,x,big.neurons,CW,big.h);
-    for(const k in rings.neurons){const [a,n]=k.split('.').map(Number); if(a===l)box(g,l,n,ramps.fg,1)}
-    if(pin&&pin.l===l)box(g,l,pin.n,ramps.P,2.5);
-    if(live){const v=stream(sel,l), s=streamShare(l); g.fillStyle=ramps.off; g.fillRect(x,big.stream-7,CW-36,7); g.fillStyle=isDiff()?ramps.P:ramps[view===1?'V':'U']; g.fillRect(x,big.stream-7,(CW-36)*s/most,7);
-      text(g,isDiff()?Math.round(s*100)+'%':v.toFixed(0),x+CW,big.stream,{align:'right',size:11.5,mono:1,fill:ramps.fg})}
-    const said=k=>{const i=rows[sel][k];return i==null?null:run(k).lens[l][i][0]};
-    if(isDiff()){const a=said(0),b=said(1); const s=a&&b?a[0]===b[0]?vis(a[0]):vis(a[0])+' | '+vis(b[0]):vis((a||b)[0]); text(g,s,x,big.stream+24,{mono:1,size:12.5,max:CW+8,bold:a&&b&&a[0]!==b[0],fill:a&&b&&a[0]!==b[0]?ramps.fg:ramps.muted})}
-    else{const a=said(view); text(g,vis(a[0])+' '+pct(a[1]),x,big.stream+24,{mono:1,size:12.5,max:CW+8,fill:ramps.fg})}
-  }
-}
-function streamShare(l){const v=stream(sel,l); if(!isDiff())return v; // length of the difference, against the average length of the two
-  const r=k=>arr('res',k)[rows[sel][k]*D.layers+l]; return v/((r(0)+r(1))/2)}
-function box(g,l,n,c,lw){ring(g,colX(l)+(n%COLS)*CW/COLS,big.neurons+Math.floor(n/COLS)*3,CW/COLS,3,c,lw)}
-function circuitAt(){const c=L.circuit||{},o={heads:{},neurons:{}};(c.heads||[]).forEach(h=>o.heads[h.layer+'.'+h.head]=h.role||'');(c.neurons||[]).forEach(n=>o.neurons[n.layer+'.'+n.index]=n.role||'');return o}
+// ------------------------------------------------------------------ the quiet words at the edge
+function edge(){const m=moment(),all=m.r>=rows.length,r=all?firstAnswer()-1:m.r,upto=all?Ln:Math.floor(m.front),key=[D.id,r,upto,all].join();if($('ladder').dataset.k===key)return;$('ladder').dataset.k=key;
+  const ks=D.runs.map((_,k)=>k).filter(k=>at_(r,k)!=null),cls=k=>two()?'wc'[k]:'';
+  $('ladder').innerHTML=`<p>What each layer would write${all||r===firstAnswer()-1?' as the answer':' next'}</p>`+[...Array(Ln).keys()].map(l=>{const w=ks.map(k=>D.runs[k].lens[l][at_(r,k)][0]),same=w.length>1&&w[0][0]===w[1][0];
+    return `<div class="${l===upto?'on':''}" style="opacity:${l<=upto?1:.12}"><span>${same?`<span class="q">${esc(vis(w[0][0]))}</span>`:w.map((x,i)=>`<span class="${cls(ks[i])}" style="opacity:${.45+.55*x[1]}">${esc(vis(x[0]))}</span>`).join('&nbsp; ')}</span><span>${l}</span></div>`}).join('');
+  const f=firstAnswer(),seen=all?99:m.front>Ln-1?r-f+2:r-f+1;$('answer').innerHTML=D.runs.map((x,k)=>{const a=x.pieces.slice(x.nq,x.nq+Math.max(0,seen)).map(p=>p).join(''),s=x.top[x.nq-1];return a?`<div class="${cls(k)}"><small>${s.slice(0,3).map(([p,v])=>esc(vis(p))+' '+pct(v)).join('&ensp;')}</small><b>${esc(a)}</b></div>`:''}).join('')}
+const tc=$('time').getContext('2d');let cols=[],shift=0;
+function strip(){ // the text as the timeline: its pieces, the signal of what is under the pointer, or what a head looks at
+  const c=$('time'),w=c.width/2,h=c.height/2,m=moment();tc.setTransform(2,0,0,2,0,0);tc.clearRect(0,0,w,h);const F=19,cw=F*.6;tc.font=`400 ${F}px "IBM Plex Mono",monospace`;tc.textAlign='center';
+  cols=[];let x=0;rows.forEach((_,r)=>{const len=Math.max(...D.runs.map((run,k)=>at_(r,k)==null?1:vis(run.pieces[at_(r,k)]).length)),W_=len*cw+5+(r===firstAnswer()-1?14:0);cols.push([x,W_]);x+=W_});const cur=Math.min(m.r,rows.length-1),mid=cols[cur][0]+cols[cur][1]/2,aim_=x<w?(w-x)/2:clamp(w/2-mid,w-x-10,10);shift+=(aim_-shift)*(Math.abs(aim_-shift)>w?1:.14);
+  const X=r=>shift+cols[r][0]+cols[r][1]/2,base=h-(two()?34:16),all=m.r>=rows.length;
+  rows.forEach((_,r)=>D.runs.forEach((run,k)=>{const i=at_(r,k);if(i==null)return;const now=r===m.r,read=r<m.r||all;tc.globalAlpha=now?1:read?.72:.26;tc.fillStyle=two()?(k?'#6cc5ff':'#ffab4a'):now?'#fff':'#c3cad8';if(two()&&at_(r,0)!=null&&at_(r,1)!=null&&D.runs[0].pieces[at_(r,0)]===D.runs[1].pieces[at_(r,1)]&&!now)tc.fillStyle='#b4bccb';tc.fillText(vis(run.pieces[i]),X(r),base+k*25)}));
+  tc.globalAlpha=1;tc.strokeStyle='#3a4352';tc.lineWidth=1;tc.beginPath();tc.moveTo(Math.max(0,shift),base-24);tc.lineTo(Math.min(w,shift+x),base-24);tc.stroke();
+  const done=all?shift+x:shift+cols[m.r][0]+cols[m.r][1]*clamp((t-starts[m.r])/spans[m.r]);tc.strokeStyle='#dfe5f0';tc.beginPath();tc.moveTo(Math.max(0,shift),base-24);tc.lineTo(clamp(done,0,w),base-24);tc.stroke();
+  const top=base-30;tc.lineCap='round';
+  const hd=hover&&hover.h!=null?hover:shownHead;if(hd){const from=all?firstAnswer()-1:m.r;D.runs.forEach((run,k)=>{const i=at_(from,k);if(i==null)return;const T=run.pieces.length;for(let s=0;s<=from;s++){const j=at_(s,k);if(j==null)continue;const v=arr('att',k)[((hd.l*H+hd.h)*T+i)*T+j];if(v<.03)continue;const a=X(from),b=X(s),up_=Math.min(top-2,8+Math.abs(a-b)*.42);
+      for(const [lw,al] of [[7,.10],[3,.25],[1.2,1]]){tc.globalAlpha=al*Math.pow(v,.6);tc.strokeStyle=two()?(k?'#6cc5ff':'#ffab4a'):'#fff';tc.lineWidth=lw;tc.beginPath();if(s===from)tc.arc(a,top-6,4,0,7);else{tc.moveTo(a,top);tc.bezierCurveTo(a,top-up_*1.3,b,top-up_*1.3,b,top)}tc.stroke()}}});tc.globalAlpha=1}
+  else{const set=signal();if(set)D.runs.forEach((run,k)=>{const v=rows.map((_,r)=>at_(r,k)==null?null:set(k,r)),mx=set.max;tc.strokeStyle=two()?(k?'#6cc5ff':'#ffab4a'):'#ffc27a';for(const [lw,al] of [[6,.12],[1.5,1]]){tc.lineWidth=lw;tc.globalAlpha=al;tc.beginPath();let pen=false;v.forEach((y,r)=>{if(y==null)return;const yy=top-4-y/mx*40;pen?tc.lineTo(X(r),yy):tc.moveTo(X(r),yy);pen=true});tc.stroke()}});tc.globalAlpha=1}}
+function signal(){ // signal over time for the neuron, or in the function view its whole region
+  if(!hover||hover.n==null)return null;const id=hover.l+'.'+hover.n+'.'+U.uRegion.value+'.'+D.id;if(signal.id===id)return signal.f;const g=U.uFn.value>.5&&U.uRegion.value>=0?layout.regions[U.uRegion.value].neurons:[hover.l*N+hover.n];
+  const f=(k,r)=>{let s=0;for(const i of g)s+=Math.max(0,raw(k,r,i/N|0,i%N));return s/g.length};let mx=.2;const memo=D.runs.map((_,k)=>rows.map((_,r)=>{if(at_(r,k)==null)return null;const y=f(k,r);mx=Math.max(mx,y);return y}));const out=(k,r)=>memo[k][r];out.max=mx;signal.id=id;return signal.f=out}
 
-const rowY=r=>8+r*ROW+12;
-function drawAll(){
-  const c=$('all'), g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height);
-  g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle=ramps.off; g.globalAlpha=.75; g.fillRect(96,8+sel*ROW-2,W-96,ROW-1); g.globalAlpha=1;
-  g.setTransform(1,0,0,1,0,0); const h=Math.round((8+shown*ROW)*dpr); if(h>0)g.drawImage(scanImage,0,0,c.width,h,0,0,c.width,h);
-  g.setTransform(dpr,0,0,dpr,0,0);
-  const first=rows.findIndex((_,r)=>isAnswer(r));
-  if(first>0&&first<shown){g.strokeStyle=ramps.muted;g.setLineDash([3,3]);g.lineWidth=1;g.beginPath();g.moveTo(96,5.5+first*ROW);g.lineTo(W,5.5+first*ROW);g.stroke();g.setLineDash([])}
-  for(let r=0;r<shown;r++){const only=isDiff()&&!both(r);
-    text(g,nameOf(r),X0-10,rowY(r)+4,{align:'right',mono:1,size:13.5,bold:r===sel||isAnswer(r),max:66,fill:only?(rows[r][0]==null?ramps.V:ramps.U):r===sel||isAnswer(r)?ramps.fg:ramps.muted});
-    if(only)text(g,'only in the '+(rows[r][0]==null?'second':'first')+' question, so nothing to compare',X0+8,rowY(r)+7,{size:11.5})}
-  if(pin)for(let r=0;r<shown;r++)if(!isDiff()||both(r))ring(g,colX(pin.l)+(pin.n%COLS)*CW/COLS,8+r*ROW+6+Math.floor(pin.n/COLS)*17/LINES,CW/COLS,1.5,ramps.P,1);
-  if(head){ // lines from each piece to the pieces this head looks at
-    for(const strong of [false,true])for(let r=0;r<shown;r++){if((r===sel)!==strong)continue;
-      for(let s=0;s<=r;s++){const v=looks(r,s,head.l,head.h), a=Math.abs(v); if(a<.06)continue;
-        const y=rowY(r), z=rowY(s), x=100; g.strokeStyle=g.fillStyle=isDiff()?(v>0?ramps.U:ramps.V):ramps.P; g.globalAlpha=strong?Math.min(1,.35+a):.05+.3*a; g.lineWidth=strong?1+3*a:1;
-        g.beginPath(); if(r===s){g.arc(x-4,y,strong?3.5:2,0,7);g.fill()}
-        else{const b=Math.min(84,14+(y-z)*.32);g.moveTo(x,y);g.bezierCurveTo(x-b*1.25,y,x-b*1.25,z,x,z);g.stroke();if(strong){g.beginPath();g.arc(x,z,3,0,7);g.fill()}}}}
-    g.globalAlpha=1}
-}
-const unitHead=(l,h)=>`Layer ${l}, head ${h}`, unitNeuron=(l,n)=>`Layer ${l}, neuron ${n}`;
-const num=v=>v==null?'nothing to compare':Math.abs(v)<.005?'0.00':(isDiff()&&v>0?'+':'')+v.toFixed(2);
-const labelN=(l,n)=>{const k=l+'.'+n,c=circuitAt().neurons[k];return [c&&'Circuit: '+c,L.neurons[k]].filter(Boolean).join('. ')};
-const labelH=(l,h)=>{const k=l+'.'+h,c=circuitAt().heads[k];return [c&&'Circuit: '+c,L.heads[k]].filter(Boolean).join('. ')};
-function drawSide(){
-  const ks=isDiff()?[0,1]:[view];
-  $('nextcard').innerHTML=`<h2>After reading <span class="mono">${esc(nameOf(sel))}</span>, it would write</h2>`+ks.filter(k=>rows[sel][k]!=null).map(k=>(isDiff()?`<div class="small muted" style="margin-top:5px">${k?'second':'first'} question</div>`:'')+
-    run(k).top[rows[sel][k]].map(([p,s])=>`<div class="share ${k?'b':''}"><span>${esc(vis(p))}</span><i style="width:${s*100}%"></i><span>${pct(s)}</span></div>`).join('')).join('');
-  const {l,h}=head, seen=k=>{const i=rows[sel][k]; if(i==null)return ''; return [...Array(i+1).keys()].map(j=>[j,look(k,l,h,i,j)]).sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>.03)
-      .map(([j,v])=>`<tr><td class="n">${esc(vis(run(k).pieces[j]))}</td><td class="muted">piece ${j+1}</td><td class="n" style="text-align:right">${pct(v)}</td></tr>`).join('')};
-  $('headcard').innerHTML=`<h2>${unitHead(l,h)}: the lines on the left</h2><p class="small">${esc(labelH(l,h))||'<span class="muted">no label yet</span>'}</p><p class="small muted" style="margin:5px 0 2px">From <span class="mono">${esc(nameOf(sel))}</span> it looks at</p>`
-    +ks.map(k=>(isDiff()&&rows[sel][k]!=null?`<div class="small ${k?'cv':'cu'}">${k?'second':'first'} question</div>`:'')+`<table>${seen(k)}</table>`).join('')+'<p class="small muted" style="margin-top:5px">Click any head to follow it.</p>';
-  if(!pin)$('pincard').innerHTML='<h2>Follow a neuron</h2><p class="small muted">Click one in the large picture or the list below. It is then outlined at every piece.</p>';
-  else{const d=detail['neurons'+pin.l+'.'+pin.n]||{};
-    $('pincard').innerHTML=`<h2>${unitNeuron(pin.l,pin.n)}</h2><p class="small">${esc(labelN(pin.l,pin.n))||'<span class="muted">no label yet</span>'}</p>
-     <p class="small muted" style="margin-top:4px">${isDiff()?'First minus second':'How hard it fires'} at each piece</p><table>${rows.map((_,r)=>[r,neuron(r,pin.l,pin.n)]).filter(x=>x[1]!=null&&(isDiff()?Math.abs(x[1]):x[1])>.1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).sort((a,b)=>a[0]-b[0]).map(([r,v])=>`<tr><td class="n">${esc(nameOf(r))}</td><td class="muted">piece ${r+1}</td><td class="n" style="text-align:right">${num(v)}</td></tr>`).join('')||'<tr><td class="muted">barely at all here</td></tr>'}</table>
-     ${(d.top_examples||[]).length?'<p class="small muted" style="margin-top:6px">Where it fires hardest, over the sampled questions</p>'+d.top_examples.slice(0,4).map(e=>`<div class="ex">${esc(e.before)}<mark>${esc(vis(e.piece))}</mark>${esc(e.after)}</div>`).join(''):''}
-     ${d.stale?'<p class="small muted" style="margin-top:6px">Its examples are left out: the map is being rebuilt and its files do not match yet.</p>':''}
-     <button id="unpin" style="margin-top:7px;padding:3px 9px">Stop following</button>`; $('unpin').onclick=()=>{pin=null;redraw()}}
-  const list=[]; if(!isDiff()||both(sel))for(let a=0;a<D.layers;a++)for(let n=0;n<N();n++){const v=neuron(sel,a,n),t=(isDiff()?Math.abs(v):v)/D.neuron_scale[a]; if(t>.3)list.push([t,a,n,v])}
-  list.sort((a,b)=>b[0]-a[0]);
-  $('brightcard').innerHTML=`<h2>${isDiff()?'Neurons that differ most here':'Brightest neurons here'}</h2><table>${list.slice(0,12).map(([t,a,n,v])=>`<tr class="pick" tabindex="0" data-l="${a}" data-n="${n}"><td class="n">${a}.${n}</td><td class="n ${isDiff()?(v>0?'cu':'cv'):''}">${num(v)}</td><td>${esc(labelN(a,n))}</td></tr>`).join('')||'<tr><td class="muted">none stand out</td></tr>'}</table><p class="small muted" style="margin-top:5px">Written as layer.neuron, ranked against the usual level of each layer.</p>`;
-  for(const tr of $('brightcard').querySelectorAll('.pick')){const go=()=>follow(+tr.dataset.l,+tr.dataset.n); tr.onclick=go; tr.onkeydown=e=>{if(e.key==='Enter')go()}}
-}
-function redraw(){if(!D)return;drawBig();drawAll();drawSide();
-  $('foot').textContent=`Every number comes from ${D.model} (its final weights), run on this laptop. Heads are as bright as the size of what they write. Full brightness is fixed per layer, from ${D.calibrated_on} training questions, so two scans can be compared by eye. "If it stopped here" reads the stream after each block through the model's own output rows. Layers, heads and neurons count from 0.`}
-function follow(l,n){pin={l,n};redraw();fetchUnit('neurons',l,n).then(()=>pin&&pin.l===l&&pin.n===n&&drawSide())}
-async function fetchUnit(kind,l,i){const k=kind+l+'.'+i; if(!detail[k])try{detail[k]=await (await fetch(`/api/unit?kind=${kind}&layer=${l}&index=${i}`)).json()}catch{} return detail[k]}
+// ------------------------------------------------------------------ pointing
+const mat=new THREE.Matrix4(),named=(kind,l,i)=>esc(labels[kind][l+'.'+i]||'no label yet');let mouse=null,picked='';
+function pick(){if(!mouse||drag||touring)return;mat.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const e=mat.elements,fn=U.uFn.value,gr=U.uGrid.value,m=D?moment():null;let best=1e9,hit=null;
+  const go=(p,f,g,c,head)=>{const data=(head?nodes:cells).material.uniforms.data.value.image,row=D?(m.r+1)*Ln:0,wd=head?H:N;for(let i=0;i<c;i++){const j=i*3,x=(p[j]+(f[j]-p[j])*fn)*(1-gr)+g[j]*gr,y=(p[j+1]+(f[j+1]-p[j+1])*fn)*(1-gr)+g[j+1]*gr,z=(p[j+2]+(f[j+2]-p[j+2])*fn)*(1-gr)+g[j+2]*gr,w=e[3]*x+e[7]*y+e[11]*z+e[15],sx=((e[0]*x+e[4]*y+e[8]*z+e[12])/w+1)*W/2-mouse.clientX;if(sx>16||sx<-16)continue;const sy=(1-(e[1]*x+e[5]*y+e[9]*z+e[13])/w)*Hh/2-mouse.clientY,d=Math.hypot(sx,sy);if(d>(head?13:11))continue;
+      const l=i/wd|0,q=i%wd,a=mode==='tune'&&!head?tuneSize(l*N+q):Math.abs(data.data[row*wd+i]||0),score=d-Math.min(1,a)*12+w*.8-(head?7:0);if(score<best){best=score;hit=head?{l,h:q}:{l,n:q}}}};
+  go(pS,pF,pG,count,false);go(hS,hS,hG,Ln*H,true);hover=hit;const key=hit?hit.l+(hit.h!=null?'h'+hit.h:'n'+hit.n):'';U.uRegion.value=hit&&hit.n!=null&&fn>.5?aR[hit.l*N+hit.n]:-1;
+  const b=$('tip');b.style.opacity=hit?1:0;if(!hit){picked='';return}const now=key+(m?m.r:'')+mode;if(picked!==now){picked=now;b.innerHTML=words(hit,m)}
+  b.style.left=Math.min(mouse.clientX+18,W-b.offsetWidth-12)+'px';b.style.top=Math.min(mouse.clientY+18,Hh-b.offsetHeight-12)+'px'}
+function words(o,m){let s='';if(o.h!=null){const c=(labels.circuit.heads||[]).find(u=>u.layer===o.l&&u.head===o.h);return `<b>Head ${o.l}.${o.h}</b><br>${c?esc(c.role):named('heads',o.l,o.h)}`}const i=o.l*N+o.n,g=U.uRegion.value>=0?layout.regions[U.uRegion.value]:null;
+  if(g)s+=`<b>${/^(mixed|hardly)/.test(g.name)?'':'More on: '}${esc(g.name)}</b><br><span class="q">a region of layer ${o.l}, ${g.neurons.length} neurons</span><br>`;s+=`${g?'<span class="q">':'<b>'}Neuron ${o.l}.${o.n}${g?'</span>':'</b>'} ${named('neurons',o.l,o.n)}`;
+  if(mode==='tune'&&tune){const idx=g?g.neurons:[i],v=tune.members.map((_,k)=>idx.reduce((a,j)=>a+tune.v[k*count+j],0)/idx.length),mx=Math.max(.05,...v);s+=`<div class="tune">${v.map((x,k)=>`<i style="height:${Math.max(2,x/mx*100)}%;background:${tune.css[k]}"></i>`).join('')}</div><div class="names">${tune.names.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
+  else if(D&&m.r<rows.length)s+='<br>'+D.runs.map((_,k)=>at_(m.r,k)==null?'':`<span class="${two()?'wc'[k]:''}" style="font-family:var(--mono)">${raw(k,m.r,o.l,o.n).toFixed(2)}</span>`).join(' ');
+  const d=detail[i];if(d&&d.top_examples)s+=d.top_examples.slice(0,3).map(x=>`<div class="ex">${esc(x.before.slice(-18))}<b>${esc(vis(x.piece))}</b>${esc(x.after)}</div>`).join('');else if(!d){detail[i]={};fetch(`/api/unit?kind=neurons&layer=${o.l}&index=${o.n}`).then(r=>r.json()).then(r=>{detail[i]=r;picked=''}).catch(()=>{})}return s}
 
-// ---------- stepping
-function stop(){clearTimeout(timer);timer=null;$('play').textContent='Play'}
-function step(to){stop();shown=rows.length;sel=Math.max(0,Math.min(rows.length-1,to));redraw()}
-function playAll(){
-  stop(); if(matchMedia('(prefers-reduced-motion: reduce)').matches){shown=rows.length;sel=sepRow();return redraw()}
-  $('play').textContent='Stop'; let r=0; const quick=Math.min(110,2600/rows.length);
-  const tick=()=>{if(r>=rows.length){stop();sel=sepRow();return redraw()} sel=r;shown=r+1;redraw(); const wait=isAnswer(r)||r===sepRow()?Math.max(180,600-rows.length*6):quick; r++;timer=setTimeout(tick,wait)}; tick();
-}
-$('play').onclick=()=>timer?step(sepRow()):playAll(); $('prev').onclick=()=>step(sel-1); $('next').onclick=()=>step(sel+1);
-addEventListener('keydown',e=>{if(!D||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')step(sel+1);else if(e.key==='ArrowLeft')step(sel-1)});
+// ------------------------------------------------------------------ stimulus families, after Hubel and Wiesel
+const FAMILIES={Spacing:[['4 + 3','4+3','4 +3','4+ 3'],x=>`What is ${x}?`],Digits:[[...'0123456789'],x=>`What is ${x} + 3?`],Operators:[[...'+-*/'],x=>`What is 8 ${x} 2?`],Length:[['4','14','7','17'],x=>`What is ${x} + 3?`]};
+const tuneSize=i=>{let a=0,b=9;for(let k=0;k<tune.members.length;k++){const v=tune.v[k*count+i];a=Math.max(a,v);b=Math.min(b,v)}return a-b};
+async function stimulus(name){endTour();const [names,make]=FAMILIES[name],me=++asked;$('say').textContent='';try{const res=await fetch('/api/family',{method:'POST',body:JSON.stringify({members:names.map(make)})});if(!res.ok)throw new Error((await res.json()).error);const buf=await res.arrayBuffer();if(me!==asked)return;const n=new DataView(buf).getUint32(0,true);
+  tune={name,names,members:JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))).members,v:new Float32Array(buf,4+n)};const K=names.length,c=names.map((_,k)=>new THREE.Color().setHSL((.07+k/K*(K>4?.92:1))%1,.95,.56));tune.css=c.map(x=>'#'+x.getHexString());
+  const a=cells.geometry.attributes.tune;for(let i=0;i<count;i++){let hi=0,lo=9,w=0;for(let k=0;k<K;k++){const v=tune.v[k*count+i];if(v>hi){hi=v;w=k}lo=Math.min(lo,v)}const pick_=hi?(hi-lo)/hi:0,s=Math.min(1.5,hi-lo)*pick_,q=c[w].clone().convertSRGBToLinear(),same=Math.min(1,lo)*.05;a.setXYZ(i,q.r*s*1.7+same,q.g*s*1.7+same,q.b*s*1.7+same*1.2)}a.needsUpdate=true;
+  mode='tune';playing=false;picked='';for(const id of ['answer','ladder','time'])$(id).classList.add('off');$('legend').hidden=false;$('legend').innerHTML=names.map((x,k)=>`<span><i style="background:${tune.css[k]}"></i>${esc(x)}<small class="q">${esc(tune.members[k].answer)}</small></span>`).join('')}catch(e){$('say').textContent=e.message}}
+$('families').innerHTML=Object.keys(FAMILIES).map(x=>`<button data-f="${x}" title="${esc(FAMILIES[x][0].join('   '))}">${x}</button>`).join('');for(const b of $('families').children)b.onclick=()=>stimulus(b.dataset.f);
 
-// ---------- pointing
-function at(e,which){const b=$(which).getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,o={};
-  if(which==='all'){const r=Math.floor((y-6)/ROW);if(r>=0&&r<shown)o.r=r}else o.r=sel;
-  const l=Math.floor((x-X0)/(CW+GAP)),u=x-X0-l*(CW+GAP); if(x<X0||l<0||l>=D.layers||u>=CW)return o; o.l=l;
-  if(which==='big'){if(y>=big.heads&&y<big.heads+17)o.h=Math.floor(u/CW*8);else if(y>=big.neurons&&y<big.neurons+big.h)o.n=Math.floor((y-big.neurons)/3)*COLS+Math.floor(u/CW*COLS)}
-  else if(o.r!=null){const v=y-8-o.r*ROW;if(v>=-1&&v<6)o.h=Math.floor(u/CW*8)}
-  return o}
-for(const which of ['big','all']){
-  const c=$(which);
-  c.onmousemove=e=>{if(!D)return;const o=at(e,which),t=$('tip');let s='';
-    if(o.h!=null&&o.r!=null)s=`<b>${unitHead(o.l,o.h)}</b><br>${isDiff()?'what it writes differs by ':'writes '}<span class="mono">${(headSize(o.r,o.l,o.h)??0).toFixed(2)}</span><br>${esc(labelH(o.l,o.h))||'<span class="muted">no label yet</span>'}`;
-    else if(o.n!=null)s=`<b>${unitNeuron(o.l,o.n)}</b> <span class="mono">${num(neuron(o.r,o.l,o.n))}</span>${isDiff()&&both(sel)?`<br><span class="muted">first ${arr('mlp',0)[(rows[sel][0]*D.layers+o.l)*N()+o.n].toFixed(2)}, second ${arr('mlp',1)[(rows[sel][1]*D.layers+o.l)*N()+o.n].toFixed(2)}</span>`:''}<br>${esc(labelN(o.l,o.n))||'<span class="muted">no label yet</span>'}`;
-    else if(which==='all'&&o.r!=null)s=`<b class="mono">${esc(nameOf(o.r))}</b> piece ${o.r+1}<br><span class="muted">Click to see the model at this piece</span>`;
-    t.innerHTML=s;t.style.display=s?'block':'none';t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=(e.clientY+18+t.offsetHeight>innerHeight?e.clientY-t.offsetHeight-12:e.clientY+18)+'px'};
-  c.onmouseleave=()=>$('tip').style.display='none';
-  c.onclick=e=>{if(!D)return;const o=at(e,which);if(o.h!=null)head={l:o.l,h:o.h};if(o.n!=null)return follow(o.l,o.n);if(which==='all'&&o.r!=null)step(o.r);else redraw()};
-}
-// ---------- start
-async function labels(){try{const r=await (await fetch('/api/labels?have='+encodeURIComponent(L.version))).json();if(!r.same){L=r;detail={};if(D&&!timer)redraw()}}catch{}}
-$('tries').innerHTML=TRIES.map(([a,b],i)=>`<button data-i="${i}">${esc(a)}${b?' | '+esc(b):''}</button>`).join('');
-for(const b of $('tries').children)b.onclick=()=>{[$('a').value,$('b').value]=TRIES[b.dataset.i];scan($('a').value,$('b').value)};
-$('form').onsubmit=e=>{e.preventDefault();const u=new URLSearchParams({a:$('a').value});if($('b').value)u.set('b',$('b').value);history.replaceState(0,'','?'+u);scan($('a').value,$('b').value)};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColours();if(D){const s=sel;setView(view);sel=s;layout();redraw()}});
-let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>{if(D){layout();redraw()}},120)});
-const P=new URLSearchParams(location.search); if(P.get('theme'))document.documentElement.dataset.theme=P.get('theme');
-if(P.has('a')){$('a').value=P.get('a');$('b').value=P.get('b')||''}
-readColours(); document.fonts.ready.then(()=>D&&!timer&&redraw()); labels(); setInterval(labels,20000); scan($('a').value,$('b').value,!P.has('still'));
+// ------------------------------------------------------------------ the tour
+let shownHead=null;
+function circuit(on){$('circuit').setAttribute('aria-pressed',on);const a=nodes.geometry.attributes.reg;a.array.fill(-1);if(on)for(const u of labels.circuit.heads||[])a.array[u.layer*H+u.head]=1;a.needsUpdate=true;nodes.material.uniforms.uRegion.value=on?1:-1}
+let touring=false,tourAt=-1,tourTimer=0,wantFn=0,wantGrid=0,wantLayer=-1;
+const front_={th:-1.22,ph:1.2,d:8,x:0,y:-.1,z:0};
+const FLAT=()=>Math.max(5.6,7.4/(W/Hh*.611));
+function setView(v){wantFn=v==='function'?1:0;wantGrid=v==='slices'?1:0;for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.view===v);if(v==='slices')look_({th:Math.PI*Math.round(view.th/Math.PI/2)*2,ph:Math.PI/2,d:FLAT(),x:0,y:-.12,z:0});else if(aim.ph>1.5&&aim.ph===Math.PI/2)look_({...front_,th:view.th-1.2})}
+const near=l=>({th:-.62,ph:1.36,d:3.9,x:0,y:-.1,z:zOf(l)});
+const holds=l=>`Layer ${l}. ${layout&&layout.holds[l]||'One of the ten sheets, seen close up.'}`;
+const TOUR=[
+ {s:7,go(){setView('structure');mode='one';D=null;U.uLive.value=0;wantLayer=-1;for(const id of ['answer','ladder','time'])$(id).classList.add('off');Object.assign(view,{th:-1.5,ph:1.1,d:11});look_(lift(front_),.7)},say:()=>'This is a small model that learnt maths. Each point is one of its 20,480 neurons, in ten layers from front to back.'},
+ {s:10.5,go(){look_(lift({th:-1.28,ph:1.2,d:7.6}),.8);return ask('What is 4 + 3?')},say:()=>'Asked what 4 + 3 is, it reads the question piece by piece, and the activity travels back through the layers.'},
+ {s:6.5,go(){look_(lift({th:-2.05,ph:1.2,d:7.2}),.8);t=starts[firstAnswer()-1];playing=true},say:()=>`The last layers settle on ${D.runs[0].answer}, and the model writes it.`},
+ {s:7,go(){setView(layout?'function':'structure');look_(lift(near(0)),1);wantLayer=0;t=total;playing=false},say:()=>holds(0)},
+ {s:7,go(){look_(lift(near(3)),.8);wantLayer=3},say:()=>holds(3)},
+ {s:7,go(){look_(lift(near(7)),.8);wantLayer=7},say:()=>holds(7)},
+ {s:7,go(){look_(lift({...near(9),th:-2.35}),.8);wantLayer=9},say:()=>holds(9)},
+ {s:13,go(){wantLayer=-1;setView('structure');look_(lift({th:-1.25,ph:1.18,d:7.7}),.8);return ask('What is 4 + 3?','What is 4+3?')},say:()=>`Without the spaces it answers ${D.runs[1].answer}. Only what differs is lit: amber where the spaced sum fires more, blue where the tight one does.`},
+ {s:8,go(){look_(lift({th:-1.95,ph:1.18,d:7.3}),.8);jump(firstAnswer()-1)},say:()=>{const r=firstAnswer()-1,f=[...Array(Ln).keys()].find(l=>[...Array(Ln-l).keys()].every(j=>{const w=k=>D.runs[k].lens[l+j][at_(r,k)][0][0];return w(0)===D.runs[0].answer[0]&&w(1)===D.runs[1].answer[0]}));return `Where the answer is decided, the two are ${pct(apart(r,0))} apart after layer 0 and ${pct(apart(r,Ln-1))} apart at the end. From layer ${f} on, one says ${D.runs[0].answer} and the other ${D.runs[1].answer}.`}},
+ {s:12,go(){look_({...lift({th:-1.2,ph:1.2,d:7.2}),y:-.5},.8);circuit(true);shownHead={l:2,h:2};jump(firstAnswer()-2)},say:()=>'Here is why. With the spaces, the question mark collects the 4 from the space after it (amber). Without that space the same head scatters (blue), and the sum comes out as if the 4 were not there.'},
+ {s:7,go(){circuit(false);shownHead=null;look_(front_,.8);t=total},say:()=>'Now it is yours. Ask it something, turn it, or point at a light to see what it answers to.'}];
+const lift=o=>({x:0,z:0,...o,y:(o.y??0)-.3});
+async function tour(i){clearTimeout(tourTimer);if(i>=TOUR.length)return endTour();touring=true;tourAt=i;$('ask').classList.toggle('off',i<TOUR.length-1);$('more').hidden=true;$('ctl').setAttribute('aria-expanded',false);$('card').classList.add('off');const ok=await TOUR[i].go();if(!touring||tourAt!==i)return;if(ok===undefined&&i===1&&!D)return endTour();
+  setTimeout(()=>{if(!touring||tourAt!==i)return;$('card').firstElementChild.textContent=TOUR[i].say();$('card').style.bottom=shownHead?'152px':'';$('card').lastElementChild.textContent=`tour ${i+1} / ${TOUR.length}, touch anything to take over`;$('card').classList.remove('off')},500);if(!P.has('hold'))tourTimer=setTimeout(()=>tour(i+1),TOUR[i].s*1000)}
+function endTour(){if(!touring)return;touring=false;clearTimeout(tourTimer);shownHead=null;if(wantLayer>=0||aim.z||tourAt===0)look_(front_);circuit(false);$('card').classList.add('off');$('ask').classList.remove('off');wantLayer=-1;if(!D)ask('What is 4 + 3?')}
+
+// ------------------------------------------------------------------ every frame
+let last=0,slowFrames=0,frames=0;
+function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000||0);if(frames++>60&&ms-last>24&&!document.hidden){if(++slowFrames>50&&ratio>1){ratio=Math.max(1,ratio-.25);slowFrames=0;size()}}else slowFrames=Math.max(0,slowFrames-.5);last=ms;U.uTime.value=ms/1000;
+  const to=(u,v,k)=>{u.value+=(v-u.value)*(1-Math.exp(-dt*k))};to(U.uFn,wantFn,2.2);to(U.uGrid,wantGrid,2.6);to(U.uBody,wantGrid?0:wantLayer>=0?.35:1,3);to(U.uTune,mode==='tune'?1:0,3.5);to(U.uLive,D&&mode==='one'?1:0,4);if(wantLayer<0)U.uLayer.value=-1;else if(U.uLayer.value<-.5)U.uLayer.value=wantLayer;else to(U.uLayer,wantLayer,2);
+  if(D){if(playing){t+=dt*speed;if(t>=total){t=total;playing=false}}const m=moment();U.uCur.value=m.r+1;U.uPrev.value=m.r;U.uFront.value=t>=total?40:m.front;if(mode==='one'){edge();strip()}const r=m.r<rows.length?m.r:firstAnswer()-1;sheets.forEach((s,l)=>s.material.uniforms.apart.value=mode==='one'&&two()&&paired(r)&&m.front>l?Math.min(1,apart(r,l)):0)}
+  $('play').textContent=playing?'Pause':'Play';
+  sheets.forEach((s,l)=>{const g=U.uGrid.value,e=wide(l);s.position.set(gridX(l)*g,gridY(l)*g,zOf(l)*(1-g));s.scale.set((RX*e)*(1-g)+.55*g,(RY*e)*(1-g)+.52*g,1)});
+  camera(dt);pick();render()}
+
+// ------------------------------------------------------------------ hands
+const room=$('room');room.onpointerdown=e=>{endTour();drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};room.setPointerCapture(e.pointerId);$('tip').style.opacity=0;glide=6};
+room.onpointermove=e=>{mouse=e;if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(drag.pan){const k=aim.d*.0011;aim.x-=dx*k*-Math.cos(aim.th);aim.z-=dx*k*-Math.sin(aim.th);aim.y+=dy*k}else{aim.th-=dx*.0062;aim.ph=clamp(aim.ph-dy*.0062,.12,3.02)}};
+room.onpointerup=room.onpointercancel=()=>drag=null;room.onpointerleave=()=>{mouse=null;hover=null;U.uRegion.value=-1;$('tip').style.opacity=0};room.oncontextmenu=e=>e.preventDefault();
+room.addEventListener('wheel',e=>{e.preventDefault();endTour();glide=6;aim.d=clamp(aim.d*Math.exp(e.deltaY*.0011),.9,16)},{passive:false});
+const scrub=e=>{if(!D)return;const x=e.clientX-$('time').getBoundingClientRect().left-shift,r=cols.findIndex(c=>x>=c[0]&&x<c[0]+c[1]);if(r<0){if(x>0){t=total;playing=false}return}playing=false;t=starts[r]+spans[r]*clamp((x-cols[r][0])/cols[r][1]*.6+.39,0,.985)};$('time').onpointerdown=e=>{endTour();$('time').setPointerCapture(e.pointerId);scrub(e)};$('time').onpointermove=e=>{if(e.buttons)scrub(e)};
+$('ask').onsubmit=e=>{e.preventDefault();endTour();document.activeElement.blur();ask($('a').value.trim(),$('b').value.trim())};
+$('ctl').onclick=()=>{endTour();$('more').hidden=!$('more').hidden;$('ctl').setAttribute('aria-expanded',!$('more').hidden)};const playPause=()=>{endTour();if(!D)return;if(mode==='tune'){mode='one';$('legend').hidden=true;for(const id of ['answer','ladder','time'])$(id).classList.remove('off')}if(t>=total)t=0;playing=!playing};
+$('play').onclick=playPause;$('again').onclick=()=>{playing=false;t=0;playPause()};for(const b of $('views').children)b.onclick=()=>{endTour();setView(b.dataset.view)};$('contrast').onclick=()=>{endTour();ask('What is 4 + 3?','What is 4+3?')};
+$('circuit').onclick=()=>{endTour();circuit($('circuit').getAttribute('aria-pressed')!=='true')};$('thr').oninput=e=>U.uThr.value=+e.target.value;$('slow').onclick=()=>{speed=speed===1?.22:1;$('slow').setAttribute('aria-pressed',speed!==1)};$('spin').onclick=()=>{turning=!turning;$('spin').setAttribute('aria-pressed',turning)};$('tourb').onclick=()=>tour(0);$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('help').innerHTML=`<p>Each point of light is one neuron. The ten sheets are the model's layers, from the one that reads first to the one that writes. The eight nodes round each sheet are its heads, which carry information from earlier pieces of the text.</p>
+<p><b>Structure</b> places the neurons of a layer in the order they are stored, which has no meaning. <b>Function</b> keeps the layers but puts neurons that fire for the same texts side by side, so regions form. <b>Slices</b> lays the ten layers out flat.</p>
+<p>Deep red is weak firing and yellow-white is strong. With two questions, amber means the first fires more and blue the second, and the nodes and rims show how far apart the two are. A piece only one question has cannot be compared, so the model goes dark there. After the last piece, each neuron holds its strongest moment over the whole text.</p>
+<p>The spacing, digits, operators and length buttons show a family of sums, as Hubel and Wiesel showed lines at different angles. A neuron takes the colour of the member it answers to most, and its brightness shows how much it tells them apart.</p>
+<p class="q">Drag to turn, scroll to move closer, shift-drag to slide. Space plays and pauses, the arrow keys step through the pieces, Escape closes this.</p>
+<p class="q">Every light is a real activation from the 30M model's final weights, run on this laptop. The grey body and its folds are drawn, not measured. The model really reads all the question's pieces at once; they are shown one after another, and slowed down, so they can be seen. Layers, heads and neurons count from 0. A flat view of the same scan is at <a style="color:inherit" href="/flat">/flat</a>.</p><button onclick="this.parentNode.hidden=true">Close</button>`;
+$('helpb').onclick=()=>$('help').hidden=false;
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('help').hidden=true;endTour();return}if(/INPUT|BUTTON/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;if(e.key===' '){e.preventDefault();playPause()}else if(D&&/^Arrow(Left|Right)$/.test(e.key)){endTour();const r=moment().r+(e.key==='ArrowRight'?1:-1);if(r>=rows.length){t=total;playing=false}else jump(Math.max(0,r))}});
+addEventListener('resize',size);
+// ------------------------------------------------------------------ the map and the layout, when they are there
+async function readLabels(){try{const r=await(await fetch('/api/labels?have='+encodeURIComponent(labels.version))).json();if(!r.same){labels=r;detail={};picked=''}}catch{}}
+async function readLayout(){if(layout)return;try{const r=await fetch('/layout_function.json');if(!r.ok)return;const d=await r.json(),p=d.positions;if(!p||p.length!==count)return;
+  for(let l=0;l<Ln;l++){let m=.01;for(let k=0;k<N;k++)m=Math.max(m,Math.hypot(p[l*N+k][0],p[l*N+k][1]));for(let k=0;k<N;k++){const i=l*N+k;slab(p[i][0]/m*.97,p[i][1]/m*.97,l,k,pF,i*3)}}
+  (d.regions||[]).forEach((g,j)=>{for(const i of g.neurons)aR[i]=j});layout={regions:d.regions||[],holds:(d.layers||[]).map(x=>x.what_it_holds)};cells.geometry.attributes.pF.needsUpdate=cells.geometry.attributes.reg.needsUpdate=true}catch(e){console.error(e)}}
+size();readLabels();setInterval(()=>{readLabels();readLayout()},15000);readLayout().then(()=>{requestAnimationFrame(frame);if(P.has('a')){$('ask').classList.remove('off');if(P.get('view'))setView(P.get('view'));ask(P.get('a'),P.get('b')||'',{play:!P.has('still')})}else tour(+(P.get('step')||0))});
 </script></body></html>

@@ -86,6 +86,9 @@ Files in `interp/app/`: `server.py` (Python standard library only), `page.html` 
 - **Stimulus families** (spacing, digits, operators, length). A neuron's response is its peak over the question's pieces and `<sep>`.
 - **"What each layer would write"** reads the stream after each block through the model's final norm and output rows.
 
+- **Circuit** lights the seven heads in `out/circuit/units.json`. The tour's tenth step shows head 2.2 at the "?": amber threads for "4 + 3", blue for "4+3".
+- **Hovering a region** says "More on: ...", because often only 10 to 30% of its neurons follow the thing it is named after.
+
 Checked: the six spellings of 4+3 and the like give the answers in the experiment's table; activations and attention match `hooks.py` exactly; before the first missing space the two questions' activations are identical. It ran at 60 frames a second at 3000 x 1800 on the M5 Max.
 
 "4 + 3" against "4+3", at `<sep>`: the two streams are 20% apart after layer 0, 53% after layer 6 and 125% after layer 9, as a share of their average length. From layer 7 on, the layers would write 7 for one and 3 for the other. This shows where the answers part, not what causes it.

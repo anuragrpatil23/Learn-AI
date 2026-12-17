@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanner: the 30M maths model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One picture fills the window: the film. Two canvases lie on it: #light (WebGL: every neuron and head, with their glow) and
+   #ink (text, attention arcs, outlines). Dark is light on black film; light is the negative, ink on white film. */
+:root{
+  --film:#f8f9fb; --fg:#14171d; --muted:#626a78; --faint:#c9ced8; --first:#b23c0a; --second:#0b55b8; --sheet:#ffffffee;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; color-scheme:light}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --film:#000000; --fg:#eceef2; --muted:#8b93a3; --faint:#2b303a; --first:#ffa53a; --second:#5cbcff; --sheet:#0b0d11ee; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --film:#000000; --fg:#eceef2; --muted:#8b93a3; --faint:#2b303a; --first:#ffa53a; --second:#5cbcff; --sheet:#0b0d11ee; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--film);color:var(--fg);font:14px/1.5 var(--sans);display:flex;flex-direction:column;overflow:hidden}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+form{display:flex;align-items:baseline;gap:22px;padding:24px 30px 6px}
+form input{font:300 27px/1.3 var(--mono);color:var(--fg);background:none;border:0;border-bottom:1px solid transparent;padding:2px 0 5px;min-width:0;flex:1 1 0;letter-spacing:-.01em}
+form input:hover{border-color:var(--faint)} form input:focus{outline:0;border-color:var(--muted)}
+form input::placeholder{color:var(--muted);opacity:.65}
+body.two #a{color:var(--first)} body.two #b{color:var(--second)}
+button{font:14px var(--sans);color:var(--muted);background:none;border:0;border-radius:4px;padding:5px 7px;cursor:pointer;white-space:nowrap}
+button:hover,button[aria-pressed="true"],button[aria-expanded="true"]{color:var(--fg)}
+button[aria-pressed="true"]{box-shadow:inset 0 -1px 0 var(--fg);border-radius:0}
+button:focus-visible,#film:focus-visible,input[type=range]:focus-visible{outline:1.5px solid var(--second);outline-offset:1px}
+#go{color:var(--fg)}
+#say{min-height:21px;padding:0 30px;color:var(--muted)} #say.bad{color:var(--first)}
+#film{position:relative;flex:1;min-height:0;outline-offset:-3px} #film canvas{position:absolute;inset:0;width:100%;height:100%} #ink{cursor:crosshair}
+footer{display:flex;align-items:center;gap:10px;padding:6px 24px 16px}
+.group{display:flex;align-items:center;gap:2px}
+#play{width:62px;color:var(--fg);text-align:left}
+.step{font:17px/1 var(--mono);padding:5px 8px}
+#time{flex:1;position:relative;height:40px;margin:0 12px}
+#time input{appearance:none;-webkit-appearance:none;position:absolute;inset:0 0 auto;width:100%;height:24px;margin:0;background:none;cursor:pointer;z-index:1}
+#time::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--faint)}
+#done{position:absolute;left:0;top:12px;height:1px;background:var(--fg)}
+#time input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--fg);border:0}
+#time input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--fg);border:0}
+#marks span{position:absolute;top:22px;font:12px var(--mono);color:var(--muted);white-space:pre} #marks span::before{content:"";position:absolute;top:-13px;left:0;height:7px;width:1px;background:var(--muted)}
+#tip,.sheet{background:var(--sheet);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#tip{position:fixed;z-index:5;pointer-events:none;max-width:290px;padding:8px 11px;border-radius:5px;opacity:0;transition:opacity .14s;font-size:13px;line-height:1.45}
+#tip b,.sheet b{font-weight:500} .q{color:var(--muted)} .one{color:var(--first)} .two{color:var(--second)} .n{font-family:var(--mono)}
+.sheet{position:absolute;z-index:4;right:0;top:0;bottom:0;width:318px;overflow:auto;padding:4px 30px 20px 18px;font-size:13px}
+.sheet h2{font:500 15px var(--sans);margin:0 0 3px} .sheet p{margin:0 0 10px} .sheet table{border-collapse:collapse;width:100%;margin-bottom:12px} .sheet td{padding:1px 0} .sheet td:last-child{text-align:right}
+.ex{font:12.5px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)} .ex b{color:var(--fg);border-bottom:1.5px solid var(--first)}
+#menu{position:absolute;right:30px;top:72px;z-index:6;background:var(--sheet);backdrop-filter:blur(12px);border-radius:6px;padding:8px;display:flex;flex-direction:column}
+#menu button{font:14px var(--mono);text-align:left;padding:6px 10px;color:var(--fg)} #menu button:hover{background:var(--faint)}
+[hidden]{display:none!important}
+@media (max-width:820px){form{flex-wrap:wrap;gap:4px 14px;padding:14px 16px 4px} form input{flex-basis:100%;font-size:20px} footer{flex-wrap:wrap;padding:6px 12px 12px} #time{flex-basis:100%;order:-1} #say{padding:0 16px}}
+</style></head><body>
+<h1>Watch the 30M maths model light up</h1>
+<form id="form">
+  <input id="a" value="What is 4 + 3?" aria-label="Question" autocomplete="off" spellcheck="false">
+  <input id="b" value="What is 4+3?" aria-label="A second question to compare with" placeholder="compare with another" autocomplete="off" spellcheck="false">
+  <div class="group"><button id="go">Scan</button><button type="button" id="examples" aria-expanded="false">Examples</button><button type="button" id="theme">Light</button></div>
+</form>
+<div id="menu" hidden></div>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="film" tabindex="0" role="application" aria-label="The model. Layers run left to right, the question's pieces top to bottom. Arrow keys move the lens, Escape closes it.">
+  <canvas id="light"></canvas><canvas id="ink"></canvas>
+  <div class="sheet" id="pin" hidden></div><div class="sheet" id="about" hidden></div>
+</div>
+<footer>
+  <div class="group"><button id="play">Play</button>
+    <button class="step" data-step="-p" title="Back one piece" aria-label="Back one piece">«</button><button class="step" data-step="-l" title="Back one layer" aria-label="Back one layer">‹</button>
+    <button class="step" data-step="+l" title="On one layer" aria-label="On one layer">›</button><button class="step" data-step="+p" title="On one piece" aria-label="On one piece">»</button>
+    <button id="slow" aria-pressed="false">Slow</button></div>
+  <div id="time"><div id="done"></div><input type="range" id="scrub" min="0" max="1" step="any" value="1" aria-label="Where the scan is"><div id="marks"></div></div>
+  <div class="group" id="views"></div>
+  <div class="group"><button id="circuit" aria-pressed="false" hidden>Circuit</button><button id="how" aria-expanded="false">How to read this</button></div>
+</footer>
+<div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vis=p=>p===' '?'␣':p==='<sep>'?'ends':p==='<end>'?'stop':p, pct=s=>s>=.9995?'100%':s<.001?'<0.1%':(s*100).toFixed(s<.1?1:0)+'%';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)}, ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const EXAMPLES=[['What is 4 + 3?','What is 4+3?'],['What is 4 +3?','What is 4+3?'],['What is 15+3?','What is 5+3?'],['What is 9 - 2?','What is 9-2?'],['What is 4 + 3?','What is 4 + 5?'],['Solve 2*x + 6 = 0 for x.',''],['What is 17 + 25?',''],['Is 91 a prime number?','']];
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches, NC=64, NR=32, HC=2, HR=4;   // a layer is drawn 64 neurons across, 32 down; heads 2 by 4
+
+// ---------------------------------------------------------------- state
+let D=null, rows=[], phase=[], firstAnswer=0, view=0, t=0, playing=false, speed=1, spans=[], total=1;
+let lens={row:-1,layer:-1}, hover=null, mouse=null, held=null, pin=null, showCircuit=false, scroll=0;
+let labels={neurons:{},heads:{},circuit:{},version:''}, detail={};
+let W=0,H=0,dpr=1, colW=[],colX=[],rowH=[],rowY=[],right=150,dim=0,mix=1,headGrey=0, dirty=true, last=0;
+
+// ---------------------------------------------------------------- numbers of the scan
+const two=()=>D.runs.length>1, N=()=>D.neurons, arr=(name,k)=>D.data[name+k], at=(r,k)=>rows[r][k];
+const has=(r,v=view)=>v==='diff'?at(r,0)!=null&&at(r,1)!=null:at(r,v)!=null;
+const raw=(k,r,l,n)=>arr('mlp',k)[(at(r,k)*D.layers+l)*N()+n];
+const neuron=(r,l,n,v=view)=>!has(r,v)?null:v==='diff'?raw(0,r,l,n)-raw(1,r,l,n):raw(v,r,l,n);
+const headSize=(r,l,h,v=view)=>!has(r,v)?null:v==='diff'?arr('headdiff',0)[(r*D.layers+l)*D.heads+h]:arr('head',v)[(at(r,v)*D.layers+l)*D.heads+h];
+function look(k,l,h,r,s){const i=at(r,k),j=at(s,k);if(i==null||j==null||j>i)return 0;const T=D.runs[k].pieces.length;return arr('att',k)[((l*D.heads+h)*T+i)*T+j]}
+function stream(r,l){const size=k=>arr('res',k)[at(r,k)*D.layers+l]; // in the difference: its length against the average of the two
+  return view!=='diff'?size(view):arr('resdiff',0)[r*D.layers+l]/((size(0)+size(1))/2)}
+const shownRuns=()=>view==='diff'?[0,1]:[view], piece=(r,k)=>at(r,k)==null?null:vis(D.runs[k].pieces[at(r,k)]);
+const sepRow=()=>firstAnswer-1, next=(r,k)=>D.runs[k].top[at(r,k)];
+
+// ---------------------------------------------------------------- asking
+async function scan(play=true){
+  const a=$('a').value.trim(), b=$('b').value.trim(); say('Scanning'); document.body.classList.toggle('two',!!b);
+  try{
+    const res=await fetch('/api/run',{method:'POST',body:JSON.stringify({a,b})}); if(!res.ok)throw new Error((await res.json()).error);
+    const buf=await res.arrayBuffer(), n=new DataView(buf).getUint32(0,true);
+    const d=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))); d.data={}; for(const x of d.blobs)d.data[x.name+x.run]=new Float32Array(buf,4+n+x.at*4,x.n);
+    D=d; rows=d.rows||d.runs[0].pieces.map((_,i)=>[i,null]);
+    firstAnswer=rows.findIndex(x=>d.runs.some((r,k)=>x[k]===r.nq-1))+1; phase=rows.map((_,r)=>Math.max(0,r-firstAnswer+1));
+    const answers=rows.length-firstAnswer, each=answers?clamp(11/answers,.4,1.9):0; spans=[3.6,...Array(answers).fill(each)]; total=spans.reduce((x,y)=>x+y,0)+.5;
+    lens={row:-1,layer:-1}; pin=held=hover=null; scroll=0; $('pin').hidden=true; rowH=[]; colW=[];
+    setView(two()?'diff':0,true); marks(); size();
+    say(d.runs.map((r,k)=>r.spelled.length?`Not words the model knows, so it reads them letter by letter: ${r.spelled.join(', ')}.`:r.ended?'':'The model had not stopped after 100 pieces.').filter(Boolean).join(' '));
+    $('film').setAttribute('aria-description',d.runs.map(r=>`${r.question} The model answers ${r.answer}.`).join(' '));
+    if(play&&!CALM){t=0;start()}else{t=total;stop()} dirty=true;
+  }catch(e){say(/fetch/i.test(e.message)?'The server is not answering. Start it with interp/app/run.sh, then scan again.':e.message,true)}
+}
+const say=(s,bad=false)=>{$('say').textContent=s;$('say').classList.toggle('bad',bad)};
+function setView(v,now=false){
+  if(!now&&v===view)return; view=v; fill(now);
+  $('views').innerHTML=two()?[['diff','Difference'],[0,'First'],[1,'Second']].map(([k,s])=>`<button data-v="${k}" aria-pressed="${k===v}">${s}</button>`).join(''):'';
+  for(const b of $('views').children)b.onclick=()=>setView(b.dataset.v==='diff'?'diff':+b.dataset.v); if(pin)sheet(); dirty=true}
+
+// ---------------------------------------------------------------- the light: WebGL
+const gl=$('light').getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+if(!gl)say('This page needs WebGL 2, which this browser has turned off.',true);
+const CELLS_V=`#version 300 es
+layout(location=0) in vec2 q; layout(location=1) in vec4 rect; layout(location=2) in vec4 info; uniform vec2 size; out vec2 uv; flat out vec4 i;
+void main(){uv=q;i=info;vec2 p=(rect.xy+q*rect.zw)/size*2.-1.;gl_Position=vec4(p.x,-p.y,0,1);}`;
+const CELLS_F=`#version 300 es
+precision highp float; precision highp sampler2D; in vec2 uv; flat in vec4 i; // i: layer, row, how far the front is, is there tissue
+uniform sampler2D was,now; uniform float mixed,gamma,dim,grey,heads; uniform ivec2 grid; uniform vec3 hot[5],cold[5],pale[5],tissue; out vec4 o;
+float one(ivec2 c){return mix(texelFetch(was,c,0).r,texelFetch(now,c,0).r,mixed);}
+vec3 ramp(vec3 s[5],float x){x=clamp(x,0.,1.)*4.;int k=int(min(x,3.));return mix(s[k],s[k+1],x-float(k));}
+void main(){
+  vec2 g=uv*vec2(grid), f=fwidth(g); ivec2 base=ivec2(int(i.x)*grid.x,int(i.y)*grid.y), c=min(ivec2(g),grid-1);
+  float v=one(base+c); // a pixel covering several cells shows the strongest
+  if(heads<.5){int ny=int(clamp(ceil(f.y),1.,6.)),nx=int(clamp(ceil(f.x),1.,4.));
+    for(int y=0;y<ny;y++)for(int x=0;x<nx;x++){float w=one(base+min(c+ivec2(x,y),grid-1));if(abs(w)>abs(v))v=w;}}
+  vec2 d=abs(fract(g)-.5); float mask;
+  if(heads>.5)mask=1.-smoothstep(.40-f.x,.40+f.x*.5,length(fract(g)-.5));
+  else{vec2 e=1.-smoothstep(.5-f*1.15,vec2(.5),d);mask=mix(1.,e.x*e.y,smoothstep(.42,.2,max(f.x,f.y)));}
+  float along=i.x+(heads>.5?.1*uv.x:.16+.8*uv.x), past=i.z-along, lit=smoothstep(0.,.14,past), flare=1.+1.7*exp(-past*1.9);
+  float x=pow(min(abs(v),1.),gamma)*lit*i.w; x=min(1.,x*flare)*mix(1.,dim,heads>.5?.0:1.);
+  vec3 e=v>0.?ramp(hot,x):ramp(cold,x); if(heads>.5)e=mix(e,ramp(pale,x),grey);
+  o=vec4(max(e,tissue*i.w*(heads>.5?1.7:1.))*mask, x*x*flare*mask);
+}`;
+const QUAD_V=`#version 300 es
+layout(location=0) in vec2 q; out vec2 uv; void main(){uv=q;gl_Position=vec4(q*2.-1.,0,1);}`;
+const BLUR_F=`#version 300 es
+precision highp float; in vec2 uv; uniform sampler2D from; uniform vec2 step_; uniform float first; out vec4 o;
+void main(){vec4 s=vec4(0);float w=0.;for(int k=-6;k<=6;k++){float g=exp(-float(k*k)/13.);vec4 c=texture(from,uv+step_*float(k));s+=g*(first>.5?vec4(c.rgb*min(1.,c.a*1.6),1.):c);w+=g;}o=s/w;}`;
+const LAST_F=`#version 300 es
+precision highp float; in vec2 uv; uniform sampler2D sharp,near_,far; uniform vec3 film; uniform float sign_,bloom; out vec4 o;
+float grain(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453)-.5;}
+void main(){vec3 e=texture(sharp,uv).rgb+bloom*(1.25*texture(near_,uv).rgb+1.5*texture(far,uv).rgb);
+  if(sign_>0.)e=1.-exp(-e*1.5); o=vec4(film+sign_*e+grain(gl_FragCoord.xy)/255.,1);}`;
+function program(v,f){const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}
+  gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name.replace('[0]','');u[n]=gl.getUniformLocation(p,n)}return {p,u}}
+const cells=program(CELLS_V,CELLS_F), blur=program(QUAD_V,BLUR_F), lastPass=program(QUAD_V,LAST_F);
+const quad=gl.createBuffer(), inst=gl.createBuffer(), vaoCells=gl.createVertexArray(), vaoQuad=gl.createVertexArray();
+gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+for(const v of [vaoCells,vaoQuad]){gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)}
+gl.bindVertexArray(vaoCells);gl.bindBuffer(gl.ARRAY_BUFFER,inst);for(const k of [1,2]){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,4,gl.FLOAT,false,32,(k-1)*16);gl.vertexAttribDivisor(k,1)}
+function texture(){const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x}
+const tex={n:[texture(),texture()],h:[texture(),texture()]}, held_={};
+// Signed light: the first question is positive (hot), the second negative (cold), and a difference is whatever is left of the two.
+function fill(now){
+  const R=rows.length,Ln=D.layers,nx=Ln*NC,hx=Ln*HC,n=new Float32Array(nx*R*NR),h=new Float32Array(hx*R*HR), sign=view===1?-1:1;
+  for(let r=0;r<R;r++)if(has(r))for(let l=0;l<Ln;l++){const s=D.neuron_scale[l];
+    for(let k=0;k<N();k++){let v=neuron(r,l,k)/s; if(view!=='diff'&&v<0)v=0; n[(r*NR+(k/NC|0))*nx+l*NC+k%NC]=v*sign}
+    for(let k=0;k<D.heads;k++)h[(r*HR+(k/HC|0))*hx+l*HC+k%HC]=headSize(r,l,k)/D.head_scale[l]*sign}
+  const put=(x,w,hgt,data)=>{gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,w,hgt,0,gl.RED,gl.FLOAT,data)};
+  for(const [key,w,hgt,data] of [['n',nx,R*NR,n],['h',hx,R*HR,h]]){const [a,b]=tex[key]; if(now){put(a,w,hgt,data);put(b,w,hgt,data)}else{tex[key]=[b,a];put(a,w,hgt,data)}}
+  mix=now?1:0; tissueWas=now?rows.map((_,r)=>has(r)?1:0):tissueNow; tissueNow=rows.map((_,r)=>has(r)?1:0); if(now)headGrey=view==='diff'?1:0}
+let tissueWas=[],tissueNow=[],fb=[];
+function target(w,h,soft){const x=texture();if(soft){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)}
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x,0);return {x,f,w,h}}
+function size(){
+  W=$('film').clientWidth;H=$('film').clientHeight;dpr=Math.min(2,devicePixelRatio||1); for(const c of [$('light'),$('ink')]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  for(const b of fb){gl.deleteTexture(b.x);gl.deleteFramebuffer(b.f)} const w=$('light').width,h=$('light').height,q=k=>[Math.max(1,Math.ceil(w/k)),Math.max(1,Math.ceil(h/k)),true];
+  fb=[target(w,h,true),target(...q(3)),target(...q(3)),target(...q(10)),target(...q(10))]; dirty=true}
+let ink={}, ramps={};
+function colours(){
+  const s=getComputedStyle(document.documentElement), v=n=>s.getPropertyValue('--'+n).trim(), dark=v('film')==='#000000', rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  ink={film:v('film'),fg:v('fg'),muted:v('muted'),faint:v('faint'),first:v('first'),second:v('second'),dark}; const film=rgb(ink.film), sg=dark?1:-1;
+  const away=list=>list.flatMap(h=>rgb(h).map((c,i)=>Math.max(0,sg*(c-film[i]))));
+  ramps={film,sg,hot:away(dark?['#000000','#4a0d05','#c43a08','#ff9a1f','#fff0c4']:['#f8f9fb','#fbcfa4','#ee7f25','#b83207','#3d0a02']),
+    cold:away(dark?['#000000','#04204f','#0a5bd0','#3fb4ff','#e2f8ff']:['#f8f9fb','#b4d5fb','#3f8df0','#0b48b4','#03143f']),
+    pale:away(dark?['#000000','#24272e','#6a707c','#b9bec8','#ffffff']:['#f8f9fb','#cfd3db','#8b92a0','#474d59','#0c0e12']),tissue:away([dark?'#0b0c0f':'#eef0f4'])};
+  $('theme').textContent=dark?'Light':'Dark'; dirty=true}
+
+// ---------------------------------------------------------------- where things are
+const LEFT=()=>W<820?66:118, TOP=34;
+function lay(dt){
+  const R=rows.length,Ln=D.layers,k=CALM||!dt?1:1-Math.exp(-dt*9), gap=W<820?6:14; let moving=false;
+  const to=(list,i,v)=>{const was=list[i]??v;let x=was+(v-was)*k;if(Math.abs(x-v)<.15)x=v;else moving=true;list[i]=x};
+  const r2=(W<820?74:132)+(pin||!$('about').hidden?300:0); let x=right+(r2-right)*k; if(Math.abs(x-r2)<.3)x=r2;else moving=true; right=x;
+  const room=W-LEFT()-right-gap*(Ln-1), wide=lens.layer>=0?3.4:1, unit=room/(Ln-1+wide); for(let l=0;l<Ln;l++)to(colW,l,l===lens.layer?unit*wide:unit);
+  const free=H-TOP-8, open=lens.row>=0?Math.min(236,free*.42):0, each=clamp((free-open)/(R-(open?1:0)),13,58); for(let r=0;r<R;r++)to(rowH,r,r===lens.row?open:each);
+  let X=LEFT();for(let l=0;l<Ln;l++){colX[l]=X;X+=colW[l]+gap} let all=0;for(const h of rowH)all+=h; const most=Math.max(0,all-free); scroll=clamp(scroll,0,most);
+  let Y=TOP-scroll;for(let r=0;r<R;r++){rowY[r]=Y;Y+=rowH[r]} return moving}
+const HEADS=24; // room for a layer's heads, left of its neurons
+const under=r=>lens.row<0?0:40*smooth(60,150,rowH[r]);                     // an opened row keeps room below its cells for words
+const tile=(r,l)=>{const gap=Math.min(8,rowH[r]*.2);return {x:colX[l]+HEADS,y:rowY[r]+gap/2,w:colW[l]-HEADS,h:rowH[r]-gap-under(r)}};
+const headBox=(r,l)=>{const b=tile(r,l),h=Math.min(b.h,44);return {x:colX[l]+(HEADS-5-h/2)/2,y:b.y+(b.h-h)/2,w:h/2,h}};
+const cellAt=(r,l,n)=>{const b=tile(r,l);return [b.x+(n%NC+.5)*b.w/NC,b.y+((n/NC|0)+.5)*b.h/NR]}, headAt=(r,l,h)=>{const b=headBox(r,l);return [b.x+(h%HC+.5)*b.w/HC,b.y+((h/HC|0)+.5)*b.h/HR]};
+
+// ---------------------------------------------------------------- time
+// The question's pieces go through the layers together. Then each answer piece comes in on its own and does the same.
+const startOf=p=>spans.slice(0,p).reduce((x,y)=>x+y,0), rush=p=>p?.3:.02;
+const front=r=>{const p=phase[r],q=(t-startOf(p))/spans[p];return q<=rush(p)?-1:(q-rush(p))/(1-rush(p))*(D.layers+.25)}; // in layers; goes on growing once past
+const done=()=>t>=total;
+function nowAt(){let p=0;while(p<spans.length-1&&t>=startOf(p+1))p++;const r=p?firstAnswer+p-1:firstAnswer-1;return {p,r,layer:clamp(Math.floor(front(r)),-1,D.layers)}}
+function start(){if(t>=total)t=0;playing=true;$('play').textContent='Pause';dirty=true} function stop(){playing=false;$('play').textContent=t>=total?'Replay':'Play';dirty=true}
+function go(to){t=clamp(to,0,total);stop()}
+const timeAt=(p,layer)=>startOf(p)+spans[p]*(rush(p)+(1-rush(p))*(layer+.98)/(D.layers+.25));
+function step(s){const {p,layer}=nowAt(); let q=p,l=layer; if(done()){q=spans.length-1;l=D.layers}
+  if(s==='+l'){l++;if(l>=D.layers){if(q<spans.length-1){q++;l=0}else return go(total)}} if(s==='-l'){l--;if(l<0){if(!q)return go(0);q--;l=D.layers-1}}
+  if(s==='+p'){if(q===spans.length-1)return go(total);q++;l=D.layers-1} if(s==='-p'){if(!q)return go(0);q--;l=D.layers-1} go(timeAt(q,l))}
+function marks(){$('marks').innerHTML=spans.map((_,p)=>{if(spans.length>24&&p%Math.ceil(spans.length/24))return '';const r=firstAnswer+p-1,s=p?[0,1].filter(k=>at(r,k)!=null).map(k=>`<i style="font-style:normal" class="${two()?['one','two'][k]:''}">${esc(piece(r,k))}</i>`).join(' '):'the question';return `<span style="left:${startOf(p)/total*100}%">${s}</span>`}).join('')}
+
+// ---------------------------------------------------------------- drawing
+function drawLight(){
+  const R=rows.length,Ln=D.layers,make=f=>{const a=new Float32Array(R*Ln*8);let o=0;for(let r=0;r<R;r++){const F=front(r),tissue=tissueWas[r]+(tissueNow[r]-tissueWas[r])*mix;for(let l=0;l<Ln;l++){const b=f(r,l);a.set([b.x*dpr,b.y*dpr,b.w*dpr,b.h*dpr,l,r,F,tissue*(phase[r]&&F<0?0:1)],o);o+=8}}return a};
+  const bind=(unit,x)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,x)}, big=fb[0];
+  gl.bindFramebuffer(gl.FRAMEBUFFER,big.f);gl.viewport(0,0,big.w,big.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(cells.p);gl.bindVertexArray(vaoCells);const u=cells.u;
+  gl.uniform2f(u.size,big.w,big.h);gl.uniform1i(u.was,0);gl.uniform1i(u.now,1);gl.uniform1f(u.mixed,ease(mix));gl.uniform1f(u.gamma,.62+.2*headGrey);gl.uniform1f(u.dim,1-.78*dim);gl.uniform1f(u.grey,headGrey);
+  for(const k of ['hot','cold','pale'])gl.uniform3fv(u[k],ramps[k]);gl.uniform3fv(u.tissue,ramps.tissue);
+  for(const [key,box,c,n] of [['n',tile,NC,NR],['h',headBox,HC,HR]]){bind(0,tex[key][0]);bind(1,tex[key][1]);gl.uniform1f(u.heads,key==='h'?1:0);gl.uniform2i(u.grid,c,n);gl.bindBuffer(gl.ARRAY_BUFFER,inst);gl.bufferData(gl.ARRAY_BUFFER,make(box),gl.DYNAMIC_DRAW);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,R*Ln)}
+  gl.bindVertexArray(vaoQuad);gl.useProgram(blur.p);gl.uniform1i(blur.u.from,0);
+  const pass=(from,to,dx,dy,first)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,to.f);gl.viewport(0,0,to.w,to.h);bind(0,from.x);gl.uniform2f(blur.u.step_,dx/to.w,dy/to.h);gl.uniform1f(blur.u.first,first?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  pass(big,fb[1],1,0,true);pass(fb[1],fb[2],0,1);pass(fb[2],fb[3],1,0);pass(fb[3],fb[4],0,1);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,big.w,big.h);gl.useProgram(lastPass.p);bind(0,big.x);bind(1,fb[2].x);bind(2,fb[4].x);const z=lastPass.u;
+  gl.uniform1i(z.sharp,0);gl.uniform1i(z.near_,1);gl.uniform1i(z.far,2);gl.uniform3fv(z.film,ramps.film);gl.uniform1f(z.sign_,ramps.sg);gl.uniform1f(z.bloom,ink.dark?1:.6);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+const g=$('ink').getContext('2d'), tint=k=>two()?[ink.first,ink.second][k]:ink.fg;
+function word(s,x,y,{size=13,fill=ink.muted,align='left',mono=true,alpha=1,weight=400,max=0}={}){g.font=`${weight} ${size}px ${mono?'"IBM Plex Mono",Menlo,monospace':'"IBM Plex Sans",system-ui,sans-serif'}`;g.textAlign=align;g.fillStyle=fill;g.globalAlpha=alpha;
+  if(max&&g.measureText(s).width>max){while(s.length>1&&g.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'} g.fillText(s,x,y);g.globalAlpha=1;return g.measureText(s).width}
+// one label, or both in their own colours where the two questions differ
+function pieceWord(r,x,y,o){const ks=[0,1].filter(k=>D.runs[k]&&at(r,k)!=null), a=piece(r,ks[0]), b=ks[1]!=null?piece(r,ks[1]):null;
+  if(b!=null&&a!==b){const w=word(b,x,y,{...o,fill:ink.second});word(a,x-w-10,y,{...o,fill:ink.first})}else word(a,x,y,{...o,fill:two()&&ks.length===1?tint(ks[0]):o.fill})}
+const nextWords=r=>shownRuns().filter(k=>at(r,k)!=null).map(k=>[k,...next(r,k)[0]]);
+const gutter=()=>colX[D.layers-1]+colW[D.layers-1]+22;
+function drawInk(){
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const Ln=D.layers,n=nowAt(),head=held||(hover&&hover.h!=null?hover:null),L0=LEFT()-16;
+  for(let l=0;l<Ln;l++){const on=lens.layer===l||(!done()&&n.layer===l)||(hover&&hover.l===l);word(l===0||lens.layer===l?'layer '+l:String(l),colX[l]+HEADS,18,{size:12.5,mono:false,fill:on?ink.fg:ink.muted})}
+  g.save();g.beginPath();g.rect(0,TOP-8,W,H);g.clip();
+  const from=head?(hover&&hover.r!=null?hover.r:lens.row>=0?lens.row:sepRow()):-1;
+  for(let r=0;r<rows.length;r++){
+    const y=rowY[r]+(rowH[r]-under(r))/2, F=front(r), p=phase[r], landed=!p||(t-startOf(p))/spans[p]>=rush(p)*.95, small=rowH[r]<17?10.5:14; if(y<-40||y>H+40)continue;
+    const on=r===lens.row||(hover&&hover.r===r)||p>0||r===from;
+    if(landed){if(!p&&r===sepRow())word('question ends',L0,y+4,{size:small-1.5,align:'right',mono:false,fill:on?ink.fg:ink.muted,max:LEFT()-22});else pieceWord(r,L0,y+4.5,{size:small,align:'right',fill:on?ink.fg:ink.muted,weight:p?500:400})}
+    if(!has(r)&&view==='diff'&&landed&&F>0){g.globalAlpha=.55;g.strokeStyle=tint(at(r,0)==null?1:0);g.lineWidth=1;g.setLineDash([1,5]);g.beginPath();g.moveTo(colX[0]+HEADS,y);g.lineTo(colX[0]+HEADS+(colX[Ln-1]+colW[Ln-1]-colX[0]-HEADS)*clamp(F/Ln),y);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+    const out=smooth(Ln-.35,Ln+.2,F), open=r===lens.row; let x=gutter();
+    if(r>=firstAnswer-1&&!open)for(const [k,s,share] of nextWords(r)){const stop=s==='<end>';const a=out*(stop?.6:1);word(vis(s),x,y+(stop?4:8),{size:stop?12:rowH[r]<24?14:24,weight:stop?400:300,fill:stop?ink.muted:tint(k),alpha:a,mono:!stop});g.font='300 24px "IBM Plex Mono"';x+=stop?34:Math.max(30,g.measureText(vis(s)).width+16)}
+    else if(open){const ks=shownRuns().filter(k=>at(r,k)!=null);ks.forEach((k,c)=>{next(r,k).slice(0,5).forEach(([s,share],i)=>{const yy=tile(r,0).y+12+i*18,xx=x+c*(W<820?40:58);word(vis(s),xx,yy,{size:13,fill:i?ink.muted:tint(k),alpha:out,max:56});word(pct(share),xx+(ks.length>1?0:60),yy+(ks.length>1?0:0),{size:0.01,alpha:0})})})}
+    if(open&&has(r)&&under(r)>20)for(let l=0;l<Ln;l++){const b=tile(r,l),yy=b.y+b.h+17,a=smooth(l+.6,l+1.1,F)*under(r)/40; let xx=b.x;
+      const said=shownRuns().map(k=>[k,...D.runs[k].lens[l][at(r,k)][0]]), same=said.length>1&&said[0][1]===said[1][1];
+      for(const [k,s,share] of same?said.slice(0,1):said)xx+=word(vis(s)+(l===lens.layer&&said.length===1?'  '+pct(share):''),xx,yy,{size:12.5,fill:same?ink.muted:tint(k),alpha:a,max:same||said.length===1?b.w+8:b.w/2-2})+9;
+      const v=stream(r,l);word(view==='diff'?pct(v)+(l===lens.layer?' apart':''):(l===lens.layer?'stream ':'')+v.toFixed(0),b.x,yy+16,{size:11.5,alpha:a*.85})}
+  }
+  // an answer piece on its way: out of the last layer, down, and in again as the next thing the model reads
+  for(let p=1;p<spans.length;p++){const q=(t-startOf(p))/spans[p]/(rush(p)*.95);if(q<0||q>=1)continue;const r=firstAnswer+p-1,y0=rowY[r-1]+(rowH[r-1]-under(r-1))/2,y1=rowY[r]+(rowH[r]-under(r))/2;
+    for(let e=6;e>=0;e--){const z=ease(clamp(q-e*.028)),x=gutter()+(L0-14-gutter())*z,y=y0+(y1-y0)*smooth(0,.35,z)+7;shownRuns().filter(k=>at(r,k)!=null).forEach((k,c)=>word(piece(r,k),x+c*30*(1-z*.5),y,{size:24-10*z,weight:300,fill:tint(k),alpha:e?.16*(1-e/7):1}))}}
+  // the front: a hairline where the signal is now
+  if(!done()){const F=front(n.r);if(F>0&&F<Ln+.1){const l=Math.min(Ln-1,Math.floor(F)),x=colX[l]+(F-l)*(colW[l]+14),a=n.p?rowY[n.r]:rowY[0],b=rowY[n.r]+rowH[n.r],s=g.createLinearGradient(0,a-12,0,b+12);s.addColorStop(0,ink.film+'00');s.addColorStop(.12,ink.fg+'88');s.addColorStop(.88,ink.fg+'88');s.addColorStop(1,ink.film+'00');g.strokeStyle=s;g.lineWidth=1;g.beginPath();g.moveTo(x,a-12);g.lineTo(x,b+12);g.stroke()}}
+  if(head&&from>=0)arcs(head,from); if(showCircuit)circuit();
+  if(pin)for(let r=0;r<rows.length;r++)if(has(r)&&front(r)>0){const [x,y]=cellAt(r,pin.l,pin.n);circle(x,y,r===lens.row?6:4,ink.fg,r===lens.row?1.4:1)}
+  if(hover&&hover.n!=null){const [x,y]=cellAt(hover.r,hover.l,hover.n);circle(x,y,5.5,ink.fg,1.2)} if(head){const r=from,[x,y]=headAt(r,head.l,head.h);circle(x,y,headBox(r,head.l).w/4+2,ink.fg,1.2)}
+  g.restore()}
+const circle=(x,y,r,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
+function arcs({l,h},from){ // what the chosen head looks at, as light between the pieces
+  g.globalCompositeOperation=ink.dark?'lighter':'multiply';g.lineCap='round';
+  const draw=(r,s,v,c,off)=>{const [x0,y0]=headAt(r,l,h),[x1,y1]=headAt(s,l,h),d=Math.abs(y0-y1),b=Math.min(210,26+d*.55)*(l===0?.55:1)+off; 
+    for(const [w,a] of [[9,.07],[4.5,.15],[1.5,.95]]){g.strokeStyle=c;g.globalAlpha=a*v;g.lineWidth=w*(.5+.5*v);g.beginPath();if(r===s)g.arc(x0-9,y0,6,.5,5.8);else{g.moveTo(x0-5,y0);g.bezierCurveTo(x0-b,y0,x1-b,y1,x1-5,y1)}g.stroke()} if(r!==s){g.globalAlpha=v;g.fillStyle=c;g.beginPath();g.arc(x1-5,y1,1.6+1.6*v,0,7);g.fill()}};
+  for(const k of shownRuns()){if(at(from,k)==null)continue;const c=two()?tint(k):ink.fg;for(let s=0;s<=from;s++){const v=look(k,l,h,from,s);if(v<.02)continue;draw(from,s,Math.pow(v,.7),c,k*7)}}
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  for(let s=0;s<=from;s++){const y=rowY[s]+(rowH[s]-under(s))/2,ks=shownRuns().filter(k=>at(from,k)!=null&&look(k,l,h,from,s)>=.03);if(rowH[s]<15)continue;ks.forEach((k,i)=>word(pct(look(k,l,h,from,s)).replace(/\.\d/,''),12,y+4+(ks.length>1?(i?6.5:-6.5):0),{size:11.5,fill:two()?tint(k):ink.fg}))}}
+function circuit(){const c=labels.circuit||{};for(let r=0;r<rows.length;r++)if(has(r)&&front(r)>0){for(const u of c.heads||[]){const [x,y]=headAt(r,u.layer,u.head);circle(x,y,headBox(r,u.layer).w/4+1,ink.fg,1)}for(const u of c.neurons||[]){const [x,y]=cellAt(r,u.layer,u.index);circle(x,y,3.5,ink.fg,.9)}}}
+
+function frame(ms){
+  const dt=Math.min(.05,(ms-last)/1000||0);last=ms;requestAnimationFrame(frame);if(!D||!W)return;
+  if(playing){t+=dt*speed;if(t>=total){t=total;stop()}dirty=true} if(!dirty)return; dirty=false;
+  const near=(x,v,k)=>{const y=x+(v-x)*(1-Math.exp(-dt*k));if(Math.abs(y-v)<.004)return v;dirty=true;return y};
+  if(lay(dt))dirty=true; if(mix<1){mix=CALM?1:Math.min(1,mix+dt*1.7);dirty=true} headGrey=near(headGrey,view==='diff'?1:0,7); dim=near(dim,held||(hover&&hover.h!=null)||showCircuit?1:0,9);
+  drawLight();drawInk(); const s=t/total;$('scrub').value=s;$('done').style.width=s*100+'%';
+  const n=nowAt();$('scrub').setAttribute('aria-valuetext',done()?'finished':(n.p?'writing, ':'reading the question, ')+'layer '+Math.max(0,n.layer))}
+
+// ---------------------------------------------------------------- pointing
+function find(e){const b=$('ink').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(!D||y<TOP-6)return null;const r=rowY.findIndex((v,i)=>i<rows.length&&y>=v&&y<v+rowH[i]);if(r<0)return null;const o={r};
+  const l=colX.findIndex((v,i)=>i<D.layers&&x>=v-5&&x<v+colW[i]+3);if(l<0)return o;o.l=l;if(!has(r)||front(r)<l+.5)return o;
+  if(x<colX[l]+HEADS-3){let best=99;for(let h=0;h<D.heads;h++){const [a,c]=headAt(r,l,h),d=Math.hypot(a-x,c-y);if(d<best){best=d;if(d<12)o.h=h}}return o}
+  const q=tile(r,l);if(y>q.y+q.h+3)return o;const cw=q.w/NC,ch=q.h/NR,cx=(x-q.x)/cw,cy=(y-q.y)/ch,reach=lens.row===r&&lens.layer===l?3:6,s=D.neuron_scale[l];let best=-1; // the brightest cell near the pointer
+  for(let j=Math.max(0,Math.floor(cy-reach/ch));j<=Math.min(NR-1,cy+reach/ch);j++)for(let i=Math.max(0,Math.floor(cx-reach/cw));i<=Math.min(NC-1,cx+reach/cw);i++){const d=Math.hypot((i+.5-cx)*cw,(j+.5-cy)*ch),v=neuron(r,l,j*NC+i),w=(view==='diff'?Math.abs(v):Math.max(0,v))/s*(1-.6*d/(reach+3))+(d<1.5?.03:0);if(d<=reach+1&&w>best){best=w;o.n=j*NC+i}}return o}
+const num=v=>v==null?'':Math.abs(v)<.005?'0':v.toFixed(2);
+const circuitRole=(kind,key,l,i)=>((labels.circuit[kind]||[]).find(u=>u.layer===l&&u[key]===i)||{}).role;
+const named=(kind,l,i)=>[circuitRole(kind,kind==='heads'?'head':'index',l,i),labels[kind][l+'.'+i]].filter(Boolean).map(esc).join('<br>')||'<span class="q">No label yet</span>';
+const values=(r,f)=>view==='diff'&&has(r)?`<span class="n one">${num(f(0))}</span> <span class="q">and</span> <span class="n two">${num(f(1))}</span>`:`<span class="n">${num(f(view==='diff'?0:view))}</span>`;
+function tip(e){const o=hover;let s='';if(o&&o.n!=null)s=`<b>Neuron ${o.l}.${o.n}</b> &nbsp;${values(o.r,k=>raw(k,o.r,o.l,o.n))}<br>${named('neurons',o.l,o.n)}`;
+  else if(o&&o.h!=null)s=`<b>Head ${o.l}.${o.h}</b><br>${named('heads',o.l,o.h)}`;
+  else if(o&&!has(o.r)&&view==='diff')s=`<span class="q">This piece is only in the ${at(o.r,0)==null?'second':'first'} question, so there is nothing to compare.</span>`;
+  const k=$('tip');if(s)k.innerHTML=s;k.style.opacity=s?1:0;if(s){k.style.left=Math.min(e.clientX+18,innerWidth-k.offsetWidth-10)+'px';k.style.top=(e.clientY+20+k.offsetHeight>innerHeight-60?e.clientY-k.offsetHeight-16:e.clientY+20)+'px'}}
+$('ink').onmousemove=e=>{mouse=e;hover=find(e);tip(e);dirty=true}; $('ink').onmouseleave=()=>{hover=mouse=null;$('tip').style.opacity=0;dirty=true};
+$('ink').onclick=e=>{const o=find(e);$('film').focus({preventScroll:true});if(!o||(o.l==null&&o.r===lens.row)){close_();return}
+  if(o.h!=null){held=held&&held.l===o.l&&held.h===o.h?null:{l:o.l,h:o.h};if(lens.row>=0||held)lens.row=lens.row>=0?o.r:-1;dirty=true;return}
+  if(lens.row===o.r&&lens.layer===o.l&&o.n!=null)return follow(o.l,o.n); open_(o.r,o.l??lens.layer)};
+$('film').addEventListener('wheel',e=>{if(!D)return;scroll+=e.deltaY;dirty=true},{passive:true});
+function open_(r,l){lens={row:clamp(r,0,rows.length-1),layer:l==null?-1:clamp(l,-1,D.layers-1)};hover=null;$('tip').style.opacity=0;const y=rowY[lens.row];if(y<TOP)scroll-=TOP-y;else if(y+200>H)scroll+=y+200-H;dirty=true}
+function close_(){if(!$('about').hidden)about(false);else if(pin){pin=null;$('pin').hidden=true}else if(held)held=null;else lens={row:-1,layer:-1};dirty=true}
+async function follow(l,n){pin={l,n};about(false);sheet();dirty=true;const k=l+'.'+n;if(!detail[k]){try{detail[k]=await(await fetch(`/api/unit?kind=neurons&layer=${l}&index=${n}`)).json()}catch{}if(pin&&pin.l===l&&pin.n===n)sheet()}}
+function sheet(){const {l,n}=pin,d=detail[l+'.'+n]||{},sz=r=>Math.max(...shownRuns().map(k=>at(r,k)==null?0:raw(k,r,l,n)));
+  const list=rows.map((_,r)=>r).filter(r=>sz(r)>.1).sort((a,b)=>sz(b)-sz(a)).slice(0,8).sort((a,b)=>a-b);
+  $('pin').innerHTML=`<h2>Neuron ${l}.${n}</h2><p>${named('neurons',l,n)}</p>${list.length?`<table>${list.map(r=>`<tr><td class="n">${esc(piece(r,at(r,0)!=null?0:1))}</td><td class="q">piece ${r+1}</td><td>${shownRuns().filter(k=>at(r,k)!=null).map(k=>`<span class="n ${two()?['one','two'][k]:''}">${num(raw(k,r,l,n))}</span>`).join(' &nbsp;')}</td></tr>`).join('')}</table>`:'<p class="q">It stays quiet through this text.</p>'}
+   ${(d.top_examples||[]).length?`<p class="q" style="margin-bottom:4px">Where it fires hardest in the sampled questions</p>${d.top_examples.map(e=>`<div class="ex">${esc(e.before)}<b>${esc(vis(e.piece))}</b>${esc(e.after)}</div>`).join('')}`:d.stale?'<p class="q">Its examples are left out while the map is being rebuilt.</p>':''}`;$('pin').hidden=false}
+function about(on=$('about').hidden){$('about').hidden=!on;$('how').setAttribute('aria-expanded',on);if(on){pin=null;$('pin').hidden=true;$('about').innerHTML=`<h2>How to read this</h2>
+  <p>Each row is one piece of the text, and each column is one layer. In every block, the 8 dots are the layer's heads and the field beside them is its 2,048 neurons. Bright means firing hard.</p>
+  <p>The whole question passes through the layers together. What comes out at the end of the last row is the first piece of the answer. It goes back in as a new row, and so on until the model stops.</p>
+  <p>With two questions, only what differs is lit: <span class="one">this colour where the first fires more</span>, <span class="two">this one where the second does</span>, dark where they agree. The dots then show how far apart the two heads' outputs are. A dotted row is a piece only one question has.</p>
+  <p>Point at a neuron or a head to read its label. A head also shows what it looks at. Click a block to open it, then click a neuron to follow it. Under an opened row is the piece the model would write if it stopped at that layer, and the size of its running total, or how far apart the two totals are.</p>
+  <p class="q">Space plays and pauses. Arrow keys move the open block. Escape closes it.</p>
+  <p class="q">Every number comes from ${D?D.model:'maths-30m'}, its final weights, run on this laptop. Full brightness is fixed for each layer: the level 1 neuron in 1,000 passes over ${D?D.calibrated_on:''} training questions. Layers, heads and neurons count from 0. The motion is slowed down; the model itself takes a fraction of a second.</p>`}dirty=true}
+
+// ---------------------------------------------------------------- controls
+$('form').onsubmit=e=>{e.preventDefault();const u=new URLSearchParams({a:$('a').value});if($('b').value.trim())u.set('b',$('b').value);history.replaceState(0,'','?'+u);document.activeElement.blur();scan()};
+$('menu').innerHTML=EXAMPLES.map(([a,b],i)=>`<button type="button" data-i="${i}">${esc(a)}${b?` <span class="q">and</span> ${esc(b)}`:''}</button>`).join('');
+const menu=on=>{$('menu').hidden=!on;$('examples').setAttribute('aria-expanded',on)};
+$('examples').onclick=e=>{e.stopPropagation();menu($('menu').hidden)};addEventListener('click',()=>menu(false));
+for(const b of $('menu').children)b.onclick=()=>{[$('a').value,$('b').value]=EXAMPLES[b.dataset.i];$('form').requestSubmit()};
+$('play').onclick=()=>playing?stop():start(); $('slow').onclick=()=>{speed=speed===1?.2:1;$('slow').setAttribute('aria-pressed',speed!==1)}; for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>D&&step(b.dataset.step);
+$('scrub').oninput=e=>D&&go(+e.target.value*total); $('how').onclick=()=>about(); $('circuit').onclick=()=>{showCircuit=!showCircuit;$('circuit').setAttribute('aria-pressed',showCircuit);dirty=true};
+$('theme').onclick=()=>{document.documentElement.dataset.theme=ink.dark?'light':'dark';colours()};
+addEventListener('keydown',e=>{if(!D||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|BUTTON)$/.test(e.target.tagName)&&e.key!=='Escape')return;const k=e.key,m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(k===' '){playing?stop():start()}else if(k==='Escape'){menu(false);close_()}else if(m){lens.row<0?open_(sepRow(),0):open_(lens.row+m[0],Math.max(0,lens.layer+m[1]))}else return;e.preventDefault()});
+addEventListener('resize',()=>{if(D){size()}}); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
+async function readLabels(){try{const r=await(await fetch('/api/labels?have='+encodeURIComponent(labels.version))).json();if(!r.same){labels=r;detail={};const c=r.circuit||{};$('circuit').hidden=!((c.heads||[]).length+(c.neurons||[]).length);dirty=true}}catch{}}
+const P=new URLSearchParams(location.search);if(P.get('theme'))document.documentElement.dataset.theme=P.get('theme');if(P.has('a')){$('a').value=P.get('a');$('b').value=P.get('b')||''}
+colours();document.fonts.ready.then(()=>dirty=true);readLabels();setInterval(readLabels,20000);requestAnimationFrame(frame);scan(!P.has('still'));
+</script></body></html>

@@ -85,3 +85,9 @@ final.pt is at `data/runs/maths-300m`, sha256 442132249d04...f885e, the same as 
 - **Spaced division is the one spelling still weak.** "8 / 2" with a whole answer: 52%, 52%, 22%, 100%. With a two-digit first number and any answer, spaced: 12%, 24%, 43%, 58%; tight: 30%, 46%, 90%, 100%.
 - 95 of the 300M's 104 wrong divisions divide by only a factor of the second number: "35 / 8" gives 35/4, "31 / 6" gives 31/2.
 - Each size is one trained model, so this rise and fall has been seen once. Whether a second 30M would drop the first number as often isn't known.
+
+## Qwen 4B (2026-12-17)
+
+- DeepMind: 0.453 interpolate, 0.386 extrapolate. Each Qwen size is better than the one before. It beats our 30M on five kinds of the 71, most clearly comparison__sort_more (0.82 against 0.14).
+- After solved sums, spaced or tight, `+`, `-` and `*` are 100% in every spelling. Whole-number division is 100% after any of the prompts. 2 by 2 digit products: 98%.
+- **The sign-free prompt hurts 4B's subtraction.** Its third solved question has decimals ("the difference between 1.432319 and 5" is 3.567681), and 4B then answers small sums with decimals: "4 - 3" gives 0.9999999999999999, "5 -1" gives 4.99999. "4 -3" falls to 75%, "4 - 3" to 94%, "4-3" stays at 100%. After solved sums there are no such misses. So read 4B's subtraction from the spaced and tight prompts; the prompt itself stays as it is, the same for every body.

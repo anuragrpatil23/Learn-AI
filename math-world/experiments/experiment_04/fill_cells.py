@@ -13,7 +13,7 @@ import sys
 import labbook
 
 HERE = pathlib.Path(__file__).resolve().parent
-START, RL = "mdl-a1161c", "mdl-857d0c"
+START, RL, CONTROL = "mdl-a1161c", "mdl-857d0c", "mdl-8f543f"
 KINDS = {"add_sub_multiple": "arithmetic__add_sub_multiple", "mul_div_multiple": "arithmetic__mul_div_multiple", "sort": "comparison__sort",
          "swr_p_level_set": "probability__swr_p_level_set", "swr_p_sequence": "probability__swr_p_sequence"}
 # The 30M start at each kind's top level, temperature 1: 120 problems of 16 attempts (w-learn-ai-bceb77-rl, 2026-12-17,
@@ -75,7 +75,10 @@ def scores(folder, dry):
     held = {"in_range": named("interpolate@held"), "dm_extrapolate": named("extrapolate@held"),
             "further_out": named("held_out_extrapolate.jsonl")}
     outside = {"math_easy": named("math_easy"), "svamp": named("svamp.jsonl"), "svamp_bare": named("svamp_bare")}
-    for model, label in ((START, "start"), (RL, "rl")):
+    here = rl["in_range"]["models"]
+    # a model whose answers were only read from an earlier job has its cells from that job
+    for model, label in [(m, x) for m, x in ((START, "start"), (RL, "rl"), (CONTROL, "control"))
+                         if x in here and "read_from" not in here[x]["trained"]]:
         for zone, s in rl.items():
             t = s["models"][label]["table"]
             kinds = [k for k in t if not k.startswith("all_")]
@@ -96,7 +99,7 @@ def scores(folder, dry):
             cell("sg-ea7263", {"model": model, "zone": zone, "kind_group": "held_out"}, job,
                  f"first try, {len(t) - 2} held-out kinds. {SIZE}", "first tries that match the whole answer, the mean over the kinds' own shares",
                  dict(questions=t["all_kinds"]["n"], accuracy=round(100 * t["all_kinds"]["greedy"], 2)), dry)
-        for name, s in outside.items():
+        for name, s in outside.items() if model != CONTROL else ():  # that table has no row for the control
             t = s["models"][label]["table"]["all_questions"]
             cell("sg-ab72a5", {"model": model, "outside": name}, job, "first try, every question of the dataset",
                  "first tries that match the whole answer", dict(questions=t["n"], accuracy=round(100 * t["greedy"], 2)), dry)

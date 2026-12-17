@@ -12,6 +12,9 @@ A set can be narrowed: name@group:count:samples, with group `rl` (the kinds RL t
 `held` (the held-out kinds and all their forms) or `all`, count questions per kind (empty: as --per-kind), and samples
 answers per question (empty: as --samples; 0: the first try only), e.g. interpolate@rl:2000 or extrapolate@held:2000:0.
 
+A model given as name=counts-<model>.jsonl is not run: its answers are read from an earlier job's file, which must hold
+the same questions in the same order (same sets, seed and counts).
+
 Writes scores.json (tables) and counts-<model>.jsonl (per question: first try, whether it is right, samples right), so
 models can be compared question by question, and examples-<model>.json (10 first tries per set, drawn at random).
 """
@@ -96,6 +99,17 @@ def against(first, other, n):
     return out
 
 
+def compare(res, kept, name, label, recs, n):
+    """Set this model's answers beside each earlier model's."""
+    before = kept.setdefault(name, {})
+    for i, (other, theirs) in enumerate(before.items()):
+        pair = against(theirs, recs, n)
+        res["against"][f"{other} -> {label}"] = pair
+        if i == 0:
+            res["against_first"][label] = pair
+    before[label] = recs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", required=True, help="name=path, the starting model first")
@@ -108,6 +122,8 @@ def main():
     ap.add_argument("--batch", type=int, default=20480)
     ap.add_argument("--cache-gb", type=float, default=30)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--wait", default="", help="a file that has to be there before the GPU is used: lets the questions be read while "
+                    "another program still has the GPU")
     a = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     out = pathlib.Path(a.out)
@@ -122,17 +138,35 @@ def main():
         ps = [(i, cut.problem(rows[i])) for i in idx]
         sets[name] = [(i, p) for i, p in ps if p is not None]
         unread = len(ps) - len(sets[name])  # counted, not scored: a character the model has no piece for
-        result["sets"][name] = dict(questions=len(sets[name]), not_on_menu=unread, samples=a.samples if samples is None else samples, models={}, against_first={})
+        result["sets"][name] = dict(questions=len(sets[name]), not_on_menu=unread, samples=a.samples if samples is None else samples, models={}, against_first={}, against={})
         if not sets[name]:
             raise SystemExit(f"{name}: no questions to score")
-    first = {}
+    kept = {}  # every model's answers so far, by set
     for m, (label, path) in enumerate(x.split("=", 1) for x in a.models):
-        net, state = load(path, dev)
+        known = None
+        if path.endswith(".jsonl"):
+            known = collections.defaultdict(list)
+            for line in open(path):
+                r = json.loads(line)
+                known[r["set"]].append(r)
+            net, state = None, {"read_from": path}
+        else:
+            while a.wait and not pathlib.Path(a.wait).exists():
+                time.sleep(0.5)
+            net, state = load(path, dev)
         examples = {}
         with open(out / f"counts-{label}.jsonl", "w") as f:
             for name, ps in sets.items():
                 t = time.time()
                 prompts, golds = [p["prompt"] for _, p in ps], [p["gold"] for _, p in ps]
+                if known is not None:
+                    recs, n = known[name], result["sets"][name]["samples"]
+                    if [r["i"] for r in recs] != [i for i, _ in ps]:
+                        raise SystemExit(f"{path}: not the same questions for {name}")
+                    res = result["sets"][name]
+                    res["models"][label] = dict(path=path, trained=state, seconds=0.0, table=table(recs, n))
+                    compare(res, kept, name, label, recs, n)
+                    continue
                 g = Sa.sample(net, prompts, golds, 1, 0, dev, batch=a.batch, cache_gb=a.cache_gb)
                 n = result["sets"][name]["samples"]
                 gen = torch.Generator(device=dev)
@@ -151,10 +185,7 @@ def main():
                 res = result["sets"][name]
                 res["models"][label] = dict(path=path, trained=state, seconds=round(time.time() - t, 1),
                                             never_ended=int(g["stopped"].sum()), table=table(recs, n))
-                if m == 0:
-                    first[name] = recs
-                else:
-                    res["against_first"][label] = against(first[name], recs, n)
+                compare(res, kept, name, label, recs, n)
                 (out / "scores.json").write_text(json.dumps(result, indent=1))  # after each set, so a stopped job keeps what it did
                 print(f"{label} {name}: {len(ps)} questions, {res['models'][label]['seconds']} s", flush=True)
         del net
@@ -165,8 +196,8 @@ def main():
                 row = mr["table"][kind]
                 print(f"  {kind[:44]:44s} {label:8s} n {row['n']:6d}  " +
                       "  ".join(f"{c} {v:.3f}" for c, v in row.items() if c != "n"))
-        for label, ag in r["against_first"].items():
-            print(f"  {label} first try against the first model:", ag["all"])
+        for pair, ag in r["against"].items():
+            print(f"  {pair}, first tries:", ag["all"])
 
 
 if __name__ == "__main__":

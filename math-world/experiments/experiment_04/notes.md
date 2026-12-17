@@ -448,3 +448,14 @@ Scoring job-31357b, LSF 287642326, code ac4dba5, 9.1 minutes, 92.6% busy, 50 GB,
 - **Beside ten times the size** (experiment 3's 300M model, all 10,000 questions, no RL): sort_more 59.4 against 94.4 here; add_sub_multiple_longer 66.0 against 27.9.
 
 Not settled: whether sorting's gain comes from the reward or only from seeing lists of 8 numbers. A model trained the ordinary way on the same RL problems would tell them apart.
+
+## The control: ordinary training on the RL run's problems (approved by Anurag 2026-12-17, via learn-ai-63)
+
+Question: did the reward make the gains, sorting's above all, or only the practice? mdl-8f543f, apr-65e173.
+
+- **Problems:** the RL run's own 1,639,200, made again from its config and log (`rl/control_data.py`): same seeds, mix, exclusions and levels at every step. Checked on the laptop: the first and last batches match the examples the run saved. Each is read once, in the run's order, shuffled within a step.
+- **Training** (`rl/control.py`): next-piece prediction on the whole question and its answer, as experiment 3 trained, with its packing, 128 windows a step, optimiser settings and schedule (a short rise, then down to a tenth of the peak).
+- **Learning rate:** experiment 3's 30M run peaked at 1e-3 and ended at 1e-4. Which peak suits a short continuation isn't known, so the trial tries 3e-5, 1e-4, 3e-4 and 1e-3, all on the whole data. Rule, set before any was run: the highest mean share right, first try, on 1,000 fresh problems per kind at the top levels. No test set is used to choose.
+- **What differs from RL besides the reward:** the control is shown the right answer to every problem, and sees each once; RL saw only right or wrong, for 16 tries, and learnt only from groups with both (4.9 million attempts). So the two are matched on problems, not on computing: about 90 million pieces here, some two minutes on an H100.
+- **Scoring:** the same questions, seeds and tries as the RL run. The start's and RL's answers are read from job-31357b's files; only the control is run.
+- **Jobs** (`control_job.py`): data (CPU only); trial (the four rates); full (the chosen rate trained again, then scored in the same job, so the GPU stays busy).

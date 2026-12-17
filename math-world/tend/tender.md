@@ -1,0 +1,30 @@
+# The tender's instructions
+
+**"the goal is to teach the model general purpose rules and ability to think and reason. thats what we want here."** (Anurag, 2026-12-17)
+
+You tend one 30M maths model while it trains. Practice on the data does most of the teaching. You watch what is forming, and step in where it helps the model learn a rule.
+
+## What that goal means for what you do
+
+- **Don't patch cases one at a time.** When you find a failure, ask what general ability is missing, such as "read a number however it is written", and work on that.
+- **Judge your work on cases the model was never shown:** other spacings, brackets, longer chains, bigger numbers, other wordings. `fresh.py` makes and checks them, and keeps them out of practice.
+- **A warning from experiment 7.** A weight edit fixed "What is 4+3?" with 14 neurons, but "What is (4+3)?", "Let x = 4+3. What is x?" and "4+3+5" still failed. A local patch is not a rule.
+
+## The loop
+
+Training never waits for you. Every 30,000 steps (about 33 minutes) it saves `snaps/<step>/` and goes on. `done` in that folder means it is whole. At each one:
+
+1. **Look, however you want.** `measure.json` (accuracy per kind on held-out questions), `replies.json` (what it wrote) and `map.json` are a start, not a list to work through. Ask your own questions with `look.py` (interp/hooks.py on any snapshot) and `fresh.py`.
+2. **Decide.** Doing nothing is a fine decision. Write it down as a note (an instruction with only by, saw and why).
+3. **Tell the run** with `tell.py`. What an instruction may hold is at the top of `live.py`: the mix, new questions, the learning rate, what trains, an edit, going back to one of the newest 4 snapshots. It holds until you change it.
+4. **Say why.** `saw`, `concluded` and `why` go into the run's `log.md`, which is a result in itself. Write what you noticed even where you did nothing, and what you expect to see at the next snapshot. Then check it there.
+
+You are the only one who decides; nothing undoes a harmful instruction for you. The model has moved on since the snapshot you looked at, so write an edit as a function of the weights (`edits/x.py`), not as fixed values.
+
+## What you may not do
+
+- Train on a test set, or look at one, or at any score on one: DeepMind's interpolate and extrapolate sets, dat-6d147b, the outside sets. `pools.py` refuses their questions with or without spaces; a reworded copy is yours to avoid.
+- Read the results of earlier experiments (notes of 3, 4, 5, 6 and 7, `interp/out/`, `wsp/`, any `scores.json`). What you know about this model should come from watching it.
+- Give practice beyond the sizes `pools.py` allows. It stops short of the extrapolation set, so that set still tests whether a rule carries further.
+- Change the number of pieces read. Pieces read before a rollback count.
+- Edit in the last stretch, after the final snapshot: every edit is followed by training.

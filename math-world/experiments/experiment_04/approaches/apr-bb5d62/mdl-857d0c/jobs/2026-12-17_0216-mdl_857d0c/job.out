@@ -1,0 +1,8 @@
+rl_job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/bench.py --out /sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0216-mdl_857d0c --ckpt /sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt --kinds all --source zone --exclude data/new_tests/all.jsonl --problems 4096 --shares comparison__sort:0.1,probability__swr_p_level_set:0.1,probability__swr_p_sequence:0.1 --k 16 --cache-gb 30
+sampling {"seconds": [1.649, 1.652, 1.653], "busy_percent": 95.2, "work": {"chunks": 6, "passes": 70, "read_s": 0.2865617275238037, "decode_s": 1.3607237339019775}}
+sampling, plain arithmetic {"seconds": [5.03, 4.53, 4.528], "busy_percent": 94.7, "work": {"chunks": 6, "passes": 71, "read_s": 0.36782193183898926, "decode_s": 4.153431177139282}}
+sampling, copied together {"seconds": [4.979, 2.741, 2.732], "busy_percent": 76.9, "work": {"chunks": 6, "passes": 70, "read_s": 0.2931969165802002, "decode_s": 2.4337213039398193}}
+update {"seconds": [7.201, 5.62, 5.62], "busy_percent": 89.8}
+done
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/experiments/experiment_04/approaches/apr-bb5d62/mdl-857d0c/jobs/2026-12-17_0216-mdl_857d0c
+{"rl_exit_status": 0, "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0216-mdl_857d0c", "start": {"path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt", "size": 126664184, "sha256": "fcc78333183cb701c927070c56338bc40e3dd2a5c169af4bfb7533915bd9a991"}, "peak_gpu_mib": {"0": 69947}, "busy_percent_by_gpu": {"0": 40.6}, "busy_percent_last_10_min": {"0": 40.6}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 2.03}

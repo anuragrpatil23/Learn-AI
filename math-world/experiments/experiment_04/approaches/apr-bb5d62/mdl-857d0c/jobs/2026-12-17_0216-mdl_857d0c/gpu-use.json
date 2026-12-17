@@ -1,0 +1,11 @@
+{
+ "average_busy_percent": 49.8,
+ "peak_memory_used_gb": 56.99,
+ "seconds_until_first_busy": 30,
+ "samples": 5,
+ "sample_interval_seconds": 30,
+ "gpus": [
+  "0"
+ ],
+ "problem": null
+}

@@ -3,7 +3,7 @@
 Settings (KEY=value on labbook request; a list is written with +, never a comma):
   MODELS    name=path pairs, the starting model first, e.g. start=<30M final.pt>+rl=<OUT>/final.pt (required)
   SETS      test sets: interpolate, extrapolate, or jsonl paths; default both and data/new_tests/all.jsonl. Any can be
-            narrowed as name@rl:2000 (score.py)
+            narrowed as name@group:count:samples (score.py)
   PER_KIND  questions per kind (0 or unset: all of them, which for DeepMind's two sets at 64 samples is 45 million answers
             a model, so give a number)
   OUT       where score.py writes; default /sc/arion/scratch/$USER/learn-ai/runs/<this job's folder name>
@@ -59,9 +59,11 @@ def main():
                    busy_percent_last_10_min={i: round(b[2], 1) for i, b in busy.items()}, gpus=names,
                    wall_minutes=round((time.time() - began) / 60, 2))
     if (out / "scores.json").exists():
-        shutil.copy(out / "scores.json", run_dir / "scores.json")
+        for p in [out / "scores.json", *out.glob("examples-*.json")]:
+            shutil.copy(p, run_dir / p.name)
         s = json.loads((out / "scores.json").read_text())["sets"]
         results["all_kinds"] = {n: {m: v["table"]["all_kinds"] for m, v in r["models"].items()} for n, r in s.items()}
+        results["against_first"] = {n: {m: v["all"] for m, v in r["against_first"].items()} for n, r in s.items()}
         run.record["big_files"] = [{"path": str(p), "size": p.stat().st_size} for p in sorted(out.glob("counts-*.jsonl"))]
     run.finish(results)
     print(json.dumps(results), flush=True)

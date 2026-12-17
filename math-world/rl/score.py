@@ -8,11 +8,12 @@ try as good as the starting model's best of k) from new skill (questions the sta
   python rl/score.py --models start=data/runs/maths-30m/final.pt rl=<out>/final.pt \
       --sets interpolate extrapolate rl_env/test.jsonl --out <dir> [--per-kind 200] [--kinds a,b]
 
-A set can be narrowed: name@group:count, with group `rl` (the kinds RL trains on and their extrapolation forms) or `all`, and
-count questions per kind, e.g. interpolate@rl:2000.
+A set can be narrowed: name@group:count:samples, with group `rl` (the kinds RL trains on and their extrapolation forms),
+`held` (the held-out kinds and all their forms) or `all`, count questions per kind (empty: as --per-kind), and samples
+answers per question (empty: as --samples; 0: the first try only), e.g. interpolate@rl:2000 or extrapolate@held:2000:0.
 
-Writes scores.json (tables) and counts-<model>.jsonl (per question: greedy right, samples right), so models can be
-compared question by question.
+Writes scores.json (tables) and counts-<model>.jsonl (per question: first try, whether it is right, samples right), so
+models can be compared question by question, and examples-<model>.json (10 first tries per set, drawn at random).
 """
 import argparse, collections, json, pathlib, sys, time
 from math import comb
@@ -32,12 +33,13 @@ RL_KINDS = {"arithmetic__add_sub_multiple", "arithmetic__mul_div_multiple", "com
 
 
 def narrowed(name):
-    """name@group:count -> the set's name, its kinds (None: all) and questions per kind (None: as --per-kind says)."""
+    """name@group:count:samples -> the set's name, a test for its kinds, questions per kind and samples (None: the default)."""
     name, _, rest = name.partition("@")
-    group, _, count = rest.partition(":")
-    if group not in ("", "all", "rl"):
+    group, count, samples = (rest.split(":") + ["", ""])[:3]
+    tests = {"": lambda k: True, "all": lambda k: True, "rl": lambda k: k in RL_KINDS, "held": lambda k: Pr.is_held_out(k, Pr.HELD_OUT)}
+    if group not in tests:
         raise SystemExit(f"unknown group of kinds: {group}")
-    return name, RL_KINDS if group == "rl" else None, int(count) if count else None
+    return name, tests[group], int(count) if count else None, int(samples) if samples else None
 
 
 def pass_at(c, n, k):
@@ -47,7 +49,7 @@ def pass_at(c, n, k):
 def choose(rows, per_kind, kinds, seed):
     by = collections.defaultdict(list)
     for i, d in enumerate(rows):
-        if not kinds or d["kind"] in kinds:
+        if kinds(d["kind"]):
             by[d["kind"]].append(i)
     out = []
     for k in sorted(by):
@@ -63,30 +65,34 @@ def table(recs, n):
     for r in recs:
         by[r["kind"]].append(r)
     ks = [k for k in KS if k <= n]
+    if recs:
+        by["all_questions"] = recs  # every question counts the same; all_kinds is the mean over the kinds' own shares
     out = {}
     for kind, rs in sorted(by.items()):
         out[kind] = {"n": len(rs), "greedy": float(np.mean([r["greedy"] for r in rs])),
                      **{f"pass@{k}": float(np.mean([pass_at(r["right"], n, k) for r in rs])) for k in ks}}
     if out:
-        out["all_kinds"] = {"n": sum(v["n"] for v in out.values()),
-                            **{m: float(np.mean([v[m] for v in out.values()])) for m in ["greedy"] + [f"pass@{k}" for k in ks]}}
+        whole = out.pop("all_questions")
+        out["all_kinds"] = {"n": whole["n"], **{m: float(np.mean([v[m] for v in out.values()])) for m in ["greedy"] + [f"pass@{k}" for k in ks]}}
+        out["all_questions"] = whole
     return out
 
 
 def against(first, other, n):
-    """Question by question: what the other model's first try gets that the first model did not."""
+    """Question by question: what the other model's first try gets that the first model did not, and the other way round.
+    With no samples only gained and lost mean anything, so only those are given."""
     out = {}
     for kind in sorted({r["kind"] for r in first}) + ["all"]:
         pair = [(f, o) for f, o in zip(first, other) if kind in ("all", f["kind"])]
         out[kind] = dict(n=len(pair), gained=sum(o["greedy"] and not f["greedy"] for f, o in pair),
-                         lost=sum(f["greedy"] and not o["greedy"] for f, o in pair),
-                         # right on the first try now, where the first model was never right in n samples or greedily
-                         new=sum(o["greedy"] and not f["greedy"] and f["right"] == 0 for f, o in pair),
-                         # the same the other way round, and for best of n on both sides: how much of `new` is luck
-                         gone=sum(f["greedy"] and not o["greedy"] and o["right"] == 0 for f, o in pair),
-                         new_in_any=sum((o["greedy"] or o["right"] > 0) and not f["greedy"] and f["right"] == 0 for f, o in pair),
-                         gone_in_any=sum((f["greedy"] or f["right"] > 0) and not o["greedy"] and o["right"] == 0 for f, o in pair),
-                         first_never=sum(f["right"] == 0 and not f["greedy"] for f, o in pair))
+                         lost=sum(f["greedy"] and not o["greedy"] for f, o in pair))
+        if n:
+            never = lambda r: r["right"] == 0 and not r["greedy"]  # not in n samples nor on the first try
+            out[kind].update(new=sum(o["greedy"] and never(f) for f, o in pair),    # right on the first try, where the first model never was
+                             gone=sum(f["greedy"] and never(o) for f, o in pair),   # the reverse: how much of `new` is luck
+                             new_in_any=sum(never(f) and not never(o) for f, o in pair),
+                             gone_in_any=sum(never(o) and not never(f) for f, o in pair),
+                             first_never=sum(never(f) for f, _ in pair), other_never=sum(never(o) for _, o in pair))
     return out
 
 
@@ -110,37 +116,45 @@ def main():
     result = dict(settings=vars(a), sets={})
     sets = {}
     for name in a.sets:
-        source, group, count = narrowed(name)
+        source, group, count, samples = narrowed(name)
         rows = Pr.read_set(source)
-        idx = choose(rows, a.per_kind if count is None else count, (group & kinds if kinds else group) if group else kinds, a.seed)
+        idx = choose(rows, a.per_kind if count is None else count, lambda k: group(k) and (not kinds or k in kinds), a.seed)
         ps = [(i, cut.problem(rows[i])) for i in idx]
         sets[name] = [(i, p) for i, p in ps if p is not None]
         unread = len(ps) - len(sets[name])  # counted, not scored: a character the model has no piece for
-        result["sets"][name] = dict(questions=len(sets[name]), not_on_menu=unread, models={}, against_first={})
+        result["sets"][name] = dict(questions=len(sets[name]), not_on_menu=unread, samples=a.samples if samples is None else samples, models={}, against_first={})
         if not sets[name]:
             raise SystemExit(f"{name}: no questions to score")
     first = {}
     for m, (label, path) in enumerate(x.split("=", 1) for x in a.models):
         net, state = load(path, dev)
+        examples = {}
         with open(out / f"counts-{label}.jsonl", "w") as f:
             for name, ps in sets.items():
                 t = time.time()
                 prompts, golds = [p["prompt"] for _, p in ps], [p["gold"] for _, p in ps]
                 g = Sa.sample(net, prompts, golds, 1, 0, dev, batch=a.batch, cache_gb=a.cache_gb)
+                n = result["sets"][name]["samples"]
                 gen = torch.Generator(device=dev)
                 gen.manual_seed(a.seed)
-                s = Sa.sample(net, prompts, golds, a.samples, a.temperature, dev, batch=a.batch, cache_gb=a.cache_gb, gen=gen, tight=True)
-                recs = [dict(set=name, i=i, kind=p["kind"], greedy=bool(g["right"][j, 0]), right=int(s["right"][j].sum()))
+                s = None if n == 0 else Sa.sample(net, prompts, golds, n, a.temperature, dev, batch=a.batch, cache_gb=a.cache_gb, gen=gen, tight=True)
+                recs = [dict(set=name, i=i, kind=p["kind"], greedy=bool(g["right"][j, 0]), right=0 if n == 0 else int(s["right"][j].sum()),
+                             reply="".join(cut.pieces[t] for t in g["tokens"][j, 0, :g["length"][j, 0]]).replace("<end>", ""))
                         for j, (i, p) in enumerate(ps)]
                 for r in recs:
                     f.write(json.dumps(r) + "\n")
+                shown = np.random.default_rng([a.seed, len(ps)]).choice(len(ps), min(10, len(ps)), replace=False)
+                examples[name] = [dict(kind=ps[j][1]["kind"], question=ps[j][1]["question"], answer=ps[j][1]["answer"],
+                                       reply=recs[j]["reply"], right=recs[j]["greedy"], samples_right=recs[j]["right"], samples=n)
+                                  for j in shown]
+                (out / f"examples-{label}.json").write_text(json.dumps(examples, indent=1))
                 res = result["sets"][name]
                 res["models"][label] = dict(path=path, trained=state, seconds=round(time.time() - t, 1),
-                                            never_ended=int(g["stopped"].sum()), table=table(recs, a.samples))
+                                            never_ended=int(g["stopped"].sum()), table=table(recs, n))
                 if m == 0:
                     first[name] = recs
                 else:
-                    res["against_first"][label] = against(first[name], recs, a.samples)
+                    res["against_first"][label] = against(first[name], recs, n)
                 (out / "scores.json").write_text(json.dumps(result, indent=1))  # after each set, so a stopped job keeps what it did
                 print(f"{label} {name}: {len(ps)} questions, {res['models'][label]['seconds']} s", flush=True)
         del net

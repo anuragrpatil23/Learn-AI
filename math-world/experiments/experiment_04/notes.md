@@ -399,3 +399,19 @@ Share of training attempts right. The first column is the start on its own at th
 - The slope grew from about 4 to 13, with a peak of 40, and is cut to 1 each step. No harm seen; worth watching in a longer run.
 
 These are rewards on training problems. Whether the model gained new skill, or only became steadier, needs the scoring against the start.
+
+### Approved by Anurag (2026-12-17, via learn-ai-63): scoring the full run, as the result
+
+The full run's final weights (job-31bf57) against the 30M start, in one job, KIND=full. It counts as the result, with the sample size noted. Trial 4's weights are not scored.
+
+| set | questions per kind | tries | for |
+|---|---|---|---|
+| DeepMind interpolation, RL kinds | 5,000 of 10,000 | first + 64 | past the edge, sharpening |
+| DeepMind extrapolation, RL kinds | 5,000 of 10,000 | first + 64 | past the edge, sharpening |
+| dat-6d147b further out, RL kinds | all 2,000 | first + 64 | past the edge, sharpening |
+| DeepMind interpolation, held-out kinds and their composed forms (9) | 5,000 | first | other kinds |
+| DeepMind extrapolation, held-out kinds (5) | 5,000 | first | other kinds |
+| dat-6d147b, held-out kinds' extrapolation forms (5) | all 2,000 | first | other kinds |
+| MATH easy, SVAMP, SVAMP bare | all | first | outside wording |
+
+`score.py` writes each question's first answer and its count of right samples to scratch (`counts-*.jsonl`), and 10 examples a set into the job's folder. The cells are filled from that job afterwards.

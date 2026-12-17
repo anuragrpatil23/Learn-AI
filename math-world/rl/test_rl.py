@@ -74,6 +74,9 @@ assert all(len(p) * T <= 20000 and lens[p].max() <= T for p, T in parts)
 cuts = list(Sa.chunks(lens, lens // 5, 16, net.c, 48, 4096, 0.5, 2))
 assert sorted(np.concatenate(cuts).tolist()) == list(range(3000))
 assert all(len(j) * 16 * (lens[j].max() + 48) * net.c.n_layer * 2 * net.c.d * 2 <= 0.5e9 and len(j) * 16 <= 4096 for j in cuts)
+cuts = list(Sa.chunks(lens, lens // 5, 1, net.c, 100, 20480, 40, 4))  # first tries: many prompts, one attempt each
+assert sorted(np.concatenate(cuts).tolist()) == list(range(3000))
+assert all(Sa.even_rows(len(j)) * Sa.even_length(int(lens[j].max())) <= Sa.READ_PLACES for j in cuts) and len(cuts) > 1
 
 # 5. Advantages: mean 0 and spread 1 in kept groups; all-right and all-wrong groups skipped.
 R = np.array([[1, 1, 1, 1], [0, 0, 0, 0], [1, 0, 0, 0]], bool)

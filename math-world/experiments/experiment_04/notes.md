@@ -366,3 +366,9 @@ job-c68caf, LSF 287640529, code 0d2a4c5, 2.8 minutes, no training, 4,096 new pro
 | update, 35,808 attempts | 5.57 to 6.41 | 93.4% |
 
 cuDNN, the H100's default attention, is set up anew for each batch shape. Both parts are above Anurag's 85%, so the full run goes ahead at fa54715: 400 steps, checked at 10 minutes. For later runs, cuDNN off in sampling looks a little better; its effect on the update hasn't been measured.
+
+### Scoring trial 4's weights, first attempt: out of memory (2026-12-17)
+
+LSF 287640732, code fa54715, 1.6 minutes. It finished one part, the start on the 25,000 in-range questions (72.6 s), then ran out of GPU memory on the next part's first tries. An error in the scorer's batching (w-learn-ai-bceb77-rl): with one attempt per question, up to 20,480 prompts were read at once beside the 40 GB cache. Now a batch reads at most 131,072 places of prompts; for the job's real questions that comes to about 13.5 GB, worked out by hand, beside a 30 GB cache. A second attempt waits for Anurag's yes.
+
+**The full run uses 0d2a4c5,** the code the second diagnosis ran, not the later scorer commits. Its trainer code is the same as trial 4's; only the shape change is new, and the diagnosis ran that on an H100.

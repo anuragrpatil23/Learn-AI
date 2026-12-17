@@ -23,6 +23,7 @@ END, PAD = 1, 0
 
 
 GRID = True
+READ_PLACES = 131072  # prompts times length read in one pass: about 8 GB for the 30M model in float32, beside the cache
 
 
 def even_rows(r):
@@ -79,7 +80,7 @@ def chunks(prompts, answers, k, c, new, batch, cache_gb, width, tight=False):
         while j < len(order):
             longest = max(P, int(prompts[order[j]]))
             rows = even_rows((j - i + 1) * k)
-            if j > i and (rows > batch or rows * even_length(even_length(longest) + room) > places):
+            if j > i and (rows // k * even_length(longest) > READ_PLACES or rows > batch or rows * even_length(even_length(longest) + room) > places):
                 break
             j, P = j + 1, longest
         yield order[i:j]

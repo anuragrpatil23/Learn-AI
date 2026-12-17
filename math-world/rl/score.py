@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--samples", type=int, default=64)
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--batch", type=int, default=20480)
-    ap.add_argument("--cache-gb", type=float, default=24)
+    ap.add_argument("--cache-gb", type=float, default=30)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"

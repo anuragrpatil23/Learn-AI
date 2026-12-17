@@ -36,6 +36,7 @@ In `math-world/data/new_tests/outside/` (not in git, on the laptop; the script r
 | svamp.jsonl | dat-a96d02 | 999 | 1 of 1,000 (0.1%) | 146.7, 140, 293 | 147 | 69% | 322b81a4 |
 | svamp_bare.jsonl | dat-71fb5e | 999 | the same 1 | 12.6, 11, 25 | 0 | 0% | 41a17657 |
 
+- Built with Python 3.13.11, sympy 1.14.0, pyarrow 26.0.1, mpmath 1.3.0. To rebuild: `python outside_test.py <download dir> data/new_tests/outside --fetch`, then compare the sha256s.
 - DeepMind's average is 53.8 pieces and its longest question 187 (experiment 3 notes). The window is 512; every file fits. `<name>.sidecar.jsonl` holds, line for line, the original question and answer, the piece counts, the words outside the menu, and `longer_than_trained` for the questions over 187. `dropped.jsonl` holds each dropped question and its reason; `report.json` the counts.
 - 47% of math_easy's question pieces, and 66% of svamp's, are letters spelling words the menu doesn't have.
 - math_easy by nearest area: algebra 616, numbers 442, arithmetic 401, probability 239 (mostly counting, which DeepMind doesn't have), polynomials 95, measurement 15, comparison 11, calculus 0. The area comes from keyword rules with the MATH subject as fallback, so it is approximate; the subject is in the kind and the source.

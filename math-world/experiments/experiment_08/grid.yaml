@@ -1,0 +1,63 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_08/grid.yaml
+# Experiment 8's grid. Source of truth: this file, in the vault, next to experiment.md.
+# Written by the thinking session from what Anurag agreed (2026-12-17); workers only fill runs.
+# The code repo's copies are written only by copy-grids.py.
+
+experiment: exp-002a74
+name: "What happens when an intelligence tends a model while it learns?"
+
+dimensions:
+  change:
+    model:
+      name: Model
+      shown_as: rows
+      values:
+        mdl-a1161c: {name: "30M, plain training", what: "experiment 3's 30M: gradient descent alone"}
+        mdl-a0d7cc: {name: "30M, tended", reference: mdl-a1161c, differs: "trained the same way, while a Claude tender watched at 15 snapshots and changed the data, the training or the weights"}
+    test:
+      name: Test
+      shown_as: columns
+      values:
+        interpolate: {id: dat-ba8885, name: "DeepMind interpolation", what: "a fixed sample per kind, all 56 kinds"}
+        extrapolate: {id: dat-ba8885, name: "DeepMind extrapolation", what: "a fixed sample per kind, all 15 kinds"}
+        further_out: {id: dat-6d147b, name: "Further out (ours)"}
+        sealed: {name: "Sealed set", what: "written and frozen before the run by the laptop worker; never shown or named to the tender; its id comes with its sha256"}
+        spacing: {name: "Spacing test", what: "experiment 6's sums written spaced and tight, + - * /"}
+  same:
+    data_budget: {name: "Pieces read", value: "experiment 3's 28.57 billion, within 1%, pieces read before a rollback included"}
+    model_shape: {name: "Model", value: "experiment 3's 30M shape and menu, from the same starting point"}
+    answers: {name: "Answers in the data", value: "always from the rule (the generator or a solver), never from Claude"}
+    scoring: {name: "Scoring", value: "greedy, exact match of the whole answer"}
+    gpus: {name: "GPU use", value: "every job at least 80% busy, aiming for 95%"}
+
+approaches:
+  apr-18c353:
+    name: "Tended learning"
+    dimension: model
+    home: sg-e214cd
+    rests_on: true
+    fixed: "one continuous training job; 15 wake-ups tied to steps; one tender (the Minerva partner) changes the data (three levels), the training settings or the weights, and may roll back to a recent snapshot; its goal is general rules and the ability to reason; every decision logged with its reason"
+    values: [mdl-a0d7cc]
+
+procedures:
+  scoring:
+    name: "Scoring"
+    covers: {model: [mdl-a1161c, mdl-a0d7cc]}
+    reading: "each test question given alone, the answer generated greedily until the end mark, correct only on an exact match"
+
+grids:
+  does_tending_work:
+    title: "Does tending while it learns make a better model?"
+    rows: {dimension: model, values: [mdl-a1161c, mdl-a0d7cc]}
+    columns: {dimension: test, values: [interpolate, extrapolate, further_out, sealed, spacing]}
+    measure: "share of questions answered exactly right, the mean over the test's kinds or forms"
+    cell:
+      keys:
+        questions: {says: "questions scored", kind: count}
+        accuracy: {says: "share answered exactly right, in percent", kind: value}
+      checks:
+        - says: "accuracy is at least 0"
+          rule: "accuracy >= 0"
+      display: "accuracy"
+    procedures: [scoring]

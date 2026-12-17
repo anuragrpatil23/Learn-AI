@@ -75,5 +75,13 @@ try:
     Pr.Feed(Pr.StandIn(), L, ["k"], 4, 0, held_out=["k"]); raise AssertionError("held-out kind let through")
 except SystemExit:
     pass
+two, three = ["a", "b"], ["c", "d", "e"]
+assert Pr.split(two + three, 1024) == {k: 205 for k in two + three}
+assert Pr.split(two + three, 1024, {k: 0.1 for k in three}) == {"a": 358, "b": 358, "c": 102, "d": 102, "e": 102}
+for wrong in ({"a": 1.2}, {"x": 0.1}, {k: 0.1 for k in two + three}):
+    try:
+        Pr.split(two + three, 1024, wrong); raise AssertionError(f"bad shares let through: {wrong}")
+    except SystemExit:
+        pass
 assert Pr.is_held_out("comparison__closest_more", Pr.HELD_OUT) and not Pr.is_held_out("comparison__sort", Pr.HELD_OUT)
 print("all checks passed")

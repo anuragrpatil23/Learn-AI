@@ -133,24 +133,40 @@ class Levels:
         self.level, self.right, self.seen = s["level"], s["right"], s["seen"]
 
 
+def split(kinds, n, shares=None):
+    """Problems per kind in a step. Kinds named in `shares` get that share of n; the others divide the rest evenly.
+    With no shares, every kind gets the same number, rounded up."""
+    shares = shares or {}
+    if set(shares) - set(kinds):
+        raise SystemExit(f"shares given for kinds that are not trained on: {sorted(set(shares) - set(kinds))}")
+    if not shares:
+        return {k: -(-n // len(kinds)) for k in kinds}
+    rest = [k for k in kinds if k not in shares]
+    left = 1 - sum(shares.values())
+    if min(shares.values()) <= 0 or left < -1e-9 or (left > 1e-9) != bool(rest):
+        raise SystemExit(f"shares must be above 0 and, with the kinds not named, come to 1: {shares}")
+    return {k: max(1, round(n * (shares[k] if k in shares else left / len(rest)))) for k in kinds}
+
+
 class Feed:
     """Batches of problems, made one batch ahead while the GPU works. Nothing in `exclude` (test questions) is let
     through, and a held-out kind stops the run at the start."""
-    def __init__(self, source, levels, kinds, n, seed, exclude=(), held_out=()):
+    def __init__(self, source, levels, kinds, n, seed, exclude=(), held_out=(), shares=None):
         names = source.held_out() | set(HELD_OUT) | set(held_out)
         bad = [k for k in kinds if is_held_out(k, names)]
         if bad:
             raise SystemExit(f"held-out kinds must not be trained on: {bad}")
-        self.source, self.levels, self.kinds, self.n, self.seed = source, levels, kinds, n, seed
+        self.source, self.levels, self.kinds, self.seed = source, levels, kinds, seed
+        self.count = split(kinds, n, shares)
         self.exclude, self.cut = set(exclude), Cutter()
         self.dropped = 0  # problems refused because they are in a test set or have a character not on the menu
         self.thread = cf.ThreadPoolExecutor(1)
         self.next = None
 
     def _make(self, step, level):
-        out, per = [], -(-self.n // len(self.kinds))
+        out = []
         for j, k in enumerate(self.kinds):
-            got, tries = [], 0
+            got, tries, per = [], 0, self.count[k]
             while len(got) < per:
                 tries += 1
                 if tries > 20:
@@ -164,7 +180,7 @@ class Feed:
                     else:
                         got.append(dict(p, level=level[k]))
             out += got
-        return out[:self.n] if len(self.kinds) == 1 else out
+        return out
 
     def start(self, step):
         self.next = self.thread.submit(self._make, step, dict(self.levels.level))

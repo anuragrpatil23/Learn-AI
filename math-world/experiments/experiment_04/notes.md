@@ -257,3 +257,9 @@ Every kind reached these levels by step 27; only add_sub stopped short of its to
 **Learning rate, 1e-5:** in a short 30M comparison on the laptop, 3e-5 was at KL 0.111 by step 5 against 0.018 for 1e-5. In the trial the clip was never reached, so 1e-5 is on the careful side.
 
 **On Minerva:** the generator gives the laptop's problems (fingerprint 9b2f50c2, `rl/zone_digest.py`). dat-6d147b, dat-3e81c4, dat-a96d02 and dat-71fb5e were rebuilt there and match the laptop's sha256. Experiment 4 has its own worktree, `Learn-AI-rl`, and queue project, `learn-ai-rl`. Two leftovers on scratch wait for Anurag's word to delete: `learn-ai/dat-6d147b-unseeded-minerva` (a first rebuild that didn't match) and `datasets/outside-build/` (the outside sets' downloads).
+
+### Decided by Anurag after the first trial (2026-12-17, via learn-ai-63)
+
+- **A second 20-minute trial** on one H100, same settings with the sampler's cache fixed at 30 GB. It passes only at 80% busy or more, past step 306, with no memory error.
+- **The full run's problem mix:** 10% of problems for sort and 10% for each probability kind, as proposed to him after the trial; the two arithmetic kinds divide the rest, 35% each. Why: those three kinds were 98 to 99% right and took three fifths of the problems. In the code: `--shares` (`SHARES` in rl_job.py), `comparison__sort:0.1+probability__swr_p_level_set:0.1+probability__swr_p_sequence:0.1`. The second trial keeps the even mix.
+- The full run waits for the second trial's numbers and his yes.

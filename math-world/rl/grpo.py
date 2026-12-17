@@ -155,7 +155,8 @@ def main():
     ap.add_argument("--exclude", default="", help="comma-separated jsonl test sets whose questions are never trained on (DeepMind's two sets always are)")
     ap.add_argument("--steps", type=int, default=300)
     ap.add_argument("--minutes", type=float, default=1e9)
-    ap.add_argument("--problems", type=int, default=1024, help="problems per step, shared evenly between the kinds")
+    ap.add_argument("--problems", type=int, default=1024, help="problems per step, shared evenly between the kinds unless --shares says otherwise")
+    ap.add_argument("--shares", default="", help="comma-separated kind:share, e.g. comparison__sort:0.1; kinds not named divide the rest evenly")
     ap.add_argument("--k", type=int, default=16, help="attempts per problem")
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--max-answer", type=int, default=48, help="pieces; an attempt without <end> by then is wrong")
@@ -189,7 +190,8 @@ def main():
     levels = Pr.Levels(kinds, source.top, a.start_level, a.low, a.high, a.need, bool(a.hold_levels))
     exclude = {d["question"] for name in ["interpolate", "extrapolate"] + [x for x in a.exclude.split(",") if x]
                for d in Pr.read_set(name)}
-    feed = Pr.Feed(source, levels, kinds, a.problems, a.seed, exclude, [x for x in a.held_out.split(",") if x])
+    feed = Pr.Feed(source, levels, kinds, a.problems, a.seed, exclude, [x for x in a.held_out.split(",") if x],
+                   {x.split(":")[0]: float(x.split(":")[1]) for x in a.shares.split(",") if x})
 
     ref, _ = load(a.ckpt, dev)
     net, _ = load(a.ckpt, dev)

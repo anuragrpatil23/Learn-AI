@@ -89,3 +89,20 @@ After the tended run ends, the tender's own held-back questions and its probes a
 
 - The plain run saved weights at steps that grow further apart: within 5,000 steps of the tended snapshots up to 120,000, and up to about 20,000 away after 300,000. So besides the nearest step, read the plain run's score between the two steps on either side.
 - Functions were practised from instruction 5 on, after snapshot 5. Leave them out of the held-back count at every snapshot, so that all counts have the same denominator.
+
+## Practice went past the agreed size limit, 2026-12-17 (found by learn-ai-63's question)
+
+The agreed limit is experiment 4's generator sizes, short of DeepMind's extrapolation set. Measured on 8,000 questions a kind, the digits of both numbers together:
+
+| | middle | most |
+|---|---|---|
+| training, arithmetic__add_or_sub | 10 | 17 |
+| extrapolation, arithmetic__add_or_sub_big | 18 | 21 |
+| the tender's long_add, 2 to 10 digits each (from step 153,280) | not measured | 20 |
+| the tender's longer_add, up to 14 digits each (from step 185,730) | not measured | 28, and more with three numbers |
+
+- **arithmetic__add_or_sub_big is not a clean extrapolation test for this run.** Read it apart from the other extrapolation kinds, and leave it out of any claim about reaching past practice. 13% of its questions are two whole numbers, the form practised; the rest have decimals.
+- The other 14 extrapolation kinds look clean from the pools' code: products stay at 7 digits together (training 11, mul_big up to 13), chains at 9 numbers (the longer kinds have 10 or more), sorts at 8. To be checked again on the pools themselves after the run.
+- Cause: `pools.py` limited only the longest single number (16 digits in training), and `tender.md` gave no sizes. Both are fixed on main. No tracked file may change on Minerva while the run is on, so the tender was sent the limit by message and asked to take both pools out by its next instruction.
+
+**Forgetting, snapshots 1 to 6:** none seen. All 56 kinds are scored at every snapshot on 250 held-out questions. At step 180,000, 34 are at their best so far, and the largest fall from a best is 4.4 points (numbers__is_factor), about what chance gives.

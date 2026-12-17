@@ -39,6 +39,11 @@ def encode(q, a, kind):
 
 def too_far(q, kind):
     numbers = re.findall(r"\d+(?:\.\d+)?", q)
+    if kind.startswith(("arithmetic__add_or_sub", "arithmetic__add_sub_multiple", "arithmetic__mul")) and "mul_div" not in kind and "_in_base" not in kind:
+        # DeepMind's big sums are big in the digits of both numbers together, not in either one. The most in training text:
+        most = 20 if len(numbers) > 2 else 11 if kind.startswith("arithmetic__mul") else 17
+        if sum(len(x.replace(".", "").lstrip("0")) or 1 for x in numbers) > most:
+            return f"more than {most} digits in all"
     if kind.startswith("arithmetic__") and len(numbers) > NUMBERS_IN_SUM:
         return "more numbers than the generator zone"
     if kind.startswith("comparison__") and len(numbers) > NUMBERS_IN_SORT + 1:

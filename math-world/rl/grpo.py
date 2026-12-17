@@ -120,6 +120,15 @@ def update(net, ref, opt, rows, adv, a, dev, amp, rng):
     return {k: v / steps for k, v in tot.items()}, steps
 
 
+def gpu_memory():
+    """The GPU memory taken at most so far, and how often memory was asked of the driver (slow) or run out of."""
+    if not torch.cuda.is_available():
+        return {}
+    m = torch.cuda.memory_stats()
+    return dict(memory=dict(peak_gb=round(m["reserved_bytes.all.peak"] / 1e9, 1), driver_calls=m["segment.all.allocated"],
+                            retries=m["num_alloc_retries"]))
+
+
 def examples(probs, s, kinds, pieces, each=2):
     """The first problems of each kind, with every attempt and how often it came up, to read what the model does."""
     out = []
@@ -164,7 +173,7 @@ def main():
     ap.add_argument("--high", type=float, default=0.7)
     ap.add_argument("--need", type=int, default=256, help="problems at a level before it may move")
     ap.add_argument("--hold-levels", type=int, default=0, help="1: keep every kind at --start-level")
-    ap.add_argument("--sample-batch", type=int, default=16384)
+    ap.add_argument("--sample-batch", type=int, default=20480, help="attempts decoded at once, if --cache-gb allows")
     ap.add_argument("--cache-gb", type=float, default=24)
     ap.add_argument("--ckpt-steps", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1234)
@@ -238,7 +247,8 @@ def main():
         line = dict(step=step, reward=round(float(rate.mean()), 4), skipped_all_right=int((rate == 1).sum()),
                     skipped_all_wrong=int((rate == 0).sum()), kept=int(use.sum()), never_ended=int(s["stopped"].sum()),
                     opt_steps=steps, **{k: round(v, 6) for k, v in stats.items()}, kinds=per, dropped=feed.dropped,
-                    wait_s=round(t1 - t0, 3), sample_s=round(t2 - t1, 3), update_s=round(t3 - t2, 3))
+                    wait_s=round(t1 - t0, 3), sample_s=round(t2 - t1, 3), update_s=round(t3 - t2, 3),
+                    sampling={n: round(v, 3) for n, v in s["work"].items()}, **gpu_memory())
         log.write(json.dumps(line) + "\n")
         log.flush()
         if step % 10 == 0 or step == 1:

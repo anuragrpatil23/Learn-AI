@@ -1,0 +1,830 @@
+{
+ "interpolate@rl:5000": [
+  {
+   "kind": "probability__swr_p_level_set",
+   "question": "Calculate prob of picking 1 v and 1 u when two letters picked without replacement from jajaauapappppujjvpaj.",
+   "answer": "1/95",
+   "reply": "1/95",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "What is prob of sequence gg when two letters picked without replacement from guuuuuuuuguugug?",
+   "answer": "2/35",
+   "reply": "2/35",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "What is (2 - (-4 - -3)) + -42 + 39?",
+   "answer": "0",
+   "reply": "0",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "What is the value of (-18 - -13) + 2 + 2 + (9 - 13) - 12?",
+   "answer": "-17",
+   "reply": "-17",
+   "right": true,
+   "samples_right": 39,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "What is 0 - (0 - -6 - 4 - 8) - (0 + -5)?",
+   "answer": "11",
+   "reply": "11",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "comparison__sort",
+   "question": "Sort -1616, 1, 2, -116.",
+   "answer": "-1616, -116, 1, 2",
+   "reply": "-1616, -116, 1, 2",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Four letters picked without replacement from wccttccmmqwwcwcttq. What is prob of sequence qqcc?",
+   "answer": "1/1224",
+   "reply": "1/1224",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "What is -3 + 0 + -1 + 10 - (-1 + 4 - -8)?",
+   "answer": "-5",
+   "reply": "-5",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Four letters picked without replacement from {q: 4, r: 1, l: 3, w: 1, n: 3, c: 1}. What is prob of sequence ccwc?",
+   "answer": "0",
+   "reply": "0",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Two letters picked without replacement from gwlzwezmz. Give prob of sequence lg.",
+   "answer": "1/72",
+   "reply": "1/72",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  }
+ ],
+ "extrapolate@rl:5000": [
+  {
+   "kind": "probability__swr_p_level_set_more_samples",
+   "question": "What is prob of picking 1 y, 2 c, and 2 p when five letters picked without replacement from ppcycycg?",
+   "answer": "3/28",
+   "reply": "3/35",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence_more_samples",
+   "question": "What is prob of sequence niqni when five letters picked without replacement from ncnqriccidrcidccc?",
+   "answer": "1/61880",
+   "reply": "1/1360",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple_longer",
+   "question": "What is the value of (-2 - 1 - (-3 - 0) - -5) + 38 + -56 + 18 + 0 + -12 + 22 + 119?",
+   "answer": "134",
+   "reply": "123",
+   "right": false,
+   "samples_right": 5,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple_longer",
+   "question": "Calculate (-1 - -3) + (1 - (8 + 0)) + -9 + (51 + -21 + -19 - ((-48 - -5) + 2)).",
+   "answer": "38",
+   "reply": "44",
+   "right": false,
+   "samples_right": 1,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple_longer",
+   "question": "Evaluate 5 - (9 - ((-8 - -12) + 7 + 4 - (-5 - -27 - 14))) - (41 - -7).",
+   "answer": "-45",
+   "reply": "-40",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "comparison__sort_more",
+   "question": "Sort 85, 3, -39, 0, 17, 9, 2, 56, 1.",
+   "answer": "-39, 0, 1, 2, 3, 9, 17, 56, 85",
+   "reply": "-39, 0, 1, 2, 3, 9, 17, 85",
+   "right": false,
+   "samples_right": 1,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence_more_samples",
+   "question": "What is prob of sequence ttddt when five letters picked without replacement from tttddttdddtdtd?",
+   "answer": "21/572",
+   "reply": "35/52",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple_longer",
+   "question": "Calculate 0 + 0 + -1 + 102 + (18 + 4 - 30) - (14 + -13 + 10 + -8).",
+   "answer": "90",
+   "reply": "96",
+   "right": false,
+   "samples_right": 2,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence_more_samples",
+   "question": "Five letters picked without replacement from {y: 1, j: 1, s: 7, w: 1, o: 2, f: 5}. Give prob of sequence fywos.",
+   "answer": "1/10608",
+   "reply": "7/7392",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence_more_samples",
+   "question": "Five letters picked without replacement from {f: 2, a: 8}. Give prob of sequence fafaa.",
+   "answer": "1/45",
+   "reply": "1/45",
+   "right": true,
+   "samples_right": 64,
+   "samples": 64
+  }
+ ],
+ "data/new_tests/further_out.jsonl@rl:2000": [
+  {
+   "kind": "arithmetic__mul_div_multiple",
+   "question": "Calculate (((-20)/((-1120)/28))/(3/(-2)))/(3/18*14/(1904/(-51))*7/((-2814)/4)).",
+   "answer": "-536",
+   "reply": "-138",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "comparison__sort",
+   "question": "Sort -3, -2, -2/153, -0.3, 5, 843, 3, 67, -1, 505.76, -8, -0.04, 4 in increasing order.",
+   "answer": "-8, -3, -2, -1, -0.3, -0.04, -2/153, 3, 4, 5, 67, 505.76, 843",
+   "reply": "-8, -2, -0.3, -0.04, 4, 67, 843",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Seven letters picked without replacement from {s: 11, l: 3}. Give prob of sequence ssssssl.",
+   "answer": "3/52",
+   "reply": "30/91",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "What is the value of 738 - (9 - 16 - (-11 - 3)) - ((6 - (3 + (-5 - (-5 - -2)))) + (-7 - (2 - (-14 + 6) - 5)))?",
+   "answer": "738",
+   "reply": "74",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "comparison__sort",
+   "question": "Put 3, 1061, 4, -5, 5, 2, 0, 157, -4, 66, -1, -846 in decreasing order.",
+   "answer": "1061, 157, 66, 5, 4, 3, 2, 0, -1, -4, -5, -846",
+   "reply": "1061, 157, 5, 4, 3, 2, -1, -846",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__mul_div_multiple",
+   "question": "((-4*2/(-12)*24/(-16))/(2/(-4)))/((2/(4*1/(-1)))/(((-5)/1)/(-30))*3958/2172942)",
+   "answer": "-366",
+   "reply": "-134",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Calculate prob of sequence tttutt when six letters picked without replacement from {t: 12, u: 6}.",
+   "answer": "66/1547",
+   "reply": "11/102",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "comparison__sort",
+   "question": "Sort 0.11, 0.258, -0.023, 1/19, 2/13, 10, 3/2, 0.05, 0.36, -0.4, 0 in ascending order.",
+   "answer": "-0.4, -0.023, 0, 0.05, 1/19, 0.11, 2/13, 0.258, 0.36, 3/2, 10",
+   "reply": "-0.4, 0, 1/19, 0.11, 0.36, 3/2, 10/3",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "arithmetic__add_sub_multiple",
+   "question": "Evaluate 1 + 1 - (11 + -3 + (-1 - (5 - (-1 + -1 - -3 - 0)) - (-158 - (185 + (-659 - -337))))).",
+   "answer": "-22",
+   "reply": "-10",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  },
+  {
+   "kind": "probability__swr_p_sequence",
+   "question": "Calculate prob of sequence qqmyqq when six letters picked without replacement from yyyyqmmqqyqmyyyqyyy.",
+   "answer": "11/54264",
+   "reply": "275/5814",
+   "right": false,
+   "samples_right": 0,
+   "samples": 64
+  }
+ ],
+ "interpolate@held:5000:0": [
+  {
+   "kind": "numbers__round_number_composed",
+   "question": "Let i = -146 - -150. Suppose 0 = 3*w + i*s - 26054, -34752 = w - 5*w - 2*s. What is w rounded to the nearest one hundred?",
+   "answer": "8700",
+   "reply": "8700",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_composed",
+   "question": "Let s = -412 + 267. Let x = -148 - s. Which is the nearest to x?  (a) -4/7  (b) -1  (c) 1",
+   "answer": "b",
+   "reply": "b",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__kth_biggest_composed",
+   "question": "Suppose 7*k - 11*k = 0. Let p = -446 + 450. Which is the smallest value?  (a) p  (b) k  (c) 24",
+   "answer": "b",
+   "reply": "b",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__mixed",
+   "question": "Evaluate 25350/(-21294) + (-1)/(-3).",
+   "answer": "-6/7",
+   "reply": "-6/7",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number",
+   "question": "What is -0.0052405 rounded to 2 dps?",
+   "answer": "-0.01",
+   "reply": "-0.01",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots",
+   "question": "What is u in -2*u**2/5 + 544*u/5 + 32946/5 = 0?",
+   "answer": "-51, 323",
+   "reply": "-51, 323",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_composed",
+   "question": "Let f = 35.85 + -35.79. Which is the closest to -0.1?  (a) -3  (b) 4  (c) f  (d) -27",
+   "answer": "c",
+   "reply": "c",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__kth_biggest_composed",
+   "question": "Suppose -4*o + d = -407 + 28, -d = -5. Which is the smallest value?  (a) o  (b) -8  (c) 2",
+   "answer": "b",
+   "reply": "b",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest",
+   "question": "Which is the nearest to -0.1?  (a) 444  (b) 10120  (c) 0.3",
+   "answer": "c",
+   "reply": "c",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_composed",
+   "question": "Suppose 44 - 144 = 25*z. Which is the nearest to 0.1?  (a) 0.02  (b) -3/11  (c) z",
+   "answer": "a",
+   "reply": "a",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ],
+ "extrapolate@held:5000:0": [
+  {
+   "kind": "comparison__kth_biggest_more",
+   "question": "What is the biggest value in 3/5, 4, -3, 3, 199, 0, -53, 0.41, -1?",
+   "answer": "199",
+   "reply": "199",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "What is 2841.068020212 rounded to one decimal place?",
+   "answer": "2841.1",
+   "reply": "2841.1",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Let o**2/5 + 3866309*o/5 - 3998832662/5 = 0. Calculate o.",
+   "answer": "-3867343, 1034",
+   "reply": "-3867017, 106",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Let -135*c**5 + 511640*c**4 + 39636235*c**3 + 261166880*c**2 + 451269900*c + 32010480 = 0. What is c?",
+   "answer": "-69, -4, -3, -2/27, 3866",
+   "reply": "-66, -4, -2, -1/27, 3837",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Factor i**4 - 2019760296*i**3 + 1019857915344262197*i**2 - 2039715822609483218*i.",
+   "answer": "i*(i - 1009880147)**2*(i - 2)",
+   "reply": "i*(i - 1009880147)**2*(i - 2)",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_more",
+   "question": "What is the nearest to -1 in 5, -0.4, 2321, -1/8, 15/8, 1/3, -3/4, -2?",
+   "answer": "-3/4",
+   "reply": "-3/4",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "Round -14077140.2154 to the nearest one thousand.",
+   "answer": "-14077000",
+   "reply": "-14077000",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Suppose -70930038*r**2/5 + 7518584031*r/5 - 318/5 = 0. Calculate r.",
+   "answer": "1/23643346, 106",
+   "reply": "1/23646679, 106",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "What is -0.00101259656825 rounded to five dps?",
+   "answer": "-0.00101",
+   "reply": "-0.00101",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "Round 1122.520346922 to the nearest 10.",
+   "answer": "1120",
+   "reply": "1120",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ],
+ "data/new_tests/held_out_extrapolate.jsonl@all:2000:0": [
+  {
+   "kind": "arithmetic__mixed_longer",
+   "question": "What is the value of -54*(((-39)/(-30) + -1 + -1)*(-220836)/23422 - 3/(45/(-6)))?",
+   "answer": "-378",
+   "reply": "-108",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_more",
+   "question": "Which is the closest to -16?  (a) 2  (b) -81  (c) -114  (d) -0.4  (e) 3/2  (f) 0.8  (g) -26",
+   "answer": "g",
+   "reply": "g",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "Round 8514074358.1 to the nearest ten thousand.",
+   "answer": "8514070000",
+   "reply": "8514070000",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Suppose 3*x**5 + 1250583*x**4 + 2825845431*x**3 + 2822093697*x**2 - 5649189714*x = 0. What is x?",
+   "answer": "-414589, -2271, -2, 0, 1",
+   "reply": "-416693, -2, 0, 1",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_more",
+   "question": "Which is the nearest to -0.1?  (a) -0.03  (b) -1442  (c) -8  (d) 0  (e) 4/5  (f) -3/7  (g) 2",
+   "answer": "a",
+   "reply": "a",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__mixed_longer",
+   "question": "(1287/(-11726)*-82 - 48/9)*((-7)/1)/(3*((-68)/36 - -2))",
+   "answer": "-77",
+   "reply": "-21",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "What is 0.3519357274748 rounded to four dps?",
+   "answer": "0.3519",
+   "reply": "0.3519",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "comparison__closest_more",
+   "question": "Which is the nearest to -11?  (a) 3  (b) -1  (c) 0.2  (d) 5  (e) 91  (f) 903/2  (g) -4/7  (h) -0.8",
+   "answer": "b",
+   "reply": "b",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__polynomial_roots_big",
+   "question": "Suppose -2*n**2/3 + 658520*n + 6814494216 = 0. Calculate n.",
+   "answer": "-10242, 998022",
+   "reply": "-100266, 987294",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__round_number_big",
+   "question": "Round -0.000001464126602272 to 7 decimal places.",
+   "answer": "-0.0000015",
+   "reply": "-0.0000015",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ],
+ "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0": [
+  {
+   "kind": "arithmetic__outside_math_prealgebra",
+   "question": "How many numbers are in the list 4, 6, 8, ..., 128, 130?",
+   "answer": "64",
+   "reply": "128",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__outside_math_prealgebra",
+   "question": "How many distinct prime factors does 56 have?",
+   "answer": "2",
+   "reply": "2, 283",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_math_prealgebra",
+   "question": "Twenty-seven increased by twice a number is 39. What is the number?",
+   "answer": "6",
+   "reply": "-39",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__outside_math_algebra",
+   "question": "Find the sum of all solutions to the equation (x - 6)**2 = 25.",
+   "answer": "12",
+   "reply": "-25",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__outside_math_algebra",
+   "question": "If c is a constant such that x**2 + 100*x + c is equal to the square of a binomial, then what is c?",
+   "answer": "2500",
+   "reply": "-101",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_math_prealgebra",
+   "question": "Find one-fourth of 6 times 8.",
+   "answer": "12",
+   "reply": "8",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_math_prealgebra",
+   "question": "The complement of angle M is 10 degrees. What is the measure, in degrees, of angle M?",
+   "answer": "80",
+   "reply": "24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "measurement__outside_math_prealgebra",
+   "question": "jordan wants to divide his 48/5 pounds of chocolate into 4 piles of equal weight. If he gives one of these piles to his friend Shaina, how many pounds of chocolate will Shaina get?",
+   "answer": "12/5",
+   "reply": "10 10 10 10 10 ",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "numbers__outside_math_number_theory",
+   "question": "What is the least positive integer that has a remainder of 0 when divided by 2, a remainder of 1 when divided by 3, and a remainder of 2 when divided by 4?",
+   "answer": "10",
+   "reply": "1",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "algebra__outside_math_algebra",
+   "question": "jasmine drank 1.5 pints of water on the first 3 miles of her hike. If she continued at this rate, how many pints of water would she drink in the next 10 miles?",
+   "answer": "5",
+   "reply": "100",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ],
+ "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0": [
+  {
+   "kind": "arithmetic__outside_svamp_subtract",
+   "question": "There were 174 parents in the program and 521 pupils too. How many more pupils were present compared to parents in the program?",
+   "answer": "347",
+   "reply": "27",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_subtract",
+   "question": "Mary is baking a cake. The recipe calls for 5 cups of flour and 14 cups of sugar. She already put in 10 cups of flour and 2 cups of sugar. How many more cups of sugar does she need to add?",
+   "answer": "12",
+   "reply": "-10",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_two_step",
+   "question": "Helen the hippo and her friends are preparing for thanksgiving at Helen's house. Helen baked 19 chocolate chip cookies yesterday and 231 raisin cookies and 237 chocolate chip cookies this morning. How many more chocolate chip cookies than raisin cakes did Helen bake?",
+   "answer": "25",
+   "reply": "<sep><sep>24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_divide",
+   "question": "Rebecca wants to split a collection of eggs into 3 groups. Rebecca has 4 marbles and 15 eggs. How many eggs will each group have?",
+   "answer": "5",
+   "reply": "24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_subtract",
+   "question": "nell collects cards. She had 309 baseball cards and 356 Ace cards. She gave some of her cards to jeff and now has 415 baseball cards and Ace cards left. How many more baseball cards than Ace cards does nell have?",
+   "answer": "266",
+   "reply": "24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_multiply",
+   "question": "Lewis earns 403 dollars every week during the 233 weeks of harvest. If he has to pay 49 dollars rent every week. How much money does he earn during harvest season?",
+   "answer": "93899",
+   "reply": "<sep>23",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_subtract",
+   "question": "6 green peaches, 60 yellow peaches and 2 red peaches are in the basket. How many more green peaches than red peaches are in the basket?",
+   "answer": "4",
+   "reply": "-104",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_subtract",
+   "question": "Dave had 11 apps and 3 files on his phone. After deleting some apps and files he had 24 files and 2 apps left. How many more files than apps does he have left on the phone?",
+   "answer": "22",
+   "reply": "24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_two_step",
+   "question": "After a typhoon, 2 trees in Haley's backyard died. If she had grown 11 trees initially. How many more trees survived the typhoon than those that died?",
+   "answer": "7",
+   "reply": "-10",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_add",
+   "question": "Winter is almost here and most animals are migrating to warmer countries. There are 18 bird families living near the mountain. If 38 bird families flew away to africa and 80 bird families flew away to asia. How many bird families flew away for the winter?",
+   "answer": "118",
+   "reply": "24",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ],
+ "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0": [
+  {
+   "kind": "arithmetic__outside_svamp_bare_subtract",
+   "question": "Calculate 521 - 174.",
+   "answer": "347",
+   "reply": "347",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_subtract",
+   "question": "Calculate 14 - 2.",
+   "answer": "12",
+   "reply": "12",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_two_step",
+   "question": "Calculate (19 + 237) - 231.",
+   "answer": "25",
+   "reply": "25",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_divide",
+   "question": "Calculate 15/3.",
+   "answer": "5",
+   "reply": "5",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_subtract",
+   "question": "Calculate 415 - 149.",
+   "answer": "266",
+   "reply": "266",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_multiply",
+   "question": "Calculate 403*233.",
+   "answer": "93899",
+   "reply": "94079",
+   "right": false,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_subtract",
+   "question": "Calculate 6 - 2.",
+   "answer": "4",
+   "reply": "4",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_subtract",
+   "question": "Calculate 24 - 2.",
+   "answer": "22",
+   "reply": "22",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_two_step",
+   "question": "Calculate (11 - 2) - 2.",
+   "answer": "7",
+   "reply": "7",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  },
+  {
+   "kind": "arithmetic__outside_svamp_bare_add",
+   "question": "Calculate 38 + 80.",
+   "answer": "118",
+   "reply": "118",
+   "right": true,
+   "samples_right": 0,
+   "samples": 0
+  }
+ ]
+}

@@ -1,0 +1,1631 @@
+{
+ "settings": {
+  "models": [
+   "start=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+   "rl=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt"
+  ],
+  "sets": [
+   "interpolate@rl:5000",
+   "extrapolate@rl:5000",
+   "data/new_tests/further_out.jsonl@rl:2000",
+   "interpolate@held:5000:0",
+   "extrapolate@held:5000:0",
+   "data/new_tests/held_out_extrapolate.jsonl@all:2000:0",
+   "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0",
+   "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0",
+   "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0"
+  ],
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0350-mdl_857d0c",
+  "per_kind": 0,
+  "kinds": "",
+  "samples": 64,
+  "temperature": 1.0,
+  "batch": 20480,
+  "cache_gb": 30.0,
+  "seed": 0
+ },
+ "sets": {
+  "interpolate@rl:5000": {
+   "questions": 25000,
+   "not_on_menu": 0,
+   "samples": 64,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 71.1,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 5000,
+       "greedy": 0.95,
+       "pass@1": 0.92536875,
+       "pass@4": 0.9738645759361385,
+       "pass@16": 0.9910597947847449,
+       "pass@64": 0.9964
+      },
+      "arithmetic__mul_div_multiple": {
+       "n": 5000,
+       "greedy": 0.9172,
+       "pass@1": 0.89169375,
+       "pass@4": 0.9479420834277656,
+       "pass@16": 0.9802462472535648,
+       "pass@64": 0.9936
+      },
+      "comparison__sort": {
+       "n": 5000,
+       "greedy": 0.983,
+       "pass@1": 0.975734375,
+       "pass@4": 0.9909519811890912,
+       "pass@16": 0.9962613845582475,
+       "pass@64": 0.9986
+      },
+      "probability__swr_p_level_set": {
+       "n": 5000,
+       "greedy": 0.8296,
+       "pass@1": 0.81658125,
+       "pass@4": 0.8600747891012565,
+       "pass@16": 0.8870424736062027,
+       "pass@64": 0.907
+      },
+      "probability__swr_p_sequence": {
+       "n": 5000,
+       "greedy": 0.8174,
+       "pass@1": 0.80304375,
+       "pass@4": 0.8531470927450832,
+       "pass@16": 0.8825407799306475,
+       "pass@64": 0.9034
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.89944,
+       "pass@1": 0.882484375,
+       "pass@4": 0.9251961044798669,
+       "pass@16": 0.9474301360266815,
+       "pass@64": 0.9597999999999999
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.89944,
+       "pass@1": 0.882484375,
+       "pass@4": 0.9251961044798671,
+       "pass@16": 0.9474301360266816,
+       "pass@64": 0.9598
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 69.6,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 5000,
+       "greedy": 0.9756,
+       "pass@1": 0.971340625,
+       "pass@4": 0.9844024656266526,
+       "pass@16": 0.9904651193970833,
+       "pass@64": 0.994
+      },
+      "arithmetic__mul_div_multiple": {
+       "n": 5000,
+       "greedy": 0.9402,
+       "pass@1": 0.93719375,
+       "pass@4": 0.955711396401501,
+       "pass@16": 0.9679060536209132,
+       "pass@64": 0.9782
+      },
+      "comparison__sort": {
+       "n": 5000,
+       "greedy": 0.9952,
+       "pass@1": 0.992128125,
+       "pass@4": 0.9971271543149254,
+       "pass@16": 0.9984968834651478,
+       "pass@64": 0.9992
+      },
+      "probability__swr_p_level_set": {
+       "n": 5000,
+       "greedy": 0.866,
+       "pass@1": 0.861315625,
+       "pass@4": 0.8829044184860617,
+       "pass@16": 0.8961447879789154,
+       "pass@64": 0.907
+      },
+      "probability__swr_p_sequence": {
+       "n": 5000,
+       "greedy": 0.8636,
+       "pass@1": 0.859,
+       "pass@4": 0.8801081227493641,
+       "pass@16": 0.8942676949425516,
+       "pass@64": 0.9056
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.9281200000000001,
+       "pass@1": 0.9241956250000001,
+       "pass@4": 0.9400507115157011,
+       "pass@16": 0.9494561078809223,
+       "pass@64": 0.9568
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.92812,
+       "pass@1": 0.924195625,
+       "pass@4": 0.940050711515701,
+       "pass@16": 0.9494561078809222,
+       "pass@64": 0.9568
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__add_sub_multiple": {
+      "n": 5000,
+      "gained": 206,
+      "lost": 78,
+      "new": 13,
+      "gone": 15,
+      "new_in_any": 14,
+      "gone_in_any": 26,
+      "first_never": 18,
+      "other_never": 30
+     },
+     "arithmetic__mul_div_multiple": {
+      "n": 5000,
+      "gained": 198,
+      "lost": 83,
+      "new": 11,
+      "gone": 19,
+      "new_in_any": 17,
+      "gone_in_any": 94,
+      "first_never": 32,
+      "other_never": 109
+     },
+     "comparison__sort": {
+      "n": 5000,
+      "gained": 69,
+      "lost": 8,
+      "new": 5,
+      "gone": 0,
+      "new_in_any": 6,
+      "gone_in_any": 3,
+      "first_never": 7,
+      "other_never": 4
+     },
+     "probability__swr_p_level_set": {
+      "n": 5000,
+      "gained": 249,
+      "lost": 67,
+      "new": 44,
+      "gone": 17,
+      "new_in_any": 98,
+      "gone_in_any": 98,
+      "first_never": 465,
+      "other_never": 465
+     },
+     "probability__swr_p_sequence": {
+      "n": 5000,
+      "gained": 303,
+      "lost": 72,
+      "new": 48,
+      "gone": 30,
+      "new_in_any": 100,
+      "gone_in_any": 89,
+      "first_never": 483,
+      "other_never": 472
+     },
+     "all": {
+      "n": 25000,
+      "gained": 1025,
+      "lost": 308,
+      "new": 121,
+      "gone": 81,
+      "new_in_any": 235,
+      "gone_in_any": 310,
+      "first_never": 1005,
+      "other_never": 1080
+     }
+    }
+   }
+  },
+  "extrapolate@rl:5000": {
+   "questions": 25000,
+   "not_on_menu": 0,
+   "samples": 64,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 97.4,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple_longer": {
+       "n": 5000,
+       "greedy": 0.077,
+       "pass@1": 0.05724375,
+       "pass@4": 0.1795417327692579,
+       "pass@16": 0.41197866667773253,
+       "pass@64": 0.6606
+      },
+      "arithmetic__mul_div_multiple_longer": {
+       "n": 5000,
+       "greedy": 0.2828,
+       "pass@1": 0.238365625,
+       "pass@4": 0.3989237767872882,
+       "pass@16": 0.5448251094458229,
+       "pass@64": 0.678
+      },
+      "comparison__sort_more": {
+       "n": 5000,
+       "greedy": 0.136,
+       "pass@1": 0.130378125,
+       "pass@4": 0.20455079889703107,
+       "pass@16": 0.2745818782730841,
+       "pass@64": 0.345
+      },
+      "probability__swr_p_level_set_more_samples": {
+       "n": 5000,
+       "greedy": 0.0508,
+       "pass@1": 0.050659375,
+       "pass@4": 0.06755630681675102,
+       "pass@16": 0.08821626525983675,
+       "pass@64": 0.112
+      },
+      "probability__swr_p_sequence_more_samples": {
+       "n": 5000,
+       "greedy": 0.0738,
+       "pass@1": 0.07265625,
+       "pass@4": 0.08144477663619652,
+       "pass@16": 0.08838862467499918,
+       "pass@64": 0.097
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.12408,
+       "pass@1": 0.109860625,
+       "pass@4": 0.18640347838130494,
+       "pass@16": 0.2815981088662951,
+       "pass@64": 0.37852
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.12408,
+       "pass@1": 0.109860625,
+       "pass@4": 0.18640347838130497,
+       "pass@16": 0.28159810886629505,
+       "pass@64": 0.37852
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 103.1,
+     "never_ended": 1,
+     "table": {
+      "arithmetic__add_sub_multiple_longer": {
+       "n": 5000,
+       "greedy": 0.2788,
+       "pass@1": 0.27141875,
+       "pass@4": 0.3815773944876734,
+       "pass@16": 0.4834080348820935,
+       "pass@64": 0.579
+      },
+      "arithmetic__mul_div_multiple_longer": {
+       "n": 5000,
+       "greedy": 0.566,
+       "pass@1": 0.561340625,
+       "pass@4": 0.6126621430460074,
+       "pass@16": 0.6542991045966534,
+       "pass@64": 0.6898
+      },
+      "comparison__sort_more": {
+       "n": 5000,
+       "greedy": 0.944,
+       "pass@1": 0.936134375,
+       "pass@4": 0.9637089943592456,
+       "pass@16": 0.9765883478470698,
+       "pass@64": 0.9852
+      },
+      "probability__swr_p_level_set_more_samples": {
+       "n": 5000,
+       "greedy": 0.0554,
+       "pass@1": 0.0541125,
+       "pass@4": 0.06288611467855253,
+       "pass@16": 0.0721512741606684,
+       "pass@64": 0.0828
+      },
+      "probability__swr_p_sequence_more_samples": {
+       "n": 5000,
+       "greedy": 0.0696,
+       "pass@1": 0.06898125,
+       "pass@4": 0.07423319231447206,
+       "pass@16": 0.07849009455789499,
+       "pass@64": 0.083
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.38275999999999993,
+       "pass@1": 0.3783975,
+       "pass@4": 0.4190135677771901,
+       "pass@16": 0.452987371208876,
+       "pass@64": 0.48396000000000006
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.38276,
+       "pass@1": 0.3783975,
+       "pass@4": 0.4190135677771902,
+       "pass@16": 0.452987371208876,
+       "pass@64": 0.48396
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__add_sub_multiple_longer": {
+      "n": 5000,
+      "gained": 1212,
+      "lost": 203,
+      "new": 313,
+      "gone": 107,
+      "new_in_any": 790,
+      "gone_in_any": 1200,
+      "first_never": 1695,
+      "other_never": 2105
+     },
+     "arithmetic__mul_div_multiple_longer": {
+      "n": 5000,
+      "gained": 1519,
+      "lost": 103,
+      "new": 335,
+      "gone": 42,
+      "new_in_any": 555,
+      "gone_in_any": 496,
+      "first_never": 1610,
+      "other_never": 1551
+     },
+     "comparison__sort_more": {
+      "n": 5000,
+      "gained": 4042,
+      "lost": 2,
+      "new": 3003,
+      "gone": 0,
+      "new_in_any": 3201,
+      "gone_in_any": 0,
+      "first_never": 3275,
+      "other_never": 74
+     },
+     "probability__swr_p_level_set_more_samples": {
+      "n": 5000,
+      "gained": 57,
+      "lost": 34,
+      "new": 13,
+      "gone": 17,
+      "new_in_any": 56,
+      "gone_in_any": 202,
+      "first_never": 4440,
+      "other_never": 4586
+     },
+     "probability__swr_p_sequence_more_samples": {
+      "n": 5000,
+      "gained": 32,
+      "lost": 53,
+      "new": 6,
+      "gone": 21,
+      "new_in_any": 23,
+      "gone_in_any": 93,
+      "first_never": 4515,
+      "other_never": 4585
+     },
+     "all": {
+      "n": 25000,
+      "gained": 6862,
+      "lost": 395,
+      "new": 3670,
+      "gone": 187,
+      "new_in_any": 4625,
+      "gone_in_any": 1991,
+      "first_never": 15535,
+      "other_never": 12901
+     }
+    }
+   }
+  },
+  "data/new_tests/further_out.jsonl@rl:2000": {
+   "questions": 10000,
+   "not_on_menu": 0,
+   "samples": 64,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 57.0,
+     "never_ended": 1,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 2000,
+       "greedy": 0.017,
+       "pass@1": 0.011484375,
+       "pass@4": 0.04164399662562011,
+       "pass@16": 0.12218837424086385,
+       "pass@64": 0.243
+      },
+      "arithmetic__mul_div_multiple": {
+       "n": 2000,
+       "greedy": 0.041,
+       "pass@1": 0.0289296875,
+       "pass@4": 0.07153424586386643,
+       "pass@16": 0.13070697293565428,
+       "pass@64": 0.199
+      },
+      "comparison__sort": {
+       "n": 2000,
+       "greedy": 0.0,
+       "pass@1": 0.0,
+       "pass@4": 0.0,
+       "pass@16": 0.0,
+       "pass@64": 0.0
+      },
+      "probability__swr_p_level_set": {
+       "n": 2000,
+       "greedy": 0.0375,
+       "pass@1": 0.036453125,
+       "pass@4": 0.04529807310946589,
+       "pass@16": 0.05455341013328577,
+       "pass@64": 0.067
+      },
+      "probability__swr_p_sequence": {
+       "n": 2000,
+       "greedy": 0.043,
+       "pass@1": 0.0422578125,
+       "pass@4": 0.04746689755357458,
+       "pass@16": 0.052384705919020634,
+       "pass@64": 0.0565
+      },
+      "all_kinds": {
+       "n": 10000,
+       "greedy": 0.027700000000000002,
+       "pass@1": 0.023825000000000002,
+       "pass@4": 0.0411886426305054,
+       "pass@16": 0.07196669264576491,
+       "pass@64": 0.1131
+      },
+      "all_questions": {
+       "n": 10000,
+       "greedy": 0.0277,
+       "pass@1": 0.023825,
+       "pass@4": 0.041188642630505395,
+       "pass@16": 0.07196669264576493,
+       "pass@64": 0.1131
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 61.5,
+     "never_ended": 3,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 2000,
+       "greedy": 0.029,
+       "pass@1": 0.0268203125,
+       "pass@4": 0.057364007296466964,
+       "pass@16": 0.10056636712171214,
+       "pass@64": 0.15
+      },
+      "arithmetic__mul_div_multiple": {
+       "n": 2000,
+       "greedy": 0.08,
+       "pass@1": 0.07875,
+       "pass@4": 0.10490292283624186,
+       "pass@16": 0.12958134305428734,
+       "pass@64": 0.1535
+      },
+      "comparison__sort": {
+       "n": 2000,
+       "greedy": 0.0,
+       "pass@1": 0.0,
+       "pass@4": 0.0,
+       "pass@16": 0.0,
+       "pass@64": 0.0
+      },
+      "probability__swr_p_level_set": {
+       "n": 2000,
+       "greedy": 0.0355,
+       "pass@1": 0.0359921875,
+       "pass@4": 0.04191567355392712,
+       "pass@16": 0.04845414271935068,
+       "pass@64": 0.0565
+      },
+      "probability__swr_p_sequence": {
+       "n": 2000,
+       "greedy": 0.044,
+       "pass@1": 0.043390625,
+       "pass@4": 0.04528725117096019,
+       "pass@16": 0.046858377321563595,
+       "pass@64": 0.0485
+      },
+      "all_kinds": {
+       "n": 10000,
+       "greedy": 0.0377,
+       "pass@1": 0.036990625,
+       "pass@4": 0.04989397097151922,
+       "pass@16": 0.06509204604338276,
+       "pass@64": 0.0817
+      },
+      "all_questions": {
+       "n": 10000,
+       "greedy": 0.0377,
+       "pass@1": 0.036990625,
+       "pass@4": 0.04989397097151922,
+       "pass@16": 0.06509204604338276,
+       "pass@64": 0.0817
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__add_sub_multiple": {
+      "n": 2000,
+      "gained": 54,
+      "lost": 30,
+      "new": 17,
+      "gone": 17,
+      "new_in_any": 123,
+      "gone_in_any": 309,
+      "first_never": 1514,
+      "other_never": 1700
+     },
+     "arithmetic__mul_div_multiple": {
+      "n": 2000,
+      "gained": 111,
+      "lost": 33,
+      "new": 36,
+      "gone": 20,
+      "new_in_any": 108,
+      "gone_in_any": 199,
+      "first_never": 1602,
+      "other_never": 1693
+     },
+     "comparison__sort": {
+      "n": 2000,
+      "gained": 0,
+      "lost": 0,
+      "new": 0,
+      "gone": 0,
+      "new_in_any": 0,
+      "gone_in_any": 0,
+      "first_never": 2000,
+      "other_never": 2000
+     },
+     "probability__swr_p_level_set": {
+      "n": 2000,
+      "gained": 8,
+      "lost": 12,
+      "new": 1,
+      "gone": 6,
+      "new_in_any": 19,
+      "gone_in_any": 40,
+      "first_never": 1866,
+      "other_never": 1887
+     },
+     "probability__swr_p_sequence": {
+      "n": 2000,
+      "gained": 6,
+      "lost": 4,
+      "new": 1,
+      "gone": 2,
+      "new_in_any": 3,
+      "gone_in_any": 19,
+      "first_never": 1887,
+      "other_never": 1903
+     },
+     "all": {
+      "n": 10000,
+      "gained": 179,
+      "lost": 79,
+      "new": 55,
+      "gone": 45,
+      "new_in_any": 253,
+      "gone_in_any": 567,
+      "first_never": 8869,
+      "other_never": 9183
+     }
+    }
+   }
+  },
+  "interpolate@held:5000:0": {
+   "questions": 45000,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 12.6,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots": {
+       "n": 5000,
+       "greedy": 0.5646
+      },
+      "algebra__polynomial_roots_composed": {
+       "n": 5000,
+       "greedy": 0.7764
+      },
+      "arithmetic__mixed": {
+       "n": 5000,
+       "greedy": 0.6194
+      },
+      "comparison__closest": {
+       "n": 5000,
+       "greedy": 0.9832
+      },
+      "comparison__closest_composed": {
+       "n": 5000,
+       "greedy": 0.935
+      },
+      "comparison__kth_biggest": {
+       "n": 5000,
+       "greedy": 0.93
+      },
+      "comparison__kth_biggest_composed": {
+       "n": 5000,
+       "greedy": 0.9308
+      },
+      "numbers__round_number": {
+       "n": 5000,
+       "greedy": 0.9992
+      },
+      "numbers__round_number_composed": {
+       "n": 5000,
+       "greedy": 0.821
+      },
+      "all_kinds": {
+       "n": 45000,
+       "greedy": 0.8399555555555556
+      },
+      "all_questions": {
+       "n": 45000,
+       "greedy": 0.8399555555555556
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 12.7,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots": {
+       "n": 5000,
+       "greedy": 0.5572
+      },
+      "algebra__polynomial_roots_composed": {
+       "n": 5000,
+       "greedy": 0.7592
+      },
+      "arithmetic__mixed": {
+       "n": 5000,
+       "greedy": 0.5988
+      },
+      "comparison__closest": {
+       "n": 5000,
+       "greedy": 0.9824
+      },
+      "comparison__closest_composed": {
+       "n": 5000,
+       "greedy": 0.9312
+      },
+      "comparison__kth_biggest": {
+       "n": 5000,
+       "greedy": 0.94
+      },
+      "comparison__kth_biggest_composed": {
+       "n": 5000,
+       "greedy": 0.932
+      },
+      "numbers__round_number": {
+       "n": 5000,
+       "greedy": 0.9988
+      },
+      "numbers__round_number_composed": {
+       "n": 5000,
+       "greedy": 0.8156
+      },
+      "all_kinds": {
+       "n": 45000,
+       "greedy": 0.8350222222222222
+      },
+      "all_questions": {
+       "n": 45000,
+       "greedy": 0.8350222222222222
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "algebra__polynomial_roots": {
+      "n": 5000,
+      "gained": 175,
+      "lost": 212
+     },
+     "algebra__polynomial_roots_composed": {
+      "n": 5000,
+      "gained": 113,
+      "lost": 199
+     },
+     "arithmetic__mixed": {
+      "n": 5000,
+      "gained": 368,
+      "lost": 471
+     },
+     "comparison__closest": {
+      "n": 5000,
+      "gained": 9,
+      "lost": 13
+     },
+     "comparison__closest_composed": {
+      "n": 5000,
+      "gained": 56,
+      "lost": 75
+     },
+     "comparison__kth_biggest": {
+      "n": 5000,
+      "gained": 99,
+      "lost": 49
+     },
+     "comparison__kth_biggest_composed": {
+      "n": 5000,
+      "gained": 77,
+      "lost": 71
+     },
+     "numbers__round_number": {
+      "n": 5000,
+      "gained": 1,
+      "lost": 3
+     },
+     "numbers__round_number_composed": {
+      "n": 5000,
+      "gained": 102,
+      "lost": 129
+     },
+     "all": {
+      "n": 45000,
+      "gained": 1000,
+      "lost": 1222
+     }
+    }
+   }
+  },
+  "extrapolate@held:5000:0": {
+   "questions": 25000,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 7.2,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots_big": {
+       "n": 5000,
+       "greedy": 0.2332
+      },
+      "arithmetic__mixed_longer": {
+       "n": 5000,
+       "greedy": 0.097
+      },
+      "comparison__closest_more": {
+       "n": 5000,
+       "greedy": 0.9428
+      },
+      "comparison__kth_biggest_more": {
+       "n": 5000,
+       "greedy": 0.2568
+      },
+      "numbers__round_number_big": {
+       "n": 5000,
+       "greedy": 0.9898
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.5039199999999999
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.50392
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 7.5,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots_big": {
+       "n": 5000,
+       "greedy": 0.2416
+      },
+      "arithmetic__mixed_longer": {
+       "n": 5000,
+       "greedy": 0.1186
+      },
+      "comparison__closest_more": {
+       "n": 5000,
+       "greedy": 0.9366
+      },
+      "comparison__kth_biggest_more": {
+       "n": 5000,
+       "greedy": 0.2384
+      },
+      "numbers__round_number_big": {
+       "n": 5000,
+       "greedy": 0.991
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.5052399999999999
+      },
+      "all_questions": {
+       "n": 25000,
+       "greedy": 0.50524
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "algebra__polynomial_roots_big": {
+      "n": 5000,
+      "gained": 130,
+      "lost": 88
+     },
+     "arithmetic__mixed_longer": {
+      "n": 5000,
+      "gained": 302,
+      "lost": 194
+     },
+     "comparison__closest_more": {
+      "n": 5000,
+      "gained": 35,
+      "lost": 66
+     },
+     "comparison__kth_biggest_more": {
+      "n": 5000,
+      "gained": 102,
+      "lost": 194
+     },
+     "numbers__round_number_big": {
+      "n": 5000,
+      "gained": 14,
+      "lost": 8
+     },
+     "all": {
+      "n": 25000,
+      "gained": 583,
+      "lost": 550
+     }
+    }
+   }
+  },
+  "data/new_tests/held_out_extrapolate.jsonl@all:2000:0": {
+   "questions": 10000,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 3.2,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots_big": {
+       "n": 2000,
+       "greedy": 0.2365
+      },
+      "arithmetic__mixed_longer": {
+       "n": 2000,
+       "greedy": 0.1135
+      },
+      "comparison__closest_more": {
+       "n": 2000,
+       "greedy": 0.95
+      },
+      "comparison__kth_biggest_more": {
+       "n": 2000,
+       "greedy": 0.2635
+      },
+      "numbers__round_number_big": {
+       "n": 2000,
+       "greedy": 0.994
+      },
+      "all_kinds": {
+       "n": 10000,
+       "greedy": 0.5115000000000001
+      },
+      "all_questions": {
+       "n": 10000,
+       "greedy": 0.5115
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 3.4,
+     "never_ended": 0,
+     "table": {
+      "algebra__polynomial_roots_big": {
+       "n": 2000,
+       "greedy": 0.238
+      },
+      "arithmetic__mixed_longer": {
+       "n": 2000,
+       "greedy": 0.13
+      },
+      "comparison__closest_more": {
+       "n": 2000,
+       "greedy": 0.9415
+      },
+      "comparison__kth_biggest_more": {
+       "n": 2000,
+       "greedy": 0.2435
+      },
+      "numbers__round_number_big": {
+       "n": 2000,
+       "greedy": 0.995
+      },
+      "all_kinds": {
+       "n": 10000,
+       "greedy": 0.5096
+      },
+      "all_questions": {
+       "n": 10000,
+       "greedy": 0.5096
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "algebra__polynomial_roots_big": {
+      "n": 2000,
+      "gained": 35,
+      "lost": 32
+     },
+     "arithmetic__mixed_longer": {
+      "n": 2000,
+      "gained": 130,
+      "lost": 97
+     },
+     "comparison__closest_more": {
+      "n": 2000,
+      "gained": 15,
+      "lost": 32
+     },
+     "comparison__kth_biggest_more": {
+      "n": 2000,
+      "gained": 38,
+      "lost": 78
+     },
+     "numbers__round_number_big": {
+      "n": 2000,
+      "gained": 4,
+      "lost": 2
+     },
+     "all": {
+      "n": 10000,
+      "gained": 222,
+      "lost": 241
+     }
+    }
+   }
+  },
+  "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0": {
+   "questions": 1819,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 3.2,
+     "never_ended": 8,
+     "table": {
+      "algebra__outside_math_algebra": {
+       "n": 616,
+       "greedy": 0.017857142857142856
+      },
+      "arithmetic__outside_math_prealgebra": {
+       "n": 401,
+       "greedy": 0.13216957605985039
+      },
+      "comparison__outside_math_prealgebra": {
+       "n": 11,
+       "greedy": 0.0
+      },
+      "measurement__outside_math_number_theory": {
+       "n": 5,
+       "greedy": 0.0
+      },
+      "measurement__outside_math_prealgebra": {
+       "n": 10,
+       "greedy": 0.2
+      },
+      "numbers__outside_math_counting_and_probability": {
+       "n": 49,
+       "greedy": 0.0
+      },
+      "numbers__outside_math_number_theory": {
+       "n": 252,
+       "greedy": 0.06349206349206349
+      },
+      "numbers__outside_math_prealgebra": {
+       "n": 141,
+       "greedy": 0.1276595744680851
+      },
+      "polynomials__outside_math_algebra": {
+       "n": 87,
+       "greedy": 0.08045977011494253
+      },
+      "polynomials__outside_math_prealgebra": {
+       "n": 8,
+       "greedy": 0.125
+      },
+      "probability__outside_math_counting_and_probability": {
+       "n": 223,
+       "greedy": 0.008968609865470852
+      },
+      "probability__outside_math_number_theory": {
+       "n": 4,
+       "greedy": 0.0
+      },
+      "probability__outside_math_prealgebra": {
+       "n": 12,
+       "greedy": 0.0
+      },
+      "all_kinds": {
+       "n": 1819,
+       "greedy": 0.05812359514288887
+      },
+      "all_questions": {
+       "n": 1819,
+       "greedy": 0.060472787245739415
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 3.5,
+     "never_ended": 14,
+     "table": {
+      "algebra__outside_math_algebra": {
+       "n": 616,
+       "greedy": 0.027597402597402596
+      },
+      "arithmetic__outside_math_prealgebra": {
+       "n": 401,
+       "greedy": 0.1172069825436409
+      },
+      "comparison__outside_math_prealgebra": {
+       "n": 11,
+       "greedy": 0.0
+      },
+      "measurement__outside_math_number_theory": {
+       "n": 5,
+       "greedy": 0.0
+      },
+      "measurement__outside_math_prealgebra": {
+       "n": 10,
+       "greedy": 0.1
+      },
+      "numbers__outside_math_counting_and_probability": {
+       "n": 49,
+       "greedy": 0.0
+      },
+      "numbers__outside_math_number_theory": {
+       "n": 252,
+       "greedy": 0.0873015873015873
+      },
+      "numbers__outside_math_prealgebra": {
+       "n": 141,
+       "greedy": 0.1276595744680851
+      },
+      "polynomials__outside_math_algebra": {
+       "n": 87,
+       "greedy": 0.04597701149425287
+      },
+      "polynomials__outside_math_prealgebra": {
+       "n": 8,
+       "greedy": 0.25
+      },
+      "probability__outside_math_counting_and_probability": {
+       "n": 223,
+       "greedy": 0.004484304932735426
+      },
+      "probability__outside_math_number_theory": {
+       "n": 4,
+       "greedy": 0.0
+      },
+      "probability__outside_math_prealgebra": {
+       "n": 12,
+       "greedy": 0.0
+      },
+      "all_kinds": {
+       "n": 1819,
+       "greedy": 0.058478989487515703
+      },
+      "all_questions": {
+       "n": 1819,
+       "greedy": 0.061572292468389224
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "algebra__outside_math_algebra": {
+      "n": 616,
+      "gained": 12,
+      "lost": 6
+     },
+     "arithmetic__outside_math_prealgebra": {
+      "n": 401,
+      "gained": 10,
+      "lost": 16
+     },
+     "comparison__outside_math_prealgebra": {
+      "n": 11,
+      "gained": 0,
+      "lost": 0
+     },
+     "measurement__outside_math_number_theory": {
+      "n": 5,
+      "gained": 0,
+      "lost": 0
+     },
+     "measurement__outside_math_prealgebra": {
+      "n": 10,
+      "gained": 0,
+      "lost": 1
+     },
+     "numbers__outside_math_counting_and_probability": {
+      "n": 49,
+      "gained": 0,
+      "lost": 0
+     },
+     "numbers__outside_math_number_theory": {
+      "n": 252,
+      "gained": 8,
+      "lost": 2
+     },
+     "numbers__outside_math_prealgebra": {
+      "n": 141,
+      "gained": 0,
+      "lost": 0
+     },
+     "polynomials__outside_math_algebra": {
+      "n": 87,
+      "gained": 0,
+      "lost": 3
+     },
+     "polynomials__outside_math_prealgebra": {
+      "n": 8,
+      "gained": 1,
+      "lost": 0
+     },
+     "probability__outside_math_counting_and_probability": {
+      "n": 223,
+      "gained": 0,
+      "lost": 1
+     },
+     "probability__outside_math_number_theory": {
+      "n": 4,
+      "gained": 0,
+      "lost": 0
+     },
+     "probability__outside_math_prealgebra": {
+      "n": 12,
+      "gained": 0,
+      "lost": 0
+     },
+     "all": {
+      "n": 1819,
+      "gained": 31,
+      "lost": 29
+     }
+    }
+   }
+  },
+  "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0": {
+   "questions": 999,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 1.6,
+     "never_ended": 18,
+     "table": {
+      "arithmetic__outside_svamp_add": {
+       "n": 139,
+       "greedy": 0.007194244604316547
+      },
+      "arithmetic__outside_svamp_divide": {
+       "n": 145,
+       "greedy": 0.0
+      },
+      "arithmetic__outside_svamp_multiply": {
+       "n": 74,
+       "greedy": 0.0
+      },
+      "arithmetic__outside_svamp_subtract": {
+       "n": 404,
+       "greedy": 0.007425742574257425
+      },
+      "arithmetic__outside_svamp_two_step": {
+       "n": 237,
+       "greedy": 0.0
+      },
+      "all_kinds": {
+       "n": 999,
+       "greedy": 0.0029239974357147943
+      },
+      "all_questions": {
+       "n": 999,
+       "greedy": 0.004004004004004004
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 1.6,
+     "never_ended": 30,
+     "table": {
+      "arithmetic__outside_svamp_add": {
+       "n": 139,
+       "greedy": 0.0
+      },
+      "arithmetic__outside_svamp_divide": {
+       "n": 145,
+       "greedy": 0.006896551724137931
+      },
+      "arithmetic__outside_svamp_multiply": {
+       "n": 74,
+       "greedy": 0.0
+      },
+      "arithmetic__outside_svamp_subtract": {
+       "n": 404,
+       "greedy": 0.0024752475247524753
+      },
+      "arithmetic__outside_svamp_two_step": {
+       "n": 237,
+       "greedy": 0.0
+      },
+      "all_kinds": {
+       "n": 999,
+       "greedy": 0.0018743598497780814
+      },
+      "all_questions": {
+       "n": 999,
+       "greedy": 0.002002002002002002
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__outside_svamp_add": {
+      "n": 139,
+      "gained": 0,
+      "lost": 1
+     },
+     "arithmetic__outside_svamp_divide": {
+      "n": 145,
+      "gained": 1,
+      "lost": 0
+     },
+     "arithmetic__outside_svamp_multiply": {
+      "n": 74,
+      "gained": 0,
+      "lost": 0
+     },
+     "arithmetic__outside_svamp_subtract": {
+      "n": 404,
+      "gained": 1,
+      "lost": 3
+     },
+     "arithmetic__outside_svamp_two_step": {
+      "n": 237,
+      "gained": 0,
+      "lost": 0
+     },
+     "all": {
+      "n": 999,
+      "gained": 2,
+      "lost": 4
+     }
+    }
+   }
+  },
+  "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0": {
+   "questions": 999,
+   "not_on_menu": 0,
+   "samples": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 0.1,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__outside_svamp_bare_add": {
+       "n": 139,
+       "greedy": 1.0
+      },
+      "arithmetic__outside_svamp_bare_divide": {
+       "n": 145,
+       "greedy": 1.0
+      },
+      "arithmetic__outside_svamp_bare_multiply": {
+       "n": 74,
+       "greedy": 0.9054054054054054
+      },
+      "arithmetic__outside_svamp_bare_subtract": {
+       "n": 404,
+       "greedy": 1.0
+      },
+      "arithmetic__outside_svamp_bare_two_step": {
+       "n": 237,
+       "greedy": 0.8565400843881856
+      },
+      "all_kinds": {
+       "n": 999,
+       "greedy": 0.9523890979587183
+      },
+      "all_questions": {
+       "n": 999,
+       "greedy": 0.958958958958959
+      }
+     }
+    },
+    "rl": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+     "trained": {
+      "rl_steps": 400,
+      "seconds": 1497.5712928771973,
+      "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple",
+       "arithmetic__mul_div_multiple",
+       "comparison__sort",
+       "probability__swr_p_level_set",
+       "probability__swr_p_sequence"
+      ]
+     },
+     "seconds": 0.1,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__outside_svamp_bare_add": {
+       "n": 139,
+       "greedy": 0.9928057553956835
+      },
+      "arithmetic__outside_svamp_bare_divide": {
+       "n": 145,
+       "greedy": 1.0
+      },
+      "arithmetic__outside_svamp_bare_multiply": {
+       "n": 74,
+       "greedy": 0.918918918918919
+      },
+      "arithmetic__outside_svamp_bare_subtract": {
+       "n": 404,
+       "greedy": 1.0
+      },
+      "arithmetic__outside_svamp_bare_two_step": {
+       "n": 237,
+       "greedy": 0.8776371308016878
+      },
+      "all_kinds": {
+       "n": 999,
+       "greedy": 0.9578723610232581
+      },
+      "all_questions": {
+       "n": 999,
+       "greedy": 0.963963963963964
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__outside_svamp_bare_add": {
+      "n": 139,
+      "gained": 0,
+      "lost": 1
+     },
+     "arithmetic__outside_svamp_bare_divide": {
+      "n": 145,
+      "gained": 0,
+      "lost": 0
+     },
+     "arithmetic__outside_svamp_bare_multiply": {
+      "n": 74,
+      "gained": 1,
+      "lost": 0
+     },
+     "arithmetic__outside_svamp_bare_subtract": {
+      "n": 404,
+      "gained": 0,
+      "lost": 0
+     },
+     "arithmetic__outside_svamp_bare_two_step": {
+      "n": 237,
+      "gained": 9,
+      "lost": 4
+     },
+     "all": {
+      "n": 999,
+      "gained": 10,
+      "lost": 5
+     }
+    }
+   }
+  }
+ }
+}

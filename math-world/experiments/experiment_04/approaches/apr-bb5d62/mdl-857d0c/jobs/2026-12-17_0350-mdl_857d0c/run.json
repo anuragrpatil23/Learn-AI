@@ -1,0 +1,336 @@
+{
+ "id": "job-31357b",
+ "trained_model_id": "mdl-857d0c",
+ "experiment_id": "exp-bceb77",
+ "part": null,
+ "kind": "full",
+ "condition": {
+  "model": "mdl-857d0c"
+ },
+ "status": "done",
+ "status_reason": null,
+ "status_at": "2026-12-17T03:59:13-05:00",
+ "submitted": "2026-12-17T03:50:05-05:00",
+ "job": "287642326",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "scoring the full RL run (job-31bf57) against the 30M start: first try on every set, best of 4, 16 and 64 on the RL kinds; 5,000 questions per kind from DeepMind's two sets",
+ "session": "bc87e7f3-b8de-472e-af06-1b1b99df37cd",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "ac4dba51910d369e1942912c7acda507de310759",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-88f0d9",
+ "model_kind": "pipeline",
+ "started": "2026-12-17T03:50:09-05:00",
+ "code": {
+  "commit": "ac4dba51910d369e1942912c7acda507de310759",
+  "dirty": false,
+  "remote": "https://github.com/anuragrpatil23/Learn-AI.git",
+  "imported": {
+   "job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/job.py",
+   "score_job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/score_job.py"
+  }
+ },
+ "command": "python /sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl_score_job.py",
+ "settings": {
+  "SAMPLES": "64",
+  "CACHE_GB": "30",
+  "MODELS": "start=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt+rl=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+  "SETS": "interpolate@rl:5000+extrapolate@rl:5000+data/new_tests/further_out.jsonl@rl:2000+interpolate@held:5000:0+extrapolate@held:5000:0+data/new_tests/held_out_extrapolate.jsonl@all:2000:0+/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0+/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0+/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0"
+ },
+ "models": {},
+ "inputs": {},
+ "machine": {
+  "host": "lg05e12",
+  "gpu": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "job": "287642326"
+ },
+ "python": "3.12.5",
+ "packages": {
+  "nvidia-cublas": "13.1.1.3",
+  "fsspec": "2026.9.0",
+  "sympy": "1.14.0",
+  "nvidia-cuda-runtime": "13.0.96",
+  "Jinja2": "3.1.6",
+  "nvidia-nvjitlink": "13.5.79",
+  "pip": "26.3",
+  "nvidia-cufile": "1.15.1.6",
+  "nvidia-cuda-nvrtc": "13.0.88",
+  "nvidia-cuda-cupti": "13.0.85",
+  "nvidia-cusparse": "12.6.3.3",
+  "nvidia-cufft": "12.0.0.61",
+  "setuptools": "84.2.1",
+  "nvidia-nvtx": "13.0.85",
+  "torch": "2.14.1+cu130",
+  "cuda-bindings": "13.5.1",
+  "networkx": "3.7",
+  "nvidia-nvshmem-cu13": "3.4.5",
+  "nvidia-cusolver": "12.0.4.66",
+  "nvidia-curand": "10.4.0.35",
+  "cuda-pathfinder": "1.9.1",
+  "labbook": "0.1.0+ae4f6feab85a",
+  "mpmath": "1.3.0",
+  "PyYAML": "6.0.4",
+  "filelock": "4.3.3",
+  "cuda-toolkit": "13.0.3.0",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "typing_extensions": "4.16.0",
+  "MarkupSafe": "3.0.4",
+  "numpy": "2.5.5",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "triton": "3.8.0",
+  "nvidia-nccl-cu13": "2.30.7"
+ },
+ "big_files": [
+  {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0350-mdl_857d0c/counts-rl.jsonl",
+   "size": 19950113
+  },
+  {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0350-mdl_857d0c/counts-start.jsonl",
+   "size": 19889284
+  }
+ ],
+ "finished": "2026-12-17T03:59:12-05:00",
+ "minutes": 9.1,
+ "results": {
+  "score_exit_status": 0,
+  "models": {
+   "start=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt": "fcc78333183cb701c927070c56338bc40e3dd2a5c169af4bfb7533915bd9a991",
+   "rl=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt": "b0dc5bef04eff27f5ec0f06dd9a7e39eb16f9ebca84ab9d2c2649e5273ea839c"
+  },
+  "sets": [
+   "interpolate@rl:5000",
+   "extrapolate@rl:5000",
+   "data/new_tests/further_out.jsonl@rl:2000",
+   "interpolate@held:5000:0",
+   "extrapolate@held:5000:0",
+   "data/new_tests/held_out_extrapolate.jsonl@all:2000:0",
+   "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0",
+   "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0",
+   "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0"
+  ],
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0350-mdl_857d0c",
+  "peak_gpu_mib": {
+   "0": 51191
+  },
+  "busy_percent_by_gpu": {
+   "0": 92.9
+  },
+  "busy_percent_last_10_min": {
+   "0": 92.9
+  },
+  "gpus": {
+   "0": "NVIDIA H100 80GB HBM3 (81559 MiB)"
+  },
+  "wall_minutes": 9.04,
+  "all_kinds": {
+   "interpolate@rl:5000": {
+    "start": {
+     "n": 25000,
+     "greedy": 0.89944,
+     "pass@1": 0.882484375,
+     "pass@4": 0.9251961044798669,
+     "pass@16": 0.9474301360266815,
+     "pass@64": 0.9597999999999999
+    },
+    "rl": {
+     "n": 25000,
+     "greedy": 0.9281200000000001,
+     "pass@1": 0.9241956250000001,
+     "pass@4": 0.9400507115157011,
+     "pass@16": 0.9494561078809223,
+     "pass@64": 0.9568
+    }
+   },
+   "extrapolate@rl:5000": {
+    "start": {
+     "n": 25000,
+     "greedy": 0.12408,
+     "pass@1": 0.109860625,
+     "pass@4": 0.18640347838130494,
+     "pass@16": 0.2815981088662951,
+     "pass@64": 0.37852
+    },
+    "rl": {
+     "n": 25000,
+     "greedy": 0.38275999999999993,
+     "pass@1": 0.3783975,
+     "pass@4": 0.4190135677771901,
+     "pass@16": 0.452987371208876,
+     "pass@64": 0.48396000000000006
+    }
+   },
+   "data/new_tests/further_out.jsonl@rl:2000": {
+    "start": {
+     "n": 10000,
+     "greedy": 0.027700000000000002,
+     "pass@1": 0.023825000000000002,
+     "pass@4": 0.0411886426305054,
+     "pass@16": 0.07196669264576491,
+     "pass@64": 0.1131
+    },
+    "rl": {
+     "n": 10000,
+     "greedy": 0.0377,
+     "pass@1": 0.036990625,
+     "pass@4": 0.04989397097151922,
+     "pass@16": 0.06509204604338276,
+     "pass@64": 0.0817
+    }
+   },
+   "interpolate@held:5000:0": {
+    "start": {
+     "n": 45000,
+     "greedy": 0.8399555555555556
+    },
+    "rl": {
+     "n": 45000,
+     "greedy": 0.8350222222222222
+    }
+   },
+   "extrapolate@held:5000:0": {
+    "start": {
+     "n": 25000,
+     "greedy": 0.5039199999999999
+    },
+    "rl": {
+     "n": 25000,
+     "greedy": 0.5052399999999999
+    }
+   },
+   "data/new_tests/held_out_extrapolate.jsonl@all:2000:0": {
+    "start": {
+     "n": 10000,
+     "greedy": 0.5115000000000001
+    },
+    "rl": {
+     "n": 10000,
+     "greedy": 0.5096
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0": {
+    "start": {
+     "n": 1819,
+     "greedy": 0.05812359514288887
+    },
+    "rl": {
+     "n": 1819,
+     "greedy": 0.058478989487515703
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0": {
+    "start": {
+     "n": 999,
+     "greedy": 0.0029239974357147943
+    },
+    "rl": {
+     "n": 999,
+     "greedy": 0.0018743598497780814
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0": {
+    "start": {
+     "n": 999,
+     "greedy": 0.9523890979587183
+    },
+    "rl": {
+     "n": 999,
+     "greedy": 0.9578723610232581
+    }
+   }
+  },
+  "against_first": {
+   "interpolate@rl:5000": {
+    "rl": {
+     "n": 25000,
+     "gained": 1025,
+     "lost": 308,
+     "new": 121,
+     "gone": 81,
+     "new_in_any": 235,
+     "gone_in_any": 310,
+     "first_never": 1005,
+     "other_never": 1080
+    }
+   },
+   "extrapolate@rl:5000": {
+    "rl": {
+     "n": 25000,
+     "gained": 6862,
+     "lost": 395,
+     "new": 3670,
+     "gone": 187,
+     "new_in_any": 4625,
+     "gone_in_any": 1991,
+     "first_never": 15535,
+     "other_never": 12901
+    }
+   },
+   "data/new_tests/further_out.jsonl@rl:2000": {
+    "rl": {
+     "n": 10000,
+     "gained": 179,
+     "lost": 79,
+     "new": 55,
+     "gone": 45,
+     "new_in_any": 253,
+     "gone_in_any": 567,
+     "first_never": 8869,
+     "other_never": 9183
+    }
+   },
+   "interpolate@held:5000:0": {
+    "rl": {
+     "n": 45000,
+     "gained": 1000,
+     "lost": 1222
+    }
+   },
+   "extrapolate@held:5000:0": {
+    "rl": {
+     "n": 25000,
+     "gained": 583,
+     "lost": 550
+    }
+   },
+   "data/new_tests/held_out_extrapolate.jsonl@all:2000:0": {
+    "rl": {
+     "n": 10000,
+     "gained": 222,
+     "lost": 241
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl@all::0": {
+    "rl": {
+     "n": 1819,
+     "gained": 31,
+     "lost": 29
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl@all::0": {
+    "rl": {
+     "n": 999,
+     "gained": 2,
+     "lost": 4
+    }
+   },
+   "/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl@all::0": {
+    "rl": {
+     "n": 999,
+     "gained": 10,
+     "lost": 5
+    }
+   }
+  }
+ }
+}

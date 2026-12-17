@@ -57,3 +57,17 @@ job-e4dffd, LSF 287639217, code f881e15, 1 H100, 20.2 minutes, 16,613 steps of t
 - One trial of 20 minutes says nothing about whether tending helps: kinds nobody touched rose as much.
 
 **Changed after it.** Two things in each step made training wait until the GPU had finished everything: copying a batch from ordinary memory, and reading the slope's length. The GPU then had nothing to do while the next step was prepared. That this is the cause is a guess until it is measured. Now batches are copied from pinned memory, the slope is checked on the GPU, and up to 3 steps are lined up. On the laptop the new code gives exactly the old code's weights after 211 steps. `waited_s` in the log says how long training waited for data and for the GPU. Also from the tender's list: `fresh.check` asks every label the same sums, and `tender.md` gives the noise and what a rollback keeps.
+
+**Anurag, 2026-12-17, through learn-ai-63:** "yes lets run it and then submit the full run". A 12-minute check of the new code goes first. If it is at least 80% busy over its last 10 minutes, with the whole job close to that, the full tended run follows at once; if not, nothing is submitted. The tender is to prefer data and practice, and to keep edits for what it has observed in the model.
+
+## The speed check, 2026-12-17: failed, and what changed
+
+job-a1a837, LSF 287640052, code e9f7789, 12.2 minutes, record at 7bea8f0 on exp-002a74. Busy 68.7% over the job, 77.0% over the last 10 minutes. So the two waits removed after the first trial were not the main cause.
+
+- Steps 200 to 5,000: 801,000 pieces a second, about 33 ms a step spent waiting for a batch. After step 5,000: 930,000 and hardly any wait, yet the GPU never had a step lined up.
+- The job used 3.8 cores on average, against 1.1 in the first trial. Same CPU model and slots, another host.
+- A batch takes 3 ms to make by itself on the laptop. Experiment 4 measured on Minerva that making problems in a thread of the trainer slows the launching of GPU work by about 35%, against 1 to 5% from a separate process.
+
+Anurag, through learn-ai-63: "lets do a", one more 12-minute check with the fix, then the full run on the same condition.
+
+**Changed:** `feed.py` makes the batches in a process of its own. Torch uses 1 CPU thread. The log times each part of a step (`ms_a_step`) and, on the GPU, the time inside steps and between them (`gpu_ms_a_step`). `gpu-samples.csv` holds the busy share twice a second. `--bench`, for checks only, ends with the same step repeated on one batch that stays on the GPU, and a profile of 5 steps. Batches are always 128 x 512, so new shapes are not a cause here. On the laptop: the same weights as before after 211 steps, and the loop, restart and bad-slope tests pass again. If either process is killed, the other ends.

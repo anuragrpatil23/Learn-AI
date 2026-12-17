@@ -78,7 +78,8 @@ class Attention(nn.Module):
                     cache[name] = room
             cache["k"][:, :, n:n + T], cache["v"][:, :, n:n + T] = k, v
             cache["n"] = n + T
-            k, v = cache["k"][:, :, :n + T], cache["v"][:, :, :n + T]
+            upto = max(n + T, cache.get("upto", 0))  # more than is written, if the mask hides the rest (rl/sample.py)
+            k, v = cache["k"][:, :, :upto], cache["v"][:, :, :upto]
             # mask (optional): prompts of unequal length padded on the left (rl/sample.py)
             y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask,
                                                is_causal=(mask is None and T > 1 and k.shape[2] == T))

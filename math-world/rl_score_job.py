@@ -2,7 +2,8 @@
 
 Settings (KEY=value on labbook request; a list is written with +, never a comma):
   MODELS    name=path pairs, the starting model first, e.g. start=<30M final.pt>+rl=<OUT>/final.pt (required)
-  SETS      test sets: interpolate, extrapolate, or jsonl paths; default both and data/new_tests/all.jsonl
+  SETS      test sets: interpolate, extrapolate, or jsonl paths; default both and data/new_tests/all.jsonl. Any can be
+            narrowed as name@rl:2000 (score.py)
   PER_KIND  questions per kind (0 or unset: all of them, which for DeepMind's two sets at 64 samples is 45 million answers
             a model, so give a number)
   OUT       where score.py writes; default /sc/arion/scratch/$USER/learn-ai/runs/<this job's folder name>

@@ -316,3 +316,38 @@ job-49d0a8, LSF 287639474, code 0d52863, 2.0 minutes, no training, 4,096 problem
 So both halves keep the GPU busy alone. In trial 3 the same sampling (70 passes) took 2.73 s: about a second a step is lost in sampling, only during training. Suspected, not shown: the next problems are made at that moment, in a thread of the trainer. Problems are now made in a process of their own (`Apart` in `problems.py`), and `feed_test.py` measures the effect without a GPU. On the laptop the thread costs only about 0.05 s.
 
 **Rule (Anurag, via learn-ai-63): no compute on Minerva's login nodes.** They are for files, git and submitting jobs. Test-set builds, fingerprints and checks go in batch jobs. Some of ours ran there earlier today, before this was passed on.
+
+## Fourth Minerva trial: runs to the end, 71% busy (2026-12-17)
+
+job-534f67, LSF 287639833, code 4b04aac, 19.2 minutes, 221 steps, his mix, 4,096 problems a step, problems made in their own process. **It missed the pass mark on busy share only.**
+
+- **GPU busy:** 71.3% whole job, 73.4% last 10 minutes (every 2 s); 68% by the queue.
+- **Memory:** 49 GB at most, no warnings. One generator failure, asked again.
+- **Seconds a step, last third:** 4.56 = sampling 2.25 + update 2.32 + waiting 0.01. 1.31 hours per 1,000 steps. Waiting, sampling and updating fill 1,140 of the job's 1,154 seconds, so nothing is lost between them.
+
+Share of training attempts right (level):
+
+| steps | add_sub | mul_div | sort | level set | sequence | kept of 4,098 | KL to start |
+|---|---|---|---|---|---|---|---|
+| 21-40 | 0.586 (7) | 0.834 (8) | 0.989 (7) | 0.983 (5) | 0.984 (5) | 1,076 | 0.30 |
+| 81-100 | 0.593 (8) | 0.878 (8) | 0.993 (7) | 0.989 (5) | 0.992 (5) | 904 | 0.47 |
+| 141-160 | 0.643 (8) | 0.891 (8) | 0.992 (7) | 0.991 (5) | 0.992 (5) | 827 | 0.58 |
+| 201-220 | 0.695 (8) | 0.898 (8) | 0.995 (7) | 0.990 (5) | 0.994 (5) | 734 | 0.59 |
+
+Every kind is now at its top level, and add_sub is about to leave the 30 to 70% band there. Training rewards only: nothing has been scored. Weights at step 221: `ckpt.pt` in scratch `learn-ai/runs/2026-12-17_0226-mdl_857d0c`.
+
+**Why sampling is still slow, the present suspect:** with about 70 passes it took 2.34 s here and 1.65 s in the diagnosis, which repeated the same problems. In training nearly every pass has a batch size and length not met before: counted on the laptop with 1,024 problems, 43 to 72 new sizes a step. cuDNN, the H100's attention, seems to be set up anew for each. The diagnosis hints at it: the first turn of one sampling test took 2.2 s longer than its repeats, and the update's first turn 1.6 s longer. Not shown directly yet.
+
+**Changed since:** batches keep to a few sizes (`GRID` in `sample.py`), so new sizes fall to none after a few steps, with the same greedy answers. `model.py` lets the cache be read a little past what is written, hidden by the mask. `bench.py` now compares the two with new problems each turn, with and without cuDNN. Tested on the laptop, not yet on an H100.
+
+### Decided by Anurag after the fourth trial (2026-12-17, via learn-ai-63)
+
+- **A second diagnosis job** (one H100, under 10 minutes), with new problems each turn, with and without the change to batch sizes.
+- **Then the full run, 400 steps, with his mix,** only if sampling (with the change) and the update are both above 85% busy. The busy share is checked at 10 minutes, and the run is stopped if it is under 80%. If the diagnosis is under 85%, the run doesn't start.
+- Scoring trial 4's weights is not approved yet.
+
+### Approved by Anurag (2026-12-17, via learn-ai-63): scoring trial 4's weights
+
+One job on one H100, about 20 minutes at most, KIND=trial, never a result cell: the weights of step 221 against the 30M start. Questions per kind: 5,000 in range and 5,000 from DeepMind's extrapolation set for the RL kinds, all 2,000 further out, and 1,000 for each held-out kind (in range and extrapolation), so about 70,000 questions with 64 attempts each, for both models.
+
+For this, `score.py` can narrow a set (`interpolate@rl:5000`), and it counts new answers both ways: `new` is right on the RL model's first try where the start never was in 64 tries or greedily; `gone` is the reverse, which shows how much of `new` could be luck. Sampled attempts stop at the longest right answer of their batch. An attempt still writing then can't match exactly, so no verdict changes (tested). First tries still run to 100 pieces.

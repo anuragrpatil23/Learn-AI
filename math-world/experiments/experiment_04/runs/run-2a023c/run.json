@@ -1,0 +1,35 @@
+{
+  "id": "run-2a023c",
+  "record": "run",
+  "experiment_id": "exp-bceb77",
+  "sub_goal": "sg-1ce23c",
+  "dimensions": {
+    "start": "mdl-a1161c, experiment 3's 30M final weights",
+    "answers_only": "no worked steps, no chain of thought (Anurag, 2026-12-16: a separate vertical, like SFT or RL)",
+    "reward": "1 for an exact match with the rule's answer, 0 otherwise",
+    "tests_untouched": "DeepMind's interpolation and extrapolation sets, our own test set and the outside sets are never trained on",
+    "decoding": "greedy for the first try; sampling at one fixed temperature for best of k, the temperature set in the RL worker's plan",
+    "scoring": "exact match of the whole answer",
+    "gpus": "every Minerva job at least 80% busy, aiming for 95%",
+    "rl_kind": "add_sub_multiple",
+    "model": "mdl-857d0c"
+  },
+  "orig_run": null,
+  "jobs": [],
+  "reads": [
+    "job-31bf57"
+  ],
+  "tag": "not yet understood",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "not yet understood",
+      "at": "2026-12-17T14:20:02+05:30",
+      "by": null,
+      "why": "add_sub_multiple during the 400-step RL run. The start rate is rough: 120 problems at level 8, 16 attempts each, measured before the generator was finished"
+    }
+  ],
+  "why": "add_sub_multiple during the 400-step RL run. The start rate is rough: 120 problems at level 8, 16 attempts each, measured before the generator was finished",
+  "session": null,
+  "made": "2026-12-17T14:20:02+05:30"
+}

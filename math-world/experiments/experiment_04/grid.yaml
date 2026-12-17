@@ -51,6 +51,7 @@ dimensions:
       shown_as: rows
       values:
         add_sub_multiple: {name: "Long sums", what: "arithmetic__add_sub_multiple, in the RL zone"}
+        mul_div_multiple: {name: "Multiplying and dividing many numbers", what: "arithmetic__mul_div_multiple, in the RL zone"}
         sort: {name: "Sorting longer lists", what: "comparison__sort, in the RL zone"}
         swr_p_level_set: {name: "Probability, level set"}
         swr_p_sequence: {name: "Probability, sequence"}
@@ -83,7 +84,7 @@ procedures:
     reading: "64 answers sampled per question at the fixed temperature; best of k is the share of questions with at least one exact match among k, estimated from the 64 without bias"
   training_log:
     name: "During RL training"
-    covers: {rl_kind: [add_sub_multiple, sort, swr_p_level_set, swr_p_sequence]}
+    covers: {rl_kind: [add_sub_multiple, mul_div_multiple, sort, swr_p_level_set, swr_p_sequence]}
     reading: "read from the RL run's log: the success rate per kind at the start and the end, the level each kind reached, and the share of groups skipped as all wrong or all right"
 
 grids:
@@ -154,7 +155,7 @@ grids:
 
   reachable:
     title: "Could the model reach right answers often enough to learn from them?"
-    rows: {dimension: rl_kind, values: [add_sub_multiple, sort, swr_p_level_set, swr_p_sequence]}
+    rows: {dimension: rl_kind, values: [add_sub_multiple, mul_div_multiple, sort, swr_p_level_set, swr_p_sequence]}
     columns: {dimension: model, values: [mdl-857d0c]}
     measure: "during RL training: the success rate at the start and the end, the level reached, and the groups skipped as all wrong or all right"
     cell:

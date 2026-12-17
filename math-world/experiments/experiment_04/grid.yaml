@@ -1,0 +1,172 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_04/grid.yaml
+# Experiment 4's grids. Source of truth: this file, in the vault, next to experiment.md.
+# Written by the thinking session from what Anurag agreed (2026-12-16: "coool. i like this"); workers only fill runs.
+# The code repo's copies are written only by copy-grids.py. Convention: kai-workspace/sfresearch/how/experiment-structure/.
+
+experiment: exp-bceb77
+name: "Does RL against the rule carry a maths model past what its training text covered?"
+
+dimensions:
+  change:
+    model:
+      name: Model
+      shown_as: rows
+      values:
+        mdl-a1161c: {name: "30M, start", what: "experiment 3's 30M model, before any RL"}
+        mdl-857d0c: {name: "30M + RL", reference: mdl-a1161c, differs: "trained further by RL against the rule (GRPO, answers only) on the RL kinds, in the RL zone"}
+        mdl-4375c4: {name: "300M, no RL", what: "experiment 3's 300M model: what ten times the size gets without RL"}
+        mdl-9676c4: {name: "3B, no RL", what: "experiment 3's 3B model, training until 2026-12-18"}
+    zone:
+      name: How far out the test is
+      shown_as: columns
+      values:
+        in_range: {name: "In range", what: "DeepMind's interpolation questions of the cell's kinds: sizes like training, where RL also trained"}
+        dm_extrapolate: {id: dat-ba8885, name: "DeepMind extrapolation", what: "DeepMind's extrapolation questions of the cell's kinds, just past the edge RL stopped at"}
+        further_out: {id: null, name: "Further out (ours)", what: "made fresh by the fixed generator, beyond DeepMind's extrapolation settings (being built by w-learn-ai-bceb77-gen, 2026-12-16; its dataset id comes with it)"}
+    kind_group:
+      name: Kinds
+      shown_as: halves
+      values:
+        chaining: {name: "Chaining kinds", what: "long sums and sorting longer lists, the kinds RL trains on for chaining; exact list from w-learn-ai-bceb77-gen"}
+        probability: {name: "Probability", what: "probability__swr_p_level_set and swr_p_sequence, which RL trains on"}
+        held_out: {name: "Held-out kinds", what: "3 to 5 kinds RL never trains on, chosen by w-learn-ai-bceb77-gen"}
+    outside:
+      name: Outside dataset
+      shown_as: columns
+      values:
+        math_easy: {id: dat-3e81c4, name: "MATH, levels 1-2", what: "1,819 questions from MATH's four nearest subjects, in their own wording (Hendrycks 2021, MIT)"}
+        svamp: {id: dat-a96d02, name: "SVAMP", what: "999 arithmetic word problems"}
+        svamp_bare: {id: dat-71fb5e, name: "SVAMP, bare sums", what: "the same 999 sums written as 'Calculate 290/2.'; right here and wrong on SVAMP means the model can't read the story"}
+    tries:
+      name: Tries
+      shown_as: halves
+      values:
+        best_of_1: {name: "Best of 1"}
+        best_of_4: {name: "Best of 4"}
+        best_of_16: {name: "Best of 16"}
+        best_of_64: {name: "Best of 64"}
+    rl_kind:
+      name: Kind RL trains on
+      shown_as: rows
+      values:
+        add_sub_multiple: {name: "Long sums", what: "arithmetic__add_sub_multiple, in the RL zone"}
+        sort: {name: "Sorting longer lists", what: "comparison__sort, in the RL zone"}
+        swr_p_level_set: {name: "Probability, level set"}
+        swr_p_sequence: {name: "Probability, sequence"}
+  same:
+    start: {name: "Starting weights", value: "mdl-a1161c, experiment 3's 30M final weights"}
+    answers_only: {name: "Answers only", value: "no worked steps, no chain of thought (Anurag, 2026-12-16: a separate vertical, like SFT or RL)"}
+    reward: {name: "Reward", value: "1 for an exact match with the rule's answer, 0 otherwise"}
+    tests_untouched: {name: "Test sets", value: "DeepMind's interpolation and extrapolation sets, our own test set and the outside sets are never trained on"}
+    decoding: {name: "Decoding", value: "greedy for the first try; sampling at one fixed temperature for best of k, the temperature set in the RL worker's plan"}
+    scoring: {name: "Scoring", value: "exact match of the whole answer"}
+    gpus: {name: "GPU use", value: "every Minerva job at least 80% busy, aiming for 95%"}
+
+approaches:
+  apr-bb5d62:
+    name: "RL against the rule"
+    dimension: model
+    home: sg-aeec08
+    rests_on: true
+    fixed: "GRPO, answers only: k attempts per problem (default 16), reward 1 for an exact match, advantage relative to the group, groups all right or all wrong skipped, a small KL penalty to the start, difficulty per kind kept at about 30 to 70% right; problems from the fixed DeepMind generator in the RL zone, up to just short of the extrapolation settings, on the RL kinds only; the run's settings in the worker's plan, approved by Anurag before it runs"
+    values: [mdl-857d0c]
+
+procedures:
+  greedy_scoring:
+    name: "First try"
+    covers: {model: [mdl-a1161c, mdl-857d0c, mdl-4375c4, mdl-9676c4]}
+    reading: "each test question given alone, the answer generated greedily until the end mark, correct only on an exact match of the whole answer"
+  sampled_scoring:
+    name: "Best of k"
+    covers: {tries: [best_of_1, best_of_4, best_of_16, best_of_64]}
+    reading: "64 answers sampled per question at the fixed temperature; best of k is the share of questions with at least one exact match among k, estimated from the 64 without bias"
+  training_log:
+    name: "During RL training"
+    covers: {rl_kind: [add_sub_multiple, sort, swr_p_level_set, swr_p_sequence]}
+    reading: "read from the RL run's log: the success rate per kind at the start and the end, the level each kind reached, and the share of groups skipped as all wrong or all right"
+
+grids:
+  past_the_edge:
+    title: "Does RL carry the model past its training text?"
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-4375c4, mdl-9676c4]}
+    columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
+    halves: {dimension: kind_group, values: [chaining, probability]}
+    measure: "exact-match accuracy on the first try, the mean over the cell's kinds' own shares"
+    cell:
+      keys:
+        questions: {says: "test questions scored in the cell's kinds", kind: count}
+        accuracy: {says: "exact-match accuracy, the mean over the cell's kinds, in percent", kind: value}
+      checks:
+        - says: "accuracy is at least 0"
+          rule: "accuracy >= 0"
+        - says: "accuracy is at most 100"
+          rule: "accuracy <= 100"
+      display: "accuracy"
+    procedures: [greedy_scoring]
+
+  other_kinds:
+    title: "Does it carry over to kinds RL never trained on?"
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-4375c4]}
+    columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
+    halves: {dimension: kind_group, values: [held_out]}
+    measure: "exact-match accuracy on the first try, the mean over the held-out kinds' own shares"
+    cell:
+      keys:
+        questions: {says: "test questions scored in the held-out kinds", kind: count}
+        accuracy: {says: "exact-match accuracy, the mean over the held-out kinds, in percent", kind: value}
+      checks:
+        - says: "accuracy is at least 0"
+          rule: "accuracy >= 0"
+      display: "accuracy"
+    procedures: [greedy_scoring]
+
+  outside_wording:
+    title: "Does it carry outside DeepMind's wording?"
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-4375c4]}
+    columns: {dimension: outside, values: [math_easy, svamp, svamp_bare]}
+    measure: "exact-match accuracy on the first try over the dataset's questions"
+    cell:
+      keys:
+        questions: {says: "the dataset's questions scored", kind: count}
+        accuracy: {says: "share of answers matching exactly, in percent", kind: value}
+      checks:
+        - says: "accuracy is at least 0"
+          rule: "accuracy >= 0"
+      display: "accuracy"
+    procedures: [greedy_scoring]
+
+  sharpening:
+    title: "Did RL sharpen what the model could already do, or teach it something new?"
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c]}
+    columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
+    halves: {dimension: tries, values: [best_of_1, best_of_4, best_of_16, best_of_64]}
+    measure: "share of questions with at least one exact match among k tries, over the RL kinds; RL's first try above the start's best of 64 means something new"
+    cell:
+      keys:
+        questions: {says: "test questions scored", kind: count}
+        best_of_k: {says: "share of questions with at least one exact match among k tries, in percent", kind: value}
+      checks:
+        - says: "a share is between 0 and 100"
+          rule: "best_of_k >= 0"
+      display: "best_of_k"
+    procedures: [sampled_scoring]
+
+  reachable:
+    title: "Could the model reach right answers often enough to learn from them?"
+    rows: {dimension: rl_kind, values: [add_sub_multiple, sort, swr_p_level_set, swr_p_sequence]}
+    columns: {dimension: model, values: [mdl-857d0c]}
+    measure: "during RL training: the success rate at the start and the end, the level reached, and the groups skipped as all wrong or all right"
+    cell:
+      keys:
+        start_rate: {says: "share of attempts right in the first 1% of RL steps, in percent", kind: value}
+        end_rate: {says: "share of attempts right in the last 1% of RL steps, in percent", kind: value}
+        level_reached: {says: "the highest generator level the kind held for at least 5% of steps", kind: value}
+        groups: {says: "groups of attempts drawn for the kind", kind: count}
+        all_wrong: {says: "groups where every attempt was wrong, skipped", kind: count}
+        all_right: {says: "groups where every attempt was right, skipped", kind: count}
+      checks:
+        - says: "skipped groups can't outnumber the groups drawn"
+          rule: "all_wrong + all_right <= groups"
+      display: "end_rate"
+    procedures: [training_log]

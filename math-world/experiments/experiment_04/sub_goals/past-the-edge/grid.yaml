@@ -1,0 +1,6 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_04/sub_goals/past-the-edge/grid.yaml
+# Grid of sg-aeec08, Past the edge: does RL carry the model past its training text. Written by the thinking session; workers only fill runs.
+sub_goal: sg-aeec08
+kind: independent
+inherits: experiment/past_the_edge

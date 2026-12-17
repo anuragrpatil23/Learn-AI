@@ -1,0 +1,6 @@
+# COPY of the vault's grid, written by kai-workspace/scripts/copy-grids.py. Do not edit here.
+# Source: vault: lifeblood_systems/sfresearch/projects/learn-ai/execution/experiments/experiment_04/sub_goals/right-answers-within-reach/grid.yaml
+# Grid of sg-1ce23c, Within reach: could the model reach right answers often enough to learn from them. Written by the thinking session; workers only fill runs.
+sub_goal: sg-1ce23c
+kind: independent
+inherits: experiment/reachable

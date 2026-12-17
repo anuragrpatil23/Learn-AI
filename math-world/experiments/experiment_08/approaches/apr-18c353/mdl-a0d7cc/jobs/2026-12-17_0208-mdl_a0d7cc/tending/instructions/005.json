@@ -1,0 +1,7 @@
+{
+ "by": "tender",
+ "saw": "The rollback just before this one.",
+ "concluded": "Its weights have to be read to know they are snapshot 7,000's.",
+ "why": "An edit that adds zero, so the job writes the weights down right after the rollback. It changes nothing.",
+ "edit": "nothing.py"
+}

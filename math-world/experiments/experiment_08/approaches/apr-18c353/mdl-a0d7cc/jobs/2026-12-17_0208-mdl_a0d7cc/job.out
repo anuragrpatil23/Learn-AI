@@ -1,0 +1,33 @@
+tend_job: /sc/arion/scratch/patila06/venvs/learn-ai-venv/bin/python /sc/arion/work/patila06/PersonalGit/Learn-AI-tend/math-world/tend/live.py --run /sc/arion/scratch/patila06/learn-ai/runs/tend-trial-1 --data /sc/arion/scratch/patila06/datasets/dat-ba8885/prepared --size 30m --every 3500 --minutes 20
+from 0 pieces; compiled 44 s, ready 44 s
+instruction 1 {"ok": false, "error": "ValueError: not a kind, a cell or a loaded pool: ['arithmetic__no_such_kind']"}
+{"step": 1000, "pieces": 60994214, "share": 0.00213, "loss": 0.96530681848526, "a_loss": 1.0612752428980377, "lr": 0.00021327802240112006, "gnorm": 0.6388964653015137, "pool_questions": 0, "pieces_per_s": 915165, "minutes": 1.89}
+{"step": 2000, "pieces": 122002686, "share": 0.00427, "loss": 0.9077930450439453, "a_loss": 0.8401919615747487, "lr": 0.00042681879943997204, "gnorm": 0.23987126350402832, "pool_questions": 0, "pieces_per_s": 912040, "minutes": 3.01}
+{"step": 3000, "pieces": 182998161, "share": 0.00641, "loss": 0.8624650239944458, "a_loss": 0.727345274023889, "lr": 0.000640314389219461, "gnorm": 0.1778612583875656, "pool_questions": 0, "pieces_per_s": 915272, "minutes": 4.12}
+snapshot at step 3,500: training paused 9.6 s; accuracy 0.2753
+instruction 2 {"ok": true}
+{"step": 4000, "pieces": 244000334, "share": 0.00854, "loss": 0.8619053363800049, "a_loss": 0.65250292447235, "lr": 0.0008538307140357019, "gnorm": 0.14373105764389038, "pool_questions": 3844, "pieces_per_s": 895125, "minutes": 5.4}
+{"step": 5000, "pieces": 305046595, "share": 0.01068, "loss": 0.8486354351043701, "a_loss": 0.5966864607805609, "lr": 0.0009999989675547269, "gnorm": 0.1317630559206009, "pool_questions": 25988, "pieces_per_s": 888180, "minutes": 6.53}
+{"step": 6000, "pieces": 366077266, "share": 0.01281, "loss": 0.8401116132736206, "a_loss": 0.5487671468307903, "lr": 0.0009999820942959952, "gnorm": 0.1274104118347168, "pool_questions": 48039, "pieces_per_s": 910166, "minutes": 7.65}
+{"step": 7000, "pieces": 427127289, "share": 0.01495, "loss": 0.8331153988838196, "a_loss": 0.5141310726023467, "lr": 0.000999944527904402, "gnorm": 0.12793293595314026, "pool_questions": 70089, "pieces_per_s": 908454, "minutes": 8.77}
+snapshot at step 7,000: training paused 8.2 s; accuracy 0.3844
+instruction 3 {"ok": true, "edited": {"blocks.9.down.weight": {"moved": 0.8934114575386047, "size": 44.670570373535156, "values_changed": 1048576}}}
+{"step": 8000, "pieces": 488178579, "share": 0.01709, "loss": 0.8296233415603638, "a_loss": 0.4875113992032912, "lr": 0.0009998862720055244, "gnorm": 0.12347486615180969, "pool_questions": 92085, "pieces_per_s": 890013, "minutes": 10.04}
+{"step": 9000, "pieces": 549219606, "share": 0.01922, "loss": 0.8027395009994507, "a_loss": 0.46148729427397706, "lr": 0.0009998073431144714, "gnorm": 0.08061781525611877, "pool_questions": 114038, "pieces_per_s": 909171, "minutes": 11.16}
+{"step": 10000, "pieces": 610254052, "share": 0.02136, "loss": 0.80693519115448, "a_loss": 0.4447205015807611, "lr": 0.00099970774956395, "gnorm": 0.08445554226636887, "pool_questions": 136327, "pieces_per_s": 911495, "minutes": 12.29}
+snapshot at step 10,500: training paused 8.1 s; accuracy 0.4496
+instruction 4 {"ok": true}
+instruction 5 {"ok": true, "edited": {"blocks.9.down.weight": {"moved": 0.0, "size": 43.21171951293945, "values_changed": 0}}}
+{"step": 11000, "pieces": 671286487, "share": 0.0235, "loss": 0.8223232626914978, "a_loss": 0.5088382458709607, "lr": 0.0009995874927170272, "gnorm": 0.10517819970846176, "pool_questions": 158701, "pieces_per_s": 885644, "minutes": 13.56}
+{"step": 12000, "pieces": 732325623, "share": 0.02563, "loss": 0.8316824436187744, "a_loss": 0.4850108221615169, "lr": 0.000999446560085815, "gnorm": 0.11914996802806854, "pool_questions": 180794, "pieces_per_s": 910316, "minutes": 14.68}
+{"step": 13000, "pieces": 793369308, "share": 0.02777, "loss": 0.813328206539154, "a_loss": 0.45884936596808706, "lr": 0.0009992849543887627, "gnorm": 0.13664019107818604, "pool_questions": 202777, "pieces_per_s": 910682, "minutes": 15.8}
+{"step": 14000, "pieces": 854404658, "share": 0.02991, "loss": 0.808545708656311, "a_loss": 0.4424845569511682, "lr": 0.0009991027219939997, "gnorm": 0.10375986248254776, "pool_questions": 225138, "pieces_per_s": 909177, "minutes": 16.92}
+snapshot at step 14,000: training paused 8.1 s; accuracy 0.4419
+instruction 6 {"ok": true}
+instruction 7 {"ok": true}
+{"step": 15000, "pieces": 915459211, "share": 0.03204, "loss": 0.8156849145889282, "a_loss": 0.42383859499046367, "lr": 0.0009988997804804157, "gnorm": 0.11497089266777039, "pool_questions": 247359, "pieces_per_s": 907066, "minutes": 18.18}
+{"step": 16000, "pieces": 976512220, "share": 0.03418, "loss": 0.8115607500076294, "a_loss": 0.40844480877166817, "lr": 0.0009986762013543197, "gnorm": 0.10355756431818008, "pool_questions": 269258, "pieces_per_s": 905685, "minutes": 19.31}
+snapshot at step 16,613: training paused 8.2 s; accuracy 0.4792
+stopped {"step": 16613, "pieces": 1013947526, "share": 0.03549} to resume
+labbook: wrote /sc/arion/work/patila06/PersonalGit/Learn-AI-tend/math-world/experiments/experiment_08/approaches/apr-18c353/mdl-a0d7cc/jobs/2026-12-17_0208-mdl_a0d7cc
+{"exit_status": 0, "run": "/sc/arion/scratch/patila06/learn-ai/runs/tend-trial-1", "busy_percent_by_gpu": {"0": 77.5}, "busy_last_10_min": {"0": 80.7}, "peak_gpu_mib": {"0": 17259}, "gpus": {"0": "NVIDIA H100 80GB HBM3 (81559 MiB)"}, "wall_minutes": 20.17, "step": 16613, "pieces": 1013947526, "share": 0.03549, "done": false, "pool_questions": 282601, "seconds": {"before_first_step": 43.6, "whole": 1208.6, "snapshots": 42.1}}

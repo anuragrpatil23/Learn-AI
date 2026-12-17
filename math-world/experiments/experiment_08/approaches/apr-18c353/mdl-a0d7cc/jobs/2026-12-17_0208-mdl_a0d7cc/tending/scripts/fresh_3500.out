@@ -1,0 +1,25 @@
+step 3500: 876 asked, 84 left out (in a test set or a pool)
+     2 of   29  What is, spaced   What is 36 - 1 - 87? -52, not -83; What is 44 + 6? 50, not 68
+     2 of   29  What is, tight   What is 36-1-87? -52, not -333; What is 44+6? 50, not 40
+     1 of   29  What is, space before   What is 36 -1 -87? -52, not -80; What is 44 +6? 50, not 60
+     1 of   29  What is, space after   What is 36- 1- 87? -52, not -82; What is 44+ 6? 50, not 68
+     2 of   30  Calculate, spaced   Calculate 36 - 1 - 87. -52, not -83; Calculate 44 + 6. 50, not 68
+     2 of   30  Calculate, tight   Calculate 36-1-87. -52, not -73; Calculate 44+6. 50, not 48
+     3 of   30  Calculate, space before   Calculate 36 -1 -87. -52, not -83; Calculate 44 +6. 50, not 48
+     1 of   30  Calculate, space after   Calculate 36- 1- 87. -52, not -83; Calculate 44+ 6. 50, not 68
+     5 of   40  bare, spaced   5 - 8 -3, not -4; 36 - 1 - 87 -52, not -10
+     4 of   40  bare, tight   5-8 -3, not 5; 36-1-87 -52, not 33
+     2 of   40  bare, space before   5 -8 -3, not -4; 36 -1 -87 -52, not -103
+     2 of   40  bare, space after   5- 8 -3, not -4; 36- 1- 87 -52, not -83
+     0 of   40  in brackets, spaced   What is (5 - 8)? -3, not 1; What is (36 - 1 - 87)? -52, not -10
+     0 of   40  in brackets, tight   What is (5-8)? -3, not -5; What is (36-1-87)? -52, not -3
+     1 of   40  in brackets, space before   What is (5 -8)? -3, not -5; What is (36 -1 -87)? -52, not -104
+     2 of   40  in brackets, space after   What is (5- 8)? -3, not -1; What is (36- 1- 87)? -52, not -10
+     1 of   40  Let x, spaced   Let x = 36 - 1 - 87. What is x? -52, not -102; Let x = 44 + 6. What is x? 50, not 48
+     1 of   40  Let x, tight   Let x = 5-8. What is x? -3, not 4; Let x = 36-1-87. What is x? -52, not -87
+     2 of   40  Let x, space before   Let x = 5 -8. What is x? -3, not -5; Let x = 36 -1 -87. What is x? -52, not -102
+     2 of   40  Let x, space after   Let x = 36- 1- 87. What is x? -52, not -103; Let x = 44+ 6. What is x? 50, not 48
+     1 of   40  value of, spaced   What is the value of 5 - 8? -3, not -1; What is the value of 36 - 1 - 87? -52, not -70
+     1 of   40  value of, tight   What is the value of 5-8? -3, not -5; What is the value of 36-1-87? -52, not -33
+     2 of   40  value of, space before   What is the value of 5 -8? -3, not -5; What is the value of 36 -1 -87? -52, not -83
+     0 of   40  value of, space after   What is the value of 5- 8? -3, not -4; What is the value of 36- 1- 87? -52, not -83

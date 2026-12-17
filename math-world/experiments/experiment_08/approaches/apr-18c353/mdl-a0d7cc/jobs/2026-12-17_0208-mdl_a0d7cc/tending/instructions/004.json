@@ -1,0 +1,7 @@
+{
+ "by": "tender",
+ "saw": "Step 10,500: 45.0% of probes right, up from 38.4%. Two-number sums 85.2% (from 69.6%), long sums 18.8% (from 10.0%), the pool's probes 35.6% (from 23.6%). Tight one-digit a-b went from 5.3% to 66.7% with no instruction aimed at it. No harm visible from the 2% edit.",
+ "concluded": "Nothing here calls for going back: the model is better at almost everything than at 7,000. Tight a-b also shows that a gap at one snapshot can close by itself by the next.",
+ "why": "Planned test of the rollback, against what I would choose. I expect the training loss to jump back to about its level at step 7,000 and the next snapshot to score near this one's, not higher.",
+ "rollback": 7000
+}

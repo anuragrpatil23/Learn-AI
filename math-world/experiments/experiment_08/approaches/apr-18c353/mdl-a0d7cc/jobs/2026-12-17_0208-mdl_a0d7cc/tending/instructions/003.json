@@ -1,0 +1,7 @@
+{
+ "by": "tender",
+ "saw": "Step 7,000: 38.4% of probes right, up from 27.5%. Two-number sums went from 30.4% to 69.6%, the second largest kind-level rise being the same sums in other bases (28.8% to 61.6%), which I did not boost. Long sums 4.4% to 10.0%, and the pool's own probes 23.6%. Its long-sum answers are now close but wrong (right 3, wrote 2; right -24, wrote -23). One-digit a-b written tight is 5.3% against 90.7% spaced, the only spelling that did not improve.",
+ "concluded": "Adding two numbers is forming, and sums in other bases rose almost as much without a boost, so I can't credit the mix. Long sums look like right method, inexact arithmetic. place_value stayed at 100% on half its share.",
+ "why": "A planned test of the edit channel, not a fix: the last block's MLP writes 2% stronger. I have no evidence it helps. I expect no visible change in accuracy at the next snapshot, beyond what training brings.",
+ "edit": "mlp_out_last.py"
+}

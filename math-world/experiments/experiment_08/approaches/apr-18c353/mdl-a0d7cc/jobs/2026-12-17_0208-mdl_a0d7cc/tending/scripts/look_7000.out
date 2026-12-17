@@ -1,0 +1,32 @@
+3500 {'accuracy': 0.2753, 'answer_loss': 0.7391, 'question_loss': 0.9582} {} {'arithmetic__add_or_sub': 0.304, 'arithmetic__add_sub_multiple': 0.044, 'numbers__place_value': 1.0, 'arithmetic__mixed': 0.064} easy long sums 0.0714
+   spacing {'1 digit, a + b': 0.3467, '1 digit, a +b': 0.2933, '1 digit, a+ b': 0.2933, '1 digit, a+b': 0.1733, '1 digit, a - b': 0.4, '1 digit, a -b': 0.28, '1 digit, a- b': 0.2933, '1 digit, a-b': 0.0667, '2 digits, a + b': 0.2533, '2 digits, a +b': 0.1867, '2 digits, a+ b': 0.24, '2 digits, a+b': 0.1867, '2 digits, a - b': 0.2133, '2 digits, a -b': 0.12, '2 digits, a- b': 0.1733, '2 digits, a-b': 0.0533}
+7000 {'accuracy': 0.3844, 'answer_loss': 0.5848, 'question_loss': 0.9376} {'pool:sums_level2': {'n': 250, 'accuracy': 0.236, 'answer_loss': 0.8777}} {'arithmetic__add_or_sub': 0.696, 'arithmetic__add_sub_multiple': 0.1, 'numbers__place_value': 1.0, 'arithmetic__mixed': 0.156} easy long sums 0.1905
+   spacing {'1 digit, a + b': 0.8533, '1 digit, a +b': 0.8533, '1 digit, a+ b': 0.7867, '1 digit, a+b': 0.5867, '1 digit, a - b': 0.9067, '1 digit, a -b': 0.8, '1 digit, a- b': 0.4267, '1 digit, a-b': 0.0533, '2 digits, a + b': 0.8133, '2 digits, a +b': 0.7867, '2 digits, a+ b': 0.7333, '2 digits, a+b': 0.68, '2 digits, a - b': 0.8933, '2 digits, a -b': 0.76, '2 digits, a- b': 0.84, '2 digits, a-b': 0.4267}
+-0.032 to 0.712 numbers__is_factor
+-0.028 to 0.084 numbers__list_prime_factors_composed
+-0.008 to 0.532 numbers__is_prime
+-0.008 to 0.512 numbers__is_prime_composed
++0.000 to 1.000 numbers__place_value
++0.004 to 0.020 polynomials__expand
++0.220 to 0.704 measurement__conversion
++0.232 to 0.568 algebra__sequence_next_term
++0.236 to 0.748 comparison__sort
++0.252 to 0.772 comparison__closest
++0.256 to 0.652 calculus__differentiate
++0.280 to 0.692 comparison__kth_biggest
++0.328 to 0.616 arithmetic__add_or_sub_in_base
++0.392 to 0.696 arithmetic__add_or_sub
+   What is the value of (-5 - -6) + (4 - (-2 + 4))? | right 3 | wrote 2
+   Evaluate -6 - ((4 + -5 - 0) + 4). | right -9 | wrote -10
+   Evaluate (-2 + (2 - 1) - 5) + 1. | right -5 | wrote -4
+   Evaluate 25 + -22 - (-1 - (-2 - 6)). | right -4 | wrote -2
+   0 - (22 + -21 - (16 + 2)) | right 17 | wrote 15
+   Evaluate 30 - (13 - 15 - -17). | right 15 | wrote 11
+   Evaluate 44 - (39 + -31 + 15). | right 21 | wrote -1
+   What is the value of (5 - 22) + -4 + -5 + 5 + -3? | right -24 | wrote -23
+   What is 7 + 3? | right 10 | wrote 8
+   What is 4 + 6? | right 10 | wrote 10
+   What is 6 + 8? | right 14 | wrote 14
+   What is 7 + 6? | right 13 | wrote 11
+   What is 3 +9? | right 12 | wrote 12
+   What is 1 +9? | right 10 | wrote 9

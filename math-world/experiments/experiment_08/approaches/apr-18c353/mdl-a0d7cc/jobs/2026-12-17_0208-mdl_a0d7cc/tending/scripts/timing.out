@@ -1,0 +1,33 @@
+cores [61, 62, 63] torch threads 3 data limit GB 16.0 sees a GPU: False nice 10
+reserving 8 GB: allowed
+reserving 17 GB: refused
+look.at(7000): 0.45 s
+L.run, 32 questions, everything kept: 0.08 s
+step 7000: 408 asked, 24 left out (in a test set or a pool)
+     3 of   15  What is, spaced   
+     2 of   15  What is, tight   
+     2 of   15  What is, space before   
+     3 of   15  What is, space after   
+     3 of   15  Calculate, spaced   
+     2 of   15  Calculate, tight   
+     2 of   15  Calculate, space before   
+     4 of   15  Calculate, space after   
+     5 of   18  bare, spaced   
+     5 of   18  bare, tight   
+     5 of   18  bare, space before   
+     6 of   18  bare, space after   
+     4 of   18  in brackets, spaced   
+     0 of   18  in brackets, tight   
+     2 of   18  in brackets, space before   
+     2 of   18  in brackets, space after   
+     6 of   18  Let x, spaced   
+     0 of   18  Let x, tight   
+     3 of   18  Let x, space before   
+     3 of   18  Let x, space after   
+     3 of   18  value of, spaced   
+     1 of   18  value of, tight   
+     4 of   18  value of, space before   
+     5 of   18  value of, space after   
+fresh.check, 432 cases: 2.53 s
+L.run, 64 questions, one head zeroed, 80 heads: 11.51 s
+peak memory 0.90 GB, processor seconds 43

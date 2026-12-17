@@ -1,0 +1,14 @@
+{
+ "by": "tender",
+ "saw": "Step 3,500: 27.5% of probes right. Sums of two numbers 30.4%, sums of many numbers with brackets 4.4% (easy ones 7.1%). Its replies to the long sums are often a small negative number with the wrong size: 30 - (13 - 15 - -17) got -1, right is 15. numbers__place_value is already at 100%.",
+ "concluded": "Adding two numbers is only half formed, so carrying a running total through brackets has little to stand on. It's too early to say whether the long sums need help or only more time.",
+ "why": "The trial needs a pool and a mix followed. The least wasteful way: short sums of many numbers (4 or 5) at 2 in 100, twice the two-number sums they rest on, half of place_value, which is learnt. I expect arithmetic__add_or_sub and add_sub_multiple|easy to be a little higher at the next snapshot, though they would rise anyway, so this trial can't show the mix did it.",
+ "add_pools": [
+  "sums_level2"
+ ],
+ "mix": {
+  "pool:sums_level2": 0.02,
+  "arithmetic__add_or_sub": 2,
+  "numbers__place_value": 0.5
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "by": "tender",
+ "saw": "Nothing yet: this one is a planned test, sent before the first snapshot.",
+ "concluded": "A mix that names a kind that doesn't exist should be refused, and the lr beside it should not be applied either.",
+ "why": "Planned mistake, to see that a wrong instruction changes nothing.",
+ "mix": {
+  "arithmetic__no_such_kind": 2
+ },
+ "lr": 0.5
+}

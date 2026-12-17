@@ -1,0 +1,36 @@
+3500 {'accuracy': 0.2753, 'answer_loss': 0.7391, 'question_loss': 0.9582} {} {'arithmetic__add_or_sub': 0.304, 'arithmetic__add_sub_multiple': 0.044, 'numbers__place_value': 1.0, 'arithmetic__mixed': 0.064} easy long sums 0.0714
+   spacing {'1 digit, a + b': 0.3467, '1 digit, a +b': 0.2933, '1 digit, a+ b': 0.2933, '1 digit, a+b': 0.1733, '1 digit, a - b': 0.4, '1 digit, a -b': 0.28, '1 digit, a- b': 0.2933, '1 digit, a-b': 0.0667, '2 digits, a + b': 0.2533, '2 digits, a +b': 0.1867, '2 digits, a+ b': 0.24, '2 digits, a+b': 0.1867, '2 digits, a - b': 0.2133, '2 digits, a -b': 0.12, '2 digits, a- b': 0.1733, '2 digits, a-b': 0.0533}
+7000 {'accuracy': 0.3844, 'answer_loss': 0.5848, 'question_loss': 0.9376} {'pool:sums_level2': {'n': 250, 'accuracy': 0.236, 'answer_loss': 0.8777}} {'arithmetic__add_or_sub': 0.696, 'arithmetic__add_sub_multiple': 0.1, 'numbers__place_value': 1.0, 'arithmetic__mixed': 0.156} easy long sums 0.1905
+   spacing {'1 digit, a + b': 0.8533, '1 digit, a +b': 0.8533, '1 digit, a+ b': 0.7867, '1 digit, a+b': 0.5867, '1 digit, a - b': 0.9067, '1 digit, a -b': 0.8, '1 digit, a- b': 0.4267, '1 digit, a-b': 0.0533, '2 digits, a + b': 0.8133, '2 digits, a +b': 0.7867, '2 digits, a+ b': 0.7333, '2 digits, a+b': 0.68, '2 digits, a - b': 0.8933, '2 digits, a -b': 0.76, '2 digits, a- b': 0.84, '2 digits, a-b': 0.4267}
+10500 {'accuracy': 0.4496, 'answer_loss': 0.5069, 'question_loss': 0.9269} {'pool:sums_level2': {'n': 250, 'accuracy': 0.356, 'answer_loss': 0.6285}} {'arithmetic__add_or_sub': 0.852, 'arithmetic__add_sub_multiple': 0.188, 'numbers__place_value': 0.996, 'arithmetic__mixed': 0.252} easy long sums 0.3452
+   spacing {'1 digit, a + b': 0.9067, '1 digit, a +b': 0.92, '1 digit, a+ b': 0.7867, '1 digit, a+b': 0.7867, '1 digit, a - b': 1.0, '1 digit, a -b': 0.9867, '1 digit, a- b': 0.8267, '1 digit, a-b': 0.6667, '2 digits, a + b': 0.9333, '2 digits, a +b': 0.88, '2 digits, a+ b': 0.8933, '2 digits, a+b': 0.64, '2 digits, a - b': 0.9467, '2 digits, a -b': 0.8667, '2 digits, a- b': 0.92, '2 digits, a-b': 0.7467}
+14000 {'accuracy': 0.4419, 'answer_loss': 0.5121, 'question_loss': 0.9278} {'pool:sums_level2': {'n': 250, 'accuracy': 0.288, 'answer_loss': 0.6618}} {'arithmetic__add_or_sub': 0.848, 'arithmetic__add_sub_multiple': 0.172, 'numbers__place_value': 1.0, 'arithmetic__mixed': 0.244} easy long sums 0.3214
+   spacing {'1 digit, a + b': 0.9867, '1 digit, a +b': 0.88, '1 digit, a+ b': 0.96, '1 digit, a+b': 0.76, '1 digit, a - b': 0.92, '1 digit, a -b': 0.9333, '1 digit, a- b': 0.7467, '1 digit, a-b': 0.5067, '2 digits, a + b': 0.92, '2 digits, a +b': 0.84, '2 digits, a+ b': 0.92, '2 digits, a+b': 0.6533, '2 digits, a - b': 0.8, '2 digits, a -b': 0.92, '2 digits, a- b': 0.8, '2 digits, a-b': 0.8}
+-0.064 to 0.680 algebra__sequence_next_term
+-0.056 to 0.448 arithmetic__mul_div_multiple
+-0.048 to 0.732 numbers__is_factor
+-0.044 to 0.544 numbers__is_prime
+-0.040 to 0.736 calculus__differentiate
+-0.040 to 0.108 polynomials__evaluate
++0.020 to 0.544 numbers__gcd
++0.020 to 0.264 polynomials__coefficient_named
++0.024 to 0.396 numbers__round_number_composed
++0.028 to 0.228 polynomials__compose
++0.028 to 0.536 arithmetic__nearest_integer_root
++0.040 to 0.344 probability__swr_p_level_set
++0.040 to 0.248 algebra__linear_2d
++0.052 to 0.488 algebra__linear_1d_composed
+   What is the value of (-5 - -6) + (4 - (-2 + 4))? | right 3 | wrote 2
+   Evaluate -6 - ((4 + -5 - 0) + 4). | right -9 | wrote -10
+   Evaluate (-2 + (2 - 1) - 5) + 1. | right -5 | wrote -4
+   Evaluate 25 + -22 - (-1 - (-2 - 6)). | right -4 | wrote -4
+   0 - (22 + -21 - (16 + 2)) | right 17 | wrote 14
+   Evaluate 30 - (13 - 15 - -17). | right 15 | wrote 14
+   Evaluate 44 - (39 + -31 + 15). | right 21 | wrote 25
+   What is the value of (5 - 22) + -4 + -5 + 5 + -3? | right -24 | wrote -21
+   What is 7 + 3? | right 10 | wrote 10
+   What is 4 + 6? | right 10 | wrote 10
+   What is 6 + 8? | right 14 | wrote 14
+   What is 7 + 6? | right 13 | wrote 13
+   What is 3 +9? | right 12 | wrote 12
+   What is 1 +9? | right 10 | wrote 9

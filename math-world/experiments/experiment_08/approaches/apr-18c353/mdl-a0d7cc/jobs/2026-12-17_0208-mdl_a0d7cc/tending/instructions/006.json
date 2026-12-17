@@ -1,0 +1,4 @@
+{"by": "tender",
+ "saw": "Step 14,000: 44.2% of probes right against 45.0% at step 10,500, as I expected after the rollback: this model has had about 6,700 useful steps since 3,500 less the 3,800 thrown away. The pool's probes are at 28.8% against 35.6%, two-number sums 84.8% against 85.2%.",
+ "concluded": "About 3,800 steps of reading were spent on getting back to the same place, which is the price of a rollback when nothing was wrong.",
+ "why": "A note: nothing to change in the last minutes of the trial."}

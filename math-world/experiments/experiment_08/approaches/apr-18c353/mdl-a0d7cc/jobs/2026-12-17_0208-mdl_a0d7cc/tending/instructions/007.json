@@ -1,0 +1,4 @@
+{"by": "tender",
+ "saw": "A mistake in my note 006: its count of useful steps is wrong.",
+ "concluded": "The rollback at step 10,790 went back to step 7,000, so 3,790 steps were thrown away, and the model at step 14,000 has had 10,210 steps of training, against 10,500 at snapshot 3. That fits its slightly lower score.",
+ "why": "A correction, nothing else."}

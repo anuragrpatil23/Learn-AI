@@ -1,0 +1,7 @@
+{"step": 280, "pieces": 17071827, "share": 0.0006, "instruction": 1, "by": "tender", "ok": false, "error": "ValueError: not a kind, a cell or a loaded pool: ['arithmetic__no_such_kind']"}
+{"step": 3820, "pieces": 233012335, "share": 0.00816, "instruction": 2, "by": "tender", "ok": true}
+{"step": 7270, "pieces": 443613651, "share": 0.01553, "instruction": 3, "by": "tender", "ok": true, "edited": {"blocks.9.down.weight": {"moved": 0.8934114575386047, "size": 44.670570373535156, "values_changed": 1048576}}}
+{"step": 10790, "pieces": 658476070, "share": 0.02305, "instruction": 4, "by": "tender", "ok": true}
+{"step": 10800, "pieces": 659086215, "share": 0.02307, "instruction": 5, "by": "tender", "ok": true, "edited": {"blocks.9.down.weight": {"moved": 0.0, "size": 43.21171951293945, "values_changed": 0}}}
+{"step": 14200, "pieces": 866619890, "share": 0.03033, "instruction": 6, "by": "tender", "ok": true}
+{"step": 14360, "pieces": 876391963, "share": 0.03068, "instruction": 7, "by": "tender", "ok": true}

@@ -1,0 +1,66 @@
+1.677 s by the clock (timing every operation slows it down)
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                  cudaStreamSynchronize        65.86%     997.207ms        65.86%     997.207ms       6.648ms       0.000us         0.00%       0.000us       0.000us           150  
+                                       cudaLaunchKernel         5.69%      86.167ms         5.69%      86.167ms       3.408us       0.000us         0.00%       0.000us       0.000us         25287  
+                         aten::_cudnn_attention_forward         4.22%      63.939ms         4.96%      75.093ms     102.868us     757.688ms        52.78%     757.688ms       1.038ms           730  
+                                               aten::mm         2.64%      40.020ms         3.69%      55.853ms      18.661us      87.072ms         6.07%      87.072ms      29.092us          2993  
+                                              aten::mul         2.19%      33.172ms         3.60%      54.546ms       9.112us      94.221ms         6.56%      94.221ms      15.740us          5986  
+                                            aten::empty         1.61%      24.417ms         1.61%      24.417ms       2.713us       0.000us         0.00%       0.000us       0.000us          9001  
+                                              aten::cat         1.27%      19.213ms         2.34%      35.493ms      23.982us      54.701ms         3.81%      54.701ms      36.960us          1480  
+                                            aten::copy_         1.20%      18.150ms         2.77%      41.989ms       8.201us     231.013ms        16.09%     231.013ms      45.120us          5120  
+                                              aten::add         1.06%      16.083ms         1.71%      25.929ms       8.861us      51.458ms         3.58%      51.458ms      17.586us          2926  
+                                            aten::slice         0.98%      14.861ms         1.23%      18.681ms       1.639us       0.000us         0.00%       0.000us       0.000us         11398  
+                                       cuLaunchKernelEx         0.86%      12.977ms         0.86%      12.977ms       3.555us       0.000us         0.00%       0.000us       0.000us          3650  
+                                aten::native_layer_norm         0.80%      12.094ms         2.05%      31.031ms      20.242us      43.168ms         3.01%      43.168ms      28.159us          1533  
+                                    aten::empty_strided         0.78%      11.737ms         0.78%      11.737ms       3.162us       0.000us         0.00%       0.000us       0.000us          3712  
+                                           aten::linear         0.64%       9.760ms         9.75%     147.660ms      32.813us       0.000us         0.00%     163.865ms      36.414us          4500  
+                                        aten::unsqueeze         0.62%       9.432ms         0.80%      12.108ms       1.328us       0.000us         0.00%       0.000us       0.000us          9117  
+                                       aten::as_strided         0.62%       9.330ms         0.62%       9.330ms       0.319us       0.000us         0.00%       0.000us       0.000us         29247  
+                     aten::scaled_dot_product_attention         0.60%       9.081ms        15.89%     240.530ms     164.746us       0.000us         0.00%        1.541s       1.055ms          1460  
+                                              aten::sub         0.57%       8.580ms         0.89%      13.425ms       8.757us      15.370ms         1.07%      15.370ms      10.026us          1533  
+                                            aten::where         0.56%       8.499ms         2.38%      35.984ms      22.406us       4.161ms         0.29%       9.121ms       5.679us          1606  
+                                           aten::matmul         0.53%       8.078ms         4.81%      72.858ms      23.763us       0.000us         0.00%      89.711ms      29.260us          3066  
+                                        cudaMemcpyAsync         0.47%       7.153ms         0.47%       7.153ms      37.649us       0.000us         0.00%       0.000us       0.000us           190  
+                                         aten::_to_copy         0.42%       6.402ms         2.78%      42.081ms      14.112us       0.000us         0.00%      35.312ms      11.842us          2982  
+                                            aten::fill_         0.37%       5.539ms         0.75%      11.327ms       6.628us       1.764ms         0.12%       1.764ms       1.032us          1709  
+                                             aten::view         0.36%       5.453ms         0.36%       5.453ms       0.535us       0.000us         0.00%       0.000us       0.000us         10187  
+                                             aten::gelu         0.30%       4.560ms         0.47%       7.170ms       9.823us      24.802ms         1.73%      24.802ms      33.975us           730  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.514s
+Self CUDA time total: 1.436s
+
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                         aten::_cudnn_attention_forward         4.22%      63.939ms         4.96%      75.093ms     102.868us     757.688ms        52.78%     757.688ms       1.038ms           730  
+cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wm...         0.00%       0.000us         0.00%       0.000us       0.000us     748.688ms        52.15%     748.688ms       1.117ms           670  
+                                            aten::copy_         1.20%      18.150ms         2.77%      41.989ms       8.201us     231.013ms        16.09%     231.013ms      45.120us          5120  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     116.722ms         8.13%     116.722ms      90.063us          1296  
+                                              aten::mul         2.19%      33.172ms         3.60%      54.546ms       9.112us      94.221ms         6.56%      94.221ms      15.740us          5986  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      94.026ms         6.55%      94.026ms      16.100us          5840  
+                                               aten::mm         2.64%      40.020ms         3.69%      55.853ms      18.661us      87.072ms         6.07%      87.072ms      29.092us          2993  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      78.052ms         5.44%      78.052ms      98.800us           790  
+                                            aten::index         0.24%       3.672ms         0.40%       6.055ms      12.110us      63.339ms         4.41%      63.339ms     126.679us           500  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      63.194ms         4.40%      63.194ms     143.622us           440  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      60.284ms         4.20%      60.284ms      20.230us          2980  
+                                              aten::cat         1.27%      19.213ms         2.34%      35.493ms      23.982us      54.701ms         3.81%      54.701ms      36.960us          1480  
+                                              aten::add         1.06%      16.083ms         1.71%      25.929ms       8.861us      51.458ms         3.58%      51.458ms      17.586us          2926  
+                                aten::native_layer_norm         0.80%      12.094ms         2.05%      31.031ms      20.242us      43.168ms         3.01%      43.168ms      28.159us          1533  
+void at::native::(anonymous namespace)::vectorized_l...         0.00%       0.000us         0.00%       0.000us       0.000us      43.168ms         3.01%      43.168ms      28.159us          1533  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      36.884ms         2.57%      36.884ms      25.263us          1460  
+         nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      31.738ms         2.21%      31.738ms      55.681us           570  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      29.936ms         2.09%      29.936ms      10.002us          2993  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      26.140ms         1.82%      26.140ms      10.148us          2576  
+                                             aten::gelu         0.30%       4.560ms         0.47%       7.170ms       9.823us      24.802ms         1.73%      24.802ms      33.975us           730  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      24.802ms         1.73%      24.802ms      33.975us           730  
+         nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN         0.00%       0.000us         0.00%       0.000us       0.000us      17.578ms         1.22%      17.578ms      41.853us           420  
+               nvjet_sm90_tst_176x128_64x5_1x2_h_bz_TNN         0.00%       0.000us         0.00%       0.000us       0.000us      16.414ms         1.14%      16.414ms      22.798us           720  
+                                              aten::sub         0.57%       8.580ms         0.89%      13.425ms       8.757us      15.370ms         1.07%      15.370ms      10.026us          1533  
+         nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN         0.00%       0.000us         0.00%       0.000us       0.000us      10.127ms         0.71%      10.127ms      72.334us           140  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 1.514s
+Self CUDA time total: 1.436s

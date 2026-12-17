@@ -1,0 +1,121 @@
+{
+ "id": "job-c68caf",
+ "trained_model_id": "mdl-857d0c",
+ "experiment_id": "exp-bceb77",
+ "part": null,
+ "kind": "trial",
+ "condition": {
+  "model": "mdl-857d0c"
+ },
+ "status": "done",
+ "status_reason": null,
+ "status_at": "2026-12-17T02:54:21-05:00",
+ "submitted": "2026-12-17T02:51:25-05:00",
+ "job": "287640529",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "diagnosis 2: GPU busy share of sampling with new problems each turn, batches kept to a few sizes or not, with and without cuDNN",
+ "session": "bc87e7f3-b8de-472e-af06-1b1b99df37cd",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "0d2a4c5c2eb05f9b2f239de61c44bd555eeb13b3",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-4ac206",
+ "model_kind": "pipeline",
+ "started": "2026-12-17T02:51:33-05:00",
+ "code": {
+  "commit": "0d2a4c5c2eb05f9b2f239de61c44bd555eeb13b3",
+  "dirty": false,
+  "remote": "https://github.com/anuragrpatil23/Learn-AI.git",
+  "imported": {
+   "job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/job.py",
+   "score_job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/score_job.py"
+  }
+ },
+ "command": "python /sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl_job.py",
+ "settings": {
+  "CKPT": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+  "PROBLEMS": "4096",
+  "SHARES": "comparison__sort:0.1+probability__swr_p_level_set:0.1+probability__swr_p_sequence:0.1",
+  "K": "16",
+  "MICRO_PLACES": "49152",
+  "CACHE_GB": "30",
+  "ZONE_WORKERS": "4",
+  "BENCH": "1"
+ },
+ "models": {},
+ "inputs": {},
+ "machine": {
+  "host": "lg03e04",
+  "gpu": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "job": "287640529"
+ },
+ "python": "3.12.5",
+ "packages": {
+  "nvidia-cublas": "13.1.1.3",
+  "fsspec": "2026.9.0",
+  "sympy": "1.14.0",
+  "nvidia-cuda-runtime": "13.0.96",
+  "Jinja2": "3.1.6",
+  "nvidia-nvjitlink": "13.5.79",
+  "pip": "26.3",
+  "nvidia-cufile": "1.15.1.6",
+  "nvidia-cuda-nvrtc": "13.0.88",
+  "nvidia-cuda-cupti": "13.0.85",
+  "nvidia-cusparse": "12.6.3.3",
+  "nvidia-cufft": "12.0.0.61",
+  "setuptools": "84.2.1",
+  "nvidia-nvtx": "13.0.85",
+  "torch": "2.14.1+cu130",
+  "cuda-bindings": "13.5.1",
+  "networkx": "3.7",
+  "nvidia-nvshmem-cu13": "3.4.5",
+  "nvidia-cusolver": "12.0.4.66",
+  "nvidia-curand": "10.4.0.35",
+  "cuda-pathfinder": "1.9.1",
+  "labbook": "0.1.0+ae4f6feab85a",
+  "mpmath": "1.3.0",
+  "PyYAML": "6.0.4",
+  "filelock": "4.3.3",
+  "cuda-toolkit": "13.0.3.0",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "typing_extensions": "4.16.0",
+  "MarkupSafe": "3.0.4",
+  "numpy": "2.5.5",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "triton": "3.8.0",
+  "nvidia-nccl-cu13": "2.30.7"
+ },
+ "finished": "2026-12-17T02:54:21-05:00",
+ "minutes": 2.8,
+ "results": {
+  "rl_exit_status": 0,
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0251-mdl_857d0c",
+  "start": {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+   "size": 126664184,
+   "sha256": "fcc78333183cb701c927070c56338bc40e3dd2a5c169af4bfb7533915bd9a991"
+  },
+  "peak_gpu_mib": {
+   "0": 43859
+  },
+  "busy_percent_by_gpu": {
+   "0": 38.9
+  },
+  "busy_percent_last_10_min": {
+   "0": 38.9
+  },
+  "gpus": {
+   "0": "NVIDIA H100 80GB HBM3 (81559 MiB)"
+  },
+  "wall_minutes": 2.79
+ }
+}

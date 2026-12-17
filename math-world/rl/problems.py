@@ -160,6 +160,7 @@ class Feed:
         self.count = split(kinds, n, shares)
         self.exclude, self.cut = set(exclude), Cutter()
         self.dropped = 0  # problems refused because they are in a test set or have a character not on the menu
+        self.failed = 0  # requests the generator could not finish
         self.thread = cf.ThreadPoolExecutor(1)
         self.next = None
 
@@ -173,7 +174,13 @@ class Feed:
                     raise RuntimeError(f"{k} level {level[k]}: 20 tries did not make {per} usable problems")
                 # a seed of its own for every (run, step, kind, try), so no batch repeats another
                 seed = int(np.random.SeedSequence([self.seed, step, j, tries]).generate_state(1)[0])
-                for d in self.source.generate(k, level[k], per - len(got), seed):
+                try:
+                    made = self.source.generate(k, level[k], per - len(got), seed)
+                except RuntimeError as e:  # a rare problem the generator can't finish: ask again with the next seed
+                    self.failed += 1
+                    print(f"generator failed at step {step}, {k} level {level[k]}, seed {seed}: {e}", file=sys.stderr, flush=True)
+                    continue
+                for d in made:
                     p = None if d["question"] in self.exclude else self.cut.problem(d)
                     if p is None:
                         self.dropped += 1

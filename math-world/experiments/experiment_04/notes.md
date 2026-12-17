@@ -286,3 +286,18 @@ Changed since, tested on the laptop, not yet run on an H100:
 - The full run still waits for his yes.
 
 On Minerva each job is bound to its own cores (checked by w-learn-ai-bceb77-rl-minerva on a running job), so other jobs can't take time on ours.
+
+## Third Minerva trial: stopped by the generator at step 28 (2026-12-17)
+
+job-6476d8, LSF 287638991, code ba15b07, 3.0 minutes, his mix, 4,096 problems a step. It didn't pass.
+
+- **Cause:** a rare assertion inside DeepMind's arithmetic code (`sample/arithmetic.py` line 197) makes the whole request fail. The laptop reproduces it: `generate("arithmetic__add_sub_multiple", 7, 1434, 1369159018)`. Over 31 steps' worth of problems (127,038) on the laptop, 3 requests failed.
+- **Fixed in the trainer:** a failed request is asked again with the next seed, and counted in the log (`generator_failed`). `rl_env/worker.py` is unchanged.
+- **Memory is right now:** 63.3 GB at most, no retries, no warnings.
+- **GPU busy:** 51.8% over the 3 minutes, start-up included; the queue says 47%. Still far under 80%.
+- **Seconds a step, last third:** 6.12 = sampling 2.73 + update 3.20. So 1.70 hours per 1,000 steps, each four times the first trial's step. About 1,167 of 4,098 groups were kept.
+- **Reward at step 27:** add_sub 0.572 (level 7), mul_div 0.835 (level 8), sort 0.991 (level 7), level set 0.981 and sequence 0.985 (level 5). KL 0.28 at step 25. Too short to say more.
+
+**The idle GPU is still not explained.** Ruled out so far: memory calls (trial 2), other jobs on our cores, torch's threads (torch already kept to the job's 8), and making the next batch in the background (on the laptop it takes 0.05 s of the program's own time and adds 0.1 to 0.2 ms to a decoding pass, against about 33 ms a pass on the H100).
+
+`rl/bench.py` (BENCH=1 in rl_job.py) is made to find it: one batch, the GPU's busy share for sampling and for the update apart, three ways of computing attention while decoding, and every operation timed. A few minutes, no training. Tried on the laptop, where there is no busy share to read.

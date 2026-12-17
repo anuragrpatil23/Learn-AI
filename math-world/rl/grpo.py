@@ -165,7 +165,7 @@ def save(path, net, config, state, **more):
     os.replace(str(path) + ".tmp", path)
 
 
-def main():
+def parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True, help="the starting model (final.pt)")
     ap.add_argument("--out", required=True)
@@ -200,8 +200,11 @@ def main():
     ap.add_argument("--cache-gb", type=float, default=24)
     ap.add_argument("--ckpt-steps", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1234)
-    a = ap.parse_args()
+    return ap
 
+
+def main():
+    a = parser().parse_args()
     dev = device()
     amp = dev == "cuda"
     torch.set_float32_matmul_precision("high")
@@ -284,7 +287,7 @@ def main():
         step += 1
         line = dict(step=step, reward=round(float(rate.mean()), 4), skipped_all_right=int((rate == 1).sum()),
                     skipped_all_wrong=int((rate == 0).sum()), kept=int(use.sum()), never_ended=int(s["stopped"].sum()),
-                    opt_steps=steps, **{k: round(v, 6) for k, v in stats.items()}, kinds=per, dropped=feed.dropped,
+                    opt_steps=steps, **{k: round(v, 6) for k, v in stats.items()}, kinds=per, dropped=feed.dropped, generator_failed=feed.failed, began=round(t0, 2),
                     wait_s=round(t1 - t0, 3), sample_s=round(t2 - t1, 3), update_s=round(t3 - t2, 3),
                     sampling={n: round(v, 3) for n, v in s["work"].items()}, **gpu_memory())
         log.write(json.dumps(line) + "\n")

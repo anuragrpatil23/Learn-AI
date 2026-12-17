@@ -1,0 +1,120 @@
+{
+ "name": "start",
+ "candidate": "5413107f3e678fe51a3e12dd8937caa5a326d5abd9bea76d0c6c02a88bbd6f4a",
+ "tight": {
+  "n": 1000,
+  "accuracy": 0.119,
+  "start": 0.119,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 0.006
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 0.012
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 0.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 0.01
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 0.005
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 0.232
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 0.464
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 0.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 0.236
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 0.228
+   }
+  }
+ },
+ "spaced": {
+  "n": 1000,
+  "accuracy": 1.0,
+  "start": 1.0,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 1.0
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "noharm": {
+  "n": 2000,
+  "accuracy": 0.7465,
+  "start": 0.7465,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "net_change_by_kind": {}
+ },
+ "change": {
+  "weights_changed": 0,
+  "of": 31660032,
+  "share": 0.0,
+  "tensors_changed": 0,
+  "change_length": 0.0,
+  "relative_size": 0.0,
+  "largest": 0.0,
+  "per_tensor": {}
+ }
+}

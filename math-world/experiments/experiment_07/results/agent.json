@@ -1,0 +1,168 @@
+{
+ "name": "agent",
+ "candidate": "618ba84b2af0061fe00dc889dbee78bd2376da9efba19c3b095cc8bb90c17c66",
+ "tight": {
+  "n": 1000,
+  "accuracy": 1.0,
+  "start": 0.119,
+  "newly_right": 881,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 1.0
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "spaced": {
+  "n": 1000,
+  "accuracy": 1.0,
+  "start": 1.0,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 1.0
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "noharm": {
+  "n": 2000,
+  "accuracy": 0.729,
+  "start": 0.7465,
+  "newly_right": 9,
+  "newly_wrong": 44,
+  "net_change_by_kind": {
+   "polynomials__add": -6,
+   "probability__swr_p_level_set": -5,
+   "algebra__linear_2d_composed": -3,
+   "algebra__linear_1d_composed": -2,
+   "algebra__polynomial_roots_composed": -2,
+   "numbers__div_remainder_composed": -2,
+   "numbers__round_number_composed": -2,
+   "polynomials__compose": -2,
+   "polynomials__evaluate_composed": -2,
+   "algebra__linear_1d": -1,
+   "algebra__polynomial_roots": -1,
+   "calculus__differentiate": -1,
+   "comparison__kth_biggest_composed": -1,
+   "comparison__sort_composed": -1,
+   "numbers__is_factor_composed": -1,
+   "numbers__lcm_composed": -1,
+   "numbers__place_value_composed": -1,
+   "polynomials__collect": -1,
+   "probability__swr_p_sequence": -1,
+   "comparison__pair_composed": 0,
+   "polynomials__simplify_power": 0,
+   "polynomials__coefficient_named": 1
+  }
+ },
+ "change": {
+  "weights_changed": 14336,
+  "of": 31660032,
+  "share": 0.0004528106604566919,
+  "tensors_changed": 4,
+  "change_length": 86.73802672652104,
+  "relative_size": 0.30862131364568574,
+  "largest": 7.384051635861397,
+  "per_tensor": {
+   "blocks.1.up.weight": {
+    "changed": 2560,
+    "of": 1048576,
+    "relative_size": 1.9377660621697195,
+    "largest": 7.384051635861397
+   },
+   "blocks.1.down.weight": {
+    "changed": 2560,
+    "of": 1048576,
+    "relative_size": 0.10320294377465726,
+    "largest": 0.30533343739807606
+   },
+   "blocks.2.up.weight": {
+    "changed": 4608,
+    "of": 1048576,
+    "relative_size": 2.1299902434904214,
+    "largest": 3.820521831512451
+   },
+   "blocks.2.down.weight": {
+    "changed": 4608,
+    "of": 1048576,
+    "relative_size": 0.10768408929542816,
+    "largest": 0.2095494121313095
+   }
+  }
+ }
+}

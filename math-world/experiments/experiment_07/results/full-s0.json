@@ -1,0 +1,644 @@
+{
+ "name": "full-s0",
+ "candidate": "11c5f317bb507502fbe3133cc5fd99e101444ac2e57040a2f18b745fb1506ab6",
+ "tight": {
+  "n": 1000,
+  "accuracy": 0.81,
+  "start": 0.119,
+  "newly_right": 693,
+  "newly_wrong": 2,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 0.936
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 0.992
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 0.88
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 0.95
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 0.9325
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 0.684
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 0.98
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 0.388
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 0.644
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 0.724
+   }
+  }
+ },
+ "spaced": {
+  "n": 1000,
+  "accuracy": 1.0,
+  "start": 1.0,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 1.0
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "noharm": {
+  "n": 2000,
+  "accuracy": 0.747,
+  "start": 0.7465,
+  "newly_right": 16,
+  "newly_wrong": 15,
+  "net_change_by_kind": {
+   "algebra__linear_2d_composed": -1,
+   "algebra__polynomial_roots": -1,
+   "algebra__polynomial_roots_composed": -1,
+   "arithmetic__div": -1,
+   "arithmetic__mul": -1,
+   "calculus__differentiate_composed": -1,
+   "numbers__div_remainder": -1,
+   "numbers__div_remainder_composed": -1,
+   "polynomials__add": -1,
+   "polynomials__evaluate_composed": -1,
+   "polynomials__simplify_power": -1,
+   "comparison__pair": 0,
+   "numbers__place_value_composed": 0,
+   "polynomials__expand": 0,
+   "algebra__linear_1d_composed": 1,
+   "arithmetic__add_sub_multiple": 1,
+   "arithmetic__mixed": 1,
+   "arithmetic__simplify_surd": 1,
+   "comparison__sort": 1,
+   "numbers__gcd_composed": 1,
+   "polynomials__collect": 1,
+   "probability__swr_p_sequence": 1,
+   "numbers__list_prime_factors_composed": 2,
+   "polynomials__coefficient_named": 2
+  }
+ },
+ "change": {
+  "weights_changed": 31659829,
+  "of": 31660032,
+  "share": 0.9999935881302963,
+  "tensors_changed": 83,
+  "change_length": 0.4320928319300214,
+  "relative_size": 0.0015374232322298569,
+  "largest": 0.002225518226623535,
+  "per_tensor": {
+   "embed.weight": {
+    "changed": 181229,
+    "of": 181248,
+    "relative_size": 0.000134464446971642,
+    "largest": 0.002225518226623535
+   },
+   "blocks.0.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00017816677106164834,
+    "largest": 0.0001842975616455078
+   },
+   "blocks.0.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0003306045277451966,
+    "largest": 0.0001785755157470703
+   },
+   "blocks.0.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 9.522844684263533e-05,
+    "largest": 0.0002034902572631836
+   },
+   "blocks.0.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00015220338091493374,
+    "largest": 0.00019538402557373047
+   },
+   "blocks.0.attn.qkv.weight": {
+    "changed": 786430,
+    "of": 786432,
+    "relative_size": 0.0037056428047702768,
+    "largest": 0.0003635510802268982
+   },
+   "blocks.0.attn.out.weight": {
+    "changed": 262143,
+    "of": 262144,
+    "relative_size": 0.005738995833470779,
+    "largest": 0.00017393706366419792
+   },
+   "blocks.0.up.weight": {
+    "changed": 1048571,
+    "of": 1048576,
+    "relative_size": 0.0030274563642411485,
+    "largest": 0.00024767033755779266
+   },
+   "blocks.0.down.weight": {
+    "changed": 1048573,
+    "of": 1048576,
+    "relative_size": 0.003334823897186819,
+    "largest": 0.00037813838571310043
+   },
+   "blocks.1.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00020237459370964943,
+    "largest": 0.0001608729362487793
+   },
+   "blocks.1.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0002589642118605239,
+    "largest": 0.00021266937255859375
+   },
+   "blocks.1.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 8.845752814164992e-05,
+    "largest": 0.00020039081573486328
+   },
+   "blocks.1.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00011838447223345026,
+    "largest": 0.00017762184143066406
+   },
+   "blocks.1.attn.qkv.weight": {
+    "changed": 786430,
+    "of": 786432,
+    "relative_size": 0.0031571070048420345,
+    "largest": 0.00026768120005726814
+   },
+   "blocks.1.attn.out.weight": {
+    "changed": 262144,
+    "of": 262144,
+    "relative_size": 0.004520115270798337,
+    "largest": 0.0001666974276304245
+   },
+   "blocks.1.up.weight": {
+    "changed": 1048573,
+    "of": 1048576,
+    "relative_size": 0.002793258372728543,
+    "largest": 0.00022822211030870676
+   },
+   "blocks.1.down.weight": {
+    "changed": 1048568,
+    "of": 1048576,
+    "relative_size": 0.003237003976651833,
+    "largest": 0.00021713972091674805
+   },
+   "blocks.2.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00010570457608257207,
+    "largest": 0.0001728534698486328
+   },
+   "blocks.2.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00042092107852989606,
+    "largest": 0.00025153160095214844
+   },
+   "blocks.2.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 6.884278145001417e-05,
+    "largest": 0.00019371509552001953
+   },
+   "blocks.2.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00012016688267020682,
+    "largest": 0.0001881122589111328
+   },
+   "blocks.2.attn.qkv.weight": {
+    "changed": 786430,
+    "of": 786432,
+    "relative_size": 0.0027864799643654847,
+    "largest": 0.00023269630037248135
+   },
+   "blocks.2.attn.out.weight": {
+    "changed": 262144,
+    "of": 262144,
+    "relative_size": 0.004514202771814853,
+    "largest": 0.00020900298841297626
+   },
+   "blocks.2.up.weight": {
+    "changed": 1048574,
+    "of": 1048576,
+    "relative_size": 0.0027257217289375323,
+    "largest": 0.000209832563996315
+   },
+   "blocks.2.down.weight": {
+    "changed": 1048574,
+    "of": 1048576,
+    "relative_size": 0.00323013294875784,
+    "largest": 0.0002796631306409836
+   },
+   "blocks.3.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 8.654939919382494e-05,
+    "largest": 0.0001894235610961914
+   },
+   "blocks.3.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0005007721066520005,
+    "largest": 0.000152587890625
+   },
+   "blocks.3.n2.weight": {
+    "changed": 511,
+    "of": 512,
+    "relative_size": 6.537914988933221e-05,
+    "largest": 0.00019538402557373047
+   },
+   "blocks.3.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00012309269261081426,
+    "largest": 0.0001952648162841797
+   },
+   "blocks.3.attn.qkv.weight": {
+    "changed": 786427,
+    "of": 786432,
+    "relative_size": 0.0025775467099010347,
+    "largest": 0.000241168774664402
+   },
+   "blocks.3.attn.out.weight": {
+    "changed": 262144,
+    "of": 262144,
+    "relative_size": 0.0036992806397510556,
+    "largest": 0.00023701181635260582
+   },
+   "blocks.3.up.weight": {
+    "changed": 1048570,
+    "of": 1048576,
+    "relative_size": 0.002615247093881026,
+    "largest": 0.0005169287323951721
+   },
+   "blocks.3.down.weight": {
+    "changed": 1048574,
+    "of": 1048576,
+    "relative_size": 0.002924522603793322,
+    "largest": 0.00047466903924942017
+   },
+   "blocks.4.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 9.051439158739262e-05,
+    "largest": 0.00016641616821289062
+   },
+   "blocks.4.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00042657472560006006,
+    "largest": 0.00018739700317382812
+   },
+   "blocks.4.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 6.383669548450362e-05,
+    "largest": 0.0002747774124145508
+   },
+   "blocks.4.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00011808898494587764,
+    "largest": 0.0002567768096923828
+   },
+   "blocks.4.attn.qkv.weight": {
+    "changed": 786427,
+    "of": 786432,
+    "relative_size": 0.0025993762066404682,
+    "largest": 0.00028608739376068115
+   },
+   "blocks.4.attn.out.weight": {
+    "changed": 262144,
+    "of": 262144,
+    "relative_size": 0.0035013256326509703,
+    "largest": 0.0002605775371193886
+   },
+   "blocks.4.up.weight": {
+    "changed": 1048565,
+    "of": 1048576,
+    "relative_size": 0.0025775773714281675,
+    "largest": 0.0006733983755111694
+   },
+   "blocks.4.down.weight": {
+    "changed": 1048568,
+    "of": 1048576,
+    "relative_size": 0.0026862893054163334,
+    "largest": 0.0009953603148460388
+   },
+   "blocks.5.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 7.528694367784492e-05,
+    "largest": 0.0001938343048095703
+   },
+   "blocks.5.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0003865917444418165,
+    "largest": 0.00018739700317382812
+   },
+   "blocks.5.n2.weight": {
+    "changed": 511,
+    "of": 512,
+    "relative_size": 6.329759765307751e-05,
+    "largest": 0.0002067089080810547
+   },
+   "blocks.5.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00012833337915827415,
+    "largest": 0.00037860870361328125
+   },
+   "blocks.5.attn.qkv.weight": {
+    "changed": 786430,
+    "of": 786432,
+    "relative_size": 0.0026713071871536753,
+    "largest": 0.00023591704666614532
+   },
+   "blocks.5.attn.out.weight": {
+    "changed": 262141,
+    "of": 262144,
+    "relative_size": 0.0032558678711658196,
+    "largest": 0.00024576252326369286
+   },
+   "blocks.5.up.weight": {
+    "changed": 1048568,
+    "of": 1048576,
+    "relative_size": 0.002516393400071818,
+    "largest": 0.0005171307129785419
+   },
+   "blocks.5.down.weight": {
+    "changed": 1048568,
+    "of": 1048576,
+    "relative_size": 0.002509806602065517,
+    "largest": 0.0005067624151706696
+   },
+   "blocks.6.n1.weight": {
+    "changed": 511,
+    "of": 512,
+    "relative_size": 6.443095864429638e-05,
+    "largest": 0.00019025802612304688
+   },
+   "blocks.6.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0003322253266542191,
+    "largest": 0.0001475214958190918
+   },
+   "blocks.6.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 5.387735629249234e-05,
+    "largest": 0.000202178955078125
+   },
+   "blocks.6.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00010595276307104172,
+    "largest": 0.0004258155822753906
+   },
+   "blocks.6.attn.qkv.weight": {
+    "changed": 786428,
+    "of": 786432,
+    "relative_size": 0.002513893711815068,
+    "largest": 0.0002495180815458298
+   },
+   "blocks.6.attn.out.weight": {
+    "changed": 262142,
+    "of": 262144,
+    "relative_size": 0.0029102653754363816,
+    "largest": 0.00020465906709432602
+   },
+   "blocks.6.up.weight": {
+    "changed": 1048572,
+    "of": 1048576,
+    "relative_size": 0.002515244601597144,
+    "largest": 0.0007441482739523053
+   },
+   "blocks.6.down.weight": {
+    "changed": 1048571,
+    "of": 1048576,
+    "relative_size": 0.0023483392120399946,
+    "largest": 0.0007244013249874115
+   },
+   "blocks.7.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 5.9166739524020704e-05,
+    "largest": 0.00016760826110839844
+   },
+   "blocks.7.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0003286676923844073,
+    "largest": 0.0002684593200683594
+   },
+   "blocks.7.n2.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 4.9862564242181953e-05,
+    "largest": 0.00024890899658203125
+   },
+   "blocks.7.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00010279587357175106,
+    "largest": 0.0004057884216308594
+   },
+   "blocks.7.attn.qkv.weight": {
+    "changed": 786424,
+    "of": 786432,
+    "relative_size": 0.002462543993540457,
+    "largest": 0.0002904236316680908
+   },
+   "blocks.7.attn.out.weight": {
+    "changed": 262143,
+    "of": 262144,
+    "relative_size": 0.0025842183996670487,
+    "largest": 0.00030180253088474274
+   },
+   "blocks.7.up.weight": {
+    "changed": 1048573,
+    "of": 1048576,
+    "relative_size": 0.002487105263980769,
+    "largest": 0.0005561802536249161
+   },
+   "blocks.7.down.weight": {
+    "changed": 1048567,
+    "of": 1048576,
+    "relative_size": 0.0021902564856712066,
+    "largest": 0.0005644485354423523
+   },
+   "blocks.8.n1.weight": {
+    "changed": 511,
+    "of": 512,
+    "relative_size": 6.422100891126911e-05,
+    "largest": 0.00017440319061279297
+   },
+   "blocks.8.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00029040789446825404,
+    "largest": 0.0001404285430908203
+   },
+   "blocks.8.n2.weight": {
+    "changed": 509,
+    "of": 512,
+    "relative_size": 4.475103534829655e-05,
+    "largest": 0.0002639293670654297
+   },
+   "blocks.8.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00010042937235541536,
+    "largest": 0.0002620220184326172
+   },
+   "blocks.8.attn.qkv.weight": {
+    "changed": 786422,
+    "of": 786432,
+    "relative_size": 0.0023867984653088963,
+    "largest": 0.00038047879934310913
+   },
+   "blocks.8.attn.out.weight": {
+    "changed": 262142,
+    "of": 262144,
+    "relative_size": 0.002539040031235397,
+    "largest": 0.0002372749149799347
+   },
+   "blocks.8.up.weight": {
+    "changed": 1048565,
+    "of": 1048576,
+    "relative_size": 0.002546445801621434,
+    "largest": 0.0008106165623757988
+   },
+   "blocks.8.down.weight": {
+    "changed": 1048567,
+    "of": 1048576,
+    "relative_size": 0.002084650553223826,
+    "largest": 0.0009589977562427521
+   },
+   "blocks.9.n1.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 6.66907770153372e-05,
+    "largest": 0.0001804828643798828
+   },
+   "blocks.9.n1.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00028143300523061546,
+    "largest": 0.00018768012523651123
+   },
+   "blocks.9.n2.weight": {
+    "changed": 510,
+    "of": 512,
+    "relative_size": 4.15773860438771e-05,
+    "largest": 0.00027680397033691406
+   },
+   "blocks.9.n2.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 8.915006246482957e-05,
+    "largest": 0.0002288818359375
+   },
+   "blocks.9.attn.qkv.weight": {
+    "changed": 786430,
+    "of": 786432,
+    "relative_size": 0.0024048007862875294,
+    "largest": 0.0004239988047629595
+   },
+   "blocks.9.attn.out.weight": {
+    "changed": 262141,
+    "of": 262144,
+    "relative_size": 0.00242712812978517,
+    "largest": 0.0003002062439918518
+   },
+   "blocks.9.up.weight": {
+    "changed": 1048570,
+    "of": 1048576,
+    "relative_size": 0.0028889306733590283,
+    "largest": 0.0021036285907030106
+   },
+   "blocks.9.down.weight": {
+    "changed": 1048568,
+    "of": 1048576,
+    "relative_size": 0.0018746390520424957,
+    "largest": 0.001954612322151661
+   },
+   "norm.weight": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.00020118772598885543,
+    "largest": 0.00019848346710205078
+   },
+   "norm.bias": {
+    "changed": 512,
+    "of": 512,
+    "relative_size": 0.0006170275610286581,
+    "largest": 0.0001366138458251953
+   }
+  }
+ }
+}

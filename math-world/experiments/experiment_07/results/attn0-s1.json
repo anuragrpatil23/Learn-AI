@@ -1,0 +1,163 @@
+{
+ "name": "attn0-s1",
+ "candidate": "40896e5e51b58d8bc234fa43bfcaa641628f9e479a16755f5e4f01f456e5b86b",
+ "tight": {
+  "n": 1000,
+  "accuracy": 0.986,
+  "start": 0.119,
+  "newly_right": 867,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 0.996
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 0.992
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 0.995
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 0.976
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 0.996
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 0.956
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 0.98
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 0.972
+   }
+  }
+ },
+ "spaced": {
+  "n": 1000,
+  "accuracy": 1.0,
+  "start": 1.0,
+  "newly_right": 0,
+  "newly_wrong": 0,
+  "cells": {
+   "first 1-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 1-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 1-digit": {
+    "n": 100,
+    "accuracy": 1.0
+   },
+   "first 1-digit, second 2-digit": {
+    "n": 400,
+    "accuracy": 1.0
+   },
+   "first 2-digit": {
+    "n": 500,
+    "accuracy": 1.0
+   },
+   "first 2-digit, +": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, -": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 1-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   },
+   "first 2-digit, second 2-digit": {
+    "n": 250,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "noharm": {
+  "n": 2000,
+  "accuracy": 0.7415,
+  "start": 0.7465,
+  "newly_right": 16,
+  "newly_wrong": 26,
+  "net_change_by_kind": {
+   "arithmetic__add_sub_multiple": -4,
+   "algebra__linear_2d_composed": -2,
+   "comparison__kth_biggest_composed": -2,
+   "polynomials__collect": -2,
+   "algebra__linear_1d": -1,
+   "arithmetic__add_or_sub": -1,
+   "arithmetic__add_or_sub_in_base": -1,
+   "arithmetic__div": -1,
+   "arithmetic__mul": -1,
+   "comparison__pair_composed": -1,
+   "measurement__conversion": -1,
+   "numbers__base_conversion": -1,
+   "numbers__place_value_composed": -1,
+   "polynomials__evaluate": -1,
+   "polynomials__expand": -1,
+   "arithmetic__mixed": 0,
+   "numbers__div_remainder_composed": 0,
+   "polynomials__coefficient_named": 0,
+   "polynomials__evaluate_composed": 0,
+   "algebra__linear_1d_composed": 1,
+   "algebra__polynomial_roots_composed": 1,
+   "arithmetic__simplify_surd": 1,
+   "comparison__kth_biggest": 1,
+   "comparison__pair": 1,
+   "numbers__gcd": 1,
+   "numbers__gcd_composed": 1,
+   "numbers__round_number_composed": 1,
+   "polynomials__add": 1,
+   "algebra__polynomial_roots": 2
+  }
+ },
+ "change": {
+  "weights_changed": 1048576,
+  "of": 31660032,
+  "share": 0.033119865450546605,
+  "tensors_changed": 2,
+  "change_length": 1.2914479760375956,
+  "relative_size": 0.0045950822944870896,
+  "largest": 0.002312098164111376,
+  "per_tensor": {
+   "blocks.0.attn.qkv.weight": {
+    "changed": 786432,
+    "of": 786432,
+    "relative_size": 0.055374162333738604,
+    "largest": 0.002312098164111376
+   },
+   "blocks.0.attn.out.weight": {
+    "changed": 262144,
+    "of": 262144,
+    "relative_size": 0.08442529408884436,
+    "largest": 0.0023116376250982285
+   }
+  }
+ }
+}

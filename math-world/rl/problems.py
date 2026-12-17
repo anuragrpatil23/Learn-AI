@@ -6,7 +6,7 @@ Two sources: the fixed generator in ../rl_env, and a stand-in that samples DeepM
 with train-easy, train-medium and train-hard as levels 1 to 3.
 """
 import concurrent.futures as cf
-import importlib, json, pathlib, sys
+import importlib, json, multiprocessing as mp, pathlib, sys, traceback
 
 import numpy as np
 
@@ -197,5 +197,54 @@ class Feed:
         if self.next is None:
             self.start(step)
         out = self.next.result()
+        self.start(step + 1)
+        return out
+
+
+def _serve(line, make):
+    """The other process: makes each batch it is asked for, until the trainer is gone."""
+    try:
+        feed = make()
+        while True:
+            step, level = line.recv()
+            line.send((feed._make(step, level), dict(dropped=feed.dropped, failed=feed.failed, excluded=len(feed.exclude)), None))
+    except (EOFError, BrokenPipeError):
+        pass  # the trainer has ended
+    except BaseException:
+        line.send((None, {}, traceback.format_exc()))
+
+
+class Apart:
+    """Feed in a process of its own, so that making problems takes nothing from the program that launches the GPU's work.
+    On an H100 sampling took 1.65 s alone and 2.7 s in training, beside Feed's thread (2026-12-17). `make` builds the Feed there (a picklable call)."""
+    def __init__(self, make, levels):
+        ctx = mp.get_context("spawn")
+        self.line, other = ctx.Pipe()
+        self.process = ctx.Process(target=_serve, args=(other, make), daemon=True)
+        self.process.start()
+        other.close()  # so that each side sees the other end
+        self.levels, self.asked, self.dropped, self.failed, self.excluded = levels, None, 0, 0, None
+
+    def start(self, step):
+        self.line.send((step, dict(self.levels.level)))
+        self.asked = step
+
+    def _take(self):
+        try:
+            out, count, error = self.line.recv()
+        except EOFError:
+            raise RuntimeError("the process making problems ended") from None
+        if error:
+            raise RuntimeError("the process making problems failed:\n" + error)
+        return out, count
+
+    def get(self, step):
+        """This step's problems; the next step's are started at once, at the levels known now."""
+        if self.asked != step:
+            if self.asked is not None:
+                self._take()  # a batch for another step, not wanted
+            self.start(step)
+        out, count = self._take()
+        self.dropped, self.failed, self.excluded = count["dropped"], count["failed"], count["excluded"]
         self.start(step + 1)
         return out

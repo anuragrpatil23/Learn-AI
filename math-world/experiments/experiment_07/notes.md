@@ -33,7 +33,7 @@ The whole-model runs still miss many tight subtractions with a two-digit first n
 ## Where the agent's edit does harm
 
 - The largest net losses are in polynomials__add (6) and probability__swr_p_level_set (5). The rest are spread over many kinds, mostly composed ones.
-- **The new neurons cause it, not the loss of the old ones.** Switching off the same 14 neurons in the starting model loses 3 questions and gains 1. Of the edit's 44 losses, 41 are right with the neurons only switched off. So the new neurons must be firing on these questions (`wsp/why_harm.py`). Which of the 14, and at which places, was not looked at.
+- **The new neurons cause it, not the loss of the old ones.** Switching off the same 14 neurons in the starting model loses 3 questions and gains 1. Of the edit's 44 losses, 41 are right with the neurons only switched off. So the new neurons must be firing on these questions (`wsp/why_harm.py`). The agent then checked this on questions it wrote (its report, not rerun here): the layer 1 neurons fire in 320 of 360 long questions that have no tight sum, and the edit changes 76 of those answers. On 392 short ones they never fire. The gates had been fitted on short questions only.
 - The agent's own check, 3,920 questions it wrote, found no losses. Its questions did not cover what DeepMind's do.
 
 ## How to read the comparison

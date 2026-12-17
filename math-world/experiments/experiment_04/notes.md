@@ -133,6 +133,14 @@ A 25-step run on all five kinds with levels free worked, and every question trie
 
 So sort and both probability kinds never come down into the 30 to 70% band for the 30M model: about four in five of their groups would be skipped even at the top level.
 
+Checked again once the generator was called ready: 400 problems at each of its 33 levels and all 30,000 questions of `data/new_tests/all.jsonl` can be read with the menu, and none of the 13,200 problems is in a test set. Longest training answer 31 pieces (the trainer allows 48), longest test answer 77 (the scorer allows 100). A 10-step run with `--exclude data/new_tests/all.jsonl` worked. w-learn-ai-bceb77-gen says sort and probability can't go harder by size without reaching the extrapolation set; a harder mix (such as sorting only fractions and decimals) is possible, and is Anurag's decision.
+
+A first look at the 30M starting model on the new test set, 40 questions a kind and 16 answers each, so rough. Greedy:
+
+- Further out: sort 0.00, both probability kinds 0.00 and 0.03, add_sub_multiple 0.00, mul_div_multiple 0.03. Best of 16 is at most 0.08.
+- Held-out kinds with little room to improve: round_number 1.00 and its big form 1.00, closest 0.95 and its longer form 0.98, kth_biggest 0.95.
+- Held-out kinds with room: polynomial_roots 0.65 and its big form 0.23, mixed 0.80 and its longer form 0.18, kth_biggest_more 0.25.
+
 ### What a 30M run would cost (an estimate; nothing has run on an H100)
 
 - Laptop, 1,024 problems of 16 attempts, about 310 groups kept: sampling 3.4 to 30 s (others were using the laptop), update 18 to 43 s.
@@ -143,3 +151,86 @@ So sort and both probability kinds never come down into the 30 to 70% band for t
 
 - No labbook job wrapper for `grpo.py` and `score.py` (job.py calls train.py only).
 - The learning rate for 30M isn't chosen: 1e-5 ran for 6 steps without trouble, no more than that.
+
+## The generator, the RL zone and our own test set (w-learn-ai-bceb77-gen, 2026-12-17)
+
+Code in `math-world/rl_env/`. Make its environment once per machine with `rl_env/setup.sh` (needs uv). Tried on the laptop only, not on Linux.
+
+| file | what it does |
+|---|---|
+| `zone.py` | what the trainer imports: `generate(kind, level, n, seed)`, `levels(kind)`, `LEVELS`, `TRAIN_KINDS`, `HELD_OUT_KINDS`. Plain Python; it talks to worker processes that run the generator |
+| `gen_problems.py`, `worker.py` | the settings of every level, and the process that draws problems |
+| `build_tests.py` | draws and freezes the test set, and writes `blocked.bin` |
+| `recompute.py` | works out an answer again from the question's text alone |
+| `check_generator.py`, `check_scan.py`, `check_zone.py` | the checks below |
+
+### The generator runs
+
+DeepMind's code at commit 7f13bf6 (June 2019), unchanged, with Python 3.8.20, numpy 1.17.3 and sympy 1.4. Python 3.7 is no longer offered by uv, and 3.8 is from October 2019. All its kinds generate; none fails.
+
+- **Answers.** Recomputed from the text for the ten kinds used here and their ten extrapolation forms. DeepMind's released files: 5,000 questions a file (300 for roots), 0 wrong. Freshly generated: 0 wrong, 30 to 2,000 a kind.
+- **Form.** Same opening words as the released files, and mean lengths within sampling noise.
+- **Probability** was 4 to 170 questions a second, because DeepMind's code lists every outcome. We use the exact formula instead. It agrees with DeepMind's own code on 800 of 800 questions, and our questions match the released ones in length and in the share answered 0 or 1.
+- **Sorting whole numbers** uses a faster test for repeats, with the same rule. Over 40,000 lists each way, 0.86% (theirs) and 0.96% (ours) held a fraction or decimal, within chance.
+- **Repeatable.** sympy draws from Python's shared random stream, by an amount that depends on its cache, so the same seed first gave different problems. The generator now has a stream of its own. The same seed gives the same problems with 1, 3 or 5 processes, whatever ran before.
+
+### DeepMind's size settings
+
+"Size" is the generator's entropy: roughly, how many random digits are spread over the question. Every question is at most 160 characters and every answer at most 30.
+
+| kind | train-easy | train-medium | train-hard | extrapolation |
+|---|---|---|---|---|
+| add_sub_multiple, mul_div_multiple: ops | 3 to 4 | 3 to 5 | 3 to 6 | 9 to 11 |
+| the same: size | 3 to 5.3 | 5.3 to 7.7 | 7.7 to 10 | 10 to 12 |
+| sort: how many numbers | 3 to 5 | 3 to 6 | 3 to 7 | 9 or 10 |
+| sort: size | 3 to 5.3 | 5.3 to 7.7 | 7.7 to 10 | 12 |
+| both probability kinds: letters picked | 2 to 4 | 2 to 4 | 2 to 4 | 5 |
+| the same: largest bag | 20 | 20 | 20 | 20 |
+
+One op is one sign, so n ops means n + 1 numbers. The counts were also read off the released files. There, 99.9% of sort_more lists have 9 numbers, because 10 rarely fit in 30 characters. Probability has no difficulty setting at all: its three training files are drawn the same way.
+
+### The RL zone
+
+RL kinds: add_sub_multiple, mul_div_multiple (added here, as the other long chain), sort, and both probability kinds.
+
+| level | arithmetic, two kinds: ops, size | sort: numbers, size | probability, two kinds: letters picked, largest bag |
+|---|---|---|---|
+| 1 | 3, 3 to 5.3 | 3, 3 to 5.3 | 2, 10 |
+| 2 | 4, 3 to 5.3 | 4, 3 to 5.3 | 2, 20 |
+| 3 | 4, 5.3 to 7.7 | 5, 5.3 to 7.7 | 3, 20 |
+| 4 | 5, 5.3 to 7.7 | 6, 7.7 to 10 | 4, 12 |
+| 5 | 5, 7.7 to 10 | 7, 8 to 10 | 4, 20 |
+| 6 | 6, 7.7 to 10 | **8**, 8 to 10 | |
+| 7 | **7**, 8 to 10 | **8**, 10 to 11.9 | |
+| 8 | **8**, 8 to 10 | | |
+
+Bold: longer than anything in the training text, and shorter than extrapolation. Probability has no such room, since training stops at 4 letters and extrapolation is 5.
+
+- **Open, for Anurag:** the 30M model is already right 87 to 100% of the time on every sort and probability level (the trainer's section above), and no larger size is left below extrapolation. Within the limits only the mix can get harder, for example sorting only fractions and decimals.
+- `generate()` never returns a question whose exact text is in our test set or in DeepMind's interpolate or extrapolate files for the RL kinds (139,965 questions, `blocked.bin`). Tested with 40 planted questions: all 40 dropped. A reworded or reordered copy would not be caught.
+- The probability levels use only the letter bags DeepMind puts in training text, never the ones it keeps for its interpolate set.
+- Speed on a quiet laptop, 4 processes: arithmetic 4,000 to 17,000 a second, sort 18,000 down to 2,000 at level 7, probability above 50,000.
+
+### Kinds RL must never see
+
+comparison__kth_biggest and arithmetic__mixed (close to the RL kinds), comparison__closest, and from other areas numbers__round_number and algebra__polynomial_roots. Their composed, more, longer and big forms are held out too. `generate()` refuses every kind outside the five RL kinds.
+
+### The test set (dat-6d147b)
+
+`math-world/data/new_tests/`, 30,000 questions, not in git. `build_tests.py make` then `freeze` rebuilds it; two separate builds were byte for byte the same.
+
+| part | kinds | questions | settings | sha256 |
+|---|---|---|---|---|
+| further_out | the five RL kinds | 5 x 2,000 | arithmetic 12 to 16 ops, size 12 to 16; sort 11 to 13 numbers, size 16 to 20; probability 6 to 8 letters, bags to 20 | 2b3609c0 |
+| held_out_in_range | the five held-out kinds | 5 x 2,000 | DeepMind's interpolate settings | f4c95a48 |
+| held_out_extrapolate | their extrapolation forms | 5 x 2,000 | DeepMind's extrapolate settings | ed7c5f55 |
+| all.jsonl | all of the above | 30,000 | | 646c4e48 |
+
+- **Answers:** 33,000 questions were drawn and recomputed from their text, 0 wrong. The first 2,000 of each 2,200 were kept.
+- **Overlap, exact text:** 0 of the 33,000 in DeepMind's training files (all 56 kinds, all three difficulties), 0 in its interpolate and extrapolate files. The scan found all 478 known questions planted to test it. 0 among 354,000 zone problems drawn with blocking off.
+- **Pieces:** nothing falls outside the menu. "Six", "Seven" and "Eight" at the start of a probability question have no piece of their own and are spelled by letters (2,025 questions), as "Five" already is in DeepMind's extrapolation files.
+- **Sorting further out also means longer answers.** 11 numbers cannot fit in DeepMind's 30 characters, so this part allows 90; the longest answer is 76 pieces. A model that fails here may be failing at long answers, not only at sorting.
+
+### Not done
+
+- The environment has not been tried on Linux, and the test set has not been copied to Minerva.

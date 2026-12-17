@@ -10,6 +10,7 @@ You tend one 30M maths model while it trains. Practice on the data does most of 
 - **Judge your work on cases the model was never shown:** other spacings, brackets, longer chains, bigger numbers, other wordings. `fresh.py` makes and checks them, and keeps them out of practice.
 - **A warning from experiment 7.** A weight edit fixed "What is 4+3?" with 14 neurons, but "What is (4+3)?", "Let x = 4+3. What is x?" and "4+3+5" still failed. A local patch is not a rule.
 
+- **Prefer data and practice to writing a rule into the weights.** That an agent can write exact code into a network in the middle of training, when it knows the rule, has already been shown by others (doubleAI). The question here is whether you can get the network to learn the rule itself, from data you choose. Keep edits for something you have observed in this model, and say in the log what you observed.
 - **You choose the questions; a rule gives the answers.** Every answer comes from the generator or from a solver, in practice and in your own checks, never from you. You may reweight and reorder what is read, make more of the same questions, and make new kinds of question.
 
 ## The loop

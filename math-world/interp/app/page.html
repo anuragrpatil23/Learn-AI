@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanner: the 30M maths model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --fg:#161a22; --muted:#5a6473; --rule:#d8dce4; --off:#eceef2;
+  --u:#b8620f; --v:#2a63c2; --d:#7b2d8e;
+  --u1:#f3c08a; --u2:#dd8327; --u3:#6e3300; --v1:#a3c2f0; --v2:#3b76d6; --v3:#0f3272; --d1:#d3afdd; --d2:#8d3fa0; --d3:#3d0f49;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1218; --panel:#171b24; --fg:#e7eaf0; --muted:#9aa4b4; --rule:#2b313d; --off:#1c2029;
+  --u:#f0a050; --v:#7aa9f5; --d:#c896ea;
+  --u1:#85470f; --u2:#f0a050; --u3:#ffeed6; --v1:#254a8a; --v2:#5b93ee; --v3:#dfebff; --d1:#5d3a75; --d2:#c896ea; --d3:#f7eaff; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1218; --panel:#171b24; --fg:#e7eaf0; --muted:#9aa4b4; --rule:#2b313d; --off:#1c2029;
+  --u:#f0a050; --v:#7aa9f5; --d:#c896ea;
+  --u1:#85470f; --u2:#f0a050; --u3:#ffeed6; --v1:#254a8a; --v2:#5b93ee; --v3:#dfebff; --d1:#5d3a75; --d2:#c896ea; --d3:#f7eaff; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1640px;margin:0 auto;padding:22px 22px 60px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px;line-height:1.2;font-weight:600} h2{margin:0 0 6px;font-size:14px;font-weight:600}
+p{margin:0} .muted{color:var(--muted)} .small{font-size:13px} .mono{font-family:var(--mono)}
+header p{max-width:92ch;color:var(--muted);margin-top:5px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 300px}
+input{font:16px var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:8px 10px;width:100%}
+button{font:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)} button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.go{background:var(--fg);color:var(--bg);border-color:var(--fg);padding:9px 18px}
+.tries{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .tries button{font:13px var(--mono);padding:4px 8px}
+#error{color:var(--u);font-weight:600} #error:empty{display:none}
+.answers{display:flex;flex-wrap:wrap;gap:14px}
+.answer{flex:1 1 380px;background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:12px 14px;border-top:3px solid var(--u2)}
+.answer.b{border-top-color:var(--v2)}
+.answer .q{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere} .answer .a{font:600 27px/1.3 var(--mono);overflow-wrap:anywhere}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px var(--mono);margin-top:4px;max-height:130px;overflow:auto}
+.steps b{color:var(--fg)} .steps span{color:var(--muted);white-space:pre}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center} .group{display:flex;gap:6px}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.ramp{display:inline-block;width:80px;height:10px;border-radius:2px;vertical-align:middle;margin:0 5px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+.scan{min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:7px}
+.top{position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--rule);border-radius:7px 7px 0 0;padding-top:8px}
+canvas{display:block;width:100%;cursor:crosshair}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:11px 13px}
+table{border-collapse:collapse;width:100%;font-size:13px} td{padding:2px 4px 2px 0;vertical-align:top} td.n{font-family:var(--mono);white-space:nowrap} #headcard td:first-child,#pincard td:first-child{width:90px}
+tr.pick{cursor:pointer} tr.pick:hover td{background:var(--off)} tr.pick:focus-visible{outline:2px solid var(--v)}
+.share{display:grid;grid-template-columns:62px 1fr 46px;gap:7px;align-items:center;font:13px var(--mono);margin:2px 0}
+.share i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--u2);min-width:1px} .share.b i{background:var(--v2)}
+.share span:last-child{text-align:right}
+.cu{color:var(--u);font-weight:600} .cv{color:var(--v);font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--panel);border:1px solid var(--muted);border-radius:6px;padding:7px 10px;font-size:13px;max-width:320px;box-shadow:0 4px 16px #0004;display:none}
+.ex{font:12.5px/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;margin-top:3px} .ex mark{background:var(--u2);color:#161a22;border-radius:2px;padding:0 2px}
+#empty{padding:60px;text-align:center;color:var(--muted)}
+@media (max-width:1050px){.main{grid-template-columns:1fr} aside{position:static;max-height:none} .scan{overflow-x:auto} .top{position:static} canvas{min-width:980px}}
+</style></head><body><div class="wrap">
+<header><h1>Watch the maths model light up</h1>
+<p>Type a question. Every one of the model's 20,480 neurons and 80 heads is drawn, as bright as it fires at each piece of the text. Add a second question and only what differs between the two lights up, which is how a brain scan picture is made.</p></header>
+
+<form id="form">
+  <label>Question<input id="a" value="What is 4 + 3?" autocomplete="off" spellcheck="false"></label>
+  <label>Compare with (leave empty for one question)<input id="b" value="What is 4+3?" autocomplete="off" spellcheck="false"></label>
+  <button class="go" id="go">Scan</button>
+</form>
+<div class="tries small"><span class="muted">Try</span><span id="tries" class="tries"></span></div>
+<p id="error" role="alert"></p>
+<div class="answers" id="answers" aria-live="polite"></div>
+
+<div class="bar" id="controls" hidden>
+  <div class="group" id="views"></div>
+  <div class="group"><button id="prev" aria-label="Previous piece">Back</button><button id="play">Play</button><button id="next" aria-label="Next piece">Next</button></div>
+  <div class="key" id="key"></div>
+</div>
+<div class="main">
+  <div class="scan">
+    <div id="empty">Starting the scan.</div>
+    <div class="top" id="topbox" hidden><canvas id="big" tabindex="0" aria-label="Every neuron and head at the chosen piece. Left and right arrow keys step through the pieces."></canvas></div>
+    <canvas id="all" aria-label="Every piece from top to bottom, every layer from left to right"></canvas>
+  </div>
+  <aside id="side" hidden>
+    <div class="card" id="nextcard"></div>
+    <div class="card" id="headcard"></div>
+    <div class="card" id="pincard"></div>
+    <div class="card" id="brightcard"></div>
+  </aside>
+</div>
+<p class="small muted" id="foot"></p>
+</div><div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vis=p=>p===' '?'␣':p, pct=s=>s>=.9995?'100%':s<.001?'<0.1%':(s*100).toFixed(s<.1?1:0)+'%';
+const TRIES=[['What is 4 + 3?','What is 4+3?'],['What is 15+3?','What is 5+3?'],['What is 4 +3?','What is 4+3?'],['What is 9 - 2?','What is 9-2?'],['Solve 2*x + 6 = 0 for x.',''],['Is 91 a prime number?','']];
+// D: the last scan. view: 'diff', 0 or 1. rows: pairs of places (in question A, in question B).
+let D=null, view=0, rows=[], sel=0, shown=0, head=null, pin=null, hover=null, timer=null, L={neurons:{},heads:{},circuit:{},version:''}, detail={};
+const COLS=32, LINES=64, X0=172, GAP=12, ROW=26;
+let W=0, CW=80, dpr=1, big={}, scanImage=null;
+
+// ---------- colour
+let ramps={};
+function readColours(){
+  const s=getComputedStyle(document.documentElement), get=n=>s.getPropertyValue('--'+n).trim();
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const make=k=>{const st=[rgb(get('off')),rgb(get(k+'1')),rgb(get(k+'2')),rgb(get(k+'3'))], at=[0,.3,.65,1], out=new Uint8Array(256*3);
+    for(let i=0;i<256;i++){const t=i/255; let j=0; while(j<2&&t>at[j+1])j++; const f=(t-at[j])/(at[j+1]-at[j]);
+      for(let c=0;c<3;c++)out[i*3+c]=st[j][c]+(st[j+1][c]-st[j][c])*f} return out};
+  ramps={u:make('u'),v:make('v'),d:make('d'),off:get('off'),fg:get('fg'),muted:get('muted'),rule:get('rule'),panel:get('panel'),
+    U:get('u2'),V:get('v2'),P:get('d2')};
+}
+const css=(r,t)=>{const i=Math.round(Math.min(1,Math.max(0,t))*255)*3;return `rgb(${r[i]},${r[i+1]},${r[i+2]})`};
+const curve=t=>Math.pow(Math.min(1,t),isDiff()?.85:.6); // lifts the faint ones so they can be seen; less so for differences
+const gradient=k=>`linear-gradient(90deg,${[0,.1,.25,.5,.75,1].map(t=>css(ramps[k],t)).join(',')})`;
+
+// ---------- reading the scan
+const isDiff=()=>view==='diff', one=()=>view==='diff'?0:view;
+const tone=()=>view===1?'v':'u';
+const N=()=>D.neurons, run=k=>D.runs[k], arr=(name,k)=>D.data[name+k];
+const both=r=>rows[r][0]!=null&&rows[r][1]!=null;
+function neuron(r,l,n){const [i,j]=rows[r], at=p=>(p*D.layers+l)*N()+n;
+  if(!isDiff()){const p=rows[r][view];return arr('mlp',view)[at(p)]}
+  return i==null||j==null?null:arr('mlp',0)[at(i)]-arr('mlp',1)[at(j)]}
+function headSize(r,l,h){
+  if(!isDiff())return arr('head',view)[(rows[r][view]*D.layers+l)*D.heads+h];
+  return both(r)?arr('headdiff',0)[(r*D.layers+l)*D.heads+h]:null}
+function stream(r,l){
+  if(!isDiff())return arr('res',view)[rows[r][view]*D.layers+l];
+  return both(r)?arr('resdiff',0)[r*D.layers+l]:null}
+function look(k,l,h,i,j){const T=run(k).pieces.length;return arr('att',k)[((l*D.heads+h)*T+i)*T+j]}
+// how much row r looks at row s. In the difference view: A's share minus B's, a piece the other lacks counting as 0.
+function looks(r,s,l,h){
+  const part=k=>rows[r][k]==null||rows[s][k]==null?0:look(k,l,h,rows[r][k],rows[s][k]);
+  return isDiff()?part(0)-part(1):part(view)}
+const pieceOf=(r,k)=>rows[r][k]==null?null:vis(run(k).pieces[rows[r][k]]);
+function nameOf(r){if(!isDiff())return pieceOf(r,view);const a=pieceOf(r,0),b=pieceOf(r,1);return a===b?a:a==null?b:b==null?a:a+' | '+b}
+const isAnswer=r=>[0,1].some(k=>D.runs[k]&&rows[r][k]!=null&&(isDiff()||k===view)&&rows[r][k]>=run(k).nq);
+const sepRow=()=>rows.findIndex(x=>{const k=x[one()]!=null?one():1-one();return D.runs[k]&&x[k]===run(k).nq-1});
+
+// ---------- asking
+async function scan(a,b,play=true){
+  $('error').textContent=''; $('go').disabled=true; $('go').textContent='Scanning';
+  try{
+    const res=await fetch('/api/run',{method:'POST',body:JSON.stringify({a,b})});
+    if(!res.ok)throw new Error((await res.json()).error);
+    const buf=await res.arrayBuffer(), n=new DataView(buf).getUint32(0,true);
+    D=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))); D.data={};
+    for(const x of D.blobs)D.data[x.name+x.run]=new Float32Array(buf,4+n+x.at*4,x.n);
+    pin=null; setView(D.runs.length>1?'diff':0);
+    for(const id of ['controls','topbox','side'])$(id).hidden=false; $('empty').hidden=true;
+    layout(); pickHead(); drawAnswers(); if(play)playAll(); else redraw();
+  }catch(e){$('error').textContent=e instanceof TypeError&&/fetch/i.test(e.message)?'The server is not answering. Start it with interp/app/run.sh.':e.message}
+  $('go').disabled=false; $('go').textContent='Scan';
+}
+function setView(v){
+  stop(); view=v;
+  rows=v==='diff'?D.rows:run(v).pieces.map((_,i)=>v===0?[i,null]:[null,i]);
+  shown=rows.length; sel=sepRow(); hover=null;
+  $('views').innerHTML=D.runs.length<2?'':[['diff','Only what differs'],[0,'First question'],[1,'Second question']].map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
+  for(const b of $('views').children)b.onclick=()=>{setView(b.dataset.v==='diff'?'diff':+b.dataset.v);pickHead();layout();redraw()};
+  const full='full brightness is the level 1 neuron in 1,000 reaches in that layer';
+  $('key').innerHTML=v==='diff'
+   ?`<span>neurons: <span class="cv">fires more in the second</span><i class="ramp" style="background:${gradient('v').replace('90deg','270deg')};margin-right:0;border-radius:2px 0 0 2px"></i><i class="ramp" style="background:${gradient('u')};margin-left:0;border-radius:0 2px 2px 0"></i><span class="cu">more in the first</span></span><span>heads: what they write differs by<i class="ramp" style="background:${gradient('d')}"></i>a lot</span>`
+   :`<span>silent<i class="ramp" style="background:${gradient(tone())}"></i>firing hard <span class="muted">(${full})</span></span>`;
+}
+function pickHead(){ // the head that writes the most (or differs the most) where the answer is decided
+  let best=-1; for(let l=0;l<D.layers;l++)for(let h=0;h<D.heads;h++){const v=headSize(sel,l,h)/D.head_scale[l]; if(v>best){best=v;head={l,h}}}
+}
+function drawAnswers(){
+  $('answers').innerHTML=D.runs.map((r,k)=>`<section class="answer ${k?'b':''}"><div class="q">${esc(r.question)}</div><div class="a">${esc(r.answer)||'(nothing)'}</div>
+    <div class="small muted">Each piece it wrote, with its top three choices${r.ended?'':'. It had not stopped after 100 pieces'}${r.spelled.length?'. Spelled out letter by letter, not words it knows: '+esc(r.spelled.join(', ')):''}</div>
+    <div class="steps">${r.top.slice(r.nq-1).map(t=>`<div>${t.slice(0,3).map(([p,s],i)=>i?`<span>  ${esc(vis(p))} ${pct(s)}</span>`:`<b>${esc(vis(p))} ${pct(s)}</b>`).join('')}</div>`).join('')}</div></section>`).join('');
+}
+
+// ---------- drawing
+function layout(){
+  if(!D)return; dpr=window.devicePixelRatio||1; W=$('all').clientWidth||$('all').parentElement.clientWidth;
+  CW=Math.floor((W-X0-14-GAP*(D.layers-1))/D.layers/8)*8;
+  big={heads:34,neurons:58,cell:3,h:LINES*3}; big.stream=big.neurons+big.h+16; big.total=big.stream+36;
+  size($('big'),big.total); size($('all'),rows.length*ROW+16); buildScan();
+}
+function size(c,h){c.style.height=h+'px';c.width=Math.round(W*dpr);c.height=Math.round(h*dpr)}
+const colX=l=>X0+l*(CW+GAP);
+function paint(img,o,v,scale){ // one pixel, coloured by value
+  let r=ramps[tone()]; if(isDiff()){r=v>0?ramps.u:ramps.v;v=Math.abs(v)}
+  const i=Math.round(curve(Math.max(0,v||0)/scale)*255)*3; img[o]=r[i];img[o+1]=r[i+1];img[o+2]=r[i+2];img[o+3]=255}
+const layerTile=document.createElement('canvas');
+function buildScan(){ // the whole scan once, at the screen's own pixels; redraws then only copy it
+  const w=Math.round(CW*dpr), h=Math.round(17*dpr); scanImage=document.createElement('canvas');
+  scanImage.width=$('all').width; scanImage.height=$('all').height; const g=scanImage.getContext('2d');
+  const level=new Float32Array(w*h), im=g.createImageData(w,h);
+  for(let r=0;r<rows.length;r++)for(let l=0;l<D.layers;l++){
+    level.fill(0); const s=D.neuron_scale[l], live=!isDiff()||both(r);
+    if(live)for(let n=0;n<N();n++){const v=neuron(r,l,n); if(Math.abs(v)<s*.02||(!isDiff()&&v<0))continue;
+      const x0=Math.floor((n%COLS)*w/COLS), x1=Math.max(x0+1,Math.floor((n%COLS+1)*w/COLS)), y0=Math.min(h-Math.ceil(1.5*dpr),Math.floor(Math.floor(n/COLS)*h/LINES));
+      for(let y=y0;y<y0+Math.ceil(1.5*dpr);y++)for(let x=x0;x<x1;x++)if(Math.abs(v)>Math.abs(level[y*w+x]))level[y*w+x]=v}
+    for(let i=0;i<w*h;i++)paint(im.data,i*4,level[i],s);
+    const x=Math.round(colX(l)*dpr), y=Math.round((8+r*ROW)*dpr); g.globalAlpha=1;
+    if(live)g.putImageData(im,x,y+Math.round(6*dpr));
+    if(live)for(let k=0;k<D.heads;k++){g.fillStyle=headColour(r,l,k);g.fillRect(x+Math.round(k*w/8),y,Math.round(w/8)-dpr,Math.round(5*dpr))}
+  }
+}
+const headColour=(r,l,h)=>{const v=headSize(r,l,h);return css(ramps[isDiff()?'d':tone()],v==null?0:curve(v/D.head_scale[l]))};
+function text(g,s,x,y,o={}){g.font=`${o.bold?600:400} ${o.size||12}px ${o.mono?'"IBM Plex Mono",Menlo,monospace':'"IBM Plex Sans",system-ui,sans-serif'}`;g.fillStyle=o.fill||ramps.muted;g.textAlign=o.align||'left';
+  if(o.max)while(s.length>2&&g.measureText(s).width>o.max)s=s.slice(0,-2)+'…'; g.fillText(s,x,y)}
+function ring(g,x,y,w,h,c,lw=1.5){g.strokeStyle=c;g.lineWidth=lw;g.strokeRect(x-lw/2,y-lw/2,w+lw,h+lw)}
+
+function drawBig(){
+  const g=$('big').getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,big.total); g.imageSmoothingEnabled=false;
+  text(g,'Reading',14,20); text(g,nameOf(sel),14,42,{size:20,bold:1,mono:1,fill:ramps.fg,max:X0-58});
+  text(g,`piece ${sel+1} of ${rows.length}`,14,61); if(isDiff()&&!both(sel))['only in the '+(rows[sel][0]==null?'second':'first')+',','so nothing to compare'].forEach((s,i)=>text(g,s,14,84+i*16));
+  if(sel===sepRow())['the mark that ends','the question; what it','writes next is the','start of the answer'].forEach((s,i)=>text(g,s,14,96+i*16));
+  text(g,'heads',X0-10,big.heads+12,{align:'right'}); text(g,'neurons',X0-10,big.neurons+12,{align:'right'});
+  text(g,isDiff()?'streams differ by':'size of the stream',X0-10,big.stream,{align:'right'}); text(g,'if it stopped here',X0-10,big.stream+24,{align:'right'});
+  const rings=circuitAt(), live=!isDiff()||both(sel); let most=1;
+  for(let l=0;l<D.layers;l++)most=Math.max(most,live?streamShare(l):0);
+  for(let l=0;l<D.layers;l++){
+    const x=colX(l); text(g,'layer '+l,x,20,{bold:1,fill:ramps.fg});
+    for(let h=0;h<D.heads;h++){const w=CW/8; g.fillStyle=headColour(sel,l,h); g.fillRect(x+h*w,big.heads,w-1,16);
+      if(rings.heads[l+'.'+h])ring(g,x+h*w,big.heads,w-1,16,ramps.fg,1);
+      if(head&&head.l===l&&head.h===h)ring(g,x+h*w,big.heads,w-1,16,ramps.P,2.5)}
+    layerTile.width=COLS;layerTile.height=LINES; const t=layerTile.getContext('2d'), im=t.createImageData(COLS,LINES);
+    for(let n=0;n<N();n++)paint(im.data,n*4,live?neuron(sel,l,n):0,D.neuron_scale[l]); t.putImageData(im,0,0);
+    g.drawImage(layerTile,x,big.neurons,CW,big.h);
+    for(const k in rings.neurons){const [a,n]=k.split('.').map(Number); if(a===l)box(g,l,n,ramps.fg,1)}
+    if(pin&&pin.l===l)box(g,l,pin.n,ramps.P,2.5);
+    if(live){const v=stream(sel,l), s=streamShare(l); g.fillStyle=ramps.off; g.fillRect(x,big.stream-7,CW-36,7); g.fillStyle=isDiff()?ramps.P:ramps[view===1?'V':'U']; g.fillRect(x,big.stream-7,(CW-36)*s/most,7);
+      text(g,isDiff()?Math.round(s*100)+'%':v.toFixed(0),x+CW,big.stream,{align:'right',size:11.5,mono:1,fill:ramps.fg})}
+    const said=k=>{const i=rows[sel][k];return i==null?null:run(k).lens[l][i][0]};
+    if(isDiff()){const a=said(0),b=said(1); const s=a&&b?a[0]===b[0]?vis(a[0]):vis(a[0])+' | '+vis(b[0]):vis((a||b)[0]); text(g,s,x,big.stream+24,{mono:1,size:12.5,max:CW+8,bold:a&&b&&a[0]!==b[0],fill:a&&b&&a[0]!==b[0]?ramps.fg:ramps.muted})}
+    else{const a=said(view); text(g,vis(a[0])+' '+pct(a[1]),x,big.stream+24,{mono:1,size:12.5,max:CW+8,fill:ramps.fg})}
+  }
+}
+function streamShare(l){const v=stream(sel,l); if(!isDiff())return v; // length of the difference, against the average length of the two
+  const r=k=>arr('res',k)[rows[sel][k]*D.layers+l]; return v/((r(0)+r(1))/2)}
+function box(g,l,n,c,lw){ring(g,colX(l)+(n%COLS)*CW/COLS,big.neurons+Math.floor(n/COLS)*3,CW/COLS,3,c,lw)}
+function circuitAt(){const c=L.circuit||{},o={heads:{},neurons:{}};(c.heads||[]).forEach(h=>o.heads[h.layer+'.'+h.head]=h.role||'');(c.neurons||[]).forEach(n=>o.neurons[n.layer+'.'+n.index]=n.role||'');return o}
+
+const rowY=r=>8+r*ROW+12;
+function drawAll(){
+  const c=$('all'), g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,c.width,c.height);
+  g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle=ramps.off; g.globalAlpha=.75; g.fillRect(96,8+sel*ROW-2,W-96,ROW-1); g.globalAlpha=1;
+  g.setTransform(1,0,0,1,0,0); const h=Math.round((8+shown*ROW)*dpr); if(h>0)g.drawImage(scanImage,0,0,c.width,h,0,0,c.width,h);
+  g.setTransform(dpr,0,0,dpr,0,0);
+  const first=rows.findIndex((_,r)=>isAnswer(r));
+  if(first>0&&first<shown){g.strokeStyle=ramps.muted;g.setLineDash([3,3]);g.lineWidth=1;g.beginPath();g.moveTo(96,5.5+first*ROW);g.lineTo(W,5.5+first*ROW);g.stroke();g.setLineDash([])}
+  for(let r=0;r<shown;r++){const only=isDiff()&&!both(r);
+    text(g,nameOf(r),X0-10,rowY(r)+4,{align:'right',mono:1,size:13.5,bold:r===sel||isAnswer(r),max:66,fill:only?(rows[r][0]==null?ramps.V:ramps.U):r===sel||isAnswer(r)?ramps.fg:ramps.muted});
+    if(only)text(g,'only in the '+(rows[r][0]==null?'second':'first')+' question, so nothing to compare',X0+8,rowY(r)+7,{size:11.5})}
+  if(pin)for(let r=0;r<shown;r++)if(!isDiff()||both(r))ring(g,colX(pin.l)+(pin.n%COLS)*CW/COLS,8+r*ROW+6+Math.floor(pin.n/COLS)*17/LINES,CW/COLS,1.5,ramps.P,1);
+  if(head){ // lines from each piece to the pieces this head looks at
+    for(const strong of [false,true])for(let r=0;r<shown;r++){if((r===sel)!==strong)continue;
+      for(let s=0;s<=r;s++){const v=looks(r,s,head.l,head.h), a=Math.abs(v); if(a<.06)continue;
+        const y=rowY(r), z=rowY(s), x=100; g.strokeStyle=g.fillStyle=isDiff()?(v>0?ramps.U:ramps.V):ramps.P; g.globalAlpha=strong?Math.min(1,.35+a):.05+.3*a; g.lineWidth=strong?1+3*a:1;
+        g.beginPath(); if(r===s){g.arc(x-4,y,strong?3.5:2,0,7);g.fill()}
+        else{const b=Math.min(84,14+(y-z)*.32);g.moveTo(x,y);g.bezierCurveTo(x-b*1.25,y,x-b*1.25,z,x,z);g.stroke();if(strong){g.beginPath();g.arc(x,z,3,0,7);g.fill()}}}}
+    g.globalAlpha=1}
+}
+const unitHead=(l,h)=>`Layer ${l}, head ${h}`, unitNeuron=(l,n)=>`Layer ${l}, neuron ${n}`;
+const num=v=>v==null?'nothing to compare':Math.abs(v)<.005?'0.00':(isDiff()&&v>0?'+':'')+v.toFixed(2);
+const labelN=(l,n)=>{const k=l+'.'+n,c=circuitAt().neurons[k];return [c&&'Circuit: '+c,L.neurons[k]].filter(Boolean).join('. ')};
+const labelH=(l,h)=>{const k=l+'.'+h,c=circuitAt().heads[k];return [c&&'Circuit: '+c,L.heads[k]].filter(Boolean).join('. ')};
+function drawSide(){
+  const ks=isDiff()?[0,1]:[view];
+  $('nextcard').innerHTML=`<h2>After reading <span class="mono">${esc(nameOf(sel))}</span>, it would write</h2>`+ks.filter(k=>rows[sel][k]!=null).map(k=>(isDiff()?`<div class="small muted" style="margin-top:5px">${k?'second':'first'} question</div>`:'')+
+    run(k).top[rows[sel][k]].map(([p,s])=>`<div class="share ${k?'b':''}"><span>${esc(vis(p))}</span><i style="width:${s*100}%"></i><span>${pct(s)}</span></div>`).join('')).join('');
+  const {l,h}=head, seen=k=>{const i=rows[sel][k]; if(i==null)return ''; return [...Array(i+1).keys()].map(j=>[j,look(k,l,h,i,j)]).sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>.03)
+      .map(([j,v])=>`<tr><td class="n">${esc(vis(run(k).pieces[j]))}</td><td class="muted">piece ${j+1}</td><td class="n" style="text-align:right">${pct(v)}</td></tr>`).join('')};
+  $('headcard').innerHTML=`<h2>${unitHead(l,h)}: the lines on the left</h2><p class="small">${esc(labelH(l,h))||'<span class="muted">no label yet</span>'}</p><p class="small muted" style="margin:5px 0 2px">From <span class="mono">${esc(nameOf(sel))}</span> it looks at</p>`
+    +ks.map(k=>(isDiff()&&rows[sel][k]!=null?`<div class="small ${k?'cv':'cu'}">${k?'second':'first'} question</div>`:'')+`<table>${seen(k)}</table>`).join('')+'<p class="small muted" style="margin-top:5px">Click any head to follow it.</p>';
+  if(!pin)$('pincard').innerHTML='<h2>Follow a neuron</h2><p class="small muted">Click one in the large picture or the list below. It is then outlined at every piece.</p>';
+  else{const d=detail['neurons'+pin.l+'.'+pin.n]||{};
+    $('pincard').innerHTML=`<h2>${unitNeuron(pin.l,pin.n)}</h2><p class="small">${esc(labelN(pin.l,pin.n))||'<span class="muted">no label yet</span>'}</p>
+     <p class="small muted" style="margin-top:4px">${isDiff()?'First minus second':'How hard it fires'} at each piece</p><table>${rows.map((_,r)=>[r,neuron(r,pin.l,pin.n)]).filter(x=>x[1]!=null&&(isDiff()?Math.abs(x[1]):x[1])>.1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).sort((a,b)=>a[0]-b[0]).map(([r,v])=>`<tr><td class="n">${esc(nameOf(r))}</td><td class="muted">piece ${r+1}</td><td class="n" style="text-align:right">${num(v)}</td></tr>`).join('')||'<tr><td class="muted">barely at all here</td></tr>'}</table>
+     ${(d.top_examples||[]).length?'<p class="small muted" style="margin-top:6px">Where it fires hardest, over the sampled questions</p>'+d.top_examples.slice(0,4).map(e=>`<div class="ex">${esc(e.before)}<mark>${esc(vis(e.piece))}</mark>${esc(e.after)}</div>`).join(''):''}
+     ${d.stale?'<p class="small muted" style="margin-top:6px">Its examples are left out: the map is being rebuilt and its files do not match yet.</p>':''}
+     <button id="unpin" style="margin-top:7px;padding:3px 9px">Stop following</button>`; $('unpin').onclick=()=>{pin=null;redraw()}}
+  const list=[]; if(!isDiff()||both(sel))for(let a=0;a<D.layers;a++)for(let n=0;n<N();n++){const v=neuron(sel,a,n),t=(isDiff()?Math.abs(v):v)/D.neuron_scale[a]; if(t>.3)list.push([t,a,n,v])}
+  list.sort((a,b)=>b[0]-a[0]);
+  $('brightcard').innerHTML=`<h2>${isDiff()?'Neurons that differ most here':'Brightest neurons here'}</h2><table>${list.slice(0,12).map(([t,a,n,v])=>`<tr class="pick" tabindex="0" data-l="${a}" data-n="${n}"><td class="n">${a}.${n}</td><td class="n ${isDiff()?(v>0?'cu':'cv'):''}">${num(v)}</td><td>${esc(labelN(a,n))}</td></tr>`).join('')||'<tr><td class="muted">none stand out</td></tr>'}</table><p class="small muted" style="margin-top:5px">Written as layer.neuron, ranked against the usual level of each layer.</p>`;
+  for(const tr of $('brightcard').querySelectorAll('.pick')){const go=()=>follow(+tr.dataset.l,+tr.dataset.n); tr.onclick=go; tr.onkeydown=e=>{if(e.key==='Enter')go()}}
+}
+function redraw(){if(!D)return;drawBig();drawAll();drawSide();
+  $('foot').textContent=`Every number comes from ${D.model} (its final weights), run on this laptop. Heads are as bright as the size of what they write. Full brightness is fixed per layer, from ${D.calibrated_on} training questions, so two scans can be compared by eye. "If it stopped here" reads the stream after each block through the model's own output rows. Layers, heads and neurons count from 0.`}
+function follow(l,n){pin={l,n};redraw();fetchUnit('neurons',l,n).then(()=>pin&&pin.l===l&&pin.n===n&&drawSide())}
+async function fetchUnit(kind,l,i){const k=kind+l+'.'+i; if(!detail[k])try{detail[k]=await (await fetch(`/api/unit?kind=${kind}&layer=${l}&index=${i}`)).json()}catch{} return detail[k]}
+
+// ---------- stepping
+function stop(){clearTimeout(timer);timer=null;$('play').textContent='Play'}
+function step(to){stop();shown=rows.length;sel=Math.max(0,Math.min(rows.length-1,to));redraw()}
+function playAll(){
+  stop(); if(matchMedia('(prefers-reduced-motion: reduce)').matches){shown=rows.length;sel=sepRow();return redraw()}
+  $('play').textContent='Stop'; let r=0; const quick=Math.min(110,2600/rows.length);
+  const tick=()=>{if(r>=rows.length){stop();sel=sepRow();return redraw()} sel=r;shown=r+1;redraw(); const wait=isAnswer(r)||r===sepRow()?Math.max(180,600-rows.length*6):quick; r++;timer=setTimeout(tick,wait)}; tick();
+}
+$('play').onclick=()=>timer?step(sepRow()):playAll(); $('prev').onclick=()=>step(sel-1); $('next').onclick=()=>step(sel+1);
+addEventListener('keydown',e=>{if(!D||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')step(sel+1);else if(e.key==='ArrowLeft')step(sel-1)});
+
+// ---------- pointing
+function at(e,which){const b=$(which).getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,o={};
+  if(which==='all'){const r=Math.floor((y-6)/ROW);if(r>=0&&r<shown)o.r=r}else o.r=sel;
+  const l=Math.floor((x-X0)/(CW+GAP)),u=x-X0-l*(CW+GAP); if(x<X0||l<0||l>=D.layers||u>=CW)return o; o.l=l;
+  if(which==='big'){if(y>=big.heads&&y<big.heads+17)o.h=Math.floor(u/CW*8);else if(y>=big.neurons&&y<big.neurons+big.h)o.n=Math.floor((y-big.neurons)/3)*COLS+Math.floor(u/CW*COLS)}
+  else if(o.r!=null){const v=y-8-o.r*ROW;if(v>=-1&&v<6)o.h=Math.floor(u/CW*8)}
+  return o}
+for(const which of ['big','all']){
+  const c=$(which);
+  c.onmousemove=e=>{if(!D)return;const o=at(e,which),t=$('tip');let s='';
+    if(o.h!=null&&o.r!=null)s=`<b>${unitHead(o.l,o.h)}</b><br>${isDiff()?'what it writes differs by ':'writes '}<span class="mono">${(headSize(o.r,o.l,o.h)??0).toFixed(2)}</span><br>${esc(labelH(o.l,o.h))||'<span class="muted">no label yet</span>'}`;
+    else if(o.n!=null)s=`<b>${unitNeuron(o.l,o.n)}</b> <span class="mono">${num(neuron(o.r,o.l,o.n))}</span>${isDiff()&&both(sel)?`<br><span class="muted">first ${arr('mlp',0)[(rows[sel][0]*D.layers+o.l)*N()+o.n].toFixed(2)}, second ${arr('mlp',1)[(rows[sel][1]*D.layers+o.l)*N()+o.n].toFixed(2)}</span>`:''}<br>${esc(labelN(o.l,o.n))||'<span class="muted">no label yet</span>'}`;
+    else if(which==='all'&&o.r!=null)s=`<b class="mono">${esc(nameOf(o.r))}</b> piece ${o.r+1}<br><span class="muted">Click to see the model at this piece</span>`;
+    t.innerHTML=s;t.style.display=s?'block':'none';t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=(e.clientY+18+t.offsetHeight>innerHeight?e.clientY-t.offsetHeight-12:e.clientY+18)+'px'};
+  c.onmouseleave=()=>$('tip').style.display='none';
+  c.onclick=e=>{if(!D)return;const o=at(e,which);if(o.h!=null)head={l:o.l,h:o.h};if(o.n!=null)return follow(o.l,o.n);if(which==='all'&&o.r!=null)step(o.r);else redraw()};
+}
+// ---------- start
+async function labels(){try{const r=await (await fetch('/api/labels?have='+encodeURIComponent(L.version))).json();if(!r.same){L=r;detail={};if(D&&!timer)redraw()}}catch{}}
+$('tries').innerHTML=TRIES.map(([a,b],i)=>`<button data-i="${i}">${esc(a)}${b?' | '+esc(b):''}</button>`).join('');
+for(const b of $('tries').children)b.onclick=()=>{[$('a').value,$('b').value]=TRIES[b.dataset.i];scan($('a').value,$('b').value)};
+$('form').onsubmit=e=>{e.preventDefault();const u=new URLSearchParams({a:$('a').value});if($('b').value)u.set('b',$('b').value);history.replaceState(0,'','?'+u);scan($('a').value,$('b').value)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColours();if(D){const s=sel;setView(view);sel=s;layout();redraw()}});
+let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>{if(D){layout();redraw()}},120)});
+const P=new URLSearchParams(location.search); if(P.get('theme'))document.documentElement.dataset.theme=P.get('theme');
+if(P.has('a')){$('a').value=P.get('a');$('b').value=P.get('b')||''}
+readColours(); document.fonts.ready.then(()=>D&&!timer&&redraw()); labels(); setInterval(labels,20000); scan($('a').value,$('b').value,!P.has('still'));
+</script></body></html>

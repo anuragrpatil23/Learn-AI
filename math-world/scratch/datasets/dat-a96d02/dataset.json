@@ -1,0 +1,14 @@
+{
+ "id": "dat-a96d02",
+ "title": "Outside test, SVAMP: 999 short arithmetic stories in DeepMind notation",
+ "made_from": "Hugging Face ChilleD/SVAMP at 5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef; registry/datasets.yaml dat-a96d02",
+ "how": "built on the Minerva login node by w-learn-ai-bceb77-rl-minerva, 2026-12-17; every .jsonl sha256 matches the laptop build",
+ "rebuild": "cd math-world && env -u PYTHONPATH <venv>/bin/python -s outside_test.py <download dir> <out dir> --fetch, with <venv> = /sc/arion/scratch/patila06/venvs/learn-ai-outside-venv (CPython 3.13.11, sympy 1.14.0, pyarrow 26.0.1, mpmath 1.3.0, built with uv); outside_test.py as at 74635e6 (run from cc6933c); menu.json 7ed6f2d8, menu.py 8a903830; then copy <name>.jsonl, <name>.sidecar.jsonl, report.json and dropped.jsonl into the dataset folder",
+ "files": {
+  "dropped.jsonl": "141a8b7bfacdc5fe8f495346635357885c42252ae7edb9557e008974880d5197",
+  "report.json": "1065d0ab8391f761c0673d07bd90dcd78700680e892c7ddf5d324771e7ae4c2c",
+  "svamp.jsonl": "322b81a456d4f384ef3698bf37efb50468a8c1cd42ce6c5e0f407e3877ea4c54",
+  "svamp.sidecar.jsonl": "ed15a21e709d400c3ed45934eac537074116deb9bc06e357755ccb5368de28b2"
+ },
+ "made": "2026-12-17T01:40:00-05:00"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "dat-6d147b",
+ "title": "Our new maths tests (exp-bceb77): further_out, held_out_in_range, held_out_extrapolate, 30,000 questions",
+ "made_from": "DeepMind mathematics_dataset at 7f13bf6 with sympy 1.4, seed 20261217, and dat-ba8885 for the overlap scan; registry/datasets.yaml dat-6d147b",
+ "how": "built on the Minerva login node by w-learn-ai-bceb77-rl-minerva, 2026-12-17, from an export of d31cedb; all.jsonl, the three part files and blocked.bin match the laptop build",
+ "rebuild": "cd math-world && rl_env/.venv/bin/python rl_env/build_tests.py make && rl_env/.venv/bin/python rl_env/build_tests.py freeze, at d31cedb (it sets PYTHONHASHSEED=0 itself), with rl_env/.venv = /sc/arion/scratch/patila06/venvs/learn-ai-rlgen-venv (uv: CPython 3.8.20, numpy 1.17.3, sympy 1.4, mpmath 1.1.0, six 1.12.0, absl-py 0.7.1, mathematics_dataset @ 7f13bf6) and data/mathematics_dataset-v1.0 = dat-ba8885 unpacked; data/new_tests is the dataset folder. freeze also rewrites rl_env/blocked.bin, which must equal the committed one (c78f641a)",
+ "files": {
+  "all.jsonl": "646c4e48fc433027060247c39bf92ed15b1cff8864d52d3066dd8f61ca657f15",
+  "further_out.jsonl": "2b3609c0aaa6191d09034b1a4eeca41bc59eefc9c274bb141f1dc4d0873e1429",
+  "held_out_extrapolate.jsonl": "ed7c5f55bb5cda1158bc2236192084f19554b26ae5647320835b1c08de4aad03",
+  "held_out_in_range.jsonl": "f4c95a4812fa43228f0a2a79b67e23d6654d65ce520e16b2405f841ed0c89b91",
+  "sha256.json": "4ad159db4d86e0aaa9e177834d02a4ba72749e67bf27b120e9ea924e7b31d63d"
+ },
+ "made": "2026-12-17T01:40:00-05:00"
+}

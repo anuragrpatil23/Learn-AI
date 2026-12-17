@@ -3,3 +3,5 @@ data/
 .venv-train/
 .model.env
 .venv-chat/
+wsp/private/
+wsp/.lock

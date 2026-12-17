@@ -1,0 +1,132 @@
+[
+ {
+  "kind": "arithmetic__add_sub_multiple",
+  "level": 1,
+  "question": "Calculate 11 - (-6 + 3 + 8).",
+  "answer": "6",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "6<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__add_sub_multiple",
+  "level": 1,
+  "question": "What is the value of (0 - (3 - -2)) + 4?",
+  "answer": "-1",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "-1<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__mul_div_multiple",
+  "level": 1,
+  "question": "Evaluate 2/(-7)*4/(-4).",
+  "answer": "2/7",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "2/7<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__mul_div_multiple",
+  "level": 1,
+  "question": "Evaluate (((-88)/12)/11)/2.",
+  "answer": "-1/3",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "-1/3<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "comparison__sort",
+  "level": 1,
+  "question": "Sort 4, -5, -9 in ascending order.",
+  "answer": "-9, -5, 4",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "-9, -5, 4<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "comparison__sort",
+  "level": 1,
+  "question": "Sort 72, 1, -5 in increasing order.",
+  "answer": "-5, 1, 72",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "-5, 1, 72<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_level_set",
+  "level": 1,
+  "question": "Calculate prob of picking 1 k and 1 a when two letters picked without replacement from {n: 1, c: 1, a: 1, y: 1, k: 1}.",
+  "answer": "1/10",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "1/10<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_level_set",
+  "level": 1,
+  "question": "Calculate prob of picking 1 z and 1 h when two letters picked without replacement from zzhzzzwzz.",
+  "answer": "7/36",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "7/36<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_sequence",
+  "level": 1,
+  "question": "What is prob of sequence ll when two letters picked without replacement from {v: 1, j: 1, l: 1}?",
+  "answer": "0",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "0<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_sequence",
+  "level": 1,
+  "question": "Two letters picked without replacement from {e: 1, v: 2, u: 1, d: 2, j: 1, w: 1}. Give prob of sequence ud.",
+  "answer": "1/28",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "1/28<end>",
+    "times": 16
+   }
+  ]
+ }
+]

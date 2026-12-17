@@ -1,0 +1,55 @@
+# Experiment 6 notes: large models measured from outside
+
+Session: w-learn-ai-8a45fc. Reports go to learn-ai-63. Brief: the vault's `experiment_06/briefs/2026-12-17-measure-the-body.md`. Reread this file after any compaction.
+
+## Code (`body/`)
+
+- `questions.py` writes `questions.json` (not in git, sha256 70d509dc5ff61140...; the seed remakes it).
+- `ask.py` asks one body everything, greedily, in float32. Replies go to `out/<body>/`, one file per prompt, so a stopped run carries on.
+- `table.py` writes `out/table.json`. `check_batching.py` compares batched replies with one at a time. `count_spellings.py` counts spellings in the training questions.
+- Environment: `body/.venv` (torch 2.15.0, transformers 5.27.1). Run with `DYLD_LIBRARY_PATH` unset.
+
+## How every body is asked
+
+- **DeepMind:** 200 questions per kind, seed 0, from interpolate (56 kinds) and extrapolate (15 kinds).
+- **The prompt for Qwen,** the same everywhere: three solved training questions of the same kind (one easy, one medium, one hard), then the question. Each question is one line and each answer the next line, as in DeepMind's files:
+
+      q1\na1\nq2\na2\nq3\na3\nquestion\n
+
+  An extrapolation kind uses the solved questions of its base kind, so the shots never show the bigger sizes. The exact text of every prompt is under "shots" in `questions.json`.
+- **Our models get no solved questions,** because they were trained on one question at a time. So Qwen and our ladder differ in this as well as in everything else.
+- **Right** means the reply up to the newline (Qwen) or `<end>` (ours) is the answer exactly. A reply with no end in 100 pieces is wrong.
+- **Sums** are asked as "What is 4 + 3?". For Qwen, the three solved questions before a sum contain no sign at all ("What is 1212 divided by 202?"), so the prompt doesn't favour a spelling. The spacing family is also asked after three spaced sums and after three tight sums.
+- **Spacing:** all 81 pairs of 1 to 9, and 200 pairs with a two-digit first number, the same pairs for every sign and spelling. The second number always has one digit.
+- **"Drops the first number"** means a wrong reply equal to the second number, or to its negative for a minus.
+
+## Checks
+
+- 30M on this sample: 0.7585 / 0.4507. On the full tests: 0.7523 / 0.4459.
+- Our models, padded batches against batches of equal length: 5,124 replies, 0 differ.
+- Qwen 0.6B, batches with a shared cache against one at a time with `generate()`: 60 replies, 0 differ. Bigger batches against smaller: 1,124 replies, 0 differ.
+
+## Found so far (2026-12-17)
+
+Our 1M here is `maths-1m-rerun`. Single-digit first number, share right:
+
+| | 1M | 10M | 30M |
+|---|---|---|---|
+| 4 + 3 | 63% | 100% | 100% |
+| 4+3 | 59% | 51% | 4% |
+| 4+3, drops the first number | 1% | 16% | 94% |
+| 4 - 3 | 89% | 100% | 100% |
+| 4-3 | 1% | 5% | 0% |
+| 4-3, drops the first number | 14% | 44% | 100% |
+| 4 / 3 | 46% | 44% | 42% |
+| 4/3 | 58% | 95% | 100% |
+
+- Dropping the first number gets more common with size up to 30M.
+- For division the spaced spelling is the one that fails, and the wrong reply is something else (30M: "2 / 1" gives 3, "4 / 2" gives 4).
+- **How training writes these sums** (first 60,000 questions of each of the training files, single-digit first number, sums standing alone and not inside a longer one): `+` 35,440 spaced and 106 tight; `-` 78,658 spaced and 0 tight; `/` 0 spaced and 748,280 tight; `*` 391 spaced and 2,373 tight. The 30M's large failures are on the spelling that is rare or missing. This is a match in the counts, not a test of the cause. Being rare isn't enough alone: "4 +3" never occurs in the count either, and the 30M gets it 100% right.
+
+## State
+
+- Qwen runs on the laptop; no Minerva job so far. The home network gives 1 to 4 MB/s, so the downloads set the pace. Order: 0.6B, 1.7B, 4B, 8B.
+- 300M: final.pt is being copied from `learn-ai-weights/maths-300m` on Minerva's work drive to `data/runs/maths-300m`, at about 50 to 90 KB/s. It sits under `final.pt.copying` until its sha256 matches 44213224...f885e.
+- 3B: training ends about 01:30 on 2026-12-18. Not planned yet.

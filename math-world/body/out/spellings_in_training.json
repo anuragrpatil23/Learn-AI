@@ -1,0 +1,178 @@
+{
+ "files": 168,
+ "questions_per_file": 60000,
+ "counts": {
+  "* | 1 | a op b": {
+   "n": 391,
+   "top": [
+    [
+     "arithmetic__mul",
+     391
+    ]
+   ]
+  },
+  "* | 1 | aopb": {
+   "n": 2373,
+   "top": [
+    [
+     "arithmetic__mul_div_multiple",
+     621
+    ],
+    [
+     "arithmetic__mul",
+     422
+    ],
+    [
+     "arithmetic__mixed",
+     125
+    ]
+   ]
+  },
+  "* | 2 | a op b": {
+   "n": 209,
+   "top": [
+    [
+     "arithmetic__mul",
+     209
+    ]
+   ]
+  },
+  "* | 2 | aopb": {
+   "n": 585,
+   "top": [
+    [
+     "arithmetic__mul",
+     234
+    ],
+    [
+     "arithmetic__mul_div_multiple",
+     95
+    ],
+    [
+     "numbers__is_factor_composed",
+     23
+    ]
+   ]
+  },
+  "+ | 1 | a op b": {
+   "n": 35440,
+   "top": [
+    [
+     "arithmetic__add_sub_multiple",
+     4863
+    ],
+    [
+     "arithmetic__add_or_sub_in_base",
+     4463
+    ],
+    [
+     "algebra__linear_2d_composed",
+     2740
+    ]
+   ]
+  },
+  "+ | 1 | aopb": {
+   "n": 106,
+   "top": [
+    [
+     "arithmetic__add_or_sub",
+     106
+    ]
+   ]
+  },
+  "+ | 2 | a op b": {
+   "n": 14766,
+   "top": [
+    [
+     "arithmetic__add_or_sub_in_base",
+     2859
+    ],
+    [
+     "arithmetic__add_sub_multiple",
+     1462
+    ],
+    [
+     "algebra__linear_1d",
+     1121
+    ]
+   ]
+  },
+  "+ | 2 | aopb": {
+   "n": 75,
+   "top": [
+    [
+     "arithmetic__add_or_sub",
+     75
+    ]
+   ]
+  },
+  "- | 1 | a op b": {
+   "n": 78658,
+   "top": [
+    [
+     "arithmetic__add_sub_multiple",
+     23361
+    ],
+    [
+     "arithmetic__add_or_sub_in_base",
+     4496
+    ],
+    [
+     "arithmetic__mixed",
+     4353
+    ]
+   ]
+  },
+  "- | 2 | a op b": {
+   "n": 38785,
+   "top": [
+    [
+     "arithmetic__add_sub_multiple",
+     16345
+    ],
+    [
+     "arithmetic__add_or_sub_in_base",
+     2915
+    ],
+    [
+     "arithmetic__mixed",
+     2611
+    ]
+   ]
+  },
+  "/ | 1 | aopb": {
+   "n": 748280,
+   "top": [
+    [
+     "polynomials__simplify_power",
+     179563
+    ],
+    [
+     "comparison__closest",
+     99395
+    ],
+    [
+     "comparison__kth_biggest",
+     86937
+    ]
+   ]
+  },
+  "/ | 2 | aopb": {
+   "n": 183315,
+   "top": [
+    [
+     "numbers__lcm",
+     42151
+    ],
+    [
+     "measurement__conversion",
+     21464
+    ],
+    [
+     "numbers__lcm_composed",
+     19615
+    ]
+   ]
+  }
+ }
+}

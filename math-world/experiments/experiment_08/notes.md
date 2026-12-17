@@ -112,3 +112,21 @@ The agreed limit is experiment 4's generator sizes, short of DeepMind's extrapol
 - By its estimate the model practised about 140,000 sums over the limit, of about 211 million questions read by then: 0.07%. 16% of long_add and 54% of longer_add were over. `arithmetic__add_or_sub_big` stays set apart all the same.
 - Putting a sum in place of a number also makes a question longer, so parts of other pools passed the longest training question of their kind: deep_sort 39%, deep_div 18%, deep_add_or_sub 9%, and less in others. They are trimmed now. None had more than 9 numbers in a sum, 8 in a sort or 4 letters picked, which is what sets DeepMind's "longer" and "more" kinds apart.
 - The 17 is right when zeros in front (0.000309) are not counted: none of 150,000 training questions is over it, and 50% of add_or_sub_big is. Counting every digit, 0.2% of training is over, which is why the tender found some respaced training questions past it.
+
+## The full tended run (2026-12-17), done
+
+job-1815f1, LSF 287641083, one H100, 445.9 minutes, GPU 99.2% busy, exit 0, no restart. 28,570,056,611 pieces, step 467,318. Record at a2c0f4b on exp-002a74, in `approaches/apr-18c353/mdl-a0d7cc/jobs/2026-12-17_0307-mdl_a0d7cc/`. **Read `tending/run-entry.md` there first:** the tender's own account, e318677. 18 instructions, 17 of them practice and one a note; no weight edits, no rollbacks. 17.3% of the questions read were the tender's. final.pt sha256 abb9326509024bf499febbca6a4a1cadf179acf70030c9166ed3d9c9a61cf9b5, on scratch only so far.
+
+## The first control: the same questions asked of the untended 30M
+
+`tend/control.py` and `tend/side_by_side.py`, on the laptop. The untended score is read between its two saved steps on either side.
+
+- **The 56 kinds (14,000 held-out questions):** level all the way, within about a point. At the end 82.9% tended, 83.1% untended.
+- **A sum in place of a number,** tended against untended. Five kinds held back, of 293: 195 / 170 at step 60,000, 198 / 179 at 90,000, 232 / 198 at 120,000, 245 / 207 at 150,000, 256 / 215 at 180,000, 243 / 223 at 210,000. Then rounding and solving went into practice (instruction 9, step 216,610), which leaves three kinds, of 180: 155 / 152 at 240,000, 161 / 157 at 270,000, 150 / 152 at 300,000, 155 / 155 at 330,000. From step 334,740 nothing in this set was held back.
+- So tending brought the skill earlier, and plain training caught up. One run each, and the untended score itself moves by up to 18 of 293 between saved steps.
+- **Functions of a sum,** f(2 + 10): 54 of 60 tended at step 420,000, after practice; 0 of 60 in the finished untended model.
+- **Numbers in words with plus** followed from minus, times and "and" without practice (0 to 56 of 56 at step 210,000), then fell to 32 when that pool shrank.
+
+Three statements made to learn-ai-63 during the run were wrong and were corrected: that the 293 held functions (it never did), that rounding and solving were still held back after snapshot 11, and that the rise at snapshot 8 was carrying over (part of it was practice).
+
+**Still to do:** copy the weights and snapshots here (the laptop lost its Minerva login on 2026-12-17), then the sealed set on the final model and on step 330,000, the last snapshot before numbers in words with plus were practised; DeepMind's sets, dat-6d147b and the outside sets; and a check of the pools against the size limits.

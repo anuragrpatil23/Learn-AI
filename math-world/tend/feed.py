@@ -55,7 +55,7 @@ def work(pipe, name, data, batch, seed, ram, per_kind):
             slots[s]["answer"][:] = (b["part"] == 2) & (b["y"] >= 0)
             pipe.send(("batch", s, dict(questions=b["questions"], kinds=b["kinds"], from_pools=b["from_pools"],
                                         n_pieces=int((b["doc"] < 1000).sum()), state=state)))
-    except (EOFError, BrokenPipeError, KeyboardInterrupt):
+    except (EOFError, ConnectionError, KeyboardInterrupt):
         pass  # training has ended
     except BaseException as e:
         pipe.send(("error", f"{type(e).__name__}: {e}"))

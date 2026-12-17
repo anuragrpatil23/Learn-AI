@@ -106,3 +106,9 @@ The agreed limit is experiment 4's generator sizes, short of DeepMind's extrapol
 - Cause: `pools.py` limited only the longest single number (16 digits in training), and `tender.md` gave no sizes. Both are fixed on main. No tracked file may change on Minerva while the run is on, so the tender was sent the limit by message and asked to take both pools out by its next instruction.
 
 **Forgetting, snapshots 1 to 6:** none seen. All 56 kinds are scored at every snapshot on 250 held-out questions. At step 180,000, 34 are at their best so far, and the largest fall from a best is 4.4 points (numbers__is_factor), about what chance gives.
+
+**Back inside the limit.** Both long-sum pools were out of the mix from step 191,270, and from step 193,480 every pool in use is inside the limits (the tender's instructions 7 and 8; its table is `scripts/limits.out` in the run folder).
+
+- By its estimate the model practised about 140,000 sums over the limit, of about 211 million questions read by then: 0.07%. 16% of long_add and 54% of longer_add were over. `arithmetic__add_or_sub_big` stays set apart all the same.
+- Putting a sum in place of a number also makes a question longer, so parts of other pools passed the longest training question of their kind: deep_sort 39%, deep_div 18%, deep_add_or_sub 9%, and less in others. They are trimmed now. None had more than 9 numbers in a sum, 8 in a sort or 4 letters picked, which is what sets DeepMind's "longer" and "more" kinds apart.
+- The 17 is right when zeros in front (0.000309) are not counted: none of 150,000 training questions is over it, and 50% of add_or_sub_big is. Counting every digit, 0.2% of training is over, which is why the tender found some respaced training questions past it.

@@ -1,0 +1,17 @@
+{
+ "id": "dat-9e9d36",
+ "title": "exp-bceb77 control: the RL run problems made again (job-31bf57, 400 steps, 1,639,200 questions), with 1,000 fresh check problems per RL kind",
+ "made_from": "the RL full run experiments/experiment_04/approaches/apr-bb5d62/mdl-857d0c/jobs/2026-12-17_0304-mdl_857d0c (its rl_log.jsonl) and the generator in rl_env (learn-ai-rlgen-venv)",
+ "how": "math-world/control_job.py@936a99f STAGE=data PROCESSES=8, as a CPU-only queue job",
+ "rebuild": "labbook request --project learn-ai-rl mdl-8f543f control_job STAGE=data PROCESSES=8 RUN=experiments/experiment_04/approaches/apr-bb5d62/mdl-857d0c/jobs/2026-12-17_0304-mdl_857d0c DATA=/sc/arion/scratch/patila06/datasets/dat-9e9d36 (KIND=trial, -n 8, rusage[mem=32000], no GPU, at 936a99f)",
+ "made": "2026-12-17T04:42:19-05:00",
+ "files": {
+  "train/kind.npy": "972e89722942e874f731e4244074985c146d81dcc29407cd12cc1a19c611847d",
+  "train/kinds.json": "52355c4c8d3344b9ac747135252659c010816f801d1a6749a8897aea0c97f70b",
+  "train/offsets.npy": "6543bc97f8905363243a4270d657522b652a5fb104a365152c751947cac932f5",
+  "train/sep.npy": "06c2c677487bd8f2720f29396f46f98f52a9c84526f9fa054412305b003934a9",
+  "train/tokens.bin": "7438f33c06a7587d6a3f2e58ac702ebda192a5e931a8b3eb13b1ec6d47284c63",
+  "check.jsonl": "f58cb3c065b9ccd56e0a9c33f7e3be78a6bca41c9848e55ba29ebe870e33b7ff"
+ },
+ "made_by_job": "job 287644326, req-b06c7b, folder experiments/experiment_04/approaches/apr-65e173/mdl-8f543f/jobs/2026-12-17_0442-mdl_8f543f"
+}

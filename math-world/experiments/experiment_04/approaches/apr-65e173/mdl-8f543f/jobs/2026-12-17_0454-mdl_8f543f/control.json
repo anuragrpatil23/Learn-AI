@@ -1,0 +1,87 @@
+{
+ "settings": {
+  "start": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+  "data": "/sc/arion/scratch/patila06/datasets/dat-9e9d36",
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0454-mdl_8f543f",
+  "lr": "3e-5,1e-4,3e-4,1e-3",
+  "also": "rl=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+  "windows": 128,
+  "warm": 0.01,
+  "compile": 1
+ },
+ "questions": 1639200,
+ "pieces": 92140500,
+ "check": {
+  "start": {
+   "arithmetic__add_sub_multiple": 0.249,
+   "arithmetic__mul_div_multiple": 0.668,
+   "comparison__sort": 0.945,
+   "probability__swr_p_level_set": 0.963,
+   "probability__swr_p_sequence": 0.963,
+   "mean": 0.7576
+  },
+  "rl": {
+   "arithmetic__add_sub_multiple": 0.798,
+   "arithmetic__mul_div_multiple": 0.914,
+   "comparison__sort": 0.995,
+   "probability__swr_p_level_set": 0.997,
+   "probability__swr_p_sequence": 0.998,
+   "mean": 0.9404
+  },
+  "3e-05": {
+   "arithmetic__add_sub_multiple": 0.862,
+   "arithmetic__mul_div_multiple": 0.933,
+   "comparison__sort": 0.998,
+   "probability__swr_p_level_set": 0.999,
+   "probability__swr_p_sequence": 0.996,
+   "mean": 0.9576
+  },
+  "0.0001": {
+   "arithmetic__add_sub_multiple": 0.936,
+   "arithmetic__mul_div_multiple": 0.942,
+   "comparison__sort": 0.999,
+   "probability__swr_p_level_set": 1.0,
+   "probability__swr_p_sequence": 0.997,
+   "mean": 0.9748
+  },
+  "0.0003": {
+   "arithmetic__add_sub_multiple": 0.957,
+   "arithmetic__mul_div_multiple": 0.942,
+   "comparison__sort": 0.999,
+   "probability__swr_p_level_set": 0.998,
+   "probability__swr_p_sequence": 0.997,
+   "mean": 0.9786
+  },
+  "0.001": {
+   "arithmetic__add_sub_multiple": 0.873,
+   "arithmetic__mul_div_multiple": 0.931,
+   "comparison__sort": 0.999,
+   "probability__swr_p_level_set": 0.987,
+   "probability__swr_p_sequence": 0.983,
+   "mean": 0.9546
+  }
+ },
+ "runs": {
+  "3e-05": {
+   "steps": 1489,
+   "questions": 1639200,
+   "seconds": 98.3
+  },
+  "0.0001": {
+   "steps": 1489,
+   "questions": 1639200,
+   "seconds": 90.4
+  },
+  "0.0003": {
+   "steps": 1489,
+   "questions": 1639200,
+   "seconds": 90.4
+  },
+  "0.001": {
+   "steps": 1489,
+   "questions": 1639200,
+   "seconds": 90.4
+  }
+ },
+ "best": "0.0003"
+}

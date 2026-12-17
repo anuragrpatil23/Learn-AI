@@ -1,0 +1,35 @@
+[W1217 02:59:24.527869443 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3221225472 bytes (free: 1894711296, total: 85019590656).
+[W1217 03:00:40.146568910 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3758096384 bytes (free: 1584332800, total: 85019590656).
+[W1217 03:00:40.287260646 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3758096384 bytes (free: 516882432, total: 85019590656).
+[W1217 03:00:40.287417537 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3758096384 bytes (free: 516882432, total: 85019590656).
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/score.py", line 159, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/score.py", line 129, in main
+    g = Sa.sample(net, prompts, golds, 1, 0, dev, batch=a.batch, cache_gb=a.cache_gb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/sample.py", line 132, in sample
+    s = net(torch.from_numpy(x).to(dev), mask, cache=cache)[:, -1]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/model.py", line 140, in forward
+    x = b(x, cos, sin, mask, None if cache is None else cache[i])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/model.py", line 108, in forward
+    return x + self.down(F.gelu(self.up(self.n2(x))))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.50 GiB. GPU 0 has a total capacity of 79.18 GiB of which 492.94 MiB is free. Including non-PyTorch memory, this process has 78.69 GiB memory in use. Of the allocated memory 66.47 GiB is allocated by PyTorch, and 11.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

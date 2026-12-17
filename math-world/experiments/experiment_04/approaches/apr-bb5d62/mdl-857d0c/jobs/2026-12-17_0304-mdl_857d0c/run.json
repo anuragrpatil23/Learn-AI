@@ -1,0 +1,360 @@
+{
+ "id": "job-31bf57",
+ "trained_model_id": "mdl-857d0c",
+ "experiment_id": "exp-bceb77",
+ "part": null,
+ "kind": "full",
+ "condition": {
+  "model": "mdl-857d0c"
+ },
+ "status": "done",
+ "status_reason": null,
+ "status_at": "2026-12-17T03:29:29-05:00",
+ "submitted": "2026-12-17T03:04:11-05:00",
+ "job": "287640980",
+ "replaces": null,
+ "replaces_why": null,
+ "why": "full run: 400 steps of GRPO on the 30M model, all five RL kinds, Anurag's problem mix",
+ "session": "bc87e7f3-b8de-472e-af06-1b1b99df37cd",
+ "shown": null,
+ "reply": null,
+ "model_id": "math-world",
+ "model": "math-world",
+ "model_revision": "0d2a4c5c2eb05f9b2f239de61c44bd555eeb13b3",
+ "project": "learn-ai",
+ "dataset": "dat-50e8d8",
+ "adapter_id": "",
+ "adapter": "",
+ "adapter_sha256": null,
+ "request": "req-37e6e9",
+ "model_kind": "pipeline",
+ "started": "2026-12-17T03:04:18-05:00",
+ "code": {
+  "commit": "0d2a4c5c2eb05f9b2f239de61c44bd555eeb13b3",
+  "dirty": false,
+  "remote": "https://github.com/anuragrpatil23/Learn-AI.git",
+  "imported": {
+   "job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/job.py",
+   "score_job": "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/score_job.py"
+  }
+ },
+ "command": "python /sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl_job.py",
+ "settings": {
+  "CKPT": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+  "EXCLUDE": "data/new_tests/all.jsonl+/sc/arion/scratch/patila06/datasets/dat-3e81c4/math_easy.jsonl+/sc/arion/scratch/patila06/datasets/dat-a96d02/svamp.jsonl+/sc/arion/scratch/patila06/datasets/dat-71fb5e/svamp_bare.jsonl",
+  "STEPS": "400",
+  "PROBLEMS": "4096",
+  "SHARES": "comparison__sort:0.1+probability__swr_p_level_set:0.1+probability__swr_p_sequence:0.1",
+  "K": "16",
+  "LR": "1e-5",
+  "MICRO_PLACES": "49152",
+  "CACHE_GB": "30",
+  "CKPT_STEPS": "100",
+  "ZONE_WORKERS": "4"
+ },
+ "models": {},
+ "inputs": {},
+ "machine": {
+  "host": "lg03e04",
+  "gpu": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "job": "287640980"
+ },
+ "python": "3.12.5",
+ "packages": {
+  "nvidia-cublas": "13.1.1.3",
+  "fsspec": "2026.9.0",
+  "sympy": "1.14.0",
+  "nvidia-cuda-runtime": "13.0.96",
+  "Jinja2": "3.1.6",
+  "nvidia-nvjitlink": "13.5.79",
+  "pip": "26.3",
+  "nvidia-cufile": "1.15.1.6",
+  "nvidia-cuda-nvrtc": "13.0.88",
+  "nvidia-cuda-cupti": "13.0.85",
+  "nvidia-cusparse": "12.6.3.3",
+  "nvidia-cufft": "12.0.0.61",
+  "setuptools": "84.2.1",
+  "nvidia-nvtx": "13.0.85",
+  "torch": "2.14.1+cu130",
+  "cuda-bindings": "13.5.1",
+  "networkx": "3.7",
+  "nvidia-nvshmem-cu13": "3.4.5",
+  "nvidia-cusolver": "12.0.4.66",
+  "nvidia-curand": "10.4.0.35",
+  "cuda-pathfinder": "1.9.1",
+  "labbook": "0.1.0+ae4f6feab85a",
+  "mpmath": "1.3.0",
+  "PyYAML": "6.0.4",
+  "filelock": "4.3.3",
+  "cuda-toolkit": "13.0.3.0",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "typing_extensions": "4.16.0",
+  "MarkupSafe": "3.0.4",
+  "numpy": "2.5.5",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "triton": "3.8.0",
+  "nvidia-nccl-cu13": "2.30.7"
+ },
+ "big_files": [
+  {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/ckpt.pt",
+   "size": 380020071
+  },
+  {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c/final.pt",
+   "size": 126670019
+  }
+ ],
+ "finished": "2026-12-17T03:29:28-05:00",
+ "minutes": 25.2,
+ "results": {
+  "rl_exit_status": 0,
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0304-mdl_857d0c",
+  "start": {
+   "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+   "size": 126664184,
+   "sha256": "fcc78333183cb701c927070c56338bc40e3dd2a5c169af4bfb7533915bd9a991"
+  },
+  "steps": 400,
+  "reward_first": 0.9982,
+  "reward_last": 0.8934,
+  "kinds": {
+   "arithmetic__add_sub_multiple": {
+    "start_rate": 0.9994,
+    "reward_by_tenth": [
+     0.6775,
+     0.6559,
+     0.6056,
+     0.6341,
+     0.6743,
+     0.7052,
+     0.7334,
+     0.7575,
+     0.7753,
+     0.789
+    ],
+    "level_by_tenth": [
+     1,
+     7,
+     7,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "level_end": 8,
+    "level_reached": 8,
+    "groups": 573600,
+    "all_right": 270467,
+    "all_wrong": 75695,
+    "skipped_share_last_third": 0.673
+   },
+   "arithmetic__mul_div_multiple": {
+    "start_rate": 0.9963,
+    "reward_by_tenth": [
+     0.8522,
+     0.8643,
+     0.881,
+     0.8891,
+     0.8941,
+     0.9,
+     0.9035,
+     0.9069,
+     0.9075,
+     0.9097
+    ],
+    "level_by_tenth": [
+     1,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8
+    ],
+    "level_end": 8,
+    "level_reached": 8,
+    "groups": 573600,
+    "all_right": 474904,
+    "all_wrong": 34200,
+    "skipped_share_last_third": 0.913
+   },
+   "comparison__sort": {
+    "start_rate": 0.9971,
+    "reward_by_tenth": [
+     0.9847,
+     0.9903,
+     0.9931,
+     0.9931,
+     0.9942,
+     0.9947,
+     0.9951,
+     0.9951,
+     0.9951,
+     0.9951
+    ],
+    "level_by_tenth": [
+     1,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "level_end": 7,
+    "level_reached": 7,
+    "groups": 164000,
+    "all_right": 159614,
+    "all_wrong": 213,
+    "skipped_share_last_third": 0.982
+   },
+   "probability__swr_p_level_set": {
+    "start_rate": 0.9998,
+    "reward_by_tenth": [
+     0.979,
+     0.9864,
+     0.9893,
+     0.9913,
+     0.9913,
+     0.9918,
+     0.9922,
+     0.9936,
+     0.9943,
+     0.9945
+    ],
+    "level_by_tenth": [
+     1,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "level_end": 5,
+    "level_reached": 5,
+    "groups": 164000,
+    "all_right": 157938,
+    "all_wrong": 358,
+    "skipped_share_last_third": 0.978
+   },
+   "probability__swr_p_sequence": {
+    "start_rate": 0.9997,
+    "reward_by_tenth": [
+     0.9821,
+     0.9875,
+     0.9917,
+     0.9917,
+     0.9922,
+     0.994,
+     0.9936,
+     0.9943,
+     0.9937,
+     0.994
+    ],
+    "level_by_tenth": [
+     1,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "level_end": 5,
+    "level_reached": 5,
+    "groups": 164000,
+    "all_right": 157949,
+    "all_wrong": 300,
+    "skipped_share_last_third": 0.977
+   }
+  },
+  "seconds_per_step_last_third": {
+   "wait": 0.007,
+   "sample": 1.534,
+   "update": 1.76,
+   "all": 3.294
+  },
+  "hours_per_1000_steps": 0.924,
+  "kept_last_third": 619.6,
+  "kl_start": [
+   0.0,
+   0.253705,
+   0.326671,
+   0.358478,
+   0.410006,
+   0.520586,
+   0.554156,
+   0.562703,
+   0.590715,
+   0.572293,
+   0.633711,
+   0.609187,
+   0.624349,
+   0.641835,
+   0.627761,
+   0.640214,
+   0.615216,
+   0.639021,
+   0.656356,
+   0.627728
+  ],
+  "slope": [
+   15.474123,
+   3.870859,
+   4.796157,
+   6.001736,
+   7.442648,
+   7.642097,
+   7.873311,
+   10.345287,
+   7.692617,
+   11.303481,
+   9.214168,
+   10.078971,
+   8.862783,
+   14.152765,
+   13.28136,
+   9.086617,
+   20.493686,
+   14.835268,
+   12.175376,
+   15.572409
+  ],
+  "slope_most": 40.157292,
+  "clipped_most": 0.064592,
+  "never_ended": 41,
+  "dropped": 0,
+  "peak_gpu_mib": {
+   "0": 50149
+  },
+  "busy_percent_by_gpu": {
+   "0": 88.8
+  },
+  "busy_percent_last_10_min": {
+   "0": 90.8
+  },
+  "gpus": {
+   "0": "NVIDIA H100 80GB HBM3 (81559 MiB)"
+  },
+  "wall_minutes": 25.17
+ }
+}

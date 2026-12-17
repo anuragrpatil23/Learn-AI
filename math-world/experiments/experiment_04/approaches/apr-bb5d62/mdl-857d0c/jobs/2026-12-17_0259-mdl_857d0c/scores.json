@@ -1,0 +1,118 @@
+{
+ "settings": {
+  "models": [
+   "start=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+   "rl=/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0226-mdl_857d0c/ckpt.pt"
+  ],
+  "sets": [
+   "interpolate@rl:5000",
+   "extrapolate@rl:5000",
+   "data/new_tests/further_out.jsonl@rl:2000",
+   "data/new_tests/held_out_in_range.jsonl@all:1000",
+   "data/new_tests/held_out_extrapolate.jsonl@all:1000"
+  ],
+  "out": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-17_0259-mdl_857d0c",
+  "per_kind": 0,
+  "kinds": "",
+  "samples": 64,
+  "temperature": 1.0,
+  "batch": 20480,
+  "cache_gb": 40.0,
+  "seed": 0
+ },
+ "sets": {
+  "interpolate@rl:5000": {
+   "questions": 25000,
+   "not_on_menu": 0,
+   "models": {
+    "start": {
+     "path": "/sc/arion/scratch/patila06/learn-ai/runs/2026-12-09_1810-mdl_a1161c/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 72.6,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 5000,
+       "greedy": 0.95,
+       "pass@1": 0.92471875,
+       "pass@4": 0.9735595417516557,
+       "pass@16": 0.9911175919503775,
+       "pass@64": 0.9972
+      },
+      "arithmetic__mul_div_multiple": {
+       "n": 5000,
+       "greedy": 0.9172,
+       "pass@1": 0.892009375,
+       "pass@4": 0.9478536309209036,
+       "pass@16": 0.9797998011016427,
+       "pass@64": 0.9934
+      },
+      "comparison__sort": {
+       "n": 5000,
+       "greedy": 0.983,
+       "pass@1": 0.9759375,
+       "pass@4": 0.9909655589761023,
+       "pass@16": 0.9963867106563388,
+       "pass@64": 0.999
+      },
+      "probability__swr_p_level_set": {
+       "n": 5000,
+       "greedy": 0.8296,
+       "pass@1": 0.817140625,
+       "pass@4": 0.8606643795170105,
+       "pass@16": 0.8867745102982837,
+       "pass@64": 0.905
+      },
+      "probability__swr_p_sequence": {
+       "n": 5000,
+       "greedy": 0.8174,
+       "pass@1": 0.803790625,
+       "pass@4": 0.8537495171363098,
+       "pass@16": 0.8820336271405648,
+       "pass@64": 0.902
+      },
+      "all_kinds": {
+       "n": 25000,
+       "greedy": 0.89944,
+       "pass@1": 0.882719375,
+       "pass@4": 0.9253585256603964,
+       "pass@16": 0.9472224482294415,
+       "pass@64": 0.95932
+      }
+     }
+    }
+   },
+   "against_first": {}
+  },
+  "extrapolate@rl:5000": {
+   "questions": 25000,
+   "not_on_menu": 0,
+   "models": {},
+   "against_first": {}
+  },
+  "data/new_tests/further_out.jsonl@rl:2000": {
+   "questions": 10000,
+   "not_on_menu": 0,
+   "models": {},
+   "against_first": {}
+  },
+  "data/new_tests/held_out_in_range.jsonl@all:1000": {
+   "questions": 5000,
+   "not_on_menu": 0,
+   "models": {},
+   "against_first": {}
+  },
+  "data/new_tests/held_out_extrapolate.jsonl@all:1000": {
+   "questions": 5000,
+   "not_on_menu": 0,
+   "models": {},
+   "against_first": {}
+  }
+ }
+}

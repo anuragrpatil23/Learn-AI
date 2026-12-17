@@ -1,0 +1,136 @@
+[
+ {
+  "kind": "arithmetic__add_sub_multiple",
+  "level": 8,
+  "question": "Evaluate -4164 + 4159 - (-1 - (-6 - -2) - (0 + 1 + -126 - -2)).",
+  "answer": "-131",
+  "right": 13,
+  "attempts": [
+   {
+    "reply": "-131<end>",
+    "times": 13
+   },
+   {
+    "reply": "-127<end>",
+    "times": 3
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__add_sub_multiple",
+  "level": 8,
+  "question": "Evaluate 8 - (4 + 0) - (7 + -3 + (-38 - 7) - (3 - -1)).",
+  "answer": "49",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "49<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__mul_div_multiple",
+  "level": 8,
+  "question": "Evaluate (-353)/706*(-6)/(-10)*-2*67*(-2)/((-18)/15).",
+  "answer": "67",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "67<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "arithmetic__mul_div_multiple",
+  "level": 8,
+  "question": "What is ((4/((-36)/(-1)))/((-1)/(36*(-14)/112)))/(4/16)?",
+  "answer": "2",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "2<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "comparison__sort",
+  "level": 7,
+  "question": "Put -1, -76, -295, -5, 3, 5, 2, 0 in decreasing order.",
+  "answer": "5, 3, 2, 0, -1, -5, -76, -295",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "5, 3, 2, 0, -1, -5, -76, -295<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "comparison__sort",
+  "level": 7,
+  "question": "Sort -3, -1, 4038, 4, 2, 1, -68, 9.",
+  "answer": "-68, -3, -1, 1, 2, 4, 9, 4038",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "-68, -3, -1, 1, 2, 4, 9, 4038<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_level_set",
+  "level": 5,
+  "question": "What is prob of picking 4 t when four letters picked without replacement from {t: 5, z: 3}?",
+  "answer": "1/14",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "1/14<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_level_set",
+  "level": 5,
+  "question": "What is prob of picking 4 d when four letters picked without replacement from {d: 6}?",
+  "answer": "1",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "1<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_sequence",
+  "level": 5,
+  "question": "Calculate prob of sequence aiii when four letters picked without replacement from aiiaaiiaaiaia.",
+  "answer": "7/143",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "7/143<end>",
+    "times": 16
+   }
+  ]
+ },
+ {
+  "kind": "probability__swr_p_sequence",
+  "level": 5,
+  "question": "Four letters picked without replacement from {f: 6, s: 6}. What is prob of sequence ssfs?",
+  "answer": "2/33",
+  "right": 16,
+  "attempts": [
+   {
+    "reply": "2/33<end>",
+    "times": 16
+   }
+  ]
+ }
+]

@@ -260,4 +260,4 @@ Every kind reached these levels by step 27; only add_sub stopped short of its to
 
 **Learning rate, 1e-5:** in a short 30M comparison on the laptop, 3e-5 was at KL 0.111 by step 5 against 0.018 for 1e-5. In the trial the clip was never reached, so 1e-5 is on the careful side.
 
-**On Minerva:** the generator gives the laptop's problems (fingerprint 9b2f50c2, `rl/zone_digest.py`). dat-6d147b, dat-3e81c4, dat-a96d02 and dat-71fb5e were rebuilt there and match the laptop's sha256. Experiment 4 has its own worktree, `Learn-AI-rl`, and queue project, `learn-ai-rl`.
+**On Minerva:** the generator gives the laptop's problems (fingerprint 9b2f50c2, `rl/zone_digest.py`). dat-6d147b, dat-3e81c4, dat-a96d02 and dat-71fb5e were rebuilt there and match the laptop's sha256. Experiment 4 has its own worktree, `Learn-AI-rl`, and queue project, `learn-ai-rl`. Two leftovers on scratch wait for Anurag's word to delete: `learn-ai/dat-6d147b-unseeded-minerva` (a first rebuild that didn't match) and `datasets/outside-build/` (the outside sets' downloads).

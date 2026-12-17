@@ -278,3 +278,11 @@ Changed since, tested on the laptop, not yet run on an H100:
 - A training pass is limited by places (`--micro-places`, 65,536, about 17 GB), not by attempts.
 - Questions with answers of like length are sampled together. Worked out for 4,096 problems in the full run's mix: 47 decoding passes instead of 85, with 8,300 attempts in each instead of 4,600.
 - `--profile-step` times every operation of one step, on the CPU and the GPU (`profile-sampling.txt`, `profile-update.txt`).
+
+### Decided by Anurag after the second trial (2026-12-17, via learn-ai-63)
+
+- **A third 20-minute trial** on one H100, set up as the full run would be: his problem mix, 4,096 problems a step, the memory fixes, and one step timed operation by operation. It passes at 80% busy or more, with no memory error, over the full 19 minutes.
+- **The mix, confirmed:** 10% each for sort, probability level set and probability sequence; 35% each for add_sub_multiple and mul_div_multiple.
+- The full run still waits for his yes.
+
+On Minerva each job is bound to its own cores (checked by w-learn-ai-bceb77-rl-minerva on a running job), so other jobs can't take time on ours.

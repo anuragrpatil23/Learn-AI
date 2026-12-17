@@ -1,0 +1,52 @@
+{
+ "name": "units",
+ "kind": "measurement__conversion",
+ "why": "small amounts in other units",
+ "answers_from": "worked out by:\ndef convert(asked):\n    \"\"\"asked: (amount, size of the unit given, size of the unit wanted), as text. An exact decimal.\"\"\"\n    from fractions import Fraction\n    amount, a, b = map(Fraction, asked)\n    v = amount * a / b\n    s = f\"{v.numerator * 10 ** 9 // v.denominator:010d}\"\n    if Fraction(int(s), 10 ** 9) != v:\n        raise ValueError(asked)\n    return (s[:-9] + \".\" + s[-9:]).rstrip(\"0\").rstrip(\".\")\n",
+ "questions": 21729,
+ "dropped": {
+  "twice": 228271
+ },
+ "examples": [
+  [
+   "How many days are there in 18 minutes?",
+   "0.0125"
+  ],
+  [
+   "How many days are there in 96 hours?",
+   "4"
+  ],
+  [
+   "What is 50 hours in seconds?",
+   "180000"
+  ],
+  [
+   "Let x = 4 + 3. How many millilitres are there in x litres?",
+   "7000"
+  ],
+  [
+   "Let x = 40 + 3. How many years are there in x centuries?",
+   "4300"
+  ],
+  [
+   "How many kilograms are there in 9 milligrams?",
+   "0.000009"
+  ],
+  [
+   "Convert 40 hours to seconds.",
+   "144000"
+  ],
+  [
+   "How many decades are there in 43 centuries?",
+   "430"
+  ],
+  [
+   "How many milligrams are there in 56.5 kilograms?",
+   "56500000"
+  ],
+  [
+   "Convert 59 grams to tonnes.",
+   "0.000059"
+  ]
+ ]
+}

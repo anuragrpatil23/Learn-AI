@@ -1,0 +1,52 @@
+{
+ "name": "wide_mul",
+ "kind": "arithmetic__mul",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 45865,
+ "dropped": {
+  "twice": 3
+ },
+ "examples": [
+  [
+   "Let r = 2 + 5. Multiply -567 and r.",
+   "-3969"
+  ],
+  [
+   "Product of (1 + 28 - 27) and 1560818.",
+   "3121636"
+  ],
+  [
+   "Let h = 12 - 2. (5*10) times h",
+   "500"
+  ],
+  [
+   "Let y = 9*40 + 581. Work out y * 149.",
+   "140209"
+  ],
+  [
+   "Work out (3*3 - 3) * 0.10778.",
+   "0.64668"
+  ],
+  [
+   "Let s = 13 - 9. s times 0.6876557",
+   "2.7506228"
+  ],
+  [
+   "Let r = 2*102. What is -1712 times r?",
+   "-349248"
+  ],
+  [
+   "(1 + 26 - 25) * -2028.7148",
+   "-4057.4296"
+  ],
+  [
+   "Let o = 171 + 9. o * 232",
+   "41760"
+  ],
+  [
+   "(2 * 2) times (23*4)",
+   "368"
+  ]
+ ]
+}

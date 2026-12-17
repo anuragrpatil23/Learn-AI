@@ -1,0 +1,53 @@
+{
+ "name": "bracketed_div",
+ "kind": "arithmetic__div",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 180875,
+ "dropped": {
+  "twice": 156,
+  "a longer number than the kind's training text": 8
+ },
+ "examples": [
+  [
+   "Let t = 8 + 1. t divided by -788848",
+   "-9/788848"
+  ],
+  [
+   "Let v = 20 + 194. Divide v by -150753.",
+   "-214/150753"
+  ],
+  [
+   "Calculate (2+1) divided by 17.",
+   "3/17"
+  ],
+  [
+   "Let f = 70 + 1546. Calculate -47815824 divided by f.",
+   "-29589"
+  ],
+  [
+   "(1670 - 26) divided by -411",
+   "-4"
+  ],
+  [
+   "What is 35084028 divided by (92 - 31)?",
+   "575148"
+  ],
+  [
+   "What is -1456 divided by (45 - 17)?",
+   "-52"
+  ],
+  [
+   "Let d = 2 + 18. 20 divided by d",
+   "1"
+  ],
+  [
+   "Let s = 215 + 109. Calculate s divided by -27.",
+   "-12"
+  ],
+  [
+   "Let m = 786 - 67. What is m divided by -7185?",
+   "-719/7185"
+  ]
+ ]
+}

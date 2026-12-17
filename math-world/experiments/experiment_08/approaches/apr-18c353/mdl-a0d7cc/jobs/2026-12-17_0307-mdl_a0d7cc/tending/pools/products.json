@@ -1,0 +1,53 @@
+{
+ "name": "products",
+ "kind": "arithmetic__mixed",
+ "why": "sums of products, in numbers and through letters",
+ "answers_from": "worked out by:\ndef through_letters(asked):\n    \"\"\"asked: ([(letter, sum), ...], the sum asked for). Each letter is worked out in turn from the ones before it.\"\"\"\n    import re\n    known, (lets, last) = {}, asked\n    for letter, text in [*lets, (\"\", last)]:\n        if not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", text):\n            raise ValueError(text)\n        known[letter] = eval(text, {\"__builtins__\": {}}, dict(known))\n    return known[\"\"]\n",
+ "questions": 681911,
+ "dropped": {
+  "twice": 18037,
+  "kept for judging": 52
+ },
+ "examples": [
+  [
+   "Evaluate 21 * 10 + 4*7 + 47.",
+   "285"
+  ],
+  [
+   "Evaluate 25 * 7 + 5 * 3.",
+   "190"
+  ],
+  [
+   "Let o = 6. Let k = 12. What is o*k + k?",
+   "84"
+  ],
+  [
+   "Let h = 5 * 25. Let m = 2. What is h + 5*m?",
+   "135"
+  ],
+  [
+   "What is 2*2 + 6*2 - 5 * 4?",
+   "-4"
+  ],
+  [
+   "Let u = 7. Let z = 7. Let a = u*z. What is a + u?",
+   "56"
+  ],
+  [
+   "Let p = 4. Let r = 11. Let n = p*r. What is n + 2?",
+   "46"
+  ],
+  [
+   "What is 6*7 + 2 * 4?",
+   "50"
+  ],
+  [
+   "Calculate 8*11 + 7 * 6.",
+   "130"
+  ],
+  [
+   "What is 9*7 + 6*4 + 4 * 5?",
+   "107"
+  ]
+ ]
+}

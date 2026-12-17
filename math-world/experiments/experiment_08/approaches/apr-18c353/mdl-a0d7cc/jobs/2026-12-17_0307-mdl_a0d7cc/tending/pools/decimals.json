@@ -1,0 +1,54 @@
+{
+ "name": "decimals",
+ "kind": "arithmetic__add_or_sub",
+ "why": "chains of 2 to 4 decimals",
+ "answers_from": "worked out by:\ndef exact_decimal(text):\n    import re\n    from fractions import Fraction\n    total = Fraction(0)\n    for sign, n in re.findall(r\"([+-]?)\\s*(-?\\d+(?:\\.\\d+)?)\", text):\n        total += Fraction(n) * (-1 if sign == \"-\" else 1)\n    s = f\"{abs(total.numerator) * 10 ** 6 // total.denominator:07d}\"\n    if Fraction(int(s), 10 ** 6) != abs(total):\n        raise ValueError(text)\n    s = (s[:-6] + \".\" + s[-6:]).rstrip(\"0\").rstrip(\".\")\n    return (\"-\" if total < 0 else \"\") + s\n",
+ "questions": 599811,
+ "dropped": {
+  "in a test set": 130,
+  "kept for judging": 6,
+  "twice": 53
+ },
+ "examples": [
+  [
+   "452.8 + 70.21 - 48.27",
+   "474.74"
+  ],
+  [
+   "What is 57.68+35?",
+   "92.68"
+  ],
+  [
+   "What is 600.667 + 63.21 + 12.1?",
+   "675.977"
+  ],
+  [
+   "What is 98.63 - 12.61 + 7.65 - 72.01?",
+   "21.66"
+  ],
+  [
+   "Calculate 690 - 37.755 - 39.",
+   "613.245"
+  ],
+  [
+   "What is 342.7 + 15 - 89.3 + 41.5?",
+   "309.9"
+  ],
+  [
+   "What is 459.31 - 270.97 + 517.156?",
+   "705.496"
+  ],
+  [
+   "What is 73.5 - 3.2?",
+   "70.3"
+  ],
+  [
+   "What is 763.14 + 71.2?",
+   "834.34"
+  ],
+  [
+   "What is 63.3+15.23?",
+   "78.53"
+  ]
+ ]
+}

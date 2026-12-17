@@ -1,0 +1,12 @@
+{
+ "name": "t_function_letter",
+ "kind": "polynomials__evaluate",
+ "why": "function_letter without the questions past the size limits",
+ "answers_from": "as function_letter",
+ "questions": 390956,
+ "dropped": {
+  "past the size limits": 18732
+ },
+ "longest_pieces": 64,
+ "limit": 64
+}

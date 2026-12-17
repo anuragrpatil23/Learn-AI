@@ -1,0 +1,52 @@
+{
+ "name": "deep_linear_2d",
+ "kind": "algebra__linear_2d",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 268400,
+ "dropped": {
+  "a longer number than the kind's training text": 46
+ },
+ "examples": [
+  [
+   "Let a = 3*13. Solve m - 7 = 2*k + 2, -5*k - a = 3*m for m.",
+   "-3"
+  ],
+  [
+   "Solve 2*g + 5*n + 6 = 31, 5*n - (1 + 8 - 4) = 2*g for g.",
+   "5"
+  ],
+  [
+   "Let a = 14 + 9 + 67. Solve 5*b = -3*l + 60, 0 = -5*b - 5*l - a + 140 for b.",
+   "15"
+  ],
+  [
+   "Let o = 96 + 3 + 114. Solve -375*x + (3*23) = -372*x - y, 11*x - 3*y - o = 0 for x.",
+   "3"
+  ],
+  [
+   "Solve 0 = 4*r + 5*o + (6*4 + 37), 64*r - 38 = 3*o - (154 + 1 + 112) for r.",
+   "-4"
+  ],
+  [
+   "Let k = 6*5 - 18. Solve -6*x - k = 5*h - 3*x, 0 = -3*h - 2*x - 7 for h.",
+   "-3"
+  ],
+  [
+   "Let x = 2 + 3 + 14. Solve -5*y = 3*p, -3*y = 13*p - 15*p - x for p.",
+   "-5"
+  ],
+  [
+   "Let q = 2 + 22 - 19. Solve -4*x + 2*k - 40 = -2*k, -2*k = x - q for x.",
+   "-5"
+  ],
+  [
+   "Solve -133*c - (6*7) = -5*n - 132*c, 3*c - 2 = -n for n.",
+   "8"
+  ],
+  [
+   "Let a = 3*6. Solve 2*d + (2*5 + 13) = 5*f, 0 = -2*f + 6275*d - 6272*d + a for f.",
+   "3"
+  ]
+ ]
+}

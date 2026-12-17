@@ -1,0 +1,39 @@
+step 30000 6.4% {'accuracy': 0.5806, 'answer_loss': 0.3748, 'question_loss': 0.9136} before: None pools {}
+simplify_power 0.03; simplify_surd 0.08; expand 0.18; base_conversion 0.19; list_prime_factors_composed 0.21; div_remainder 0.22; add 0.23; list_prime_factors 0.24; evaluate 0.26; div_remainder_composed 0.26; evaluate_composed 0.30; polynomial_roots 0.35; linear_2d 0.38; add_sub_multiple 0.38; polynomial_roots_composed 0.40; lcm_composed 0.40; place_value_composed 0.40; sequence_nth_term 0.44; mixed 0.44; linear_2d_composed 0.47; compose 0.47; swr_p_sequence 0.52; round_number_composed 0.52; coefficient_named 0.56; is_prime_composed 0.57; swr_p_level_set 0.58; collect 0.58; is_prime 0.60; lcm 0.60; linear_1d 0.61; mul 0.61; differentiate_composed 0.61; linear_1d_composed 0.64; gcd_composed 0.64; gcd 0.65; mul_div_multiple 0.67; is_factor_composed 0.68; nearest_integer_root 0.71; closest_composed 0.76; pair_composed 0.76; sort_composed 0.80; time 0.80; div 0.83; kth_biggest_composed 0.85; is_factor 0.85; add_or_sub_in_base 0.86; sequence_next_term 0.88; differentiate 0.88; conversion 0.89; add_or_sub 0.90; kth_biggest 0.91; sort 0.92; closest 0.94; pair 0.97; round_number 1.00; place_value 1.00
+spellings: 1 digit, a + b 1.00; 1 digit, a +b 1.00; 1 digit, a+ b 0.73; 1 digit, a+b 0.64; 1 digit, a - b 1.00; 1 digit, a -b 0.99; 1 digit, a- b 0.37; 1 digit, a-b 0.03; 2 digits, a + b 0.97; 2 digits, a +b 0.89; 2 digits, a+ b 0.84; 2 digits, a+b 0.73; 2 digits, a - b 1.00; 2 digits, a -b 0.99; 2 digits, a- b 0.89; 2 digits, a-b 0.79
+speed 1075497.01 minutes 29.15 loss 0.7809984397888183
+step 30000: 1939 asked, 41 left out (in a test set or a pool, or of the same group as one)
+    35 of   37  chain: 2 numbers   What is 36 + 5? 41, not 37; What is 39 - 32? 7, not 17
+    20 of   60  chain: 3 numbers   What is 6 + 87 - 5? 88, not 92; What is 8 - 91 + 3? -80, not -88
+    14 of   60  chain: 4 numbers   What is 23 - 29 + 1 - 17? -22, not -18; What is 45 + 5 + 5 + 31? 86, not 70
+    11 of   60  chain: 5 numbers   What is 98 - 4 + 2 - 41 + 83? 138, not 108; What is 4 - 33 + 19 - 3 + 1? -12, not -14
+     9 of   60  chain: 6 numbers   What is 41 - 55 + 9 + 5 + 58 + 27? 85, not 67; What is 4 + 6 - 58 - 26 + 33 - 22? -63, not -47
+     4 of   60  chain: 8 numbers   What is 70 + 94 + 18 - 23 - 4 - 9 + 2 - 4? 144, not 100; What is 84 - 81 - 27 + 9 - 92 + 49 - 9 + 74? 7, not 49
+     0 of   60  chain: 11 numbers   What is 67 + 9 + 22 - 28 + 7 + 89 + 1 + 4 - 6 + 76 - 8? 233, not 107; What is 8 - 80 - 6 - 1 + 7 - 7 + 1 + 1 - 60 + 82 - 6? -61, not -
+    25 of   60  brackets: 3 numbers   What is 19 - (13 + 30)? -24, not -18; What is 13 - 17 + 17? 13, not 11
+    13 of   60  brackets: 4 numbers   What is 14 + (1 - 13) + 18? 20, not 16; What is 16 - 14 + (2 - 19)? -15, not -13
+     7 of   60  brackets: 6 numbers   What is 19 - (7 + (24 - 21 + (24 - 2)))? -13, not -1; What is 4 + (22 - 3) - 23 - (4 - 22)? 18, not 20
+    48 of   60  long numbers: 3 digits   What is 446 - 184? 262, not 252; What is 332 + 477? 809, not 779
+    33 of   60  long numbers: 5 digits   What is 10260 - 48369? -38109, not -38009; What is 87339 + 84373? 171712, not 171722
+     0 of   60  long numbers: 8 digits   What is 98822325 - 60752308? 38070017, not 259890107; What is 50190528 + 37113420? 87303948, not 92203568
+    53 of   60  times: 1 by 1 digits   What is 4 * 9? 36, not 12; What is 4 * 8? 32, not 16
+    55 of   60  times: 2 by 1 digits   What is 83 * 6? 498, not 558; What is 56 * 7? 392, not 448
+    25 of   60  times: 2 by 2 digits   What is 81 * 75? 6075, not 675; What is 91 * 85? 7735, not 8045
+     7 of   60  times: 3 by 2 digits   What is 786 * 70? 55020, not 55620; What is 652 * 48? 31296, not 30288
+    55 of   58  ways: What is a + b?   What is 29 + 70? 99, not 109; What is 18 - 88? -70, not -66
+    15 of   58  ways: tight   What is 60+78? 138, not 78; What is 84+14? 98, not 106
+    39 of   58  ways: brackets   What is (82 + 90)? 172, not 148; What is (63 + 83)? 146, not 116
+    56 of   58  ways: a plus b   What is 60 plus 78? 138, not 148; What is 66 plus 53? 119, not 121
+    53 of   58  ways: Let x =   Let x = 99 - 46. What is x? 53, not 43; Let x = 12 - 31. What is x? -19, not -23
+     7 of   58  ways: two letters   Let x = 60. Let y = 78. What is x + y? 138, not 28; Let x = 84. Let y = 14. What is x + y? 98, not 70
+    40 of   58  ways: through a letter   Let x = 60. Calculate x + 78. 138, not 146; Let x = 82. Calculate x + 90. 172, not 182
+    47 of   58  ways: plus zero   What is 63 + 83 + 0? 146, not 126; What is 63 + 81 + 0? 144, not 126
+    15 of   58  ways: as a missing number   Solve x - 78 = 60 for x. 138, not 84; Solve x - 14 = 84 for x. 98, not 82
+     4 of   60  steps: sum then sum   Let x = 19 + 12. Let y = x - 9. What is y? 22, not 10; Let x = 17 + 8. Let y = x - 3. What is y? 22, not 8
+     0 of   60  steps: sum then times   Let x = 19 + 12. What is 9*x? 279, not 23; Let x = 8 + 7. What is 6*x? 90, not 15
+     0 of   60  steps: times inside a sum   What is 19 + 12 * 9? 127, not 31; What is 8 + 7 * 6? 50, not 21
+     0 of   60  steps: bracket first   What is (19 + 12) * 9? 279, not 57; What is (8 + 7) * 6? 90, not 30
+    29 of   60  steps: common factor of a sum   What is the greatest common divisor of 8 + 7 and 36? 3, not 1; What is the greatest common divisor of 17 + 8 and 18? 1, no
+    52 of   60  solve: k*x + b = c   Solve 6*x + 13 = 31 for x. 3, not 4; Solve 8*x + 4 = 100 for x. 12, not 9
+    26 of   60  solve: x on both sides   Solve 15*x + 7 = 6*x + 115 for x. 12, not 8; Solve 13*x + 16 = 5*x + 104 for x. 11, not 8
+all labels, mean 0.419; 9 s

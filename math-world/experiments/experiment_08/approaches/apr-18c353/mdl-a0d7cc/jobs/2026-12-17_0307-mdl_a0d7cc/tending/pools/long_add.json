@@ -1,0 +1,54 @@
+{
+ "name": "long_add",
+ "kind": "arithmetic__add_or_sub",
+ "why": "whole numbers of 2 to 10 digits, mostly of the same length",
+ "answers_from": "worked out by:\ndef exact(text):\n    import re\n    if not re.fullmatch(r\"[\\d+\\-*() ]+\", text):\n        raise ValueError(text)\n    return eval(text, {\"__builtins__\": {}})\n",
+ "questions": 887565,
+ "dropped": {
+  "in a test set": 835,
+  "twice": 11471,
+  "kept for judging": 129
+ },
+ "examples": [
+  [
+   "What is 130414 + 8904235007?",
+   "8904365421"
+  ],
+  [
+   "What is -23365 + 85227?",
+   "61862"
+  ],
+  [
+   "What is 3614 plus 19654514?",
+   "19658128"
+  ],
+  [
+   "What is 37 + 31?",
+   "68"
+  ],
+  [
+   "-35805 - 60229",
+   "-96034"
+  ],
+  [
+   "Calculate 6437 + 5937.",
+   "12374"
+  ],
+  [
+   "What is 431133 - 293748?",
+   "137385"
+  ],
+  [
+   "Work out 61-1303122.",
+   "-1303061"
+  ],
+  [
+   "Calculate 2950-42255.",
+   "-39305"
+  ],
+  [
+   "What is 903586288 - 938578566?",
+   "-34992278"
+  ]
+ ]
+}

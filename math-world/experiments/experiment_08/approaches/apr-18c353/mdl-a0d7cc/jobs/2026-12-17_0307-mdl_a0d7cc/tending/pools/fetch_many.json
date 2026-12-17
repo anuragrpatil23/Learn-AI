@@ -1,0 +1,53 @@
+{
+ "name": "fetch_many",
+ "kind": "polynomials__evaluate",
+ "why": "three to six letters, several fetched and added",
+ "answers_from": "worked out by:\ndef worked(asked):\n    \"\"\"asked: ([(letter, number), ...], the sum asked for).\"\"\"\n    import re\n    lets, last = asked\n    if not re.fullmatch(r\"[a-z\\d+\\-* ]+\", last):\n        raise ValueError(last)\n    return eval(last, {\"__builtins__\": {}}, dict(lets))\n",
+ "questions": 496585,
+ "dropped": {
+  "twice": 3404,
+  "kept for judging": 11
+ },
+ "examples": [
+  [
+   "Let l = 86. Let a = 0. Let f = 8. Let v = 7. Let u = 54. What is v - f - l?",
+   "-87"
+  ],
+  [
+   "Let o = 2. Let c = 0. Let a = 15. Let m = 18. What is o - c + a + m?",
+   "35"
+  ],
+  [
+   "Let a = 32. Let b = 3. Let c = 3. Let d = 2. Let f = 0. What is f - c?",
+   "-3"
+  ],
+  [
+   "Let y = 2. Let x = 5. Let g = 4. Let v = 3. What is y - x + g - v?",
+   "-2"
+  ],
+  [
+   "Let a = 6. Let b = 6. Let c = 2. Calculate c + a.",
+   "8"
+  ],
+  [
+   "Let r = 6. Let h = 9. Let c = 6. Let p = 7. What is p - r?",
+   "1"
+  ],
+  [
+   "Let w = 7. Let j = 13. Let o = 7. What is w - o - j?",
+   "-13"
+  ],
+  [
+   "Let a = 6. Let b = 3. Let c = 8. Let d = 98. Calculate c + a + b.",
+   "17"
+  ],
+  [
+   "Let a = 4. Let h = 1. Let q = 70. Let x = 6. Calculate x - h + a + q.",
+   "79"
+  ],
+  [
+   "Let o = 8. Let k = 2. Let n = 9. Let g = 6. Calculate n - g.",
+   "3"
+  ]
+ ]
+}

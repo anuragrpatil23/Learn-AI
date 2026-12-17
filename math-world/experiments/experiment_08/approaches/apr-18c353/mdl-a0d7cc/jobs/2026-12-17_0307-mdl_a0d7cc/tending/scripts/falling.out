@@ -1,0 +1,15 @@
+probability__swr_p_level_set [0.0638, 0.0622, 0.0597, 0.0563, 0.0549, 0.0539, 0.0537, 0.0486, 0.0497, 0.0458, 0.044, 0.0451]
+probability__swr_p_sequence [0.067, 0.0655, 0.064, 0.0598, 0.061, 0.0564, 0.0573, 0.0523, 0.0536, 0.0479, 0.0489, 0.0476]
+numbers__list_prime_factors [0.5622, 0.5614, 0.5588, 0.5561, 0.5503, 0.5507, 0.5452, 0.5452, 0.544, 0.542, 0.5372, 0.5364]
+numbers__gcd [0.3395, 0.3369, 0.3329, 0.3287, 0.3286, 0.3287, 0.3222, 0.3215, 0.3183, 0.3198, 0.3115, 0.3092]
+arithmetic__mul_div_multiple [0.1602, 0.1556, 0.1544, 0.1519, 0.1451, 0.142, 0.1385, 0.1379, 0.1331, 0.1307, 0.1286, 0.1267]
+polynomials__evaluate [0.2324, 0.2312, 0.2289, 0.2262, 0.24, 0.2233, 0.2173, 0.2339, 0.2284, 0.2264, 0.2209, 0.2194]
+comparison__pair [0.0287, 0.0273, 0.0285, 0.0275, 0.0274, 0.0287, 0.0282, 0.0297, 0.0274, 0.0273, 0.0273, 0.028]
+probability__swr_p_level_set by difficulty over snapshots {'easy': [0.7976, 0.8214, 0.881, 0.881, 0.7738], 'medium': [0.9157, 0.8313, 0.9157, 0.9398, 0.8313], 'hard': [0.9398, 0.9036, 0.9398, 0.988, 0.8313]} answer loss [0.0723, 0.0917, 0.0691, 0.0431, 0.1437]
+   Calculate prob of picking 4 j when four letters picked without replacement from {l: 1, n: 2, q: 4, j: 8}. | right 2/39 | was 2/39 | now 10/143
+   Four letters picked without replacement from tusyyuutytttytttty. Give prob of picking 1 u, 2 t, and 1 y. | right 3/17 | was 3/34 | now 3/34
+   Four letters picked without replacement from oenooozffnnoeof. What is prob of picking 3 f and 1 n? | right 1/455 | was 1/455 | now 1/1365
+   Calculate prob of picking 4 b when four letters picked without replacement from bbbbibbbbiibibbbibbb. | right 91/323 | was 91/323 | now 91/1292
+probability__swr_p_sequence by difficulty over snapshots {'easy': [0.8571, 0.869, 0.8929, 0.869, 0.869], 'medium': [0.8675, 0.9036, 0.9398, 0.9759, 0.8675], 'hard': [0.8072, 0.8554, 0.8313, 0.9036, 0.8072]} answer loss [0.0862, 0.0809, 0.071, 0.0493, 0.1221]
+   What is prob of sequence loy when three letters picked without replacement from {d: 1, l: 1, y: 3, p: 2, b: 2, | right 3/440 | was 3/440 | now 1/110
+   Two letters picked without replacement from {b: 3, p: 4, r: 2, l: 8}. What is prob of sequence pp? | right 3/68 | was 3/68 | now 2/51

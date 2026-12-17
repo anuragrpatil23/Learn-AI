@@ -1,0 +1,5 @@
+{'arithmetic__add_or_sub': 16, 'arithmetic__mul': 11, 'polynomials__evaluate': 8}
+long_add 887565 {'in a test set': 835, 'twice': 11471, 'kept for judging': 129} [('What is 130414 + 8904235007?', '8904365421'), ('What is -23365 + 85227?', '61862'), ('What is 3614 plus 19654514?', '19658128'), ('What is 37 + 31?', '68')] 29
+long_times 759303 {'in a test set': 467, 'twice': 139963, 'kept for judging': 267} [('What is 517 * 87?', '44979'), ('Product of 6 and 155063.', '930378'), ('What is 23*41?', '943'), ('Work out 18 * 35.', '630')] 52
+409708 functions
+function_letter 409688 {"a longer number than the kind's training text": 20} [('Let n = 6 + 1. Let h(g) = -5*g + 38. Determine h(n).', '3'), ('Let g = 73 - 8. Let d(q) = 34683*q - 2254400. Calculate d(g).', '-5'), ('Let o = 10 + 1. Let v(m) = m**2 - 15*m + 27. Give v(o).', '-17'), ('Let a = 3 - 1. Let l(k) = -844*k**2 - 277*k + 542. Determine l(a).', '-3388')] 93

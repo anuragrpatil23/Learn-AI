@@ -1,0 +1,53 @@
+{
+ "name": "spacing_sums",
+ "kind": "arithmetic__add_or_sub",
+ "why": "two-number sums in every spacing",
+ "answers_from": "the generator's, spaces changed",
+ "questions": 489643,
+ "dropped": {
+  "in a test set": 63,
+  "twice": 51
+ },
+ "examples": [
+  [
+   "Calculate 0.18-13554.4.",
+   "-13554.22"
+  ],
+  [
+   "Work out 0.000309 +-10.376.",
+   "-10.375691"
+  ],
+  [
+   "1603- -5199",
+   "6802"
+  ],
+  [
+   "What is -2+ 72579?",
+   "72577"
+  ],
+  [
+   "Calculate -6.6326-2007689453.",
+   "-2007689459.6326"
+  ],
+  [
+   "Calculate 1987+ -61.",
+   "1926"
+  ],
+  [
+   "Work out -0.2- -135537087.",
+   "135537086.8"
+  ],
+  [
+   "Calculate -1751982 -0.4.",
+   "-1751982.4"
+  ],
+  [
+   "3.254634961-11",
+   "-7.745365039"
+  ],
+  [
+   "68080585-0.05562",
+   "68080584.94438"
+  ]
+ ]
+}

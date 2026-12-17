@@ -1,0 +1,52 @@
+{
+ "name": "join_place_value",
+ "kind": "numbers__place_value",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 27419,
+ "dropped": {
+  "twice": 35
+ },
+ "examples": [
+  [
+   "What is the units digit of 809+81?",
+   "0"
+  ],
+  [
+   "What is the tens digit of (264+508)?",
+   "7"
+  ],
+  [
+   "What is the units digit of 856+42?",
+   "8"
+  ],
+  [
+   "Let l = 1535 + 234. What is the hundreds digit of l?",
+   "7"
+  ],
+  [
+   "Let r = 9 + 50. What is the tens digit of r?",
+   "5"
+  ],
+  [
+   "What is the units digit of 615 + 425?",
+   "0"
+  ],
+  [
+   "What is the units digit of (1015+853)?",
+   "8"
+  ],
+  [
+   "What is the units digit of 1465 - 1?",
+   "4"
+  ],
+  [
+   "Let u = 245+23. What is the hundreds digit of u?",
+   "2"
+  ],
+  [
+   "What is the units digit of 899-8?",
+   "1"
+  ]
+ ]
+}

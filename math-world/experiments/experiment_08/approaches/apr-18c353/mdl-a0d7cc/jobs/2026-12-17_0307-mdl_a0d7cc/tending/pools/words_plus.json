@@ -1,0 +1,54 @@
+{
+ "name": "words_plus",
+ "kind": "arithmetic__add_or_sub",
+ "why": "two or three numbers in words, plus included",
+ "answers_from": "worked out by:\ndef worded(text):\n    \"\"\"The value of a sum whose numbers may be written in words: first|operation|second, and so on.\"\"\"\n    names = (\"zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty\").split()\n    tens = {\"thirty\": 30, \"fifty\": 50, \"sixty\": 60, \"seventy\": 70, \"eighty\": 80, \"ninety\": 90}\n    value = lambda x: int(x) if x.isdigit() else tens[x] if x in tens else names.index(x)\n    parts = text.split(\"|\"); total = value(parts[0])\n    for op, x in zip(parts[1::2], parts[2::2]):\n        total = total + value(x) if op == \"plus\" else total - value(x) if op == \"minus\" else total * value(x)\n    return total\n",
+ "questions": 124815,
+ "dropped": {
+  "twice": 117661,
+  "in a test set": 5556,
+  "kept for judging": 1968
+ },
+ "examples": [
+  [
+   "What is nineteen plus five plus ten?",
+   "34"
+  ],
+  [
+   "Calculate 15 plus sixteen plus sixty.",
+   "91"
+  ],
+  [
+   "What is eighty plus seventeen minus eighty?",
+   "17"
+  ],
+  [
+   "What is 136 times eleven?",
+   "1496"
+  ],
+  [
+   "What is seventeen plus eighteen?",
+   "35"
+  ],
+  [
+   "What is 74 plus ten minus 110?",
+   "-26"
+  ],
+  [
+   "What is 183 minus three?",
+   "180"
+  ],
+  [
+   "What is seven minus 30?",
+   "-23"
+  ],
+  [
+   "What is ten plus 83?",
+   "93"
+  ],
+  [
+   "Calculate ninety times thirty.",
+   "2700"
+  ]
+ ]
+}

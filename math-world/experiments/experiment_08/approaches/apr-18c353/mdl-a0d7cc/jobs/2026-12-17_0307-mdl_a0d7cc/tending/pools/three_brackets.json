@@ -1,0 +1,52 @@
+{
+ "name": "three_brackets",
+ "kind": "polynomials__expand",
+ "why": "three brackets multiplied, and a bracket cubed",
+ "answers_from": "worked out by:\ndef multiplied_out(text):\n    \"\"\"A polynomial in one letter, multiplied out and collected, highest power first, as DeepMind writes it.\"\"\"\n    import re\n    letters = set(re.findall(r\"[a-z]\", text))\n    if len(letters) != 1 or not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", text):\n        raise ValueError(text)\n\n    class P:\n        def __init__(self, c): self.c = {p: v for p, v in c.items() if v}\n        def of(o): return o if isinstance(o, P) else P({0: o})\n        def __add__(s, o): o = P.of(o); return P({p: s.c.get(p, 0) + o.c.get(p, 0) for p in {*s.c, *o.c}})\n        def __mul__(s, o):\n            o, out = P.of(o), {}\n            for p, v in s.c.items():\n                for q, w in o.c.items(): out[p + q] = out.get(p + q, 0) + v * w\n            return P(out)\n        def __neg__(s): return s * -1\n        def __sub__(s, o): return s + P.of(o) * -1\n        def __rsub__(s, o): return P.of(o) + s * -1\n        def __pow__(s, n): return s if n == 1 else s * s ** (n - 1)\n        __radd__, __rmul__ = __add__, __mul__\n    x = letters.pop()\n    c = P.of(eval(text, {\"__builtins__\": {}}, {x: P({1: 1})})).c\n    out = \"\"\n    for p in sorted(c, reverse=True):\n        v = c[p]; a = abs(v)\n        body = str(a) if p == 0 else (\"\" if a == 1 else f\"{a}*\") + (x if p == 1 else f\"{x}**{p}\")\n        out += (\"-\" if v < 0 else \"\") + body if not out else (\" - \" if v < 0 else \" + \") + body\n    return out or \"0\"\n",
+ "questions": 128878,
+ "dropped": {
+  "twice": 71122
+ },
+ "examples": [
+  [
+   "Expand (-3*h - 2)**3.",
+   "-27*h**3 - 54*h**2 - 36*h - 8"
+  ],
+  [
+   "Expand (-2*a - 3)**3.",
+   "-8*a**3 - 36*a**2 - 54*a - 27"
+  ],
+  [
+   "Expand (-d + 1)*(d - 2)*(d - 1).",
+   "-d**3 + 4*d**2 - 5*d + 2"
+  ],
+  [
+   "Expand (z + 2)*(z + 2)*(-z + 1).",
+   "-z**3 - 3*z**2 + 4"
+  ],
+  [
+   "Expand (-c + 2)*(-c + 3)*(-c - 3).",
+   "-c**3 + 2*c**2 + 9*c - 18"
+  ],
+  [
+   "Expand (o + 3)**3.",
+   "o**3 + 9*o**2 + 27*o + 27"
+  ],
+  [
+   "Expand (-j - 2)**3.",
+   "-j**3 - 6*j**2 - 12*j - 8"
+  ],
+  [
+   "Expand (-l + 2)*(l - 1)*(-l + 3).",
+   "l**3 - 6*l**2 + 11*l - 6"
+  ],
+  [
+   "Expand (r - 1)*(-r - 6)*(-r + 4).",
+   "r**3 + r**2 - 26*r + 24"
+  ],
+  [
+   "Expand r*(-r + 1)*(r + 2).",
+   "-r**3 - r**2 + 2*r"
+  ]
+ ]
+}

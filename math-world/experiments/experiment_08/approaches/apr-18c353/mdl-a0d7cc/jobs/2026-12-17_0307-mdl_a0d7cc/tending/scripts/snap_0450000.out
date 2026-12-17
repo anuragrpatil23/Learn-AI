@@ -1,0 +1,110 @@
+step 450000 96.3% {'accuracy': 0.8292, 'answer_loss': 0.1368, 'question_loss': 0.8978} before: 0.8196 pools {'pool:small_steps': {'n': 250, 'accuracy': 0.908, 'answer_loss': 0.083}, 'pool:letters': {'n': 250, 'accuracy': 0.956, 'answer_loss': 0.0379}, 'pool:spacing_sums': {'n': 250, 'accuracy': 0.992, 'answer_loss': 0.0039}, 'pool:letters_all': {'n': 250, 'accuracy': 0.86, 'answer_loss': 0.123}, 'pool:chains': {'n': 250, 'accuracy': 0.964, 'answer_loss': 0.0321}, 'pool:bracketed_mul': {'n': 250, 'accuracy': 0.768, 'answer_loss': 0.2014}, 'pool:bracketed_div': {'n': 250, 'accuracy': 0.848, 'answer_loss': 0.1019}, 'pool:bracketed_add_or_sub': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.013}, 'pool:bracketed_nearest_integer_root': {'n': 250, 'accuracy': 0.888, 'answer_loss': 0.1164}, 'pool:join_sequence_next_term': {'n': 250, 'accuracy': 0.86, 'answer_loss': 0.0934}, 'pool:join_linear_2d': {'n': 250, 'accuracy': 0.88, 'answer_loss': 0.1508}, 'pool:join_sort': {'n': 250, 'accuracy': 0.96, 'answer_loss': 0.0062}, 'pool:join_kth_biggest': {'n': 250, 'accuracy': 0.992, 'answer_loss': 0.0084}, 'pool:join_closest': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0363}, 'pool:join_lcm': {'n': 250, 'accuracy': 0.64, 'answer_loss': 0.2792}, 'pool:join_is_prime': {'n': 250, 'accuracy': 0.712, 'answer_loss': 0.2412}, 'pool:join_list_prime_factors': {'n': 250, 'accuracy': 0.644, 'answer_loss': 0.1656}, 'pool:join_place_value': {'n': 250, 'accuracy': 1.0, 'answer_loss': 0.0018}, 'pool:deep_linear_2d': {'n': 250, 'accuracy': 0.848, 'answer_loss': 0.1478}, 'pool:deep_sequence_next_term': {'n': 250, 'accuracy': 0.836, 'answer_loss': 0.0928}, 'pool:deep_sort': {'n': 250, 'accuracy': 0.956, 'answer_loss': 0.007}, 'pool:deep_kth_biggest': {'n': 250, 'accuracy': 0.988, 'answer_loss': 0.0119}, 'pool:deep_closest': {'n': 250, 'accuracy': 0.964, 'answer_loss': 0.0502}, 'pool:deep_lcm': {'n': 250, 'accuracy': 0.632, 'answer_loss': 0.2711}, 'pool:deep_div': {'n': 250, 'accuracy': 0.868, 'answer_loss': 0.0978}, 'pool:deep_add_or_sub': {'n': 250, 'accuracy': 0.88, 'answer_loss': 0.0358}, 'pool:long_add': {'n': 250, 'accuracy': 0.9, 'answer_loss': 0.073}, 'pool:long_times': {'n': 250, 'accuracy': 0.924, 'answer_loss': 0.0479}, 'pool:function_letter': {'n': 250, 'accuracy': 0.492, 'answer_loss': 0.6641}, 'pool:programs': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0313}, 'pool:longer_add': {'n': 250, 'accuracy': 0.524, 'answer_loss': 0.7111}, 'pool:words': {'n': 250, 'accuracy': 0.996, 'answer_loss': 0.0022}, 'pool:decimals': {'n': 250, 'accuracy': 0.944, 'answer_loss': 0.0269}, 'pool:t_programs': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0248}, 'pool:t_decimals': {'n': 250, 'accuracy': 0.944, 'answer_loss': 0.0269}, 'pool:t_function_letter': {'n': 250, 'accuracy': 0.524, 'answer_loss': 0.6087}, 'pool:t_letters_all': {'n': 250, 'accuracy': 0.884, 'answer_loss': 0.1006}, 'pool:t_deep_linear_2d': {'n': 250, 'accuracy': 0.848, 'answer_loss': 0.1488}, 'pool:t_deep_sort': {'n': 250, 'accuracy': 0.976, 'answer_loss': 0.0044}, 'pool:t_deep_kth_biggest': {'n': 250, 'accuracy': 0.988, 'answer_loss': 0.0118}, 'pool:t_deep_closest': {'n': 250, 'accuracy': 0.964, 'answer_loss': 0.0502}, 'pool:t_deep_lcm': {'n': 250, 'accuracy': 0.648, 'answer_loss': 0.2772}, 'pool:t_deep_div': {'n': 250, 'accuracy': 0.908, 'answer_loss': 0.0657}, 'pool:t_deep_add_or_sub': {'n': 250, 'accuracy': 0.88, 'answer_loss': 0.034}, 'pool:long17': {'n': 250, 'accuracy': 0.936, 'answer_loss': 0.0199}, 'pool:wide_mul': {'n': 250, 'accuracy': 0.74, 'answer_loss': 0.2085}, 'pool:wide_div': {'n': 250, 'accuracy': 0.872, 'answer_loss': 0.0866}, 'pool:wide_add_or_sub': {'n': 250, 'accuracy': 0.912, 'answer_loss': 0.0323}, 'pool:wide_nearest_integer_root': {'n': 250, 'accuracy': 0.872, 'answer_loss': 0.13}, 'pool:wide_sequence_next_term': {'n': 250, 'accuracy': 0.808, 'answer_loss': 0.1325}, 'pool:wide_linear_2d': {'n': 250, 'accuracy': 0.824, 'answer_loss': 0.1664}, 'pool:wide_linear_1d': {'n': 250, 'accuracy': 0.944, 'answer_loss': 0.0621}, 'pool:wide_sort': {'n': 250, 'accuracy': 0.996, 'answer_loss': 0.0014}, 'pool:wide_kth_biggest': {'n': 250, 'accuracy': 0.988, 'answer_loss': 0.0185}, 'pool:wide_closest': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0236}, 'pool:wide_lcm': {'n': 250, 'accuracy': 0.624, 'answer_loss': 0.3315}, 'pool:wide_gcd': {'n': 250, 'accuracy': 0.792, 'answer_loss': 0.2267}, 'pool:wide_is_prime': {'n': 250, 'accuracy': 0.784, 'answer_loss': 0.231}, 'pool:wide_list_prime_factors': {'n': 250, 'accuracy': 0.7, 'answer_loss': 0.1307}, 'pool:wide_place_value': {'n': 250, 'accuracy': 0.952, 'answer_loss': 0.0495}, 'pool:wide_round_number': {'n': 250, 'accuracy': 0.976, 'answer_loss': 0.0102}, 'pool:wide_evaluate': {'n': 250, 'accuracy': 0.464, 'answer_loss': 0.6015}, 'pool:fetch': {'n': 250, 'accuracy': 0.924, 'answer_loss': 0.0841}, 'pool:nested': {'n': 250, 'accuracy': 0.924, 'answer_loss': 0.0543}, 'pool:many_sort': {'n': 250, 'accuracy': 0.988, 'answer_loss': 0.0037}, 'pool:many_kth_biggest': {'n': 250, 'accuracy': 0.98, 'answer_loss': 0.0212}, 'pool:many_closest': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0318}, 'pool:many_lcm': {'n': 250, 'accuracy': 0.612, 'answer_loss': 0.4011}, 'pool:threes': {'n': 250, 'accuracy': 0.808, 'answer_loss': 0.1287}, 'pool:products': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0287}, 'pool:fractions': {'n': 250, 'accuracy': 0.86, 'answer_loss': 0.071}, 'pool:powers': {'n': 250, 'accuracy': 0.976, 'answer_loss': 0.0108}, 'pool:equations': {'n': 250, 'accuracy': 0.996, 'answer_loss': 0.0052}, 'pool:sequences': {'n': 250, 'accuracy': 1.0, 'answer_loss': 0.0017}, 'pool:units': {'n': 250, 'accuracy': 1.0, 'answer_loss': 0.0009}, 'pool:wide_div_remainder': {'n': 250, 'accuracy': 0.332, 'answer_loss': 0.8857}, 'pool:wide_is_factor': {'n': 250, 'accuracy': 0.856, 'answer_loss': 0.1143}, 'pool:wide_pair': {'n': 250, 'accuracy': 0.896, 'answer_loss': 0.0676}, 'pool:fetch_many': {'n': 250, 'accuracy': 0.984, 'answer_loss': 0.0094}, 'pool:words_plus': {'n': 250, 'accuracy': 0.996, 'answer_loss': 0.0032}, 'pool:brackets': {'n': 250, 'accuracy': 0.992, 'answer_loss': 0.0017}, 'pool:fractions_pair': {'n': 250, 'accuracy': 0.996, 'answer_loss': 0.0043}, 'pool:bases': {'n': 250, 'accuracy': 0.772, 'answer_loss': 0.1647}, 'pool:two_equations': {'n': 250, 'accuracy': 0.948, 'answer_loss': 0.0671}, 'pool:squares': {'n': 250, 'accuracy': 1.0, 'answer_loss': 0.0001}, 'pool:factors': {'n': 250, 'accuracy': 0.492, 'answer_loss': 0.2062}, 'pool:primes': {'n': 250, 'accuracy': 0.992, 'answer_loss': 0.0173}, 'pool:roots_two': {'n': 250, 'accuracy': 0.984, 'answer_loss': 0.0057}, 'pool:few_letters': {'n': 250, 'accuracy': 0.984, 'answer_loss': 0.0117}, 'pool:three_brackets': {'n': 250, 'accuracy': 0.948, 'answer_loss': 0.0067}}
+simplify_power 0.29 (+0.00); list_prime_factors 0.34 (+0.03); base_conversion 0.35 (+0.01); simplify_surd 0.52 (+0.01); div_remainder 0.56 (+0.00); list_prime_factors_composed 0.56 (+0.05); div_remainder_composed 0.58 (-0.01); is_prime_composed 0.66 (-0.03); is_prime 0.66 (+0.04); lcm_composed 0.67 (+0.02); place_value_composed 0.70 (+0.02); evaluate 0.72 (-0.00); polynomial_roots 0.73 (+0.01); expand 0.75 (+0.01); lcm 0.75 (-0.01); polynomial_roots_composed 0.78 (+0.00); mixed 0.78 (+0.02); compose 0.79 (-0.01); gcd 0.80 (+0.01); evaluate_composed 0.80 (+0.02); round_number_composed 0.82 (-0.01); mul 0.82 (+0.02); is_factor_composed 0.85 (+0.04); sequence_nth_term 0.85 (+0.03); gcd_composed 0.88 (+0.00); coefficient_named 0.89 (+0.01); nearest_integer_root 0.90 (+0.02); differentiate_composed 0.90 (+0.02); add 0.90 (+0.05); pair_composed 0.90 (+0.04); is_factor 0.91 (+0.00); closest_composed 0.91 (-0.02); linear_1d_composed 0.92 (+0.02); linear_2d_composed 0.92 (+0.01); linear_1d 0.93 (-0.04); mul_div_multiple 0.93 (-0.00); sort_composed 0.93 (-0.00); div 0.93 (+0.02); linear_2d 0.93 (+0.02); collect 0.94 (+0.00); conversion 0.94 (+0.01); kth_biggest_composed 0.96 (+0.02); add_or_sub_in_base 0.97 (+0.01); pair 0.98 (+0.01); add_or_sub 0.98 (-0.01); add_sub_multiple 0.98 (-0.00); closest 0.98 (+0.00); kth_biggest 0.98 (+0.02); swr_p_level_set 0.98 (+0.00); differentiate 0.98 (+0.01); sort 0.98 (+0.02); sequence_next_term 0.99 (+0.00); swr_p_sequence 0.99 (+0.01); time 1.00 (+0.00); place_value 1.00 (+0.00); round_number 1.00 (+0.00)
+spellings: 1 digit, a + b 1.00; 1 digit, a +b 1.00; 1 digit, a+ b 1.00; 1 digit, a+b 1.00; 1 digit, a - b 1.00; 1 digit, a -b 1.00; 1 digit, a- b 1.00; 1 digit, a-b 1.00; 2 digits, a + b 1.00; 2 digits, a +b 1.00; 2 digits, a+ b 1.00; 2 digits, a+b 1.00; 2 digits, a - b 1.00; 2 digits, a -b 1.00; 2 digits, a- b 1.00; 2 digits, a-b 1.00
+speed 1075722.05 minutes 428.97 loss 0.7498705232143402
+step 450000: 1939 asked, 41 left out (in a test set or a pool, or of the same group as one)
+was 1.00     37 of   37  chain: 2 numbers   
+was 1.00     60 of   60  chain: 3 numbers   
+was 1.00     60 of   60  chain: 4 numbers   
+was 0.98     60 of   60  chain: 5 numbers   
+was 0.98     59 of   60  chain: 6 numbers   What is 73 - 51 + 89 - 50 - 30 + 89? 120, not 100
+was 0.75     40 of   60  chain: 8 numbers   What is 84 - 81 - 27 + 9 - 92 + 49 - 9 + 74? 7, not 17; What is 70 - 2 - 3 + 70 - 68 + 4 - 2 + 1? 70, not 60
+was 0.10      6 of   60  chain: 11 numbers   What is 8 - 80 - 6 - 1 + 7 - 7 + 1 + 1 - 60 + 82 - 6? -61, not -59; What is 52 - 2 + 2 + 8 + 97 - 9 + 7 + 60 + 10 - 12 + 7? 220, not 2
+was 1.00     60 of   60  brackets: 3 numbers   
+was 1.00     60 of   60  brackets: 4 numbers   
+was 0.98     59 of   60  brackets: 6 numbers   What is 27 - (17 + (2 - (20 + 25)) - 20)? 73, not 63
+was 1.00     60 of   60  long numbers: 3 digits   
+was 0.98     60 of   60  long numbers: 5 digits   
+was 0.85     56 of   60  long numbers: 8 digits   What is 14544803 - 97245114? -82700311, not -82690311; What is 11133018 - 61253100? -50120082, not -49119082
+was 1.00     60 of   60  times: 1 by 1 digits   
+was 1.00     60 of   60  times: 2 by 1 digits   
+was 1.00     60 of   60  times: 2 by 2 digits   
+was 0.93     56 of   60  times: 3 by 2 digits   What is 481 * 88? 42328, not 42088; What is 593 * 81? 48033, not 47913
+was 1.00     58 of   58  ways: What is a + b?   
+was 1.00     58 of   58  ways: tight   
+was 1.00     58 of   58  ways: brackets   
+was 1.00     58 of   58  ways: a plus b   
+was 1.00     58 of   58  ways: Let x =   
+was 1.00     58 of   58  ways: two letters   
+was 1.00     58 of   58  ways: through a letter   
+was 1.00     58 of   58  ways: plus zero   
+was 1.00     58 of   58  ways: as a missing number   
+was 1.00     60 of   60  steps: sum then sum   
+was 1.00     60 of   60  steps: sum then times   
+was 1.00     60 of   60  steps: times inside a sum   
+was 1.00     60 of   60  steps: bracket first   
+was 1.00     60 of   60  steps: common factor of a sum   
+was 1.00     60 of   60  solve: k*x + b = c   
+was 1.00     50 of   60  solve: x on both sides   Solve 14*x + 3 = 5*x + -78 for x. -9, not 9; Solve 14*x + 4 = 8*x + -68 for x. -12, not 12
+all labels, mean 0.953; 36 s
+step 450000: 706 asked, 0 left out (in a test set or a pool, or of the same group as one)
+    56 of   60  joins: remainder, joined   What is the remainder when 54 + 58 is divided by 8? 0, not 4; What is the remainder when 59 + 36 is divided by 11? 7, not 6
+    59 of   60  joins: remainder, plain   What is the remainder when 89 is divided by 11? 1, not 0
+    53 of   53  joins: rounding, joined   
+    53 of   53  joins: rounding, plain   
+    59 of   60  joins: multiple, joined   Is 59 + 10 a multiple of 9? False, not True
+    60 of   60  joins: multiple, plain   
+    60 of   60  joins: comparing, joined   
+    60 of   60  joins: comparing, plain   
+    59 of   60  joins: solving, joined   Let x = 47 + 33. Solve 4*k + x = 44 for k. -9, not -6
+    60 of   60  joins: solving, plain   
+    51 of   60  joins: function, joined   Let f(x) = 9*x + 3. What is f(9 + 12)? 192, not 174; Let f(x) = 7*x + 4. What is f(9 + 12)? 151, not 127
+    60 of   60  joins: function, plain   
+25 s
+step 450000: 896 asked, 4 left out (in a test set or a pool, or of the same group as one)
+     1 of   60  far: sums of 12 digits   What is 229944532028 - 814992848993? -585048316965, not -585048335565; What is 632979068556 - 767578651270? -134599582714, not -1345807426894
+    39 of   60  far: three numbers of 6 digits   What is 567284 - 928110 - 567422? -928248, not -1028268; What is 583406 - 610246 - 954257? -981097, not -979097
+    55 of   60  far: chain of 9 one-digit numbers   What is 4 + 9 + 1 + 7 - 8 - 9 + 4 + 3 + 8? 19, not 17; What is 3 - 6 - 1 - 4 + 3 - 2 + 6 + 6 + 7? 12, not 14
+    56 of   56  far: numbers in words   
+    59 of   60  far: three decimals   What is 4.14 + 7.56 - 80.6? -68.9, not -68.8
+    60 of   60  far: f(a) + b   
+    52 of   60  far: f(a) + f(b)   Let f(x) = 4*x + 11. What is f(5) + f(19)? 118, not 124; Let f(x) = 6*x + 18. What is f(9) + f(8)? 138, not 126
+    58 of   60  far: g of f   Let f(x) = 4*x + 15. Let g(x) = x - 13. What is g(f(8))? 34, not 30; Let f(x) = 4*x + 13. Let g(x) = x - 13. What is g(f(6))? 24, not 10
+    60 of   60  far: two products   
+    60 of   60  far: two brackets multiplied   
+    60 of   60  far: lines in the wrong order   
+    60 of   60  far: a letter on both sides   
+    54 of   60  far: prime, of a letter's sum   Let x = 38. Is x + 11 prime? False, not True; Let x = 53. Is x + 4 prime? False, not True
+    53 of   60  far: remainder of a product   What is the remainder when 17 * 9 is divided by 8? 1, not 5; What is the remainder when 17 * 9 is divided by 8? 1, not 5
+    53 of   60  far: sorting three sums   Sort 27 + 9, 34 + 1, 6 - 10 in ascending order. -4, 35, 36, not -4, 30, 41; Sort 25 + 3, 10 + 11, 24 - 13 in ascending order. 11, 21, 28, not 11, 24, 28
+28 s
+step 450000: 962 asked, 38 left out (in a test set or a pool, or of the same group as one)
+    48 of   50  new: two fractions   What is 7/8 + 5/6? 41/24, not 37/24; What is 8/9 + 7/8? 127/72, not 103/72
+    50 of   50  new: fraction times a number   
+    49 of   50  new: a number and a fraction   What is 7 - 9/4? 19/4, not 17/4
+    12 of   12  new: negative numbers times   
+    50 of   50  new: square plus a number   
+    50 of   50  new: equation with a bracket   
+    50 of   50  new: equation, x twice   
+    49 of   50  new: equation, letter on the right   Solve -23 = 9 + 8*x for x. -4, not 4
+    50 of   50  new: greater of two sums   
+    50 of   50  new: steady sequence   
+    32 of   50  new: sequence from a letter   Let x = 10. What is next in 4, 14, 24, 24 + x? 44, not 32; Let x = 12. What is next in 16, 28, 40, 40 + x? 64, not 52
+    50 of   50  new: divides exactly   
+    50 of   50  new: sum divided   
+    50 of   50  new: decimal times a number   
+    50 of   50  new: hours to minutes   
+    50 of   50  new: hours to minutes, joined   
+    46 of   50  new: f with two letters in it   Let a = 7. Let f(x) = a*x + 6. What is f(3)? 27, not 30; Let a = 1. Let f(x) = a*x + 9. What is f(5)? 14, not 34
+    50 of   50  new: value of a square   
+    50 of   50  new: four letters   
+    50 of   50  new: take from   
+26 s
+step 450000: 768 asked, 22 left out (in a test set or a pool, or of the same group as one)
+    49 of   50  small: expand two brackets   Expand (-5*w + 8)*(-5*w - 9). 25*w**2 + 5*w - 72, not 25*w**2 - 5*w - 72
+    50 of   50  small: expand a bracket squared   
+    45 of   45  small: collect   
+    50 of   50  small: derivative   
+    49 of   50  small: nth term   What is the k'th term of -3, -2, -1, 0? k - 4, not k
+    50 of   50  small: roots   
+    48 of   50  small: to another base   What is 97 (base 10) in base 4? 1201, not 1141; What is 96 (base 10) in base 3? 10120, not 10100
+    44 of   50  small: from another base   What is 104 (base 8) in base 10? 68, not 70; What is 127 (base 8) in base 10? 87, not 93
+    50 of   50  small: prime factors   
+    47 of   50  small: is it prime   Is 5 a prime number? True, not False; Is 5 a prime number? True, not False
+    49 of   50  small: minutes later   What is 29 minutes after 6:33 AM? 7:02 AM, not 6:02 AM
+    50 of   50  small: minutes between   
+    50 of   50  small: pick two letters   
+    24 of   25  small: larger fraction   Which is bigger: 3/2 or 5/3? 5/3, not 3/2
+    41 of   48  small: two unknowns   Solve -3*x + y = 13, x - y = -3 for x. -5, not -4; Solve -4*x + y = 19, x - y = -1 for x. -6, not -4
+    50 of   50  small: power rule   
+28 s

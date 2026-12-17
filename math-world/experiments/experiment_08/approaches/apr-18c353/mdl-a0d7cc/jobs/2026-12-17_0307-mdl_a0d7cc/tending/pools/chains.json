@@ -1,0 +1,52 @@
+{
+ "name": "chains",
+ "kind": "arithmetic__add_sub_multiple",
+ "why": "chains of 5 to 9 small numbers",
+ "answers_from": "worked out by:\ndef exact(text):\n    import re\n    if not re.fullmatch(r\"[\\d+\\-*() ]+\", text):\n        raise ValueError(text)\n    return eval(text, {\"__builtins__\": {}})\n",
+ "questions": 999996,
+ "dropped": {
+  "twice": 4
+ },
+ "examples": [
+  [
+   "Evaluate 9+-8+5-40--16+8.",
+   "-10"
+  ],
+  [
+   "What is 12-1+48+9+4?",
+   "72"
+  ],
+  [
+   "What is 1 + 6 - 8 + 11 - 3 - -30 - 6?",
+   "31"
+  ],
+  [
+   "What is 9 - 57 + 42 + 0 + 8 + 59 + 52 + 15?",
+   "128"
+  ],
+  [
+   "Evaluate 2--4+2-48-7.",
+   "-47"
+  ],
+  [
+   "Evaluate 11 + 20 - 1 - 10 - -20 - 12 + 11 - 19.",
+   "20"
+  ],
+  [
+   "Evaluate 17+ -7-11 - 7 --30- 12-12-3 +22.",
+   "17"
+  ],
+  [
+   "Evaluate 23 - 40 + 40 + -21 - 44 + 2 + 4 - 4.",
+   "-40"
+  ],
+  [
+   "Evaluate 22 - 5-8-31 + 10- 32+ 5 +15.",
+   "-24"
+  ],
+  [
+   "15 + 10 + 7 - 11 + -24 - -30",
+   "27"
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "deep_div",
+ "kind": "arithmetic__div",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 111933,
+ "dropped": {
+  "twice": 94,
+  "a longer number than the kind's training text": 12
+ },
+ "examples": [
+  [
+   "Let r = 6*3 - 11. What is 13 divided by r?",
+   "13/7"
+  ],
+  [
+   "Let c = 2 + 13 - 9. 727484 divided by c",
+   "363742/3"
+  ],
+  [
+   "Let f = 420 * 2. Divide f by -60.",
+   "-14"
+  ],
+  [
+   "Let m = 7*10 - 47. Divide -92 by m.",
+   "-4"
+  ],
+  [
+   "Let z = 4 + 28 - 26. Divide 787104 by z.",
+   "131184"
+  ],
+  [
+   "Let o = 2*5 + 169. -944046 divided by o",
+   "-5274"
+  ],
+  [
+   "Let s = 6*5. s divided by -3",
+   "-10"
+  ],
+  [
+   "-80778922 divided by (2*3)",
+   "-40389461/3"
+  ],
+  [
+   "Let f = 3*24 + 129. 1 divided by f",
+   "1/201"
+  ],
+  [
+   "Let h = 40 + 11 + 11. What is (12 + 13 + 47) divided by h?",
+   "36/31"
+  ]
+ ]
+}

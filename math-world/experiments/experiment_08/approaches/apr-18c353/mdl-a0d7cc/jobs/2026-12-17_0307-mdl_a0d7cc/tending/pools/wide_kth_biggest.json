@@ -1,0 +1,53 @@
+{
+ "name": "wide_kth_biggest",
+ "kind": "comparison__kth_biggest",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 127737,
+ "dropped": {
+  "more numbers than the generator zone": 15380,
+  "a longer number than the kind's training text": 1
+ },
+ "examples": [
+  [
+   "Which is the fourth biggest value?  (a) -0.1  (b) 0  (c) -2/21  (d) (79 + 292)",
+   "a"
+  ],
+  [
+   "Let a = 4+23-22. What is the second smallest value in 2/137, -2, a, 8?",
+   "2/137"
+  ],
+  [
+   "Let r = 3 + 7 - 7. Which is the third smallest value?  (a) -0.025  (b) r  (c) -3",
+   "b"
+  ],
+  [
+   "Let g = 1 + 2. What is the smallest value in g, -2/3, 12.4, -0.05, 3/5?",
+   "-2/3"
+  ],
+  [
+   "Which is the biggest value?  (a) 1/2  (b) 62*2  (c) -2/25",
+   "b"
+  ],
+  [
+   "Let j = 52 - 5. Which is the biggest value?  (a) j  (b) 3/4  (c) -1  (d) 76",
+   "d"
+  ],
+  [
+   "Let y = 6*8+11. What is the third biggest value in 0.3, 0.4, 2 + 10, 0.1, y?",
+   "0.4"
+  ],
+  [
+   "What is the third biggest value in -4, 1 + 14 - 12, -302/17?",
+   "-302/17"
+  ],
+  [
+   "Which is the biggest value?  (a) 3 + 15 - 15  (b) 65531  (c) 1",
+   "b"
+  ],
+  [
+   "Which is the smallest value?  (a) 5 - 1  (b) 15/8  (c) -2/9",
+   "c"
+  ]
+ ]
+}

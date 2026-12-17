@@ -1,0 +1,50 @@
+{
+ "name": "wide_linear_1d",
+ "kind": "algebra__linear_1d",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 150157,
+ "dropped": {},
+ "examples": [
+  [
+   "Solve 35*h - 14*h + (4*38-68) = 0 for h.",
+   "-4"
+  ],
+  [
+   "Solve -9*s + (9*5+5) = 16*s for s.",
+   "2"
+  ],
+  [
+   "Let p = 1 + 30. Solve 8*u - p + 71 = 0 for u.",
+   "-5"
+  ],
+  [
+   "Solve -42 + (26 + 10) = t for t.",
+   "-6"
+  ],
+  [
+   "Let c = 5*4 + 6. Solve 12*d + 21*d = 59*d + c for d.",
+   "-1"
+  ],
+  [
+   "Solve -112*n = 8*n - (1078 + 842) for n.",
+   "16"
+  ],
+  [
+   "Let r = 7 * 6. Solve 28*c - r = 42*c for c.",
+   "-3"
+  ],
+  [
+   "Solve (213 + 685) - 1328 = -131*p - 3705 for p.",
+   "-25"
+  ],
+  [
+   "Solve 10*c - 50 = 28*c + (2*4 + 50) for c.",
+   "-6"
+  ],
+  [
+   "Let b = 539 + 2. Solve -85 + b = -5*w + 24*w for w.",
+   "24"
+  ]
+ ]
+}

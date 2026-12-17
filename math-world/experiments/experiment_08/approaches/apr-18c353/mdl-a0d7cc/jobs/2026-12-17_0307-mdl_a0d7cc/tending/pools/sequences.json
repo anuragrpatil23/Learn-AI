@@ -1,0 +1,53 @@
+{
+ "name": "sequences",
+ "kind": "algebra__sequence_next_term",
+ "why": "short sequences with small steps, some terms written as sums",
+ "answers_from": "worked out by:\ndef next_term(terms):\n    \"\"\"The next term when the first or the second differences stay the same.\"\"\"\n    d = [b - a for a, b in zip(terms, terms[1:])]\n    dd = [b - a for a, b in zip(d, d[1:])]\n    if len(dd) < 2 and len(set(d)) > 1 or len(set(dd)) > 1:\n        raise ValueError(terms)\n    return terms[-1] + d[-1] + dd[-1]\n",
+ "questions": 178050,
+ "dropped": {
+  "twice": 71749,
+  "kept for judging": 201
+ },
+ "examples": [
+  [
+   "What is next in -3, -6, -10, -15?",
+   "-21"
+  ],
+  [
+   "What comes next: 30, 29, 17 + 12, 30?",
+   "32"
+  ],
+  [
+   "What is the next term in 15, 29, 46 - 1, 63?",
+   "83"
+  ],
+  [
+   "What comes next: 48, 41, 34, 27?",
+   "20"
+  ],
+  [
+   "What comes next: -14, -33 + 13, -23, -23, -20?",
+   "-14"
+  ],
+  [
+   "What comes next: 40, 51, 64, 79, 96?",
+   "115"
+  ],
+  [
+   "What is next in 5, 4 - 2, -1, -4?",
+   "-7"
+  ],
+  [
+   "What is the next term in 33, 44, 56, 69?",
+   "83"
+  ],
+  [
+   "What comes next: 11, 6, 1, -4?",
+   "-9"
+  ],
+  [
+   "What is next in 5 + 2, 10, 13, 16, 19?",
+   "22"
+  ]
+ ]
+}

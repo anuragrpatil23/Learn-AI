@@ -1,0 +1,53 @@
+{
+ "name": "deep_closest",
+ "kind": "comparison__closest",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 129148,
+ "dropped": {
+  "more numbers than the generator zone": 26950,
+  "a longer number than the kind's training text": 6
+ },
+ "examples": [
+  [
+   "Let p = 2*2. Which is the closest to -3?  (a) -1  (b) p  (c) 0.2  (d) -547",
+   "a"
+  ],
+  [
+   "Which is the closest to -2?  (a) 5*21 + 1  (b) -4  (c) -0.1  (d) 4391",
+   "c"
+  ],
+  [
+   "Let x = 5*2. What is the nearest to -2 in 4/5, x, -2/515, -6/13?",
+   "-6/13"
+  ],
+  [
+   "Let w = 2*2 + 29. What is the nearest to -0.3 in w, -3/5, -0.01?",
+   "-0.01"
+  ],
+  [
+   "Which is the nearest to -3?  (a) 2  (b) 0.3  (c) 4 + 5 + 0",
+   "b"
+  ],
+  [
+   "Let x = 3*2 - 2. What is the closest to 3 in -1/31, -2/21, x, -7?",
+   "4"
+  ],
+  [
+   "Which is the closest to -7.2?  (a) -2  (b) 0  (c) 1.5  (d) 428  (e) 2 + 8 - 6",
+   "a"
+  ],
+  [
+   "Let z = 9*4 - 20. Which is the closest to 2?  (a) 2/7  (b) z  (c) -3  (d) -2/3",
+   "a"
+  ],
+  [
+   "What is the nearest to -1 in -2, 1/48, (4*2 - 3), -2.8?",
+   "-2"
+  ],
+  [
+   "Let w = 6*17 - 46. Which is the nearest to w?  (a) 72/7  (b) -73  (c) 0.3  (d) 2/3",
+   "a"
+  ]
+ ]
+}

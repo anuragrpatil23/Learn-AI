@@ -1,0 +1,54 @@
+{
+ "name": "letters_all",
+ "kind": "polynomials__evaluate",
+ "why": "letters with + - * over one to four lines, some not needed",
+ "answers_from": "worked out by:\ndef through_letters(asked):\n    \"\"\"asked: ([(letter, sum), ...], the sum asked for). Each letter is worked out in turn from the ones before it.\"\"\"\n    import re\n    known, (lets, last) = {}, asked\n    for letter, text in [*lets, (\"\", last)]:\n        if not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", text):\n            raise ValueError(text)\n        known[letter] = eval(text, {\"__builtins__\": {}}, dict(known))\n    return known[\"\"]\n",
+ "questions": 1592554,
+ "dropped": {
+  "twice": 7441,
+  "in a test set": 4,
+  "kept for judging": 1
+ },
+ "examples": [
+  [
+   "Suppose c = 6*2 +43. What is 6 - c?",
+   "-49"
+  ],
+  [
+   "Let o = 2 * 4. Suppose p = (o - 12)*8. Suppose s = 51 * 8. Calculate (s-4)*9.",
+   "3636"
+  ],
+  [
+   "Suppose v = 12-31. Let k = v - 10. What is v?",
+   "-19"
+  ],
+  [
+   "Suppose k = 2*57 - 11. Let j = k. What is 2*k - 2?",
+   "204"
+  ],
+  [
+   "Let l = 2*0 - 8. What is (l + 31)*7?",
+   "161"
+  ],
+  [
+   "Let r = (5 + 9)*4. Let s = r + r. Suppose m = r - s. What is m?",
+   "-56"
+  ],
+  [
+   "Suppose j = 8*12. Let d = j. What is 3*j?",
+   "288"
+  ],
+  [
+   "Let y = 10 * 12. Let n = 10 + 9. Give 9*n.",
+   "171"
+  ],
+  [
+   "Let o = 22 + 1. Suppose d = 9*o. Let k = d - d. What is the value of 11*k?",
+   "0"
+  ],
+  [
+   "Suppose g = (58 + 1)*4. Suppose t = 8*g. Let f = 2 - g. Give 10-f.",
+   "244"
+  ]
+ ]
+}

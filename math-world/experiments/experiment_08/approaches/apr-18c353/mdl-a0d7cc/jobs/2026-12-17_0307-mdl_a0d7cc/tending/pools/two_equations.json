@@ -1,0 +1,52 @@
+{
+ "name": "two_equations",
+ "kind": "algebra__linear_2d",
+ "why": "two equations with small whole numbers",
+ "answers_from": "worked out by:\ndef two_equations(asked):\n    \"\"\"asked: (a, b, c, d, e, f, which) for a*x + b*y = c, d*x + e*y = f. Cramer's rule.\"\"\"\n    a, b, c, d, e, f, which = asked\n    det = a * e - b * d\n    v = (c * e - b * f, a * f - c * d)[which]\n    if det == 0 or v % det:\n        raise ValueError(asked)\n    return v // det\n",
+ "questions": 249998,
+ "dropped": {
+  "twice": 2
+ },
+ "examples": [
+  [
+   "Solve 5*a - 5*l = 35, -2*a - l = -5 for l.",
+   "-3"
+  ],
+  [
+   "Solve 4*f - h = -17, -6*f - 2*h = 8 for f.",
+   "-3"
+  ],
+  [
+   "Solve 6*n + 5*c = 37, 2*n - 3*c = 17 for n.",
+   "7"
+  ],
+  [
+   "Solve 6*y - 4*r = 20, 2*y + 2*r = 0 for y.",
+   "2"
+  ],
+  [
+   "Solve -3*h + 5*u = 30, 6*h + u = 39 for u.",
+   "9"
+  ],
+  [
+   "Solve 4*j + 6*q = -4, -j - q = 0 for q.",
+   "-2"
+  ],
+  [
+   "Solve 5*q + 5*n = 40, -q + 5*n = 40 for n.",
+   "8"
+  ],
+  [
+   "Solve -5*k + j = -31, k + 2*j = 15 for k.",
+   "7"
+  ],
+  [
+   "Solve y + 3*n = 3, 6*y - 2*n = -62 for y.",
+   "-9"
+  ],
+  [
+   "Solve 4*g - 4*q = 4, 6*g + q = -8 for g.",
+   "-1"
+  ]
+ ]
+}

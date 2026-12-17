@@ -1,0 +1,52 @@
+{
+ "name": "wide_evaluate",
+ "kind": "polynomials__evaluate",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 109837,
+ "dropped": {
+  "a longer number than the kind's training text": 7
+ },
+ "examples": [
+  [
+   "Let m(l) = -2*l + 43. Calculate m(23 + 25 - 25).",
+   "-3"
+  ],
+  [
+   "Let c(o) = -2*o**3 + 87*o**2 + 162*o + 2879. Give c(1+45).",
+   "-249"
+  ],
+  [
+   "Let c(r) = -2*r**2 + 35*r - 21. Give c(8 + 16 - 7).",
+   "-4"
+  ],
+  [
+   "Let g(w) = -241*w + 10857. Calculate g(5 * 9).",
+   "12"
+  ],
+  [
+   "Let k(n) = -8*n**2 + 402*n + 183. Calculate k(5+46).",
+   "-123"
+  ],
+  [
+   "Let s(k) = k**2 - 90*k + 505. What is s(12 - 6)?",
+   "1"
+  ],
+  [
+   "Let g(l) = 17*l**3 - 252*l**2 + l + 20. Give g(2 + 13).",
+   "710"
+  ],
+  [
+   "Let n(l) = -17*l + 406. Calculate n(24 + 9 - 8).",
+   "-19"
+  ],
+  [
+   "Let m(o) = o**3 - 7*o**2 - 2*o - 5. Give m(13-6).",
+   "-19"
+  ],
+  [
+   "Let u(c) = -4*c**2 + 31*c - 40. Determine u(7*2 - 9).",
+   "15"
+  ]
+ ]
+}

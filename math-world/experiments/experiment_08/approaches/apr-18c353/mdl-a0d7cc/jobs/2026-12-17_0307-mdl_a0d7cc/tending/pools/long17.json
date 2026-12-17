@@ -1,0 +1,50 @@
+{
+ "name": "long17",
+ "kind": "arithmetic__add_or_sub",
+ "why": "two whole numbers of at most 17 digits together, or three of at most 20",
+ "answers_from": "worked out by:\ndef exact(text):\n    import re\n    if not re.fullmatch(r\"[\\d+\\- ]+\", text):\n        raise ValueError(text)\n    return eval(text, {\"__builtins__\": {}})\n",
+ "questions": 800000,
+ "dropped": {},
+ "examples": [
+  [
+   "Work out 50225046551 + 903321.",
+   "50225949872"
+  ],
+  [
+   "Calculate 43407209-66313252.",
+   "-22906043"
+  ],
+  [
+   "Work out 1267116024 + 258246.",
+   "1267374270"
+  ],
+  [
+   "Work out 226+6065-185840.",
+   "-179549"
+  ],
+  [
+   "Calculate 3320 - 9291.",
+   "-5971"
+  ],
+  [
+   "Calculate 57599208 + 74053723.",
+   "131652931"
+  ],
+  [
+   "What is 356566925 + 4587694?",
+   "361154619"
+  ],
+  [
+   "Work out 168975030-35870131.",
+   "133104899"
+  ],
+  [
+   "Calculate 26971-98391116.",
+   "-98364145"
+  ],
+  [
+   "What is 22631681 - 459823350?",
+   "-437191669"
+  ]
+ ]
+}

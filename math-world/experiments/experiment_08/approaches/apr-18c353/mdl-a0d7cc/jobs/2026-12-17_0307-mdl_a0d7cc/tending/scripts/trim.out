@@ -1,0 +1,12 @@
+t_programs 1095373 dropped 4563 longest 64 of 64
+t_decimals 598875 dropped 936 longest 37 of 37
+t_function_letter 390956 dropped 18732 longest 64 of 64
+t_letters_all 1524661 dropped 67893 longest 64 of 64
+t_deep_linear_2d 259476 dropped 8924 longest 81 of 81
+t_deep_sort 109829 dropped 69712 longest 39 of 39
+t_deep_kth_biggest 126044 dropped 236 longest 88 of 88
+t_deep_closest 128838 dropped 310 longest 80 of 80
+t_deep_lcm 82960 dropped 7349 longest 44 of 44
+t_deep_div 92343 dropped 19590 longest 31 of 31
+t_deep_add_or_sub 43999 dropped 4576 longest 37 of 37
+long17 800000 {} [('Work out 50225046551 + 903321.', '50225949872'), ('Calculate 43407209-66313252.', '-22906043'), ('Work out 1267116024 + 258246.', '1267374270'), ('Work out 226+6065-185840.', '-179549')] most digits in two numbers 17

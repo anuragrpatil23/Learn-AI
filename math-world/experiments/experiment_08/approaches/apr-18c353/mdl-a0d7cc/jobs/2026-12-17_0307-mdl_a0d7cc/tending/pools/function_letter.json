@@ -1,0 +1,52 @@
+{
+ "name": "function_letter",
+ "kind": "polynomials__evaluate",
+ "why": "a function's argument worked out behind a letter",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, the sum put there, the generator's question, its answer).\"\"\"\n    import re\n    text, s, question, answer = made\n    if not re.fullmatch(r\"[\\d+\\-* ]+\", s) or text.replace(\"#\", str(eval(s, {\"__builtins__\": {}}))) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 409688,
+ "dropped": {
+  "a longer number than the kind's training text": 20
+ },
+ "examples": [
+  [
+   "Let n = 6 + 1. Let h(g) = -5*g + 38. Determine h(n).",
+   "3"
+  ],
+  [
+   "Let g = 73 - 8. Let d(q) = 34683*q - 2254400. Calculate d(g).",
+   "-5"
+  ],
+  [
+   "Let o = 10 + 1. Let v(m) = m**2 - 15*m + 27. Give v(o).",
+   "-17"
+  ],
+  [
+   "Let a = 3 - 1. Let l(k) = -844*k**2 - 277*k + 542. Determine l(a).",
+   "-3388"
+  ],
+  [
+   "Let m = 11 + 4. Let u(w) = 4*w - 59. Calculate u(m).",
+   "1"
+  ],
+  [
+   "Let l = 3 + 1. Let x(b) = -b**2 + 5*b - 8. Calculate x(l).",
+   "-4"
+  ],
+  [
+   "Let h = 54 - 25. Let p(s) = -9*s**2 + 7831*s - 219538. Give p(h).",
+   "-8"
+  ],
+  [
+   "Let k = 3 + 7. Let x(l) = -l**2 + 5808*l - 57964. Determine x(k).",
+   "16"
+  ],
+  [
+   "Let z = 7 - 2. Let g(i) = 118*i**3 - 586*i**2 + 6*i + 11. Calculate g(z).",
+   "141"
+  ],
+  [
+   "Let m = 633 - 285. Let v(w) = 3*w**2 - 1001*w - 12649. Calculate v(m).",
+   "2315"
+  ]
+ ]
+}

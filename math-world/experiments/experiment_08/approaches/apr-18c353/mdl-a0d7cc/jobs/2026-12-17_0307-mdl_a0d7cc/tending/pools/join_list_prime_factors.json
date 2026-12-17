@@ -1,0 +1,52 @@
+{
+ "name": "join_list_prime_factors",
+ "kind": "numbers__list_prime_factors",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 27099,
+ "dropped": {
+  "twice": 34
+ },
+ "examples": [
+  [
+   "List the prime factors of 435 - 9.",
+   "2, 3, 71"
+  ],
+  [
+   "List the prime factors of 51 + 951.",
+   "2, 3, 167"
+  ],
+  [
+   "Let m = 24 + 955. List the prime factors of m.",
+   "11, 89"
+  ],
+  [
+   "List the prime factors of 1067 - 56.",
+   "3, 337"
+  ],
+  [
+   "Let h = 1293 + 475. List the prime factors of h.",
+   "2, 13, 17"
+  ],
+  [
+   "What are the prime factors of (1735 - 1)?",
+   "2, 3, 17"
+  ],
+  [
+   "List the prime factors of (1083 - 20).",
+   "1063"
+  ],
+  [
+   "What are the prime factors of (1601-93)?",
+   "2, 13, 29"
+  ],
+  [
+   "Let p = 39 + 535. List the prime factors of p.",
+   "2, 7, 41"
+  ],
+  [
+   "List the prime factors of (904 + 474).",
+   "2, 13, 53"
+  ]
+ ]
+}

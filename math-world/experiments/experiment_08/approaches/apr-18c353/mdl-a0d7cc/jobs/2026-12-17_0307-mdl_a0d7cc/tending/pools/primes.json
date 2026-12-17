@@ -1,0 +1,52 @@
+{
+ "name": "primes",
+ "kind": "numbers__is_prime",
+ "why": "primes against products of two primes with no small divisor",
+ "answers_from": "worked out by:\ndef prime_or_not(asked):\n    \"\"\"asked: (number, whether the question asks for composite).\"\"\"\n    n, other = asked\n    p = n > 1 and all(n % d for d in range(2, int(n ** .5) + 1))\n    return str(p != other)\n",
+ "questions": 8280,
+ "dropped": {
+  "kept for judging": 14
+ },
+ "examples": [
+  [
+   "Is 2 a prime number?",
+   "True"
+  ],
+  [
+   "Is 2 composite?",
+   "False"
+  ],
+  [
+   "Is 3 a prime number?",
+   "True"
+  ],
+  [
+   "Is 3 composite?",
+   "False"
+  ],
+  [
+   "Is 5 composite?",
+   "False"
+  ],
+  [
+   "Is 7 a prime number?",
+   "True"
+  ],
+  [
+   "Is 7 composite?",
+   "False"
+  ],
+  [
+   "Is 11 a prime number?",
+   "True"
+  ],
+  [
+   "Is 11 composite?",
+   "False"
+  ],
+  [
+   "Is 13 composite?",
+   "False"
+  ]
+ ]
+}

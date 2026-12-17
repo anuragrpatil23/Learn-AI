@@ -1,0 +1,54 @@
+{
+ "name": "many_kth_biggest",
+ "kind": "comparison__kth_biggest",
+ "why": "two to four numbers of the question each replaced by a sum",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1}, ... where the numbers were, the sums, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 163126,
+ "dropped": {
+  "more numbers than the generator zone": 45042,
+  "a longer number than the kind's training text": 1,
+  "twice": 1
+ },
+ "examples": [
+  [
+   "Which is the smallest value?  (a) 0.5  (b) 24 - 30  (c) 114  (d) 0.25  (e) 27 - 28",
+   "b"
+  ],
+  [
+   "Which is the second smallest value?  (a) 339 + 356  (b) 13 - 12  (c) -10",
+   "b"
+  ],
+  [
+   "What is the fourth smallest value in 3/34, 26 - 29, -3/2, 1 + 0?",
+   "1"
+  ],
+  [
+   "What is the biggest value in 2 + 0, -7/6, -1 - 12?",
+   "2"
+  ],
+  [
+   "Which is the fourth biggest value?  (a) 2.24  (b) 25 - 20  (c) -2 - 1  (d) 0.4  (e) 7803/4",
+   "d"
+  ],
+  [
+   "What is the second smallest value in 3/4, -5302, 0.03, 114 + 35, 1 + 0?",
+   "0.03"
+  ],
+  [
+   "Which is the smallest value?  (a) -0.3  (b) -17 - 5  (c) 10 - 12  (d) 106/20955",
+   "b"
+  ],
+  [
+   "Which is the fourth biggest value?  (a) -3/5  (b) 27 - 8  (c) 476  (d) 0.2  (e) 7 - 10",
+   "a"
+  ],
+  [
+   "What is the third biggest value in 16 - 19, -1/2, 17 - 14, -97 - 4, -0.08?",
+   "-1/2"
+  ],
+  [
+   "What is the second biggest value in 0.1, 2/13, 2 + 3, 22 - 25, 11.9?",
+   "5"
+  ]
+ ]
+}

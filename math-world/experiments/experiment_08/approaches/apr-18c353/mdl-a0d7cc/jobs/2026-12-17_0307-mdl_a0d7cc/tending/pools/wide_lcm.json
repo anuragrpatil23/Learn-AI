@@ -1,0 +1,52 @@
+{
+ "name": "wide_lcm",
+ "kind": "numbers__lcm",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 81435,
+ "dropped": {
+  "twice": 6
+ },
+ "examples": [
+  [
+   "Calculate the smallest common multiple of (48+120) and 8*150.",
+   "8400"
+  ],
+  [
+   "What is the lowest common multiple of 828 and 5*2?",
+   "4140"
+  ],
+  [
+   "Let j = 2*2 + 14. Calculate the smallest common multiple of j and 192 - 27.",
+   "990"
+  ],
+  [
+   "Calculate the smallest common multiple of 20 and (13 + 5 + 2).",
+   "20"
+  ],
+  [
+   "Let n = 1020 - 51. What is the least common multiple of n and 6?",
+   "1938"
+  ],
+  [
+   "What is the lowest common multiple of 35036 and (106 - 30)?",
+   "35036"
+  ],
+  [
+   "Let a = 420-90. What is the least common multiple of (49 + 83) and a?",
+   "660"
+  ],
+  [
+   "Calculate the smallest common multiple of 1393-38 and 98405791.",
+   "492028955"
+  ],
+  [
+   "Calculate the smallest common multiple of 435 + 27 + 408 and 783.",
+   "7830"
+  ],
+  [
+   "Let r = 18 * 2. What is the smallest common multiple of 9+1+38 and r?",
+   "144"
+  ]
+ ]
+}

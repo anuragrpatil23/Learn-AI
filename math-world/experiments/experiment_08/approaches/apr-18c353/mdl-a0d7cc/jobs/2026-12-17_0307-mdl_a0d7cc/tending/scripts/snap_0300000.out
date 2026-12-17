@@ -1,0 +1,70 @@
+step 300000 64.2% {'accuracy': 0.7656, 'answer_loss': 0.1926, 'question_loss': 0.9048} before: 0.7533 pools {'pool:small_steps': {'n': 250, 'accuracy': 0.932, 'answer_loss': 0.0786}, 'pool:letters': {'n': 250, 'accuracy': 0.98, 'answer_loss': 0.0241}, 'pool:spacing_sums': {'n': 250, 'accuracy': 0.988, 'answer_loss': 0.0041}, 'pool:letters_all': {'n': 250, 'accuracy': 0.816, 'answer_loss': 0.181}, 'pool:chains': {'n': 250, 'accuracy': 0.856, 'answer_loss': 0.1213}, 'pool:bracketed_mul': {'n': 250, 'accuracy': 0.692, 'answer_loss': 0.272}, 'pool:bracketed_div': {'n': 250, 'accuracy': 0.792, 'answer_loss': 0.1549}, 'pool:bracketed_add_or_sub': {'n': 250, 'accuracy': 0.924, 'answer_loss': 0.0258}, 'pool:bracketed_nearest_integer_root': {'n': 250, 'accuracy': 0.856, 'answer_loss': 0.1315}, 'pool:join_sequence_next_term': {'n': 250, 'accuracy': 0.736, 'answer_loss': 0.1806}, 'pool:join_linear_2d': {'n': 250, 'accuracy': 0.78, 'answer_loss': 0.2431}, 'pool:join_sort': {'n': 250, 'accuracy': 0.968, 'answer_loss': 0.0085}, 'pool:join_kth_biggest': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.023}, 'pool:join_closest': {'n': 250, 'accuracy': 0.968, 'answer_loss': 0.0347}, 'pool:join_lcm': {'n': 250, 'accuracy': 0.58, 'answer_loss': 0.3637}, 'pool:join_is_prime': {'n': 250, 'accuracy': 0.72, 'answer_loss': 0.2493}, 'pool:join_list_prime_factors': {'n': 250, 'accuracy': 0.52, 'answer_loss': 0.2426}, 'pool:join_place_value': {'n': 250, 'accuracy': 1.0, 'answer_loss': 0.0052}, 'pool:deep_linear_2d': {'n': 250, 'accuracy': 0.764, 'answer_loss': 0.2664}, 'pool:deep_sequence_next_term': {'n': 250, 'accuracy': 0.7, 'answer_loss': 0.194}, 'pool:deep_sort': {'n': 250, 'accuracy': 0.964, 'answer_loss': 0.0123}, 'pool:deep_kth_biggest': {'n': 250, 'accuracy': 0.96, 'answer_loss': 0.0373}, 'pool:deep_closest': {'n': 250, 'accuracy': 0.932, 'answer_loss': 0.076}, 'pool:deep_lcm': {'n': 250, 'accuracy': 0.568, 'answer_loss': 0.3538}, 'pool:deep_div': {'n': 250, 'accuracy': 0.804, 'answer_loss': 0.1268}, 'pool:deep_add_or_sub': {'n': 250, 'accuracy': 0.824, 'answer_loss': 0.0573}, 'pool:long_add': {'n': 250, 'accuracy': 0.864, 'answer_loss': 0.0929}, 'pool:long_times': {'n': 250, 'accuracy': 0.812, 'answer_loss': 0.1109}, 'pool:function_letter': {'n': 250, 'accuracy': 0.404, 'answer_loss': 0.9089}, 'pool:programs': {'n': 250, 'accuracy': 0.94, 'answer_loss': 0.0505}, 'pool:longer_add': {'n': 250, 'accuracy': 0.44, 'answer_loss': 0.8643}, 'pool:words': {'n': 250, 'accuracy': 0.976, 'answer_loss': 0.0205}, 'pool:decimals': {'n': 250, 'accuracy': 0.908, 'answer_loss': 0.0462}, 'pool:t_programs': {'n': 250, 'accuracy': 0.94, 'answer_loss': 0.0501}, 'pool:t_decimals': {'n': 250, 'accuracy': 0.908, 'answer_loss': 0.0462}, 'pool:t_function_letter': {'n': 250, 'accuracy': 0.432, 'answer_loss': 0.845}, 'pool:t_letters_all': {'n': 250, 'accuracy': 0.836, 'answer_loss': 0.1555}, 'pool:t_deep_linear_2d': {'n': 250, 'accuracy': 0.768, 'answer_loss': 0.2657}, 'pool:t_deep_sort': {'n': 250, 'accuracy': 0.992, 'answer_loss': 0.0043}, 'pool:t_deep_kth_biggest': {'n': 250, 'accuracy': 0.96, 'answer_loss': 0.0367}, 'pool:t_deep_closest': {'n': 250, 'accuracy': 0.932, 'answer_loss': 0.0757}, 'pool:t_deep_lcm': {'n': 250, 'accuracy': 0.568, 'answer_loss': 0.3568}, 'pool:t_deep_div': {'n': 250, 'accuracy': 0.848, 'answer_loss': 0.0947}, 'pool:t_deep_add_or_sub': {'n': 250, 'accuracy': 0.832, 'answer_loss': 0.0521}, 'pool:long17': {'n': 250, 'accuracy': 0.92, 'answer_loss': 0.0345}, 'pool:wide_mul': {'n': 250, 'accuracy': 0.664, 'answer_loss': 0.2704}, 'pool:wide_div': {'n': 250, 'accuracy': 0.844, 'answer_loss': 0.1215}, 'pool:wide_add_or_sub': {'n': 250, 'accuracy': 0.848, 'answer_loss': 0.0591}, 'pool:wide_nearest_integer_root': {'n': 250, 'accuracy': 0.824, 'answer_loss': 0.1636}, 'pool:wide_sequence_next_term': {'n': 250, 'accuracy': 0.604, 'answer_loss': 0.2585}, 'pool:wide_linear_2d': {'n': 250, 'accuracy': 0.772, 'answer_loss': 0.2438}, 'pool:wide_linear_1d': {'n': 250, 'accuracy': 0.904, 'answer_loss': 0.1324}, 'pool:wide_sort': {'n': 250, 'accuracy': 0.976, 'answer_loss': 0.0044}, 'pool:wide_kth_biggest': {'n': 250, 'accuracy': 0.98, 'answer_loss': 0.0225}, 'pool:wide_closest': {'n': 250, 'accuracy': 0.964, 'answer_loss': 0.0372}, 'pool:wide_lcm': {'n': 250, 'accuracy': 0.556, 'answer_loss': 0.4264}, 'pool:wide_gcd': {'n': 250, 'accuracy': 0.696, 'answer_loss': 0.3283}, 'pool:wide_is_prime': {'n': 250, 'accuracy': 0.792, 'answer_loss': 0.2368}, 'pool:wide_list_prime_factors': {'n': 250, 'accuracy': 0.6, 'answer_loss': 0.2031}, 'pool:wide_place_value': {'n': 250, 'accuracy': 0.948, 'answer_loss': 0.0618}, 'pool:wide_round_number': {'n': 250, 'accuracy': 0.956, 'answer_loss': 0.0159}, 'pool:wide_evaluate': {'n': 250, 'accuracy': 0.38, 'answer_loss': 0.7461}, 'pool:fetch': {'n': 250, 'accuracy': 0.924, 'answer_loss': 0.0611}, 'pool:nested': {'n': 250, 'accuracy': 0.856, 'answer_loss': 0.114}, 'pool:many_sort': {'n': 250, 'accuracy': 0.972, 'answer_loss': 0.0061}, 'pool:many_kth_biggest': {'n': 250, 'accuracy': 0.944, 'answer_loss': 0.0571}, 'pool:many_closest': {'n': 250, 'accuracy': 0.944, 'answer_loss': 0.0416}, 'pool:many_lcm': {'n': 250, 'accuracy': 0.464, 'answer_loss': 0.6139}, 'pool:threes': {'n': 250, 'accuracy': 0.624, 'answer_loss': 0.187}, 'pool:products': {'n': 250, 'accuracy': 0.896, 'answer_loss': 0.0669}}
+simplify_power 0.18 (+0.04); list_prime_factors 0.26 (-0.05); base_conversion 0.30 (+0.01); simplify_surd 0.35 (+0.08); list_prime_factors_composed 0.43 (+0.05); div_remainder_composed 0.47 (+0.03); div_remainder 0.48 (+0.02); lcm_composed 0.56 (+0.00); expand 0.57 (-0.00); polynomial_roots 0.60 (+0.03); mixed 0.63 (+0.00); place_value_composed 0.63 (+0.03); is_prime 0.64 (+0.02); is_prime_composed 0.64 (+0.04); polynomial_roots_composed 0.65 (+0.02); evaluate_composed 0.68 (+0.04); evaluate 0.70 (+0.08); lcm 0.71 (+0.01); gcd 0.72 (-0.03); compose 0.74 (+0.07); round_number_composed 0.77 (+0.01); add 0.77 (+0.03); mul 0.77 (+0.03); is_factor_composed 0.79 (+0.00); sequence_nth_term 0.80 (+0.04); differentiate_composed 0.80 (+0.03); swr_p_level_set 0.81 (-0.12); mul_div_multiple 0.83 (-0.03); pair_composed 0.83 (+0.02); gcd_composed 0.83 (+0.03); coefficient_named 0.83 (+0.04); swr_p_sequence 0.85 (-0.07); linear_2d_composed 0.85 (+0.03); linear_2d 0.86 (+0.06); linear_1d_composed 0.86 (+0.05); nearest_integer_root 0.87 (+0.07); sort_composed 0.89 (+0.00); collect 0.90 (-0.01); is_factor 0.90 (+0.02); kth_biggest_composed 0.90 (+0.00); closest_composed 0.90 (+0.02); div 0.91 (-0.01); linear_1d 0.91 (+0.01); add_or_sub_in_base 0.91 (-0.02); conversion 0.94 (+0.01); sequence_next_term 0.94 (-0.01); kth_biggest 0.95 (-0.02); sort 0.96 (-0.03); time 0.96 (-0.02); differentiate 0.96 (+0.01); add_sub_multiple 0.96 (+0.02); closest 0.97 (+0.01); pair 0.97 (+0.02); add_or_sub 0.98 (-0.01); place_value 1.00 (-0.00); round_number 1.00 (+0.00)
+spellings: 1 digit, a + b 1.00; 1 digit, a +b 1.00; 1 digit, a+ b 1.00; 1 digit, a+b 1.00; 1 digit, a - b 1.00; 1 digit, a -b 1.00; 1 digit, a- b 1.00; 1 digit, a-b 1.00; 2 digits, a + b 1.00; 2 digits, a +b 1.00; 2 digits, a+ b 1.00; 2 digits, a+b 1.00; 2 digits, a - b 1.00; 2 digits, a -b 1.00; 2 digits, a- b 1.00; 2 digits, a-b 1.00
+speed 1069509.52 minutes 286.21 loss 0.7754998648166657
+step 300000: 1939 asked, 41 left out (in a test set or a pool, or of the same group as one)
+was 1.00     37 of   37  chain: 2 numbers   
+was 1.00     60 of   60  chain: 3 numbers   
+was 0.97     60 of   60  chain: 4 numbers   
+was 0.95     60 of   60  chain: 5 numbers   
+was 0.90     57 of   60  chain: 6 numbers   What is 5 + 42 - 76 - 63 - 87 - 72? -251, not -241; What is 8 + 5 - 6 - 6 - 65 - 46? -110, not -100
+was 0.45     34 of   60  chain: 8 numbers   What is 84 - 81 - 27 + 9 - 92 + 49 - 9 + 74? 7, not 31; What is 65 + 9 - 9 + 10 - 20 - 38 + 80 - 51? 46, not 44
+was 0.02      4 of   60  chain: 11 numbers   What is 67 + 9 + 22 - 28 + 7 + 89 + 1 + 4 - 6 + 76 - 8? 233, not 231; What is 8 - 80 - 6 - 1 + 7 - 7 + 1 + 1 - 60 + 82 - 6? -61, not -
+was 1.00     60 of   60  brackets: 3 numbers   
+was 1.00     60 of   60  brackets: 4 numbers   
+was 0.90     57 of   60  brackets: 6 numbers   What is 20 - 14 + 22 - (29 - 20) - 19? 0, not -8; What is 18 - (16 + (12 - 8) - 5) + 18? 21, not 15
+was 1.00     60 of   60  long numbers: 3 digits   
+was 1.00     58 of   60  long numbers: 5 digits   What is 11634 + 98330? 109964, not 110064; What is 26988 + 46025? 73013, not 72013
+was 0.88     55 of   60  long numbers: 8 digits   What is 25026627 + 85088767? 110115394, not 109115394; What is 11133018 - 61253100? -50120082, not -50119082
+was 1.00     60 of   60  times: 1 by 1 digits   
+was 1.00     60 of   60  times: 2 by 1 digits   
+was 0.93     55 of   60  times: 2 by 2 digits   What is 37 * 62? 2294, not 2234; What is 23 * 48? 1104, not 1056
+was 0.72     46 of   60  times: 3 by 2 digits   What is 652 * 48? 31296, not 31344; What is 897 * 99? 88803, not 89823
+was 1.00     58 of   58  ways: What is a + b?   
+was 1.00     58 of   58  ways: tight   
+was 1.00     58 of   58  ways: brackets   
+was 1.00     58 of   58  ways: a plus b   
+was 1.00     58 of   58  ways: Let x =   
+was 1.00     58 of   58  ways: two letters   
+was 1.00     58 of   58  ways: through a letter   
+was 1.00     58 of   58  ways: plus zero   
+was 1.00     58 of   58  ways: as a missing number   
+was 1.00     60 of   60  steps: sum then sum   
+was 0.98     60 of   60  steps: sum then times   
+was 0.90     60 of   60  steps: times inside a sum   
+was 1.00     60 of   60  steps: bracket first   
+was 0.93     59 of   60  steps: common factor of a sum   What is the greatest common divisor of 12 + 20 and 42? 2, not 14
+was 1.00     60 of   60  solve: k*x + b = c   
+was 0.97     58 of   60  solve: x on both sides   Solve 10*x + 18 = 7*x + 45 for x. 9, not 11; Solve 10*x + 19 = 5*x + 14 for x. -1, not 1
+all labels, mean 0.941; 28 s
+step 300000: 706 asked, 0 left out (in a test set or a pool, or of the same group as one)
+    46 of   60  joins: remainder, joined   What is the remainder when 19 + 33 is divided by 10? 2, not 8; What is the remainder when 5 + 33 is divided by 7? 3, not 6
+    60 of   60  joins: remainder, plain   
+    53 of   53  joins: rounding, joined   
+    53 of   53  joins: rounding, plain   
+    55 of   60  joins: multiple, joined   Is 41 + 3 a multiple of 11? True, not False; Is 23 + 22 a multiple of 9? True, not False
+    60 of   60  joins: multiple, plain   
+    49 of   60  joins: comparing, joined   Let x = 23 + 34. Is x less than 68? True, not False; Let x = 16 + 47. Is x less than 60? False, not True
+    60 of   60  joins: comparing, plain   
+    58 of   60  joins: solving, joined   Let x = 45 + 47. Solve 8*k + x = 164 for k. 9, not 6; Let x = 46 + 47. Solve 7*k + x = 156 for k. 9, not 3
+    60 of   60  joins: solving, plain   
+    54 of   60  joins: function, joined   Let f(x) = 7*x + 11. What is f(7 + 10)? 130, not 132; Let f(x) = 7*x + 6. What is f(6 + 11)? 125, not 115
+    59 of   60  joins: function, plain   Let f(x) = 9*x + 6. What is f(13)? 123, not 117
+22 s
+step 300000: 896 asked, 4 left out (in a test set or a pool, or of the same group as one)
+     0 of   60  far: sums of 12 digits   What is 229944532028 - 814992848993? -585048316965, not -585048395565; What is 632979068556 - 767578651270? -134599582714, not -134700558374
+    17 of   60  far: three numbers of 6 digits   What is 188994 + 871720 - 735378? 325336, not 334336; What is 709436 - 769485 - 670610? -730659, not -700059
+    46 of   60  far: chain of 9 one-digit numbers   What is 4 - 5 + 6 - 3 - 8 + 9 - 4 - 5 - 1? -7, not -5; What is 9 + 7 - 8 - 7 + 4 - 2 + 7 + 6 - 2? 14, not 12
+    40 of   56  far: numbers in words   What is seventeen plus ten? 27, not 18; What is fifteen plus thirteen? 28, not 25
+    56 of   60  far: three decimals   What is 4.14 + 7.56 - 80.6? -68.9, not -68.8; What is 5.93 + 6.9 - 0.24? 12.59, not 10.59
+    60 of   60  far: f(a) + b   
+    48 of   60  far: f(a) + f(b)   Let f(x) = 4*x + 15. What is f(13) + f(9)? 118, not 106; Let f(x) = 6*x + 18. What is f(9) + f(8)? 138, not 126
+    56 of   60  far: g of f   Let f(x) = 7*x + 7. Let g(x) = x - 18. What is g(f(8))? 45, not 39; Let f(x) = 4*x + 15. Let g(x) = x - 13. What is g(f(8))? 34, not 30
+    59 of   60  far: two products   What is 16*7 + 9*9? 193, not 253
+    57 of   60  far: two brackets multiplied   What is (17 + 9) * (8 + 2)? 260, not 340; What is (17 + 9) * (8 + 2)? 260, not 340
+    60 of   60  far: lines in the wrong order   
+    60 of   60  far: a letter on both sides   
+    55 of   60  far: prime, of a letter's sum   Let x = 80. Is x + 17 prime? True, not False; Let x = 38. Is x + 11 prime? False, not True
+    42 of   60  far: remainder of a product   What is the remainder when 7 * 7 is divided by 8? 1, not 5; What is the remainder when 17 * 9 is divided by 8? 1, not 5
+    50 of   60  far: sorting three sums   Sort 13 + 5, 7 + 8, 9 + 2 in ascending order. 11, 15, 18, not 11, 18, 15; Sort 16 + 8, 28 + 4, 22 - 15 in ascending order. 7, 24, 32, not 13, 16, 32
+24 s

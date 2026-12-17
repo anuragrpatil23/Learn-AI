@@ -1,0 +1,12 @@
+{
+ "name": "t_programs",
+ "kind": "polynomials__evaluate",
+ "why": "programs without the questions past the size limits",
+ "answers_from": "as programs",
+ "questions": 1095373,
+ "dropped": {
+  "past the size limits": 4563
+ },
+ "longest_pieces": 64,
+ "limit": 64
+}

@@ -1,0 +1,54 @@
+{
+ "name": "long_times",
+ "kind": "arithmetic__mul",
+ "why": "whole numbers of 1 to 6 digits multiplied",
+ "answers_from": "worked out by:\ndef exact(text):\n    import re\n    if not re.fullmatch(r\"[\\d+\\-*() ]+\", text):\n        raise ValueError(text)\n    return eval(text, {\"__builtins__\": {}})\n",
+ "questions": 759303,
+ "dropped": {
+  "in a test set": 467,
+  "twice": 139963,
+  "kept for judging": 267
+ },
+ "examples": [
+  [
+   "What is 517 * 87?",
+   "44979"
+  ],
+  [
+   "Product of 6 and 155063.",
+   "930378"
+  ],
+  [
+   "What is 23*41?",
+   "943"
+  ],
+  [
+   "Work out 18 * 35.",
+   "630"
+  ],
+  [
+   "Product of 1 and 699807.",
+   "699807"
+  ],
+  [
+   "710 * 739",
+   "524690"
+  ],
+  [
+   "What is -33 * 886?",
+   "-29238"
+  ],
+  [
+   "Multiply 14 and 90.",
+   "1260"
+  ],
+  [
+   "Work out 73*91.",
+   "6643"
+  ],
+  [
+   "Product of 198 and 39.",
+   "7722"
+  ]
+ ]
+}

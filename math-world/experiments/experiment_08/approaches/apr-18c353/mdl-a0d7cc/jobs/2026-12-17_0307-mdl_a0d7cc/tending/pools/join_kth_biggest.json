@@ -1,0 +1,54 @@
+{
+ "name": "join_kth_biggest",
+ "kind": "comparison__kth_biggest",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 133604,
+ "dropped": {
+  "more numbers than the generator zone": 9507,
+  "a longer number than the kind's training text": 8,
+  "twice": 1
+ },
+ "examples": [
+  [
+   "Which is the third biggest value?  (a) -96  (b) 1 + 4  (c) -3  (d) -0.5",
+   "c"
+  ],
+  [
+   "What is the third smallest value in -0.055, 4, -12, (4 + 6), -1?",
+   "-0.055"
+  ],
+  [
+   "Which is the third smallest value?  (a) 3/8  (b) -2/19  (c) 4 - 1  (d) 1/3",
+   "a"
+  ],
+  [
+   "Let l = 29 - 14. What is the sixth biggest value in -4, -8, 2/31, l, 1/4, -0.2?",
+   "-8"
+  ],
+  [
+   "Let d = 13 + 7. What is the biggest value in -102, d, -3, -197, 8?",
+   "20"
+  ],
+  [
+   "Let k = 26 - 7. What is the second biggest value in -1189, -4/7, -0.5, k, 0.9?",
+   "0.9"
+  ],
+  [
+   "Let r = 3 + 1. Which is the smallest value?  (a) 0  (b) -13  (c) 0.3  (d) r",
+   "b"
+  ],
+  [
+   "What is the fifth smallest value in 0, -14, 3, 4+5, 1, -2/27?",
+   "3"
+  ],
+  [
+   "What is the sixth biggest value in -1.13, 2/7, 2, 1 + 5, -13, -0.4?",
+   "-13"
+  ],
+  [
+   "Let o = 5 + 2. What is the biggest value in -0.5, 5.5, -2/11, o?",
+   "7"
+  ]
+ ]
+}

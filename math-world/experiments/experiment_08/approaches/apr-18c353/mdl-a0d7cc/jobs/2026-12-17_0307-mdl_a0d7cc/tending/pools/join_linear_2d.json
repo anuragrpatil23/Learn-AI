@@ -1,0 +1,52 @@
+{
+ "name": "join_linear_2d",
+ "kind": "algebra__linear_2d",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 250008,
+ "dropped": {
+  "a longer number than the kind's training text": 41
+ },
+ "examples": [
+  [
+   "Solve -38 = 6*k + 448*c - 444*c, -c - (6 + 16) = 4*k for k.",
+   "-5"
+  ],
+  [
+   "Solve -2*b - 4*g + 12 = 22, 0 = -5*b - 2*g - (6 + 19) for b.",
+   "-5"
+  ],
+  [
+   "Solve 2*s = 4, v - 4*s + (3 + 6) = -s for v.",
+   "-3"
+  ],
+  [
+   "Let z = 39 - 17. Solve 23 - z = -5*o - 4*g, -18 = -2*o + 3*g for o.",
+   "3"
+  ],
+  [
+   "Let k = 582 - 82. Solve 6*t = -q + 4, k = -7*q - 5*t + 528 for q.",
+   "4"
+  ],
+  [
+   "Let n = 12 + 3. Solve 358*i = 369*i + 3*g + n, 3*i - 15 = 3*g for i.",
+   "0"
+  ],
+  [
+   "Let w = 583+567. Solve 89*t + 83*t - 937 = 3*q - 2382 - w, -4*q - 2*q - 30 = 4*t for t.",
+   "-15"
+  ],
+  [
+   "Solve -1 = 2*h + 1, -3*s - h - (1 + 28) + 49 = 18 for s.",
+   "1"
+  ],
+  [
+   "Solve 4*t = 5*v + 9, -4*v = -632*t + 709*t + (358 - 30) for v.",
+   "-5"
+  ],
+  [
+   "Solve -2*z + 5*n = (24 - 8), 3*z + 2*n = 1 - 6 for z.",
+   "-3"
+  ]
+ ]
+}

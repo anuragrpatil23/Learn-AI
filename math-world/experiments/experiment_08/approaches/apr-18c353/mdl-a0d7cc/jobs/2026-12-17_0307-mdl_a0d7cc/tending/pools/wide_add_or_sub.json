@@ -1,0 +1,50 @@
+{
+ "name": "wide_add_or_sub",
+ "kind": "arithmetic__add_or_sub",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 45954,
+ "dropped": {},
+ "examples": [
+  [
+   "What is the difference between 4.22 and (3*19)?",
+   "52.78"
+  ],
+  [
+   "What is (8*10 - 51) plus -4271609476.35?",
+   "-4271609447.35"
+  ],
+  [
+   "Let f = 1 + 6. What is -1.55873116 + f?",
+   "5.44126884"
+  ],
+  [
+   "Let d = 13-8. Sum d and 1.1099726.",
+   "6.1099726"
+  ],
+  [
+   "Let m = 4*4. 247.81732598 - m",
+   "231.81732598"
+  ],
+  [
+   "Let b = 662 + 942. Put together (2 + 17) and b.",
+   "1623"
+  ],
+  [
+   "What is (53+19) minus 756535200068?",
+   "-756535199996"
+  ],
+  [
+   "What is the difference between -332 and (22+20+138)?",
+   "512"
+  ],
+  [
+   "Let x = 1 + 16 - 13. Calculate x - 3982080731.",
+   "-3982080727"
+  ],
+  [
+   "Subtract 190425.1 from (17 * 2).",
+   "-190391.1"
+  ]
+ ]
+}

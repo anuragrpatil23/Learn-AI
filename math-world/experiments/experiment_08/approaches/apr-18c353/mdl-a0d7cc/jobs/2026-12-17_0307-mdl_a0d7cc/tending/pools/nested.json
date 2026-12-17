@@ -1,0 +1,52 @@
+{
+ "name": "nested",
+ "kind": "polynomials__evaluate",
+ "why": "one function inside another, and several calls in one sum",
+ "answers_from": "worked out by:\ndef run_program(asked):\n    \"\"\"asked: ([(letter or function, its argument's letter or \"\", expression), ...] in any order, the expression asked for).\"\"\"\n    import re\n    lines, last = asked\n    known, left = {\"__builtins__\": {}}, list(lines)\n    if any(not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", e) for _, _, e in left + [(\"\", \"\", last)]):\n        raise ValueError(asked)\n    while left:\n        ready = [x for x in left if set(re.findall(r\"[a-z]\", x[2])) - {x[1]} <= set(known)]\n        if not ready:\n            raise ValueError(asked)\n        for name, arg, e in ready:\n            known[name] = eval(f\"lambda {arg}: {e}\" if arg else e, known)\n            left.remove((name, arg, e))\n    return eval(last, known)\n",
+ "questions": 899956,
+ "dropped": {
+  "twice": 44
+ },
+ "examples": [
+  [
+   "Let w(q) = 2*q. Let a(p) = 4*p. What is a(w(6))?",
+   "48"
+  ],
+  [
+   "Let u(d) = 6*d - 11. Let g(n) = 3*n. What is g(u(1))?",
+   "-15"
+  ],
+  [
+   "Let a(l) = 4*l. Let p(w) = 3 - 2*w. What is a(p(2))?",
+   "-4"
+  ],
+  [
+   "Let r(t) = 3*t. Let j(h) = h - 3. Determine r(j(20)).",
+   "51"
+  ],
+  [
+   "Let r(t) = t - 16. Give r(10) - r(16).",
+   "-6"
+  ],
+  [
+   "Let m(w) = w + 1. Let s(y) = 7*y. Give m(s(6)).",
+   "43"
+  ],
+  [
+   "Let d = c(8). Let c(o) = o + 6. Let w(m) = m + 11. What is d + c(2)?",
+   "22"
+  ],
+  [
+   "Let m(a) = a - 15. Let g(w) = 9*w + 12. What is m(1) - g(16)?",
+   "-170"
+  ],
+  [
+   "Let k = 10. Let g(s) = s + 19. Let c(j) = j + 7. What is c(g(k))?",
+   "36"
+  ],
+  [
+   "Let a(d) = 3*d + 5. Let b(z) = 6*z. Let w = b(2). Give a(w).",
+   "41"
+  ]
+ ]
+}

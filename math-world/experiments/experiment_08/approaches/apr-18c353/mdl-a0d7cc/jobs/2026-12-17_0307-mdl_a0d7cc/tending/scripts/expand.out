@@ -1,0 +1,49 @@
+## polynomials__expand [31, 55, 70, 86, 110]
+   Expand (3 + 3 + 1)*(2 - 2 + k). -> 7*k
+   Expand (4 - 4 - i)*(2 + 4 - 7). -> i
+   Expand (0 - 1 - 2)*(4 - 4 - p). -> 3*p
+   Expand (4 - 4 + 4)*(1 + w - 1). -> 4*w
+   Expand (6 - 1 + 3)*(0 + 0 - s). -> -8*s
+   Expand (0 + h + 0)*(0 + 1 + 1). -> 2*h
+   Expand (-5*m**2 + 13 - 13)*(41*m - 18*m + 22*m). -> -225*m**3
+   Expand (-35*a - 1835 - 18*a + 1672)*(2 - 6 + 3). -> 53*a + 163
+   Expand (1 + 13*w + 0 + 1)*(-6*w**4 - 4*w + 4*w). -> -78*w**5 - 12*w**4
+   Expand (5629*m + 6869*m - 15674*m)*(-3 + 4 + 1). -> -6352*m
+   Expand (7*q**2 + 62*q - 62*q)*(-12*q - 61 + 61). -> -84*q**3
+   Expand (2*q**2 - 2*q + 2*q)*(-33 + 33 - 4*q**2). -> -8*q**4
+  two brackets with one letter each: 0 of 40000
+## polynomials__add [46, 83, 102, 119, 139]
+   Let z(m) = m. Let l(o) = -1. Give l(y) + z(y). -> y - 1
+   Let z(k) = 3. Let i(l) = l + 1. Give i(b) - z(b). -> b - 2
+   Let x(c) = 45*c. Let l(p) = -p. Give -l(r) - x(r). -> -44*r
+   Let w(u) = 2. Let p(x) = x. What is 4*p(g) + w(g)? -> 4*g + 2
+   Let i(b) = -b. Let z(u) = u - 5. Give i(j) - z(j). -> -2*j + 5
+   Let t(l) = l. Let a(q) = -q. Give 3*a(z) - 3*t(z). -> -6*z
+   Let h(f) = -123*f - 176. Let l(q) = -43*q - 59. Give -6*h(b) + 17*l(b). -> 7*b + 53
+   Let q(c) = -1610*c + 49. Let t(m) = -4*m + 6. Calculate -q(x) + 8*t(x). -> 1578*x - 1
+   Let i(b) = -6*b**3 + 1. Let l(g) = 7*g**3 - 1. What is 4*i(m) + 3*l(m)? -> -3*m**3 + 1
+   Let d(w) = 10*w + 60. Let j(m) = -48*m - 300. What is 14*d(z) + 3*j(z)? -> -4*z - 60
+   Let k(b) = 13*b + 2 + 1 + 1. Let y(h) = 9*h + 3. Give -5*k(j) + 7*y(j). -> -2*j + 1
+   Let k(g) = 5*g + 242. Let h(z) = 4*z + 244. Calculate -4*h(d) + 3*k(d). -> -d - 250
+## polynomials__collect [31, 46, 51, 57, 64]
+   Collect the terms in t - 5 + 5. -> t
+   Collect the terms in z + z + 9*z. -> 11*z
+   Collect the terms in i - i - 6*i. -> -6*i
+   Collect the terms in z - 49 + 49. -> z
+   Collect the terms in 13 + u - 13. -> u
+   Collect the terms in 8 - 8 + 3*m. -> 3*m
+   Collect the terms in -32*q - 6*q**3 + 32*q. -> -6*q**3
+   Collect the terms in -s - 12 - 24 - 17 - 6. -> -s - 59
+   Collect the terms in 4*s - 559 - 414 + 975. -> 4*s + 2
+   Collect the terms in 0 - 98 + 98 - 24*j**2. -> -24*j**2
+   Collect the terms in 4*q - 3*q + 0*q + 0*q. -> q
+   Collect the terms in -1 + 357*m - 5 + 35*m. -> 392*m - 6
+Expand (x + 2)*(x + 3). -> x**2 | as expand: x**2
+Expand (2*x + 2)*(x + 3). -> 2*x**2 | as expand: 2*x**2
+Expand (-3*x - 1)*(-x - 4). -> 3*x**2 | as expand: 3*x**2
+Expand (3*x - 1)*(2*x - 4 + 1). -> 6*x**2 | as expand: 6*x**2
+Expand (3*x - 1)*(2*x**2 - 4). -> 6*x**3 | as expand: 6*x**3
+Expand (0*x + 3*x - 1)*(2*x - 4). -> 6*x**2 | as expand: 6*x**2
+What is (x + 2)*(x + 3)? -> 12 | as expand: 12
+Collect the terms in 3*x + 2 + 5*x + 4. -> 8*x + 6 | as expand: 8*x + 6
+Let f(x) = 3*x + 2. Let g(x) = 5*x + 4. What is f(x) + g(x)? -> 17 | as expand: 17

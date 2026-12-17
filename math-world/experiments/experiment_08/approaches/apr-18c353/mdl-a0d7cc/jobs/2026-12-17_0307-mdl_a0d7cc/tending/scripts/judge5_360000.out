@@ -1,0 +1,18 @@
+step 360000: 785 asked, 0 left out (in a test set or a pool, or of the same group as one)
+     0 of   50  small: expand two brackets   Expand (-3*x - 1)*(-x - 4). 3*x**2 + 13*x + 4, not 3*x**2; Expand (4*z - 3)*(3*z + 5). 12*z**2 + 11*z - 15, not 12*z**2
+     0 of   45  small: add two lines   Add -3*x - 1 and -x - 4. -4*x - 5, not -8; Add 4*z - 3 and 3*z + 5. 7*z + 2, not 18
+    45 of   45  small: collect   
+    50 of   50  small: derivative   
+    50 of   50  small: nth term   
+    50 of   50  small: roots   
+    40 of   50  small: to another base   What is 97 (base 10) in base 4? 1201, not 1231; What is 78 (base 10) in base 2? 1001110, not 1001010
+    40 of   50  small: from another base   What is 1001110 (base 2) in base 10? 78, not 86; What is 1010100 (base 2) in base 10? 84, not 92
+    50 of   50  small: prime factors   
+    47 of   50  small: is it prime   Is 5 a prime number? True, not False; Is 5 a prime number? True, not False
+    50 of   50  small: minutes later   
+    50 of   50  small: minutes between   
+    38 of   50  small: pick two letters   Two letters picked without replacement from {a: 4, b: 1}. What is prob of sequence aa? 3/5, not 2/3; Two letters picked without replacement from {a: 4, b: 5}. What is prob of sequence bb? 5/18, not 10/33
+    32 of   47  small: larger fraction   Which is bigger: 4/4 or 3/6? 1, not 4/3; Which is bigger: 3/4 or 4/6? 3/4, not 4/6
+    35 of   48  small: two unknowns   Solve -3*x + y = 13, x - y = -3 for x. -5, not -4; Solve -4*x + y = 19, x - y = -1 for x. -6, not -4
+    50 of   50  small: power rule   
+26 s

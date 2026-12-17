@@ -1,0 +1,53 @@
+{
+ "name": "squares",
+ "kind": "polynomials__expand",
+ "why": "a bracket squared",
+ "answers_from": "worked out by:\ndef square_out(asked):\n    \"\"\"asked: (a, b, letter, times, plus) for times*(a*x + b)**2 + plus.\"\"\"\n    a, b, x, m, k = asked\n    out = \"\"\n    for p, v in ((2, m * a * a), (1, 2 * m * a * b), (0, m * b * b + k)):\n        if not v: continue\n        body = str(abs(v)) if p == 0 else (\"\" if abs(v) == 1 else f\"{abs(v)}*\") + (x if p == 1 else f\"{x}**2\")\n        out += ((\"-\" if v < 0 else \"\") if not out else (\" - \" if v < 0 else \" + \")) + body\n    return out\n",
+ "questions": 59332,
+ "dropped": {
+  "twice": 89992,
+  "kept for judging": 676
+ },
+ "examples": [
+  [
+   "Expand (-3 - 2*k)**2 - 4.",
+   "4*k**2 + 12*k + 5"
+  ],
+  [
+   "Expand (t + 2)**2.",
+   "t**2 + 4*t + 4"
+  ],
+  [
+   "Expand (-2*a - 1)**2 + 5.",
+   "4*a**2 + 4*a + 6"
+  ],
+  [
+   "Expand (-k + 6)**2.",
+   "k**2 - 12*k + 36"
+  ],
+  [
+   "Expand (2*n + 1)**2 - 1.",
+   "4*n**2 + 4*n"
+  ],
+  [
+   "Expand 6*(-5*t + 10)**2.",
+   "150*t**2 - 600*t + 600"
+  ],
+  [
+   "Expand (h - 1)**2.",
+   "h**2 - 2*h + 1"
+  ],
+  [
+   "Expand (o + 5)**2.",
+   "o**2 + 10*o + 25"
+  ],
+  [
+   "Expand 5*(-n + 9)**2.",
+   "5*n**2 - 90*n + 405"
+  ],
+  [
+   "Expand (-4*z - 3)**2.",
+   "16*z**2 + 24*z + 9"
+  ]
+ ]
+}

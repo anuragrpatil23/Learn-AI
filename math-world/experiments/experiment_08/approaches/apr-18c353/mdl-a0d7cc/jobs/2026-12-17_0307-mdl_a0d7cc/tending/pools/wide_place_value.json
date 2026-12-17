@@ -1,0 +1,52 @@
+{
+ "name": "wide_place_value",
+ "kind": "numbers__place_value",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 12330,
+ "dropped": {
+  "twice": 61
+ },
+ "examples": [
+  [
+   "What is the tens digit of (149 * 6)?",
+   "9"
+  ],
+  [
+   "What is the tens digit of (1814 - 49)?",
+   "6"
+  ],
+  [
+   "What is the hundreds digit of 8*15+803?",
+   "9"
+  ],
+  [
+   "What is the units digit of 556 - 36?",
+   "0"
+  ],
+  [
+   "What is the units digit of 238 - 57?",
+   "1"
+  ],
+  [
+   "What is the hundreds digit of 18 + 86?",
+   "1"
+  ],
+  [
+   "What is the tens digit of 75 + 580?",
+   "5"
+  ],
+  [
+   "What is the tens digit of 134 + 738?",
+   "7"
+  ],
+  [
+   "What is the hundreds digit of (131 * 3)?",
+   "3"
+  ],
+  [
+   "What is the tens digit of 156 * 2?",
+   "1"
+  ]
+ ]
+}

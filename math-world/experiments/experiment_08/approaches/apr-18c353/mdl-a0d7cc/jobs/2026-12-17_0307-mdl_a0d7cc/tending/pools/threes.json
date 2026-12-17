@@ -1,0 +1,50 @@
+{
+ "name": "threes",
+ "kind": "arithmetic__add_sub_multiple",
+ "why": "three or four numbers of 2 to 6 digits, at most 20 digits in all",
+ "answers_from": "worked out by:\ndef exact(text):\n    import re\n    if not re.fullmatch(r\"[\\d+\\- ]+\", text):\n        raise ValueError(text)\n    return eval(text, {\"__builtins__\": {}})\n",
+ "questions": 500000,
+ "dropped": {},
+ "examples": [
+  [
+   "What is 710598+125228+61?",
+   "835887"
+  ],
+  [
+   "2735 - 89512 - 593955",
+   "-680732"
+  ],
+  [
+   "2611 + 984199 - 4369 - 786",
+   "981655"
+  ],
+  [
+   "Calculate 320 + 29 - 23 - 73141.",
+   "-72815"
+  ],
+  [
+   "What is 429178 + 691812 - 10?",
+   "1120980"
+  ],
+  [
+   "What is 67 + 4310 + 27 + 50743?",
+   "55147"
+  ],
+  [
+   "What is 946291 - 28416 + 491229?",
+   "1409104"
+  ],
+  [
+   "What is 5276 + 580480 - 459 - 8843?",
+   "576454"
+  ],
+  [
+   "What is 68133 - 38 + 876281?",
+   "944376"
+  ],
+  [
+   "Calculate 36681 - 3187 - 12651.",
+   "20843"
+  ]
+ ]
+}

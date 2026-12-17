@@ -1,0 +1,53 @@
+{
+ "name": "wide_closest",
+ "kind": "comparison__closest",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 133725,
+ "dropped": {
+  "more numbers than the generator zone": 16112,
+  "a longer number than the kind's training text": 12
+ },
+ "examples": [
+  [
+   "Let n = 1 + 3. Which is the closest to n?  (a) 0.5  (b) -3.3  (c) 3/7  (d) -0.2",
+   "a"
+  ],
+  [
+   "Which is the nearest to 0?  (a) (9+7)  (b) 29/8  (c) -33",
+   "b"
+  ],
+  [
+   "Let x = 6 + 13 - 9. Which is the closest to -1?  (a) x  (b) -2  (c) 1/3",
+   "b"
+  ],
+  [
+   "Let g = 5*3 + 3. Which is the nearest to 4 + 2?  (a) g  (b) 0.4  (c) -0.3  (d) -4/7",
+   "b"
+  ],
+  [
+   "Which is the closest to -9.4?  (a) 1/2  (b) 2 + 11 - 8  (c) -1  (d) 0.02  (e) -5",
+   "e"
+  ],
+  [
+   "What is the nearest to 2 in -0.02, -5, (2 + 3), 8/5?",
+   "8/5"
+  ],
+  [
+   "What is the closest to 0.105 in 2/13, (18 - 9), -1, -11, -1/3?",
+   "2/13"
+  ],
+  [
+   "Which is the nearest to 479 + 90?  (a) -2  (b) 0.6  (c) 0  (d) 1648",
+   "b"
+  ],
+  [
+   "Let y = 7*2 - 9. What is the closest to -0.1 in 2338, y, -0.5, 10, -0.05?",
+   "-0.05"
+  ],
+  [
+   "Let n = 1 + 1. Which is the closest to 9.779?  (a) n  (b) -3  (c) 0.026",
+   "a"
+  ]
+ ]
+}

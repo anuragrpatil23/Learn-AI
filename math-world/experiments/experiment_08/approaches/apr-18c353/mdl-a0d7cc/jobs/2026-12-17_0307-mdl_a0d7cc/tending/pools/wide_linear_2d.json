@@ -1,0 +1,52 @@
+{
+ "name": "wide_linear_2d",
+ "kind": "algebra__linear_2d",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 230504,
+ "dropped": {
+  "a longer number than the kind's training text": 32
+ },
+ "examples": [
+  [
+   "Solve 8*k = 5*k - 2*w + (5*2 - 3), -4*k - w + 1 = 0 for k.",
+   "-1"
+  ],
+  [
+   "Solve -20*n + 0*n + 6*q - (65 + 252) + 55 = 0, -2*n + 3*q - (37 - 18) = 0 for n.",
+   "-14"
+  ],
+  [
+   "Let q = 2+25-25. Solve 0 = -3*d, -4*b + (4 + 2) = -d + q for b.",
+   "1"
+  ],
+  [
+   "Let q = 4*2 - 3. Solve 0 = -c - 3*b + 2, 3*c = 5*b - q - 3 for c.",
+   "-1"
+  ],
+  [
+   "Let g = 1 + 5 - 3. Solve 0*j + n = -4*j + g, -5*j - 48702 = 2*n - 48708 for j.",
+   "0"
+  ],
+  [
+   "Solve 0 = 3*s + 5*x + (1 + 12 - 11), 0 = 3*s - 4*s - 2*x for s.",
+   "-4"
+  ],
+  [
+   "Let h = 28-7. Let c = 6 + 8 + 2. Solve 20*j - 23*j - h = -5*d, -2*d + c = -5*j for d.",
+   "3"
+  ],
+  [
+   "Let b = 10*10. Solve -11*o + 2*c = 28, 3*o - 5*c + b - 79 = 0 for o.",
+   "-2"
+  ],
+  [
+   "Solve -4*n - 3*j + 27 = 0, -5*n - 5*j - 2*j + 20 + (6*8-31) = 0 for n.",
+   "6"
+  ],
+  [
+   "Solve 2*b + 2*m + (2 + 13 - 12) = -3, 5*m + 1 = 2*b for b.",
+   "-2"
+  ]
+ ]
+}

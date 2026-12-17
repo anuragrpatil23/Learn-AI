@@ -1,0 +1,53 @@
+{
+ "name": "wide_div",
+ "kind": "arithmetic__div",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 98282,
+ "dropped": {
+  "a longer number than the kind's training text": 4,
+  "twice": 32
+ },
+ "examples": [
+  [
+   "(10 + 8) divided by -300",
+   "-3/50"
+  ],
+  [
+   "Let h = 331+65. h divided by -6",
+   "-66"
+  ],
+  [
+   "-122 divided by (2 + 25 - 25)",
+   "-61"
+  ],
+  [
+   "Divide (76+70) by 73.",
+   "2"
+  ],
+  [
+   "Calculate (2*75) divided by 5.",
+   "30"
+  ],
+  [
+   "Divide (125 - 29) by 4782.",
+   "16/797"
+  ],
+  [
+   "What is -52875 divided by (25 * 5)?",
+   "-423"
+  ],
+  [
+   "Let z = 3*6 + 14. Calculate -25 divided by z.",
+   "-25/32"
+  ],
+  [
+   "What is (188 - 4) divided by -405?",
+   "-184/405"
+  ],
+  [
+   "Divide (9-6) by -72281.",
+   "-3/72281"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "join_mul",
+ "kind": "arithmetic__mul",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 53022,
+ "dropped": {
+  "twice": 4
+ },
+ "examples": [
+  [
+   "-11.756 * (34 + 138)",
+   "-2022.032"
+  ],
+  [
+   "Let y = 455 - 61. Multiply y and 0.09688.",
+   "38.17072"
+  ],
+  [
+   "0.74 times (71 + 44)",
+   "85.1"
+  ],
+  [
+   "Let c = 13 - 9. What is c times -78283?",
+   "-313132"
+  ],
+  [
+   "Let k = 18 - 2. -69 times k",
+   "-1104"
+  ],
+  [
+   "Work out (4 + 1) * 6080.",
+   "30400"
+  ],
+  [
+   "0.447 times 1864 - 74",
+   "800.13"
+  ],
+  [
+   "What is -48225 times 8 + 7?",
+   "-723375"
+  ],
+  [
+   "Let u = 427 + 14. Work out 2 * u.",
+   "882"
+  ],
+  [
+   "(11 + 18) * -142622",
+   "-4136038"
+  ]
+ ]
+}

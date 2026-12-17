@@ -1,0 +1,52 @@
+{
+ "name": "deep_lcm",
+ "kind": "numbers__lcm",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 90309,
+ "dropped": {
+  "twice": 3
+ },
+ "examples": [
+  [
+   "Let v = 5*3 - 8. What is the smallest common multiple of 241042 and v?",
+   "1687294"
+  ],
+  [
+   "Find the common denominator of 17 + 27 - 5 and -59/6.",
+   "6"
+  ],
+  [
+   "Let n = 2 + 20 - 16. What is the least common multiple of 306201 and n?",
+   "612402"
+  ],
+  [
+   "What is the least common multiple of 4368 and 8*37 - 212?",
+   "4368"
+  ],
+  [
+   "What is the lowest common multiple of 32 and 4*11 - 13?",
+   "992"
+  ],
+  [
+   "Let n = 67 + 8 + 16. Calculate the lowest common multiple of n and 48164.",
+   "4382924"
+  ],
+  [
+   "What is the smallest common multiple of 31653 and (2*2)?",
+   "126612"
+  ],
+  [
+   "Let z = 11 + 25 - 24. Calculate the least common multiple of 29091002 and z.",
+   "174546012"
+  ],
+  [
+   "Let c = 7 + 9 - 6. Calculate the least common multiple of c and 24979840.",
+   "24979840"
+  ],
+  [
+   "What is the lowest common multiple of (3*33 + 187) and 41366?",
+   "455026"
+  ]
+ ]
+}

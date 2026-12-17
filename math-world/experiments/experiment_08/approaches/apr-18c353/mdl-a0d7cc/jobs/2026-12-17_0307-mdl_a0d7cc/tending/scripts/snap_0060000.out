@@ -1,0 +1,39 @@
+step 60000 12.8% {'accuracy': 0.6411, 'answer_loss': 0.3139, 'question_loss': 0.9123} before: 0.5806 pools {'pool:small_steps': {'n': 250, 'accuracy': 0.784, 'answer_loss': 0.2221}, 'pool:letters': {'n': 250, 'accuracy': 0.896, 'answer_loss': 0.1026}, 'pool:spacing_sums': {'n': 250, 'accuracy': 0.936, 'answer_loss': 0.0203}}
+simplify_power 0.04 (+0.00); simplify_surd 0.14 (+0.06); base_conversion 0.21 (+0.02); list_prime_factors_composed 0.23 (+0.02); list_prime_factors 0.24 (+0.00); expand 0.30 (+0.12); div_remainder 0.31 (+0.09); div_remainder_composed 0.36 (+0.09); add 0.36 (+0.13); evaluate 0.39 (+0.13); polynomial_roots 0.42 (+0.08); lcm_composed 0.43 (+0.02); evaluate_composed 0.44 (+0.14); place_value_composed 0.46 (+0.05); mixed 0.50 (+0.06); polynomial_roots_composed 0.50 (+0.10); linear_2d 0.54 (+0.16); compose 0.56 (+0.08); lcm 0.58 (-0.03); linear_2d_composed 0.59 (+0.12); is_prime_composed 0.60 (+0.03); round_number_composed 0.60 (+0.08); sequence_nth_term 0.62 (+0.18); is_prime 0.63 (+0.02); swr_p_sequence 0.63 (+0.11); mul 0.64 (+0.04); coefficient_named 0.66 (+0.10); swr_p_level_set 0.68 (+0.10); gcd_composed 0.68 (+0.04); linear_1d_composed 0.69 (+0.05); differentiate_composed 0.69 (+0.08); mul_div_multiple 0.69 (+0.02); add_sub_multiple 0.69 (+0.31); gcd 0.70 (+0.05); is_factor_composed 0.72 (+0.04); linear_1d 0.74 (+0.13); nearest_integer_root 0.74 (+0.03); collect 0.75 (+0.17); pair_composed 0.77 (+0.00); closest_composed 0.80 (+0.04); is_factor 0.81 (-0.04); sort_composed 0.82 (+0.02); div 0.85 (+0.02); add_or_sub_in_base 0.87 (+0.01); kth_biggest_composed 0.87 (+0.02); conversion 0.90 (+0.00); differentiate 0.92 (+0.04); sort 0.92 (+0.00); sequence_next_term 0.92 (+0.05); pair 0.93 (-0.04); kth_biggest 0.94 (+0.03); closest 0.95 (+0.01); add_or_sub 0.95 (+0.05); time 0.96 (+0.16); place_value 1.00 (-0.00); round_number 1.00 (+0.00)
+spellings: 1 digit, a + b 1.00; 1 digit, a +b 1.00; 1 digit, a+ b 1.00; 1 digit, a+b 1.00; 1 digit, a - b 1.00; 1 digit, a -b 1.00; 1 digit, a- b 1.00; 1 digit, a-b 1.00; 2 digits, a + b 1.00; 2 digits, a +b 1.00; 2 digits, a+ b 1.00; 2 digits, a+b 1.00; 2 digits, a - b 1.00; 2 digits, a -b 1.00; 2 digits, a- b 1.00; 2 digits, a-b 1.00
+speed 1069901.93 minutes 57.93 loss 0.7840817403793335
+step 60000: 1939 asked, 41 left out (in a test set or a pool, or of the same group as one)
+was 0.95     37 of   37  chain: 2 numbers   
+was 0.33     56 of   60  chain: 3 numbers   What is 6 + 87 - 5? 88, not 92; What is 80 + 63 + 58? 201, not 171
+was 0.23     50 of   60  chain: 4 numbers   What is 90 + 87 - 74 + 4? 107, not 97; What is 41 + 73 + 1 - 41? 74, not 64
+was 0.18     32 of   60  chain: 5 numbers   What is 98 - 4 + 2 - 41 + 83? 138, not 112; What is 5 - 5 - 2 - 49 - 33? -84, not -92
+was 0.15     16 of   60  chain: 6 numbers   What is 43 + 3 - 50 - 8 - 9 + 9? -12, not -18; What is 7 + 56 - 66 + 5 + 4 - 34? -28, not -34
+was 0.07      1 of   60  chain: 8 numbers   What is 58 + 1 + 4 - 1 - 68 - 83 - 2 + 12? -79, not -85; What is 70 + 94 + 18 - 23 - 4 - 9 + 2 - 4? 144, not 148
+was 0.00      0 of   60  chain: 11 numbers   What is 67 + 9 + 22 - 28 + 7 + 89 + 1 + 4 - 6 + 76 - 8? 233, not 163; What is 8 - 80 - 6 - 1 + 7 - 7 + 1 + 1 - 60 + 82 - 6? -61, not -
+was 0.42     59 of   60  brackets: 3 numbers   What is 16 + 13 + 14? 43, not 35
+was 0.22     51 of   60  brackets: 4 numbers   What is 28 - 11 - (10 - 29)? 36, not 42; What is 20 + 14 - (21 + 20)? -7, not -17
+was 0.12      8 of   60  brackets: 6 numbers   What is 19 - (7 + (24 - 21 + (24 - 2)))? -13, not -17; What is 4 + (22 - 3) - 23 - (4 - 22)? 18, not 22
+was 0.80     59 of   60  long numbers: 3 digits   What is 596 + 825? 1421, not 1221
+was 0.55     45 of   60  long numbers: 5 digits   What is 87339 + 84373? 171712, not 171672; What is 51925 - 86522? -34597, not -34607
+was 0.00      6 of   60  long numbers: 8 digits   What is 98822325 - 60752308? 38070017, not 38090017; What is 25026627 + 85088767? 110115394, not 100193404
+was 0.88     60 of   60  times: 1 by 1 digits   
+was 0.92     59 of   60  times: 2 by 1 digits   What is 57 * 7? 399, not 402
+was 0.42     41 of   60  times: 2 by 2 digits   What is 91 * 85? 7735, not 7655; What is 37 * 62? 2294, not 2254
+was 0.12     17 of   60  times: 3 by 2 digits   What is 652 * 48? 31296, not 30240; What is 897 * 99? 88803, not 88443
+was 0.95     58 of   58  ways: What is a + b?   
+was 0.26     58 of   58  ways: tight   
+was 0.67     58 of   58  ways: brackets   
+was 0.97     58 of   58  ways: a plus b   
+was 0.91     58 of   58  ways: Let x =   
+was 0.12     34 of   58  ways: two letters   Let x = 23. Let y = 22. What is x - y? 1, not -1; Let x = 89. Let y = 97. What is x - y? -8, not 6
+was 0.69     58 of   58  ways: through a letter   
+was 0.81     58 of   58  ways: plus zero   
+was 0.26     53 of   58  ways: as a missing number   Solve x - 65 = 80 for x. 145, not 155; Solve x - 28 = 43 for x. 71, not 7
+was 0.07     58 of   60  steps: sum then sum   Let x = 15 + 19. Let y = x - 2. What is y? 32, not 28; Let x = 19 + 16. Let y = x - 4. What is y? 31, not 29
+was 0.00      0 of   60  steps: sum then times   Let x = 19 + 12. What is 9*x? 279, not 31; Let x = 8 + 7. What is 6*x? 90, not 15
+was 0.00     47 of   60  steps: times inside a sum   What is 6 + 20 * 8? 166, not 176; What is 18 + 7 * 4? 46, not 50
+was 0.00     47 of   60  steps: bracket first   What is (19 + 12) * 9? 279, not 339; What is (17 + 8) * 3? 75, not 105
+was 0.48     15 of   60  steps: common factor of a sum   What is the greatest common divisor of 8 + 7 and 36? 3, not 4; What is the greatest common divisor of 19 + 16 and 30? 5, n
+was 0.87     57 of   60  solve: k*x + b = c   Solve 8*x + 16 = 104 for x. 11, not 14; Solve 9*x + 15 = -84 for x. -11, not -9
+was 0.43     47 of   60  solve: x on both sides   Solve 18*x + 12 = 9*x + 48 for x. 4, not -4; Solve 15*x + 7 = 6*x + 115 for x. 12, not 8
+all labels, mean 0.708; 11 s

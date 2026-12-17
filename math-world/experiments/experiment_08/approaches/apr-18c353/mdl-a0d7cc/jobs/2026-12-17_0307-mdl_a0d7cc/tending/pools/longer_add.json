@@ -1,0 +1,50 @@
+{
+ "name": "longer_add",
+ "kind": "arithmetic__add_or_sub",
+ "why": "two or three whole numbers of up to 14 digits, none of 12",
+ "answers_from": "worked out by:\ndef exact_decimal(text):\n    import re\n    from fractions import Fraction\n    total = Fraction(0)\n    for sign, n in re.findall(r\"([+-]?)\\s*(-?\\d+(?:\\.\\d+)?)\", text):\n        total += Fraction(n) * (-1 if sign == \"-\" else 1)\n    s = f\"{abs(total.numerator) * 10 ** 6 // total.denominator:07d}\"\n    if Fraction(int(s), 10 ** 6) != abs(total):\n        raise ValueError(text)\n    s = (s[:-6] + \".\" + s[-6:]).rstrip(\"0\").rstrip(\".\")\n    return (\"-\" if total < 0 else \"\") + s\n",
+ "questions": 500000,
+ "dropped": {},
+ "examples": [
+  [
+   "Calculate 8553040443 + 1993073693.",
+   "10546114136"
+  ],
+  [
+   "Calculate 44096351850 + 42918504946.",
+   "87014856796"
+  ],
+  [
+   "Calculate 667561 + 600951.",
+   "1268512"
+  ],
+  [
+   "8843084412017 + 9650085800179 - 8559102815689",
+   "9934067396507"
+  ],
+  [
+   "Calculate 843321126 - 348.",
+   "843320778"
+  ],
+  [
+   "Calculate 89555116 + 41493 - 91304.",
+   "89505305"
+  ],
+  [
+   "74419205142 - 277102844 - 759373584",
+   "73382728714"
+  ],
+  [
+   "What is 4168469959470 - 8815532582294?",
+   "-4647062622824"
+  ],
+  [
+   "Calculate 33219 - 80706 - 53882.",
+   "-101369"
+  ],
+  [
+   "62849289689+43085427944",
+   "105934717633"
+  ]
+ ]
+}

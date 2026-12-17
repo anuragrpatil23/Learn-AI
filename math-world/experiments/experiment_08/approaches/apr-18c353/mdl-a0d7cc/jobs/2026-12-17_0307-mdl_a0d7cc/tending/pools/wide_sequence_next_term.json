@@ -1,0 +1,50 @@
+{
+ "name": "wide_sequence_next_term",
+ "kind": "algebra__sequence_next_term",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 74675,
+ "dropped": {},
+ "examples": [
+  [
+   "What comes next: 51, 192, (406 + 9 + 8), 744?",
+   "1155"
+  ],
+  [
+   "What comes next: 7*21+1682, 4794, 9731, 16640, 25521?",
+   "36374"
+  ],
+  [
+   "What is next in -56, (3*5+41), 242, 502?",
+   "836"
+  ],
+  [
+   "Let m = 151 + 28 + 23. What is next in 56, 126, m, 284, 372, 466?",
+   "566"
+  ],
+  [
+   "Let h = 107 * 2. What is next in 150, 182, h?",
+   "246"
+  ],
+  [
+   "Let j = 632 + 91. What is the next term in j, 2226, 4731, 8238?",
+   "12747"
+  ],
+  [
+   "Let p = 118 - 39. Let j = 248 + 12 + 401. What comes next: p, j, 2269, 5425, 10651, 18469, 29401, 43969?",
+   "62695"
+  ],
+  [
+   "Let q = 31 - 7. What is the next term in 22, q, 26?",
+   "28"
+  ],
+  [
+   "Let k = 4*33 + 161. Let s = 58 + 11 + 121. What comes next: 396, k, s?",
+   "87"
+  ],
+  [
+   "What comes next: 25, 279, 759, (1527-68), 2373?",
+   "3495"
+  ]
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "few_letters",
+ "kind": "probability__swr_p_sequence",
+ "why": "letters picked from a small set",
+ "answers_from": "worked out by:\ndef chance(asked):\n    \"\"\"asked: ({letter: how many}, the letters picked in order), without putting any back.\"\"\"\n    from fractions import Fraction\n    left, want = asked\n    left, p = dict(left), Fraction(1)\n    for c in want:\n        p *= Fraction(left[c], sum(left.values())); left[c] -= 1\n        if p == 0: break\n    return p\n",
+ "questions": 118938,
+ "dropped": {
+  "in a test set": 7,
+  "twice": 1050,
+  "kept for judging": 5
+ },
+ "examples": [
+  [
+   "Two letters picked without replacement from {t: 6, w: 5}. What is prob of sequence ww?",
+   "2/11"
+  ],
+  [
+   "Two letters picked without replacement from {j: 1, m: 2, o: 4, v: 3}. What is prob of sequence vv?",
+   "1/15"
+  ],
+  [
+   "What is prob of sequence rr when two letters picked without replacement from {r: 6, v: 3}?",
+   "5/12"
+  ],
+  [
+   "What is prob of sequence icc when three letters picked without replacement from {c: 2, i: 4}?",
+   "1/15"
+  ],
+  [
+   "What is prob of sequence dxxd when four letters picked without replacement from {d: 4, x: 5}?",
+   "5/63"
+  ],
+  [
+   "What is prob of sequence pp when two letters picked without replacement from {j: 4, o: 5, p: 4}?",
+   "1/13"
+  ],
+  [
+   "What is prob of sequence pee when three letters picked without replacement from {c: 6, e: 5, p: 4, s: 3}?",
+   "5/306"
+  ],
+  [
+   "Four letters picked without replacement from {i: 5, j: 1, l: 2}. What is prob of sequence jlli?",
+   "1/168"
+  ],
+  [
+   "Three letters picked without replacement from {a: 5, j: 1}. What is prob of sequence aaa?",
+   "1/2"
+  ],
+  [
+   "What is prob of sequence aa when two letters picked without replacement from {a: 3, h: 5}?",
+   "3/28"
+  ]
+ ]
+}

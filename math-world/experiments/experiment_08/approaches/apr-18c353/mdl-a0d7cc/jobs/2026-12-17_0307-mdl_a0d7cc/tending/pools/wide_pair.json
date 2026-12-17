@@ -1,0 +1,52 @@
+{
+ "name": "wide_pair",
+ "kind": "comparison__pair",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 76908,
+ "dropped": {
+  "twice": 3
+ },
+ "examples": [
+  [
+   "Which is smaller: -266 or 6*159?",
+   "-266"
+  ],
+  [
+   "Let m = 63 + 13 + 56. Is 7*32 - 92 equal to m?",
+   "True"
+  ],
+  [
+   "Let v = 2+11-9. Which is smaller: v or 8?",
+   "4"
+  ],
+  [
+   "Which is smaller: (18+3) or 7/242988?",
+   "7/242988"
+  ],
+  [
+   "Which is greater: (649 - 10) or 641?",
+   "641"
+  ],
+  [
+   "Which is smaller: 18 + 48 or -3/4?",
+   "-3/4"
+  ],
+  [
+   "Are 2605/1293 and 1+1 equal?",
+   "False"
+  ],
+  [
+   "Which is smaller: 0.39 or (11 - 8)?",
+   "0.39"
+  ],
+  [
+   "Let d = 4*32 - 18. Is -206 > d?",
+   "False"
+  ],
+  [
+   "Is 219 + 146 bigger than 2/3?",
+   "True"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "join_lcm",
+ "kind": "numbers__lcm",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 90639,
+ "dropped": {
+  "twice": 9
+ },
+ "examples": [
+  [
+   "What is the least common multiple of 30870 and (711 + 1179)?",
+   "92610"
+  ],
+  [
+   "Let o = 15-5. Calculate the least common multiple of o and 110.",
+   "110"
+  ],
+  [
+   "Let v = 103 - 18. Calculate the lowest common multiple of v and 2040.",
+   "2040"
+  ],
+  [
+   "Let a = 778 + 1070. Calculate the smallest common multiple of a and 2352.",
+   "25872"
+  ],
+  [
+   "Calculate the lowest common multiple of 26 + 9 and 25.",
+   "175"
+  ],
+  [
+   "Let n = 14 - 3. What is the least common multiple of 75 and n?",
+   "825"
+  ],
+  [
+   "Let b = 27 + 6. Calculate the lowest common multiple of 1074369 and b.",
+   "11818059"
+  ],
+  [
+   "Let y = 321 + 29. Calculate the smallest common multiple of y and 17535.",
+   "175350"
+  ],
+  [
+   "What is the least common multiple of 4+8 and 209436?",
+   "209436"
+  ],
+  [
+   "Calculate the least common multiple of 52866 and 186 + 138.",
+   "317196"
+  ]
+ ]
+}

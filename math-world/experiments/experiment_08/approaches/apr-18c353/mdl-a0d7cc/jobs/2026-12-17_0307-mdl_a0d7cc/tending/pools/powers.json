@@ -1,0 +1,53 @@
+{
+ "name": "powers",
+ "kind": "polynomials__evaluate",
+ "why": "squares and cubes of small numbers, also through letters",
+ "answers_from": "worked out by:\ndef with_powers(asked):\n    \"\"\"asked: ([(letter, number), ...], the sum asked for), ** up to 3.\"\"\"\n    import re\n    lets, last = asked\n    if not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", last) or re.search(r\"\\*\\*(?![23](?!\\d))\", last):\n        raise ValueError(last)\n    return eval(last, {\"__builtins__\": {}}, dict(lets))\n",
+ "questions": 155594,
+ "dropped": {
+  "twice": 194329,
+  "kept for judging": 77
+ },
+ "examples": [
+  [
+   "What is 5**3 - 36?",
+   "89"
+  ],
+  [
+   "Let l = 23. What is l**2-2*l?",
+   "483"
+  ],
+  [
+   "Let n = 21. What is n**2 - 7*n?",
+   "294"
+  ],
+  [
+   "Calculate (4 + 11)**2.",
+   "225"
+  ],
+  [
+   "What is 11**2 - 5?",
+   "116"
+  ],
+  [
+   "Evaluate (20 - 7)**2.",
+   "169"
+  ],
+  [
+   "3**2",
+   "9"
+  ],
+  [
+   "Let b = 9. What is 2*b**2 + 12?",
+   "174"
+  ],
+  [
+   "Let n = 6. What is 4*n**2?",
+   "144"
+  ],
+  [
+   "Let u = 9. What is u**2+27?",
+   "108"
+  ]
+ ]
+}

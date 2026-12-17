@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/sc/arion/scratch/patila06/learn-ai/runs/tended-30m-1/scripts/expand2.py", line 27, in <module>
+    print(len(rows), dict(n)); [print(q, "->", a) for q, a in shown[:8]]
+          ^^^^^^^^^
+TypeError: object of type 'generator' has no len()

@@ -1,0 +1,52 @@
+{
+ "name": "deep_sequence_next_term",
+ "kind": "algebra__sequence_next_term",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 76971,
+ "dropped": {
+  "twice": 2
+ },
+ "examples": [
+  [
+   "What is the next term in 120, 218, 99 + 6 + 235, 498, 704?",
+   "970"
+  ],
+  [
+   "Let q = 2*223. What comes next: 50, 199, q, 791, 1234, 1775?",
+   "2414"
+  ],
+  [
+   "Let v = 31 + 4 + 62. What is the next term in -89, -29, 33, v?",
+   "163"
+  ],
+  [
+   "What is the next term in 95 * 3, 1287, 2943, 5241, 8169?",
+   "11715"
+  ],
+  [
+   "Let o = 38 + 11 + 53. Let l = 151 + 2 + 295. What comes next: o, l, 1024, 1830, 2866, 4132, 5628?",
+   "7354"
+  ],
+  [
+   "Let w = 2*98. What comes next: 16, 84, w, 352, 552?",
+   "796"
+  ],
+  [
+   "What is next in 24 + 25 + 77, 115, 108, 99, 82, 51?",
+   "0"
+  ],
+  [
+   "Let k = 9*2 - 11. What is next in k, 77, 147, 217, 287, 357?",
+   "427"
+  ],
+  [
+   "Let x = 3*20 + 38. What comes next: x, 194, 288, 380, 470?",
+   "558"
+  ],
+  [
+   "Let d = 51 * 11. What is next in d, 1064, 1511, 1902, 2237, 2516?",
+   "2739"
+  ]
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "deep_sort",
+ "kind": "comparison__sort",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 179541,
+ "dropped": {
+  "more numbers than the generator zone": 13475,
+  "a longer number than the kind's training text": 5,
+  "twice": 1
+ },
+ "examples": [
+  [
+   "Put 1, (8*11 - 37), -2, 0 in decreasing order.",
+   "51, 1, 0, -2"
+  ],
+  [
+   "Let t = 9*10 + 66. Put 1, t, 2149 in increasing order.",
+   "1, 156, 2149"
+  ],
+  [
+   "Sort 3, -2, -14, 8*27 + 6, -648 in descending order.",
+   "222, 3, -2, -14, -648"
+  ],
+  [
+   "Sort 7*2, 2, 1, 0.2, 1/7 in increasing order.",
+   "1/7, 0.2, 1, 2, 14"
+  ],
+  [
+   "Put (5 + 30 - 29), 2, -27, -26, -3 in descending order.",
+   "6, 2, -3, -26, -27"
+  ],
+  [
+   "Put 0, 3*2 - 3, -1079, -3, 2 in descending order.",
+   "3, 2, 0, -3, -1079"
+  ],
+  [
+   "Put 0.4, 2 + 27 - 26, 7785, 0.2, -0.2 in decreasing order.",
+   "7785, 3, 0.4, 0.2, -0.2"
+  ],
+  [
+   "Let c = 3*2 - 3. Sort -5, 6, 1, c, 77, -116 in increasing order.",
+   "-116, -5, 1, 3, 6, 77"
+  ],
+  [
+   "Let n = 3*2 - 3. Put -2, n, -61, 3344 in ascending order.",
+   "-61, -2, 3, 3344"
+  ],
+  [
+   "Let q = 3*11 - 4. Put -1, q, -218 in decreasing order.",
+   "29, -1, -218"
+  ]
+ ]
+}

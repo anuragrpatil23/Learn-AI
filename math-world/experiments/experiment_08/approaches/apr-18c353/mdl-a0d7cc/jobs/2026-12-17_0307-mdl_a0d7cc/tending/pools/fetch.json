@@ -1,0 +1,53 @@
+{
+ "name": "fetch",
+ "kind": "polynomials__evaluate",
+ "why": "two or three values fetched at once",
+ "answers_from": "worked out by:\ndef worked(asked):\n    \"\"\"asked: ([(letter, number), ...], the sum asked for).\"\"\"\n    import re\n    lets, last = asked\n    if not re.fullmatch(r\"[a-z\\d+\\-* ]+\", last):\n        raise ValueError(last)\n    return eval(last, {\"__builtins__\": {}}, dict(lets))\n",
+ "questions": 499755,
+ "dropped": {
+  "twice": 244,
+  "kept for judging": 1
+ },
+ "examples": [
+  [
+   "Let u = 75. Suppose h = 22. Let r = 96. What is r+u-h?",
+   "149"
+  ],
+  [
+   "Let y = 687. Let g = 6. What is y - g?",
+   "681"
+  ],
+  [
+   "Let m = 5. Let c = 441. Calculate 6*c+m.",
+   "2651"
+  ],
+  [
+   "Let x = 53. Let f = 48. What is x + f?",
+   "101"
+  ],
+  [
+   "Let f = 58. Let o = 475. What is o + f?",
+   "533"
+  ],
+  [
+   "Let f = 2. Suppose p = 409. What is p + f?",
+   "411"
+  ],
+  [
+   "Let p = 6. Let a = 161. What is 9*p+a?",
+   "215"
+  ],
+  [
+   "Suppose u = 14. Let s = 48. Let b = 17. What is b+s+u?",
+   "79"
+  ],
+  [
+   "Let o = 68. Let x = 105. What is o+x?",
+   "173"
+  ],
+  [
+   "Suppose d = 10. Let r = 30. Let w = 76. What is r + w - d?",
+   "96"
+  ]
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "bases",
+ "kind": "numbers__base_conversion",
+ "why": "numbers up to 1000 between bases",
+ "answers_from": "worked out by:\ndef change_base(asked):\n    \"\"\"asked: (digits, from base, to base).\"\"\"\n    text, a, b = asked\n    n, s = int(text, a), \"\"\n    while n:\n        s, n = \"0123456789abcdef\"[n % b] + s, n // b\n    return s or \"0\"\n",
+ "questions": 90275,
+ "dropped": {
+  "kept for judging": 901,
+  "twice": 108820,
+  "in a test set": 4
+ },
+ "examples": [
+  [
+   "Convert 1a6 (base 12) to base 10.",
+   "270"
+  ],
+  [
+   "Convert 57 (base 10) to base 4.",
+   "321"
+  ],
+  [
+   "Convert 113 (base 7) to base 10.",
+   "59"
+  ],
+  [
+   "Convert 12332 (base 4) to base 10.",
+   "446"
+  ],
+  [
+   "Convert 983 (base 10) to base 13.",
+   "5a8"
+  ],
+  [
+   "Convert 1052 (base 6) to base 10.",
+   "248"
+  ],
+  [
+   "What is 73 (base 10) in base 14?",
+   "53"
+  ],
+  [
+   "What is 331 (base 10) in base 15?",
+   "171"
+  ],
+  [
+   "What is 2cb (base 15) in base 5?",
+   "10031"
+  ],
+  [
+   "What is 265 (base 7) in base 14?",
+   "a5"
+  ]
+ ]
+}

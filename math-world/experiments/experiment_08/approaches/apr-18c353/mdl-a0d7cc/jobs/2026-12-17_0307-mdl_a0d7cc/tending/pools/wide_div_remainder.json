@@ -1,0 +1,52 @@
+{
+ "name": "wide_div_remainder",
+ "kind": "numbers__div_remainder",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 214146,
+ "dropped": {
+  "twice": 34
+ },
+ "examples": [
+  [
+   "What is the remainder when (2*19+365) is divided by 14?",
+   "11"
+  ],
+  [
+   "What is the remainder when 1124065 is divided by (165+266)?",
+   "17"
+  ],
+  [
+   "Calculate the remainder when 268 is divided by 3*10 + 4.",
+   "30"
+  ],
+  [
+   "Calculate the remainder when 269 is divided by 2 + 27 - 1.",
+   "17"
+  ],
+  [
+   "Let b = 2*47. What is the remainder when b is divided by 20?",
+   "14"
+  ],
+  [
+   "Let k = 4 * 7. What is the remainder when 824 is divided by k?",
+   "12"
+  ],
+  [
+   "What is the remainder when 7032263 is divided by 283*3?",
+   "845"
+  ],
+  [
+   "Let r = 239+108. What is the remainder when r is divided by 45?",
+   "32"
+  ],
+  [
+   "Let g = 430 + 800. Calculate the remainder when g is divided by 395.",
+   "45"
+  ],
+  [
+   "What is the remainder when 120 + 142 is divided by 67?",
+   "61"
+  ]
+ ]
+}

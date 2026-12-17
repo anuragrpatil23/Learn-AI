@@ -1,0 +1,52 @@
+{
+ "name": "join_nearest_integer_root",
+ "kind": "arithmetic__nearest_integer_root",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 27131,
+ "dropped": {
+  "twice": 6
+ },
+ "examples": [
+  [
+   "Let k = 1 + 346. What is the square root of k to the nearest integer?",
+   "19"
+  ],
+  [
+   "Let u = 1548 - 50. What is the fourth root of u to the nearest integer?",
+   "6"
+  ],
+  [
+   "What is the tenth root of 1254 - 80 to the nearest integer?",
+   "2"
+  ],
+  [
+   "What is (1436-96) to the power of 1/8, to the nearest integer?",
+   "2"
+  ],
+  [
+   "What is the cube root of 1147 - 38 to the nearest integer?",
+   "10"
+  ],
+  [
+   "Let b = 45+237. What is the third root of b to the nearest integer?",
+   "7"
+  ],
+  [
+   "What is 437 - 6 to the power of 1/2, to the nearest integer?",
+   "21"
+  ],
+  [
+   "What is the square root of 69 + 89 to the nearest integer?",
+   "13"
+  ],
+  [
+   "What is 176 + 346 to the power of 1/2, to the nearest integer?",
+   "23"
+  ],
+  [
+   "Let v = 1989 - 89. What is the square root of v to the nearest integer?",
+   "44"
+  ]
+ ]
+}

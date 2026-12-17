@@ -1,0 +1,54 @@
+{
+ "name": "join_sort",
+ "kind": "comparison__sort",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 180037,
+ "dropped": {
+  "more numbers than the generator zone": 1667,
+  "a longer number than the kind's training text": 4,
+  "twice": 4
+ },
+ "examples": [
+  [
+   "Let v = 5 - 1. Sort -5, 155, 55, v, 5 in ascending order.",
+   "-5, 4, 5, 55, 155"
+  ],
+  [
+   "Sort -1750, 4 + 1, -28, 4, 0 in descending order.",
+   "5, 4, 0, -28, -1750"
+  ],
+  [
+   "Sort 2, 188-78, 0.05, -5.",
+   "-5, 0.05, 2, 110"
+  ],
+  [
+   "Let x = 1+2. Sort x, -5, -3, -14, 325, -31 in descending order.",
+   "325, 3, -3, -5, -14, -31"
+  ],
+  [
+   "Let j = 17-3. Put 2/13, 0.2, 2, -5, j, -4, 8968 in ascending order.",
+   "-5, -4, 2/13, 0.2, 2, 14, 8968"
+  ],
+  [
+   "Sort 12 - 7, 995, -7848 in increasing order.",
+   "-7848, 5, 995"
+  ],
+  [
+   "Let j = 7+13. Sort 3, 1, -4, j in increasing order.",
+   "-4, 1, 3, 20"
+  ],
+  [
+   "Put 2, (4 + 8), -6, -1 in decreasing order.",
+   "12, 2, -1, -6"
+  ],
+  [
+   "Let z = 1235 - 3. Put z, -1, 7, -1/4 in descending order.",
+   "1232, 7, -1/4, -1"
+  ],
+  [
+   "Let v = 1 + 3. Sort v, -69, 5, 3.",
+   "-69, 3, 4, 5"
+  ]
+ ]
+}

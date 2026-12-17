@@ -1,0 +1,53 @@
+{
+ "name": "programs",
+ "kind": "polynomials__evaluate",
+ "why": "functions and letters, lines in any order",
+ "answers_from": "worked out by:\ndef run_program(asked):\n    \"\"\"asked: ([(letter or function, its argument's letter or \"\", expression), ...] in any order, the expression asked for).\"\"\"\n    import re\n    lines, last = asked\n    known, left = {\"__builtins__\": {}}, list(lines)\n    if any(not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", e) for _, _, e in left + [(\"\", \"\", last)]):\n        raise ValueError(asked)\n    while left:\n        ready = [x for x in left if set(re.findall(r\"[a-z]\", x[2])) - {x[1]} <= set(known)]\n        if not ready:\n            raise ValueError(asked)\n        for name, arg, e in ready:\n            known[name] = eval(f\"lambda {arg}: {e}\" if arg else e, known)\n            left.remove((name, arg, e))\n    return eval(last, known)\n",
+ "questions": 1099936,
+ "dropped": {
+  "kept for judging": 2,
+  "twice": 62
+ },
+ "examples": [
+  [
+   "Let u(r) = r - 18. Let f = u(6). Calculate 8*f.",
+   "-96"
+  ],
+  [
+   "Let x = b(9). Let b(h) = h + 10. Determine x + 17.",
+   "36"
+  ],
+  [
+   "Let l = 14 + 10. Let n(s) = 2*s + 11. Calculate n(l).",
+   "59"
+  ],
+  [
+   "Let u = s(16). Let q(z) = z-6. Let s(m) = 9*(m - 2). What is u?",
+   "126"
+  ],
+  [
+   "Let n(f) = f - 9. Let j = 3 * 9. Let d(y) = 3*(y + 9). What is d(j) - 14?",
+   "94"
+  ],
+  [
+   "Let h = 5 - 0. Let n(x) = 5*(x + 19). Let m(b) = 2 - 9*b. What is m(h) + h?",
+   "-38"
+  ],
+  [
+   "Let b(z) = 3*z - 0. Give b(1) + 0.",
+   "3"
+  ],
+  [
+   "Let h = t - 0. Let v = h+t. Let t = 4 + 20. Give h - t.",
+   "0"
+  ],
+  [
+   "Let g(d) = d+13. Let u(a) = 0-6*a. Calculate 5+g(12).",
+   "30"
+  ],
+  [
+   "Let u(k) = 5-3*k. Let o(w) = 4*w - 15. What is u(0) + 1?",
+   "6"
+  ]
+ ]
+}

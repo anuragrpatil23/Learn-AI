@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_div",
+ "kind": "arithmetic__div",
+ "why": "deep_div without the questions past the size limits",
+ "answers_from": "as deep_div",
+ "questions": 92343,
+ "dropped": {
+  "past the size limits": 19590
+ },
+ "longest_pieces": 31,
+ "limit": 31
+}

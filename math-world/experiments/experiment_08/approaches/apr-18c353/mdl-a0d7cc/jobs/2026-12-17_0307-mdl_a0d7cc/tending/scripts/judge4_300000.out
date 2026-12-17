@@ -1,0 +1,22 @@
+step 300000: 962 asked, 38 left out (in a test set or a pool, or of the same group as one)
+    11 of   50  new: two fractions   What is 9/4 + 5/2? 19/4, not 7/4; What is 3/2 + 3/9? 11/6, not 5/6
+    50 of   50  new: fraction times a number   
+    23 of   50  new: a number and a fraction   What is 5 - 9/4? 11/4, not 1/4; What is 7 - 8/7? 41/7, not 5
+    12 of   12  new: negative numbers times   
+    11 of   50  new: square plus a number   What is 7**2 + 5? 54, not 19; What is 5**2 + 3? 28, not 13
+     2 of   50  new: equation with a bracket   Solve 5*(x + 9) = 35 for x. -2, not 4; Solve 2*(x + 7) = 24 for x. 5, not 7
+    50 of   50  new: equation, x twice   
+    50 of   50  new: equation, letter on the right   
+    50 of   50  new: greater of two sums   
+    50 of   50  new: steady sequence   
+    15 of   50  new: sequence from a letter   Let x = 12. What is next in 16, 28, 40, 40 + x? 64, not 52; Let x = 5. What is next in 12, 17, 22, 22 + x? 32, not 28
+    50 of   50  new: divides exactly   
+    45 of   50  new: sum divided   What is (56 + 56) / 8? 14, not 28; What is (64 + 40) / 8? 13, not 14
+    50 of   50  new: decimal times a number   
+     0 of   50  new: hours to minutes   How many minutes are there in 7 hours? 420, not 42; How many minutes are there in 10 hours? 600, not 60
+     0 of   50  new: hours to minutes, joined   Let x = 4 + 3. How many minutes are there in x hours? 420, not 0; Let x = 7 + 3. How many minutes are there in x hours? 600, not 10
+    46 of   50  new: f with two letters in it   Let a = 7. Let f(x) = a*x + 6. What is f(3)? 27, not 33; Let a = 9. Let f(x) = a*x + 8. What is f(3)? 35, not 41
+     0 of   50  new: value of a square   Let x = 4. What is x**2 - 5? 11, not -1; Let x = 7. What is x**2 - 6? 43, not 1
+    49 of   50  new: four letters   Let a = 6. Let b = 3. Let c = 5. Let d = 2. What is a + b + c + d? 16, not 12
+    50 of   50  new: take from   
+24 s

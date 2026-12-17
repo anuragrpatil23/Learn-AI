@@ -1,0 +1,53 @@
+{
+ "name": "words",
+ "kind": "arithmetic__add_or_sub",
+ "why": "numbers written in words",
+ "answers_from": "worked out by:\ndef words_to_number(text):\n    \"\"\"The value of a sum whose numbers may be written in words.\"\"\"\n    names = (\"zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty\").split()\n    tens = {\"thirty\": 30, \"fifty\": 50, \"sixty\": 60, \"seventy\": 70, \"eighty\": 80, \"ninety\": 90}\n    a, op, b = text.split(\"|\")\n    v = [int(x) if x.lstrip(\"-\").isdigit() else tens[x] if x in tens else names.index(x) for x in (a, b)]\n    return v[0] - v[1] if op == \"minus\" else v[0] * v[1] if op == \"times\" else v[0] + v[1]\n",
+ "questions": 84667,
+ "dropped": {
+  "in a test set": 6081,
+  "twice": 159252
+ },
+ "examples": [
+  [
+   "Add eighty and twelve.",
+   "92"
+  ],
+  [
+   "What is eighteen minus seventeen?",
+   "1"
+  ],
+  [
+   "Add eleven and seven.",
+   "18"
+  ],
+  [
+   "What is thirteen minus 419?",
+   "-406"
+  ],
+  [
+   "What is seventy times sixty?",
+   "4200"
+  ],
+  [
+   "Add eight and four.",
+   "12"
+  ],
+  [
+   "What is thirty minus 808?",
+   "-778"
+  ],
+  [
+   "What is nineteen minus eleven?",
+   "8"
+  ],
+  [
+   "What is 207 times two?",
+   "414"
+  ],
+  [
+   "What is 903 times seventy?",
+   "63210"
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_linear_2d",
+ "kind": "algebra__linear_2d",
+ "why": "deep_linear_2d without the questions past the size limits",
+ "answers_from": "as deep_linear_2d",
+ "questions": 259476,
+ "dropped": {
+  "past the size limits": 8924
+ },
+ "longest_pieces": 81,
+ "limit": 81
+}

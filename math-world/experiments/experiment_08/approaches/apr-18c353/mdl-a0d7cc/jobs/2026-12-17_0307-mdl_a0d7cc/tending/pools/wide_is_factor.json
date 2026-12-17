@@ -1,0 +1,52 @@
+{
+ "name": "wide_is_factor",
+ "kind": "numbers__is_factor",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 171690,
+ "dropped": {
+  "twice": 22
+ },
+ "examples": [
+  [
+   "Is 19758 a multiple of 42 + 69?",
+   "True"
+  ],
+  [
+   "Let l = 28+1. Does l divide 112636?",
+   "True"
+  ],
+  [
+   "Is 31620138 a multiple of 7*2-9?",
+   "False"
+  ],
+  [
+   "Is 19516 a multiple of 8*8 + 18?",
+   "True"
+  ],
+  [
+   "Is 9*101 a factor of 8721855?",
+   "True"
+  ],
+  [
+   "Is (4*10) a factor of 439790786?",
+   "False"
+  ],
+  [
+   "Is 4130912 a multiple of 2*2+3?",
+   "False"
+  ],
+  [
+   "Is 1807 a multiple of 6 + 29 - 18?",
+   "False"
+  ],
+  [
+   "Does 246 - 76 divide 61954460?",
+   "True"
+  ],
+  [
+   "Is (11 + 3) a factor of 411631?",
+   "False"
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_closest",
+ "kind": "comparison__closest",
+ "why": "deep_closest without the questions past the size limits",
+ "answers_from": "as deep_closest",
+ "questions": 128838,
+ "dropped": {
+  "past the size limits": 310
+ },
+ "longest_pieces": 80,
+ "limit": 80
+}

@@ -1,0 +1,52 @@
+{
+ "name": "wide_list_prime_factors",
+ "kind": "numbers__list_prime_factors",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 11200,
+ "dropped": {
+  "twice": 98
+ },
+ "examples": [
+  [
+   "What are the prime factors of 489 + 82?",
+   "571"
+  ],
+  [
+   "What are the prime factors of 477+826?",
+   "1303"
+  ],
+  [
+   "What are the prime factors of 1332-80?",
+   "2, 313"
+  ],
+  [
+   "What are the prime factors of 951 - 82?",
+   "11, 79"
+  ],
+  [
+   "What are the prime factors of 81 + 1298?",
+   "7, 197"
+  ],
+  [
+   "List the prime factors of (379+8+724).",
+   "11, 101"
+  ],
+  [
+   "What are the prime factors of 918 + 472?",
+   "2, 5, 139"
+  ],
+  [
+   "List the prime factors of (6*7+350).",
+   "2, 7"
+  ],
+  [
+   "List the prime factors of 53 + 414.",
+   "467"
+  ],
+  [
+   "List the prime factors of (587*3).",
+   "3, 587"
+  ]
+ ]
+}

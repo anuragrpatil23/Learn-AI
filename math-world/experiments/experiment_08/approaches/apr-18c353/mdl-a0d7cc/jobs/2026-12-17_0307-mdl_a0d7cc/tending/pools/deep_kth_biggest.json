@@ -1,0 +1,53 @@
+{
+ "name": "deep_kth_biggest",
+ "kind": "comparison__kth_biggest",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 126280,
+ "dropped": {
+  "more numbers than the generator zone": 25058,
+  "a longer number than the kind's training text": 3
+ },
+ "examples": [
+  [
+   "Let w = 8*37 + 644. Which is the fifth smallest value?  (a) 3/7  (b) -0.1  (c) (2 * 2)  (d) 0  (e) w",
+   "e"
+  ],
+  [
+   "Let g = 6*3 + 10. Which is the third smallest value?  (a) -36  (b) g  (c) -6  (d) 3  (e) 415",
+   "d"
+  ],
+  [
+   "Let j = 7*3 - 15. Which is the second smallest value?  (a) j  (b) -7  (c) -3/5  (d) -1/22",
+   "c"
+  ],
+  [
+   "What is the second biggest value in -0.04, 0, 0.1, (7*2 - 10)?",
+   "0.1"
+  ],
+  [
+   "Let m = 11 + 15 - 9. What is the smallest value in 0.02, -2, m, -3/8?",
+   "-2"
+  ],
+  [
+   "Which is the second smallest value?  (a) -14  (b) 191  (c) -21  (d) -5  (e) -2/15  (f) (8*2 - 11)",
+   "a"
+  ],
+  [
+   "Which is the biggest value?  (a) (55 + 20 + 77)  (b) 0.08  (c) 0.4  (d) -138/89",
+   "a"
+  ],
+  [
+   "What is the fourth biggest value in -0.01615, -1, 25, -0.0127, 5*2 - 6?",
+   "-0.01615"
+  ],
+  [
+   "Let s = 1 + 12 - 10. Which is the second biggest value?  (a) s  (b) 126  (c) -1/8  (d) -0.5",
+   "a"
+  ],
+  [
+   "Let u = 6*5 - 17. What is the third biggest value in u, 1.95, -47, 3/8, -0.09?",
+   "3/8"
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "factors",
+ "kind": "numbers__list_prime_factors",
+ "why": "prime factors where the leftover is itself a product",
+ "answers_from": "worked out by:\ndef prime_factors(n):\n    \"\"\"The different primes that divide n, smallest first, by trial division.\"\"\"\n    out, p = [], 2\n    while n > 1:\n        if n % p == 0:\n            out.append(str(p))\n            while n % p == 0: n //= p\n        p += 1 if p * p <= n else max(1, n - p)\n    return \", \".join(out)\n",
+ "questions": 12304,
+ "dropped": {
+  "kept for judging": 35,
+  "in a test set": 1
+ },
+ "examples": [
+  [
+   "List the prime factors of 2347.",
+   "2347"
+  ],
+  [
+   "What are the prime factors of 2347?",
+   "2347"
+  ],
+  [
+   "List the prime factors of 1575.",
+   "3, 5, 7"
+  ],
+  [
+   "What are the prime factors of 1575?",
+   "3, 5, 7"
+  ],
+  [
+   "List the prime factors of 2813.",
+   "29, 97"
+  ],
+  [
+   "What are the prime factors of 2813?",
+   "29, 97"
+  ],
+  [
+   "List the prime factors of 581.",
+   "7, 83"
+  ],
+  [
+   "What are the prime factors of 581?",
+   "7, 83"
+  ],
+  [
+   "List the prime factors of 34279.",
+   "7, 59, 83"
+  ],
+  [
+   "What are the prime factors of 34279?",
+   "7, 59, 83"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "join_is_prime",
+ "kind": "numbers__is_prime",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 6197,
+ "dropped": {
+  "twice": 2
+ },
+ "examples": [
+  [
+   "Let f = 695 - 4. Is f a prime number?",
+   "True"
+  ],
+  [
+   "Is (886 - 45) prime?",
+   "False"
+  ],
+  [
+   "Is 93 + 1796 prime?",
+   "True"
+  ],
+  [
+   "Let j = 1493 + 216. Is j a composite number?",
+   "False"
+  ],
+  [
+   "Let j = 803-54. Is j prime?",
+   "False"
+  ],
+  [
+   "Is (1536+437) a composite number?",
+   "False"
+  ],
+  [
+   "Let y = 527 + 584. Is y prime?",
+   "False"
+  ],
+  [
+   "Is 1390 - 44 a composite number?",
+   "True"
+  ],
+  [
+   "Let m = 1960 - 93. Is m composite?",
+   "False"
+  ],
+  [
+   "Is 114 + 323 a prime number?",
+   "False"
+  ]
+ ]
+}

@@ -1,0 +1,18 @@
+Two letters picked without replacement from krr. Give prob of sequence kr. -> 1/3
+Two letters picked without replacement from ljj. Give prob of sequence lj. -> 1/3
+Two letters picked without replacement from ohq. Give prob of sequence ho. -> 1/6
+Calculate prob of sequence iooo when four letters picked without replacement from eoiinoonqzn. -> 1/660
+What is prob of sequence cppc when four letters picked without replacement from {p: 15, c: 5}? -> 35/969
+What is prob of sequence vvov when four letters picked without replacement from {o: 13, v: 3}? -> 1/560
+Two letters picked without replacement from zpxyxytylxzlztzyxzzz. What is prob of sequence ty? -> 2/95
+118938 {'in a test set': 7, 'twice': 1050, 'kept for judging': 5} [('Two letters picked without replacement from {t: 6, w: 5}. What is prob of sequence ww?', '2/11'), ('Two letters picked without replacement from {j: 1, m: 2, o: 4, v: 3}. What is prob of sequence vv?', '1/15'), ('What is prob of sequence rr when two letters picked without replacement from {r: 6, v: 3}?', '5/12'), ('What is prob of sequence icc when three letters picked without replacement from {c: 2, i: 4}?', '1/15'), ('What is prob of sequence dxxd when four letters picked without replacement from {d: 4, x: 5}?', '5/63'), ('What is prob of sequence pp when two letters picked without replacement from {j: 4, o: 5, p: 4}?', '1/13')] 9
+few letters, step 420,000: 54 of 60 right; 2 right but not reduced
+Expand (x + 2)**3. -> x**3 + 4*x**2 + 4*x
+Expand (2*x - 1)**3. -> 4*x**3 - 2*x**2 + x
+Expand (x + 1)*(x + 2)*(x + 3). -> x**3 + 4*x**2 + 3*x
+Simplify sqrt(2)*sqrt(3)*sqrt(6). -> 3*sqrt(2)
+Simplify sqrt(2)*sqrt(5)*sqrt(10). -> 10
+Simplify (sqrt(3) + 1)*(sqrt(3) + 2). -> 3 + 2*sqrt(3)
+List the prime factors of 7105. -> 5, 1421
+List the prime factors of 6996. -> 2, 3, 19, 31
+List the prime factors of 15842. -> 2, 7921

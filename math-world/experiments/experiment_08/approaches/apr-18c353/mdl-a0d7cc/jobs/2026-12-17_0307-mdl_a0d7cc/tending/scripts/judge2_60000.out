@@ -1,0 +1,14 @@
+step 60000: 706 asked, 0 left out (in a test set or a pool, or of the same group as one)
+    24 of   60  joins: remainder, joined   What is the remainder when 19 + 33 is divided by 10? 2, not 8; What is the remainder when 45 + 47 is divided by 6? 2, not 5
+    53 of   60  joins: remainder, plain   What is the remainder when 77 is divided by 7? 0, not 3; What is the remainder when 82 is divided by 11? 5, not 9
+    43 of   53  joins: rounding, joined   Round 44 + 14 to the nearest ten. 60, not 50; Round 5 + 33 to the nearest ten. 40, not 30
+    53 of   53  joins: rounding, plain   
+    52 of   60  joins: multiple, joined   Is 25 + 10 a multiple of 7? True, not False; Is 1 + 41 a multiple of 7? True, not False
+    60 of   60  joins: multiple, plain   
+    48 of   60  joins: comparing, joined   Let x = 23 + 12. Is x less than 34? False, not True; Let x = 45 + 47. Is x less than 95? True, not False
+    60 of   60  joins: comparing, plain   
+    28 of   60  joins: solving, joined   Let x = 23 + 12. Solve 7*k + x = 35 for k. 0, not -2; Let x = 45 + 47. Solve 8*k + x = 164 for k. 9, not 3
+    56 of   60  joins: solving, plain   Solve 8*k + 92 = 164 for k. 9, not 24; Solve 7*k + 93 = 156 for k. 9, not 21
+     0 of   60  joins: function, joined   Let f(x) = 8*x + 10. What is f(2 + 10)? 106, not 28; Let f(x) = 6*x + 2. What is f(7 + 4)? 68, not 71
+    44 of   60  joins: function, plain   Let f(x) = 6*x + 2. What is f(11)? 68, not 71; Let f(x) = 7*x + 11. What is f(17)? 130, not 122
+6 s

@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_add_or_sub",
+ "kind": "arithmetic__add_or_sub",
+ "why": "deep_add_or_sub without the questions past the size limits",
+ "answers_from": "as deep_add_or_sub",
+ "questions": 43999,
+ "dropped": {
+  "past the size limits": 4576
+ },
+ "longest_pieces": 37,
+ "limit": 37
+}

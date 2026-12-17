@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_sort",
+ "kind": "comparison__sort",
+ "why": "deep_sort without the questions past the size limits",
+ "answers_from": "as deep_sort",
+ "questions": 109829,
+ "dropped": {
+  "past the size limits": 69712
+ },
+ "longest_pieces": 39,
+ "limit": 39
+}

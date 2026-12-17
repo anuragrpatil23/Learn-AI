@@ -1,0 +1,11 @@
+Expand (x + 2)**3. -> x**3 + 6*x**2 + 12*x + 8
+Expand (2*x - 1)**3. -> 8*x**3 - 12*x**2 + 6*x - 1
+Expand (x + 1)*(x + 2)*(x + 3). -> x**3 + 6*x**2 + 11*x + 6
+Expand (3*k - 2)*(k + 4)*(k - 1). -> 3*k**3 + 7*k**2 - 18*k + 8
+Expand (x + 1)**4. -> x**4 + 3*x**3 + 2*x**2 + x
+Expand (x + 1)*(x + 2)*(x - 1)*(x + 3). -> x**3 + 4*x**2 + x - 6
+Simplify sqrt(2)*sqrt(3)*sqrt(6). -> 6
+Simplify sqrt(2)*sqrt(5)*sqrt(10). -> 5*sqrt(2)
+List the prime factors of 7105. -> 5, 1421
+List the prime factors of 6996. -> 2, 3, 11, 53
+List the prime factors of 15842. -> 2, 89

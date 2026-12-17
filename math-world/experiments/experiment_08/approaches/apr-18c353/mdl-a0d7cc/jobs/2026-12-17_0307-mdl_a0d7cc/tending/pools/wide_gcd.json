@@ -1,0 +1,52 @@
+{
+ "name": "wide_gcd",
+ "kind": "numbers__gcd",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 82909,
+ "dropped": {
+  "twice": 7
+ },
+ "examples": [
+  [
+   "Let u = 2*221. Calculate the greatest common divisor of u and 78.",
+   "26"
+  ],
+  [
+   "Calculate the greatest common factor of 1 and 18 + 9.",
+   "1"
+  ],
+  [
+   "What is the highest common factor of 3 + 15 and 18072?",
+   "18"
+  ],
+  [
+   "What is the highest common divisor of 3*15 and 22500?",
+   "45"
+  ],
+  [
+   "What is the highest common factor of 7*8 + 42 and 826?",
+   "14"
+  ],
+  [
+   "What is the greatest common factor of 6 + 9 and 18?",
+   "3"
+  ],
+  [
+   "Calculate the highest common factor of 1159405 and 1120 - 80.",
+   "65"
+  ],
+  [
+   "What is the highest common factor of 3408 and 8 + 16?",
+   "24"
+  ],
+  [
+   "What is the greatest common factor of 40+2 and 38619?",
+   "21"
+  ],
+  [
+   "What is the highest common divisor of 4430 and 2*65?",
+   "10"
+  ]
+ ]
+}

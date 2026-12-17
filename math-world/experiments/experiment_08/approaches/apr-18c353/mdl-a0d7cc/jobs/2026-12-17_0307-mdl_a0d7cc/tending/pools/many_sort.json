@@ -1,0 +1,53 @@
+{
+ "name": "many_sort",
+ "kind": "comparison__sort",
+ "why": "two to four numbers of the question each replaced by a sum",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1}, ... where the numbers were, the sums, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 173270,
+ "dropped": {
+  "more numbers than the generator zone": 1136,
+  "a longer number than the kind's training text": 5
+ },
+ "examples": [
+  [
+   "Put -14, -6 - 5, 3 - 7, 1404 in descending order.",
+   "1404, -4, -11, -14"
+  ],
+  [
+   "Sort 34 - 17, 154, 2 - 7.",
+   "-5, 17, 154"
+  ],
+  [
+   "Sort 3 + 0, -20 - 16, 3 + 2 in decreasing order.",
+   "5, 3, -36"
+  ],
+  [
+   "Put 136 + 186, 1 + 0, -3 in increasing order.",
+   "-3, 1, 322"
+  ],
+  [
+   "Sort 516 - 27, 22 - 20, 24 - 27, 5, 41942.",
+   "-3, 2, 5, 489, 41942"
+  ],
+  [
+   "Sort 15 - 12, 2 + 0, -5935 in descending order.",
+   "3, 2, -5935"
+  ],
+  [
+   "Sort 32 - 30, -2/1467, 13, -14.2, 20 - 11.",
+   "-14.2, -2/1467, 2, 9, 13"
+  ],
+  [
+   "Sort 2 - 14, 56576, 8 - 9, -2 in descending order.",
+   "56576, -1, -2, -12"
+  ],
+  [
+   "Sort 4 - 22, 3645, 7 - 13, 55 - 30 in descending order.",
+   "3645, 25, -6, -18"
+  ],
+  [
+   "Sort 8 - 10, -0.4, -6/11, 4, 57 - 26.",
+   "-2, -6/11, -0.4, 4, 31"
+  ]
+ ]
+}

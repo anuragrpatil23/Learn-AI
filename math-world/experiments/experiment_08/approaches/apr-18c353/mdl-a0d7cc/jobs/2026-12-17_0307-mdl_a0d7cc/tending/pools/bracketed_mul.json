@@ -1,0 +1,52 @@
+{
+ "name": "bracketed_mul",
+ "kind": "arithmetic__mul",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 85737,
+ "dropped": {
+  "twice": 14
+ },
+ "examples": [
+  [
+   "Product of (3 + 7) and -21.",
+   "-210"
+  ],
+  [
+   "Let y = 19 - 8. y times 91247",
+   "1003717"
+  ],
+  [
+   "What is -0.045351 times (18 + 7)?",
+   "-1.133775"
+  ],
+  [
+   "Product of (20+90) and 15.",
+   "1650"
+  ],
+  [
+   "Work out 0.2 * (1545 - 9).",
+   "307.2"
+  ],
+  [
+   "Let v = 2+42. Product of v and 20.817855.",
+   "915.98562"
+  ],
+  [
+   "Work out (12 - 7) * -0.0716.",
+   "-0.358"
+  ],
+  [
+   "Let f = 184-18. What is f times -2.2551?",
+   "-374.3466"
+  ],
+  [
+   "Work out (689 + 156) * -2890.",
+   "-2442050"
+  ],
+  [
+   "-3.751 * (2 + 1)",
+   "-11.253"
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_kth_biggest",
+ "kind": "comparison__kth_biggest",
+ "why": "deep_kth_biggest without the questions past the size limits",
+ "answers_from": "as deep_kth_biggest",
+ "questions": 126044,
+ "dropped": {
+  "past the size limits": 236
+ },
+ "longest_pieces": 88,
+ "limit": 88
+}

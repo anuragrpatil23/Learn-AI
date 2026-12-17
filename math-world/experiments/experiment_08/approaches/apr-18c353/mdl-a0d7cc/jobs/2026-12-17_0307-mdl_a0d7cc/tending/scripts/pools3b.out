@@ -1,0 +1,4 @@
+bracketed_mul 85737 {'twice': 14} [('Product of (3 + 7) and -21.', '-210'), ('Let y = 19 - 8. y times 91247', '1003717'), ('What is -0.045351 times (18 + 7)?', '-1.133775')] 7
+bracketed_div 180875 {'twice': 156, "a longer number than the kind's training text": 8} [('Let t = 8 + 1. t divided by -788848', '-9/788848'), ('Let v = 20 + 194. Divide v by -150753.', '-214/150753'), ('Calculate (2+1) divided by 17.', '3/17')] 18
+bracketed_add_or_sub 79551 {} [('What is the distance between (3 + 7) and -622184449?', '622184459'), ('Calculate (8 + 6) - 12042.04485.', '-12028.04485'), ('Put together (164 + 1353) and 126563.2.', '128080.2')] 25
+bracketed_nearest_integer_root 44234 {'twice': 29} [('What is the seventh root of (515 + 182) to the nearest integer?', '3'), ('What is (446 + 1) to the power of 1/2, to the nearest integer?', '21'), ('What is the eighth root of (1451 - 42) to the nearest integer?', '2')] 32

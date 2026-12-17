@@ -1,0 +1,50 @@
+{
+ "name": "join_add_or_sub",
+ "kind": "arithmetic__add_or_sub",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 49104,
+ "dropped": {},
+ "examples": [
+  [
+   "Let m = 1 + 9. m + 286.177",
+   "296.177"
+  ],
+  [
+   "What is -98.61 - (11 - 7)?",
+   "-102.61"
+  ],
+  [
+   "What is (11 - 8) - 1793620?",
+   "-1793617"
+  ],
+  [
+   "What is -886.8 - (16 - 7)?",
+   "-895.8"
+  ],
+  [
+   "Let u = 129-42. What is u less than 0.3?",
+   "-86.7"
+  ],
+  [
+   "Subtract 369 - 67 from -0.5524486.",
+   "-302.5524486"
+  ],
+  [
+   "What is (156 - 67) less than -4134004.922528?",
+   "-4134093.922528"
+  ],
+  [
+   "What is the difference between -10156 and 84-42?",
+   "10198"
+  ],
+  [
+   "Sum -36787.7 and 1+4.",
+   "-36782.7"
+  ],
+  [
+   "(3+7)+-443.915044",
+   "-433.915044"
+  ]
+ ]
+}

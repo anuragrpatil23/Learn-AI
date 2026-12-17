@@ -1,0 +1,52 @@
+{
+ "name": "wide_is_prime",
+ "kind": "numbers__is_prime",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 3446,
+ "dropped": {
+  "twice": 7
+ },
+ "examples": [
+  [
+   "Let v = 65 + 372. Is v prime?",
+   "False"
+  ],
+  [
+   "Let g = 37*5. Is g prime?",
+   "False"
+  ],
+  [
+   "Is (492 + 28 + 483) composite?",
+   "True"
+  ],
+  [
+   "Is 323 + 486 prime?",
+   "True"
+  ],
+  [
+   "Is 105 + 13 + 85 a composite number?",
+   "True"
+  ],
+  [
+   "Is (254 + 863) prime?",
+   "True"
+  ],
+  [
+   "Is 128 + 1341 a prime number?",
+   "False"
+  ],
+  [
+   "Is 608 + 641 a prime number?",
+   "True"
+  ],
+  [
+   "Is 5*5 + 1164 a prime number?",
+   "False"
+  ],
+  [
+   "Is 11 + 26 + 256 a prime number?",
+   "True"
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "fractions_pair",
+ "kind": "comparison__pair",
+ "why": "comparing small fractions",
+ "answers_from": "worked out by:\ndef bigger_or_smaller(asked):\n    \"\"\"asked: (bigger or smaller, first, second).\"\"\"\n    from fractions import Fraction\n    word, a, b = asked\n    v = sorted((Fraction(a), Fraction(b)))\n    return v[1] if word == \"bigger\" else v[0]\n",
+ "questions": 85524,
+ "dropped": {
+  "twice": 114422,
+  "kept for judging": 54
+ },
+ "examples": [
+  [
+   "Which is smaller: 17/12 or 9?",
+   "17/12"
+  ],
+  [
+   "Which is bigger: -13/5 or -1?",
+   "-1"
+  ],
+  [
+   "Which is smaller: -7/6 or -20/13?",
+   "-20/13"
+  ],
+  [
+   "Which is smaller: -15/8 or 2/7?",
+   "-15/8"
+  ],
+  [
+   "Which is bigger: 3/5 or -1/4?",
+   "3/5"
+  ],
+  [
+   "Which is bigger: 2 or 7/6?",
+   "2"
+  ],
+  [
+   "Which is bigger: 12/7 or -17/5?",
+   "12/7"
+  ],
+  [
+   "Which is smaller: -7/10 or 4?",
+   "-7/10"
+  ],
+  [
+   "Which is bigger: 9/2 or -19/15?",
+   "9/2"
+  ],
+  [
+   "Which is bigger: 1 or 2/11?",
+   "1"
+  ]
+ ]
+}

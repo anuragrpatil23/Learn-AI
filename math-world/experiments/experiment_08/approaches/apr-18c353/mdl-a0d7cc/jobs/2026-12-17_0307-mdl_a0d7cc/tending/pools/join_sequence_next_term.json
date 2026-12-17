@@ -1,0 +1,52 @@
+{
+ "name": "join_sequence_next_term",
+ "kind": "algebra__sequence_next_term",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 79911,
+ "dropped": {
+  "twice": 2
+ },
+ "examples": [
+  [
+   "What is next in 913 + 832, 6975, 15687, 27881, 43557?",
+   "62715"
+  ],
+  [
+   "What comes next: 331, 69 + 271, 363, 406, 475, 576, 715?",
+   "898"
+  ],
+  [
+   "Let y = 320 + 157. What is next in 837, 797, 741, 669, 581, y?",
+   "357"
+  ],
+  [
+   "Let v = 177 - 60. What is the next term in 25, 51, 75, 97, v, 135, 151?",
+   "165"
+  ],
+  [
+   "What comes next: (350 + 262), 622, 634, 648?",
+   "664"
+  ],
+  [
+   "Let d = 4 + 3. What is the next term in d, 6, -3, -20?",
+   "-45"
+  ],
+  [
+   "Let p = 20 + 730. What comes next: 212, p, 1614, 2804?",
+   "4320"
+  ],
+  [
+   "Let q = 89 - 7. What comes next: q, 525, 968, 1411, 1854, 2297?",
+   "2740"
+  ],
+  [
+   "What comes next: 1747, 1743, 1745, 1759, (469 + 1322), 1847, 1933, 2055?",
+   "2219"
+  ],
+  [
+   "What is the next term in 221, 437, 81 + 562, 833, 1001, 1141?",
+   "1247"
+  ]
+ ]
+}

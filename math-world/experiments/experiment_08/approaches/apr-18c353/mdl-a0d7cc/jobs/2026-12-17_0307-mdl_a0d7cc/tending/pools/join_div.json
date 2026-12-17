@@ -1,0 +1,53 @@
+{
+ "name": "join_div",
+ "kind": "arithmetic__div",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 111705,
+ "dropped": {
+  "a longer number than the kind's training text": 3,
+  "twice": 40
+ },
+ "examples": [
+  [
+   "Let q = 99 + 131. Divide q by -115.",
+   "-2"
+  ],
+  [
+   "Let r = 701 - 10. Calculate 5528 divided by r.",
+   "8"
+  ],
+  [
+   "32-14 divided by 36706778",
+   "9/18353389"
+  ],
+  [
+   "Let f = 3 + 1. What is f divided by 145?",
+   "4/145"
+  ],
+  [
+   "What is 43500 divided by (397 + 38)?",
+   "100"
+  ],
+  [
+   "Divide 3 by 21+70.",
+   "3/91"
+  ],
+  [
+   "Let u = 105 + 17. Divide u by -2.",
+   "-61"
+  ],
+  [
+   "Let u = 45 + 112. Divide -94 by u.",
+   "-94/157"
+  ],
+  [
+   "Calculate -17 divided by 277 - 74.",
+   "-17/203"
+  ],
+  [
+   "Calculate 455 divided by (942+383).",
+   "91/265"
+  ]
+ ]
+}

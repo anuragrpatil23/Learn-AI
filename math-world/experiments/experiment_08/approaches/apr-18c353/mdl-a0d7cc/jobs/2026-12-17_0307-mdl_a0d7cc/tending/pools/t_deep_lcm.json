@@ -1,0 +1,12 @@
+{
+ "name": "t_deep_lcm",
+ "kind": "numbers__lcm",
+ "why": "deep_lcm without the questions past the size limits",
+ "answers_from": "as deep_lcm",
+ "questions": 82960,
+ "dropped": {
+  "past the size limits": 7349
+ },
+ "longest_pieces": 44,
+ "limit": 44
+}

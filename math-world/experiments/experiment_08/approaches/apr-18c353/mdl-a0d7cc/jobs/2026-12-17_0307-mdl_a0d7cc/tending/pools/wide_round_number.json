@@ -1,0 +1,50 @@
+{
+ "name": "wide_round_number",
+ "kind": "numbers__round_number",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 47986,
+ "dropped": {},
+ "examples": [
+  [
+   "What is -0.000009891 rounded to 5*2 - 3 dps?",
+   "-0.0000099"
+  ],
+  [
+   "What is -0.00011328 rounded to (2+3) decimal places?",
+   "-0.00011"
+  ],
+  [
+   "Round -0.5190431515 to (2 + 1) decimal places.",
+   "-0.519"
+  ],
+  [
+   "What is -0.00000324125 rounded to 12 - 6 dps?",
+   "-0.000003"
+  ],
+  [
+   "What is -0.080239 rounded to (11 - 7) dps?",
+   "-0.0802"
+  ],
+  [
+   "What is -0.00209 rounded to 2 + 18 - 18 decimal places?",
+   "0"
+  ],
+  [
+   "What is -0.02033275 rounded to 2 + 26 - 25 dps?",
+   "-0.02"
+  ],
+  [
+   "Round -175470 to the nearest (800+200).",
+   "-175000"
+  ],
+  [
+   "Round 0.00004464 to (9-3) dps.",
+   "0.000045"
+  ],
+  [
+   "Round -0.011155816 to 1 + 2 decimal places.",
+   "-0.011"
+  ]
+ ]
+}

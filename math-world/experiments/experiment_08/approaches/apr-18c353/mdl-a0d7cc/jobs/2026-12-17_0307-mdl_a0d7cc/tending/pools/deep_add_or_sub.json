@@ -1,0 +1,50 @@
+{
+ "name": "deep_add_or_sub",
+ "kind": "arithmetic__add_or_sub",
+ "why": "one or two numbers replaced by small expressions equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 48575,
+ "dropped": {},
+ "examples": [
+  [
+   "Let k = 7*2 - 10. What is -21.03 + k?",
+   "-17.03"
+  ],
+  [
+   "4661506 + (154 + 10 + 825)",
+   "4662495"
+  ],
+  [
+   "Let v = 3*2 - 3. Subtract -123641001 from v.",
+   "123641004"
+  ],
+  [
+   "What is -7 take away (39 + 21 - 11)?",
+   "-56"
+  ],
+  [
+   "Let r = 9*20 - 128. Calculate r + -15414.5.",
+   "-15362.5"
+  ],
+  [
+   "Let x = 59 + 7 + 73. x - 0.560333",
+   "138.439667"
+  ],
+  [
+   "Let a = 3 + 14 - 14. Add together 2.781 and a.",
+   "5.781"
+  ],
+  [
+   "What is (97 + 26 + 371) minus 0.01?",
+   "493.99"
+  ],
+  [
+   "Let u = 5*2 - 4. Add together u and 1968215687.",
+   "1968215693"
+  ],
+  [
+   "What is the distance between 39 and (2 + 10 - 9)?",
+   "36"
+  ]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "letters",
+ "kind": "polynomials__evaluate",
+ "why": "letters standing for numbers, one to three in a row, + and - only",
+ "answers_from": "worked out by:\ndef through_letters(asked):\n    \"\"\"asked: ([(letter, sum), ...], the sum asked for). Each letter is worked out in turn from the ones before it.\"\"\"\n    import re\n    known, (lets, last) = {}, asked\n    for letter, text in [*lets, (\"\", last)]:\n        if not re.fullmatch(r\"[a-z\\d+\\- ]+\", text):\n            raise ValueError(text)\n        known[letter] = eval(text, {\"__builtins__\": {}}, dict(known))\n    return known[\"\"]\n",
+ "questions": 1162110,
+ "dropped": {
+  "twice": 37865,
+  "in a test set": 25
+ },
+ "examples": [
+  [
+   "Suppose g = 10 -94. Let w = g-g. Let b = w + w. Calculate b - 44.",
+   "-44"
+  ],
+  [
+   "Let a = 9 - 29. Let m = 88. Let k = m - 42. What is the value of k?",
+   "46"
+  ],
+  [
+   "Let x = 83 - 93. Let f = x - 5. Let p = 27 + f. What is p-17?",
+   "-5"
+  ],
+  [
+   "Suppose s = 2. Let l = s. Calculate l-s.",
+   "0"
+  ],
+  [
+   "Let z = 11 - 59. Let a = 40- z. Let t = a + z. What is the value of t?",
+   "40"
+  ],
+  [
+   "Let t = 10 - 42. What is t-11?",
+   "-43"
+  ],
+  [
+   "Let j = 86-10. Let r = 33+7. What is r?",
+   "40"
+  ],
+  [
+   "Let t = 11 + 7. Let k = t. Give k.",
+   "18"
+  ],
+  [
+   "Let o = 31. Let h = o. What is h?",
+   "31"
+  ],
+  [
+   "Let u = 4 -11. Suppose a = u + u. Suppose z = 30- u. Calculate z-70.",
+   "-33"
+  ]
+ ]
+}

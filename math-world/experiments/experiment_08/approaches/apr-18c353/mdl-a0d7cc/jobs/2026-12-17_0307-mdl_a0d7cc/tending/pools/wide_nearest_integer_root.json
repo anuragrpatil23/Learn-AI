@@ -1,0 +1,52 @@
+{
+ "name": "wide_nearest_integer_root",
+ "kind": "arithmetic__nearest_integer_root",
+ "why": "one or two numbers replaced by any small expression equal to them; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1} where the numbers were, the expressions, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 13756,
+ "dropped": {
+  "twice": 37
+ },
+ "examples": [
+  [
+   "What is the fourth root of (431 - 73) to the nearest integer?",
+   "4"
+  ],
+  [
+   "What is the third root of (562*2) to the nearest integer?",
+   "10"
+  ],
+  [
+   "What is (42 + 721) to the power of 1/3, to the nearest integer?",
+   "9"
+  ],
+  [
+   "What is the eighth root of (1397-48) to the nearest integer?",
+   "2"
+  ],
+  [
+   "What is the fourth root of (411+30+104) to the nearest integer?",
+   "5"
+  ],
+  [
+   "What is the third root of (39 + 72) to the nearest integer?",
+   "5"
+  ],
+  [
+   "What is (147*2) to the power of 1/4, to the nearest integer?",
+   "4"
+  ],
+  [
+   "What is (101+1579) to the power of 1/2, to the nearest integer?",
+   "41"
+  ],
+  [
+   "Let j = 75 + 22. What is the third root of j to the nearest integer?",
+   "5"
+  ],
+  [
+   "What is the cube root of (671 + 270) to the nearest integer?",
+   "10"
+  ]
+ ]
+}

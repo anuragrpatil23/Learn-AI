@@ -1,0 +1,12 @@
+{
+ "name": "t_decimals",
+ "kind": "arithmetic__add_or_sub",
+ "why": "decimals without the questions past the size limits",
+ "answers_from": "as decimals",
+ "questions": 598875,
+ "dropped": {
+  "past the size limits": 936
+ },
+ "longest_pieces": 37,
+ "limit": 37
+}

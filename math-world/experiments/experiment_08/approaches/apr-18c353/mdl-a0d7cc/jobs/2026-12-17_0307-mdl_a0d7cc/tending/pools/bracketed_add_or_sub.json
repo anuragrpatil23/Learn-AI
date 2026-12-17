@@ -1,0 +1,50 @@
+{
+ "name": "bracketed_add_or_sub",
+ "kind": "arithmetic__add_or_sub",
+ "why": "a number replaced by a sum equal to it; the generator's answer",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with # where the number was, first, sign, second, the generator's question, its answer).\"\"\"\n    text, a, sign, b, question, answer = made\n    if text.replace(\"#\", str(a + b if sign == \"+\" else a - b)) != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 79551,
+ "dropped": {},
+ "examples": [
+  [
+   "What is the distance between (3 + 7) and -622184449?",
+   "622184459"
+  ],
+  [
+   "Calculate (8 + 6) - 12042.04485.",
+   "-12028.04485"
+  ],
+  [
+   "Put together (164 + 1353) and 126563.2.",
+   "128080.2"
+  ],
+  [
+   "Total of (3 + 59) and 2.8.",
+   "64.8"
+  ],
+  [
+   "Let y = 16 - 6. Calculate y - -240.",
+   "250"
+  ],
+  [
+   "Put together (11 - 6) and 0.0577.",
+   "5.0577"
+  ],
+  [
+   "Let r = 1 + 6. Add 416852 and r.",
+   "416859"
+  ],
+  [
+   "Let a = 80 + 7. What is a take away -0.28?",
+   "87.28"
+  ],
+  [
+   "Put together (8-5) and -0.07513.",
+   "2.92487"
+  ],
+  [
+   "Let b = 193 + 1256. What is b take away -0.09?",
+   "1449.09"
+  ]
+ ]
+}

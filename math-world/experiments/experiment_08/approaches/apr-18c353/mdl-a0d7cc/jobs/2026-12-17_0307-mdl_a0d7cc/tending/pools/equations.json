@@ -1,0 +1,52 @@
+{
+ "name": "equations",
+ "kind": "algebra__linear_1d",
+ "why": "equations with one letter and brackets",
+ "answers_from": "worked out by:\ndef solve_linear(asked):\n    \"\"\"asked: (letter, left side, right side), each straight in the letter. The value that makes them equal.\"\"\"\n    import re\n    from fractions import Fraction\n    x, left, right = asked\n    for s in (left, right):\n        if not re.fullmatch(r\"[a-z\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n    gap = lambda v: Fraction(eval(left, {\"__builtins__\": {}}, {x: v}) - eval(right, {\"__builtins__\": {}}, {x: v}))\n    slope = gap(1) - gap(0)\n    v = -gap(0) / slope\n    if gap(v) != 0 or v.denominator != 1:\n        raise ValueError(asked)\n    return v.numerator\n",
+ "questions": 434727,
+ "dropped": {
+  "twice": 15273
+ },
+ "examples": [
+  [
+   "Solve 7*(x - 9) = 4*x - 81 for x.",
+   "-6"
+  ],
+  [
+   "Solve 3*w - 53 = 4*(w - 12) for w.",
+   "-5"
+  ],
+  [
+   "Solve -55 = 9*(z - 17) - 19 for z.",
+   "13"
+  ],
+  [
+   "Solve 10*z + 5 - 7*z = 11 for z.",
+   "2"
+  ],
+  [
+   "Solve 6*(x + 17) = 8*x + 96 for x.",
+   "3"
+  ],
+  [
+   "Solve 3*r - 14 - 1*r = 2 for r.",
+   "8"
+  ],
+  [
+   "Solve 3*s + 7 + 2*s = 12 for s.",
+   "1"
+  ],
+  [
+   "Solve -16 = 8*(12 + g) for g.",
+   "-14"
+  ],
+  [
+   "Solve 12*(j + 15) - 19 = 185 for j.",
+   "2"
+  ],
+  [
+   "Solve 4*(z - 17) = 5*z - 67 for z.",
+   "-1"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "many_lcm",
+ "kind": "numbers__lcm",
+ "why": "two to four numbers of the question each replaced by a sum",
+ "answers_from": "worked out by:\ndef same_question(made):\n    \"\"\"made: (text with {0}, {1}, ... where the numbers were, the sums, the generator's question, its answer).\"\"\"\n    import re\n    text, sums, question, answer = made\n    for i, s in enumerate(sums):\n        if not re.fullmatch(r\"[\\d+\\-*() ]+\", s):\n            raise ValueError(s)\n        text = text.replace(\"{%d}\" % i, str(eval(s, {\"__builtins__\": {}})))\n    if text != question:\n        raise ValueError(question)\n    return answer\n",
+ "questions": 41693,
+ "dropped": {
+  "twice": 13
+ },
+ "examples": [
+  [
+   "Calculate the least common multiple of 10 + 14 and 30 + 106.",
+   "408"
+  ],
+  [
+   "What is the least common multiple of 11 + 70 and 32 + 76?",
+   "324"
+  ],
+  [
+   "Calculate the smallest common multiple of 270 - 25 and 44 - 9.",
+   "245"
+  ],
+  [
+   "Calculate the least common multiple of 42 + 463 and 2 + 0.",
+   "1010"
+  ],
+  [
+   "What is the smallest common multiple of 106 - 26 and 45 + 35?",
+   "80"
+  ],
+  [
+   "What is the smallest common multiple of 72 + 19 and 6 + 5?",
+   "1001"
+  ],
+  [
+   "What is the lowest common multiple of 18 + 24 and 129 - 3?",
+   "126"
+  ],
+  [
+   "Calculate the lowest common multiple of 23 + 31 and 94 + 38.",
+   "1188"
+  ],
+  [
+   "What is the smallest common multiple of 734 - 29 and 14 + 16?",
+   "1410"
+  ],
+  [
+   "Calculate the least common multiple of 76 + 26 and 169 - 16.",
+   "306"
+  ]
+ ]
+}

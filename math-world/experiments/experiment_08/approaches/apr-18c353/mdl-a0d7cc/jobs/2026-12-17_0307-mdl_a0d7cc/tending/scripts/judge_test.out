@@ -1,0 +1,36 @@
+step 10000: 1999 asked, 41 left out (in a test set or a pool, or of the same group as one)
+    27 of   37  chain: 2 numbers   What is 75 - 74? 1, not -1; What is 67 - 8? 59, not 61
+     6 of   60  chain: 3 numbers   What is 6 + 87 - 5? 88, not 92; What is 8 - 91 + 3? -80, not -88
+     6 of   60  chain: 4 numbers   What is 23 - 29 + 1 - 17? -22, not -15; What is 45 + 5 + 5 + 31? 86, not 84
+     1 of   60  chain: 5 numbers   What is 98 - 4 + 2 - 41 + 83? 138, not 112; What is 4 - 33 + 19 - 3 + 1? -12, not -11
+     3 of   60  chain: 6 numbers   What is 43 + 3 - 50 - 8 - 9 + 9? -12, not -1; What is 7 + 56 - 66 + 5 + 4 - 34? -28, not -22
+     0 of   60  chain: 8 numbers   What is 58 + 1 + 4 - 1 - 68 - 83 - 2 + 12? -79, not -89; What is 70 + 94 + 18 - 23 - 4 - 9 + 2 - 4? 144, not 124
+     0 of   60  chain: 11 numbers   What is 67 + 9 + 22 - 28 + 7 + 89 + 1 + 4 - 6 + 76 - 8? 233, not 117; What is 8 - 80 - 6 - 1 + 7 - 7 + 1 + 1 - 60 + 82 - 6? -61, not -29
+    10 of   60  brackets: 3 numbers   What is 19 - (13 + 30)? -24, not -20; What is 24 - 2 + 2? 24, not 26
+     5 of   60  brackets: 4 numbers   What is 14 + (1 - 13) + 18? 20, not 16; What is 30 + 25 - 22 + 21? 54, not 44
+     1 of   60  brackets: 6 numbers   What is 24 + (19 - 16) + (27 - 27) - 28? -1, not -23; What is 19 - (7 + (24 - 21 + (24 - 2)))? -13, not -1
+    25 of   60  long numbers: 3 digits   What is 446 - 184? 262, not 252; What is 721 + 863? 1584, not 1586
+     4 of   60  long numbers: 5 digits   What is 10260 - 48369? -38109, not -36969; What is 31712 + 96409? 128121, not 127921
+     0 of   60  long numbers: 8 digits   What is 98822325 - 60752308? 38070017, not 51020203; What is 50190528 + 37113420? 87303948, not 85204420
+    60 of   60  times: 1 by 1 digits   
+    53 of   60  times: 2 by 1 digits   What is 25 * 8? 200, not 125; What is 13 * 3? 39, not 42
+    12 of   60  times: 2 by 2 digits   What is 81 * 75? 6075, not 675; What is 91 * 85? 7735, not 8215
+     5 of   60  times: 3 by 2 digits   What is 786 * 70? 55020, not 54030; What is 652 * 48? 31296, not 29712
+    32 of   58  ways: What is a + b?   What is 60 + 78? 138, not 148; What is 23 - 22? 1, not -1
+     2 of   58  ways: tight   What is 60+78? 138, not 78; What is 84+14? 98, not 88
+    17 of   58  ways: brackets   What is (60 + 78)? 138, not 150; What is (84 + 14)? 98, not 92
+    31 of   58  ways: a plus b   What is 60 plus 78? 138, not 148; What is 63 plus 83? 146, not 126
+     8 of   58  ways: Let x =   Let x = 60 + 78. What is x? 138, not 150; Let x = 84 + 14. What is x? 98, not 158
+     0 of   58  ways: two letters   Let x = 60. Let y = 78. What is x + y? 138, not 14; Let x = 84. Let y = 14. What is x + y? 98, not 10
+     6 of   58  ways: through a letter   Let x = 60. Calculate x + 78. 138, not 156; Let x = 84. Calculate x + 14. 98, not 16. Let b + 10
+    19 of   58  ways: plus zero   What is 60 + 78 + 0? 138, not 158; What is 84 + 14 + 0? 98, not 92
+     5 of   58  ways: as a missing number   Solve x - 78 = 60 for x. 138, not -108; Solve x - 14 = 84 for x. 98, not 80
+     0 of   60  steps: sum then sum   Let x = 19 + 12. Let y = x - 9. What is y? 22, not 10; Let x = 8 + 7. Let y = x - 6. What is y? 9, not 5
+     0 of   60  steps: sum then times   Let x = 19 + 12. What is 9*x? 279, not 16; Let x = 8 + 7. What is 6*x? 90, not 11
+     0 of   60  steps: times inside a sum   What is 19 + 12 * 9? 127, not 28; What is 8 + 7 * 6? 50, not 15
+     0 of   60  steps: bracket first   What is (19 + 12) * 9? 279, not 28; What is (8 + 7) * 6? 90, not 15
+    26 of   60  steps: common factor of a sum   What is the greatest common divisor of 19 + 12 and 54? 1, not 19; What is the greatest common divisor of 8 + 7 and 36? 3, not 1
+    14 of   60  steps: biggest of two sums   What is the biggest value in 19 + 9, 12, 9? 19 + 9, not 19; What is the biggest value in 8 + 6, 7, 6? 8 + 6, not 8
+    49 of   60  solve: k*x + b = c   Solve 2*x + 19 = 39 for x. 10, not 16; Solve 8*x + 7 = 79 for x. 9, not 10
+    16 of   60  solve: x on both sides   Solve 15*x + 7 = 6*x + 115 for x. 12, not 6; Solve 13*x + 16 = 5*x + 104 for x. 11, not 10
+all labels, mean 0.227; 10 s

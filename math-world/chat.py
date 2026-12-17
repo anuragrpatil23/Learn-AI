@@ -5,11 +5,11 @@ question. It answers greedily, piece by piece, until <end>, as evaluate.py score
 each answer piece it shows its top choices and their shares, so you can see how sure it was
 and what it nearly wrote.
 
-  ../model-diagrams/.venv/bin/python chat.py                  # the 30M model
-  ../model-diagrams/.venv/bin/python chat.py --size 10m       # any folder data/runs/maths-<size>/ with final.pt
-  ../model-diagrams/.venv/bin/python chat.py --kind probability__swr_p_sequence   # cut a probability question's letter bag
+  ./chat.sh                  # the 30M model
+  ./chat.sh --size 10m       # any folder data/runs/maths-<size>/ with final.pt
+  ./chat.sh --kind probability__swr_p_sequence   # cut a probability question's letter bag
 
-(math-world/.venv has no PyTorch; model-diagrams/.venv has it.)
+(.venv-chat: Python 3.14 with PyTorch, made with uv for the chat.)
 Runs on the laptop (Apple GPU if there is one), never on Minerva: a chat leaves a GPU idle.
 Commands at the prompt: :size <name> to switch model, :top <n> for more choices, :q to quit.
 """

@@ -351,3 +351,18 @@ Every kind is now at its top level, and add_sub is about to leave the 30 to 70% 
 One job on one H100, about 20 minutes at most, KIND=trial, never a result cell: the weights of step 221 against the 30M start. Questions per kind: 5,000 in range and 5,000 from DeepMind's extrapolation set for the RL kinds, all 2,000 further out, and 1,000 for each held-out kind (in range and extrapolation), so about 70,000 questions with 64 attempts each, for both models.
 
 For this, `score.py` can narrow a set (`interpolate@rl:5000`), and it counts new answers both ways: `new` is right on the RL model's first try where the start never was in 64 tries or greedily; `gone` is the reverse, which shows how much of `new` could be luck. Sampled attempts stop at the longest right answer of their batch. An attempt still writing then can't match exactly, so no verdict changes (tested). First tries still run to 100 pieces.
+
+## Second diagnosis: new batch shapes were the cause (2026-12-17)
+
+job-c68caf, LSF 287640529, code 0d2a4c5, 2.8 minutes, no training, 4,096 new problems each turn in the full run's mix.
+
+| part | seconds a turn | GPU busy |
+|---|---|---|
+| sampling, batches kept to a few sizes (used now) | 1.51 to 1.88 | 87.6% |
+| sampling, any size, as in the trials | 2.51 to 4.28 | 45.9% |
+| sampling, any size, cuDNN off | 1.59 to 1.78 | 93.8% |
+| sampling, few sizes, cuDNN off | 1.61 to 1.71 | 95.0% |
+| the same problems again, few sizes | 1.52 to 1.53 | 96.0% |
+| update, 35,808 attempts | 5.57 to 6.41 | 93.4% |
+
+cuDNN, the H100's default attention, is set up anew for each batch shape. Both parts are above Anurag's 85%, so the full run goes ahead at fa54715: 400 steps, checked at 10 minutes. For later runs, cuDNN off in sampling looks a little better; its effect on the update hasn't been measured.

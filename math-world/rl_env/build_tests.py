@@ -4,7 +4,7 @@
 Parts: further_out (the RL kinds, beyond DeepMind's extrapolation settings), held_out_in_range and
 held_out_extrapolate (kinds RL never sees, at DeepMind's interpolate and extrapolate settings).
 """
-import collections, hashlib, json, multiprocessing as mp, pathlib, pickle, sys
+import collections, hashlib, json, multiprocessing as mp, os, pathlib, pickle, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -119,4 +119,6 @@ def freeze():
 
 
 if __name__ == "__main__":
+    if os.environ.get("PYTHONHASHSEED") != "0":  # sympy's order of work follows string hashes, random in each run unless fixed
+        os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
     {"make": make, "freeze": freeze}[sys.argv[1]]()

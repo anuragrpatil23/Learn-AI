@@ -218,7 +218,7 @@ comparison__kth_biggest and arithmetic__mixed (close to the RL kinds), compariso
 
 ### The test set (dat-6d147b)
 
-`math-world/data/new_tests/`, 30,000 questions, not in git. `build_tests.py make` then `freeze` rebuilds it; two separate builds were byte for byte the same.
+`math-world/data/new_tests/`, 30,000 questions, not in git. `build_tests.py make` then `freeze` rebuilds it; two separate builds were byte for byte the same. The script fixes Python's string hash seed itself (PYTHONHASHSEED=0). Before that was added, a rebuild without it changed the polynomial-root questions, which is why Minerva's first rebuild differed in both held-out parts; a rebuild there with the fix is still to be confirmed.
 
 | part | kinds | questions | settings | sha256 |
 |---|---|---|---|---|

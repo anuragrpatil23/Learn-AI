@@ -339,3 +339,9 @@ Every kind is now at its top level, and add_sub is about to leave the 30 to 70% 
 **Why sampling is still slow, the present suspect:** with about 70 passes it took 2.34 s here and 1.65 s in the diagnosis, which repeated the same problems. In training nearly every pass has a batch size and length not met before: counted on the laptop with 1,024 problems, 43 to 72 new sizes a step. cuDNN, the H100's attention, seems to be set up anew for each. The diagnosis hints at it: the first turn of one sampling test took 2.2 s longer than its repeats, and the update's first turn 1.6 s longer. Not shown directly yet.
 
 **Changed since:** batches keep to a few sizes (`GRID` in `sample.py`), so new sizes fall to none after a few steps, with the same greedy answers. `model.py` lets the cache be read a little past what is written, hidden by the mask. `bench.py` now compares the two with new problems each turn, with and without cuDNN. Tested on the laptop, not yet on an H100.
+
+### Decided by Anurag after the fourth trial (2026-12-17, via learn-ai-63)
+
+- **A second diagnosis job** (one H100, under 10 minutes), with new problems each turn, with and without the change to batch sizes.
+- **Then the full run, 400 steps, with his mix,** only if sampling (with the change) and the update are both above 85% busy. The busy share is checked at 10 minutes, and the run is stopped if it is under 80%. If the diagnosis is under 85%, the run doesn't start.
+- Scoring trial 4's weights is not approved yet.

@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/grpo.py", line 310, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/grpo.py", line 248, in main
+    probs = feed.get(step)
+            ^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/problems.py", line 192, in get
+    out = self.next.result()
+          ^^^^^^^^^^^^^^^^^^
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/hpc/packages/minerva-rocky9/python/3.12.5/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/problems.py", line 176, in _make
+    for d in self.source.generate(k, level[k], per - len(got), seed):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/problems.py", line 99, in generate
+    return self.m.generate(kind, level, n, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl_env/zone.py", line 117, in generate
+    replies = _get_pool().run(asks)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl_env/zone.py", line 88, in run
+    raise RuntimeError("generator: " + bad)
+RuntimeError: generator: AssertionError: 

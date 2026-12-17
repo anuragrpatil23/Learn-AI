@@ -18,7 +18,7 @@ from labbook import Run
 from job import sample_gpus
 
 HERE = pathlib.Path(__file__).resolve().parent
-KEYS = "RUN DATA PIECES SIZE BATCH WARM SEED RAM EVERY RULE CKPT_MINUTES MINUTES START".split()
+KEYS = "RUN DATA PIECES SIZE BATCH WARM SEED RAM EVERY RULE CKPT_MINUTES MINUTES START BENCH".split()
 
 
 def main():
@@ -35,13 +35,18 @@ def main():
     sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop, busy, run_dir / "gpu-busy-live.json"), daemon=True)
     sampler.start()
     side = subprocess.Popen([sys.executable, str(HERE / "tend" / "side.py"), settings["RUN"], settings["DATA"]], cwd=HERE)
+    samples = open(run_dir / "gpu-samples.csv", "w")  # twice a second, with the time, so any stretch can be read by itself
+    smi = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used", "--format=csv,noheader,nounits", "-lms", "500"], stdout=samples)
     started = time.time()
     code = subprocess.call(args, cwd=HERE)
     stop.set()
     side.terminate()  # stops the script it is running, too
     side.wait()
+    smi.terminate()
+    smi.wait()
+    samples.close()
     sampler.join(timeout=30)
-    for name in ("run.json", "state.json", "log.md", "applied.jsonl", "train_log.jsonl"):
+    for name in ("run.json", "state.json", "log.md", "applied.jsonl", "train_log.jsonl", "bench-profile.txt"):
         if (out / name).exists():
             shutil.copy(out / name, run_dir / ("live-" + name))
     state = json.loads((out / "state.json").read_text()) if code == 0 else {}

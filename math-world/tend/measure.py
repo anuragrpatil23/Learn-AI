@@ -72,9 +72,9 @@ def live_lens(net, dev):
 
 
 class Measure:
-    def __init__(self, mx, dev):
+    def __init__(self, mx, probes, dev):
         self.mx, self.dev, self.spacing, self.pools = mx, dev, spacing_rows(), {}
-        self.probes = Row(mx, mx.probes)
+        self.probes = probes  # a Row: the held-out questions themselves
         self.kind = self.probes.kind.astype(int)
         self.cell = self.kind * 3 + np.tile(np.repeat(np.arange(3), [PER_KIND // 3 + (d < PER_KIND % 3) for d in range(3)]), len(self.kind) // PER_KIND)
         self.cells = [f"{n}|{d}" for n in mx.kinds for d in ("easy", "medium", "hard")]

@@ -26,6 +26,9 @@ An instruction with a mistake in it changes nothing; log.md says what was wrong.
 import argparse, collections, contextlib, json, os, pathlib, signal, sys, threading, time
 
 T0 = time.time()
+# The GPU does the work. Left alone, torch's own CPU threads spin between small copies and crowd out the training thread.
+for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[_k] = "1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tend")); sys.path.insert(0, str(ROOT / "interp"))
 
@@ -33,9 +36,9 @@ import numpy as np                # noqa: E402
 import torch                      # noqa: E402
 import torch.nn.functional as F   # noqa: E402
 
+import feed                       # noqa: E402
 import hooks                      # noqa: E402,F401  loaded now, so the files can change while a run is on
 import measure                    # noqa: E402
-import mix as Mx                  # noqa: E402
 import model as Mo                # noqa: E402
 import train as T                 # noqa: E402
 from tell import tell            # noqa: E402
@@ -89,12 +92,12 @@ def worst_quarter(measured):
 
 class Tending:
     """What the run has been told. `keep` is the part that survives a restart."""
-    def __init__(self, run, net, opt, mx, dev, keep):
-        self.run, self.net, self.opt, self.mx, self.dev, self.keep = run, net, opt, mx, dev, keep
+    def __init__(self, run, net, opt, feeder, dev, keep):
+        self.run, self.net, self.opt, self.feeder, self.mx, self.dev, self.keep = run, net, opt, feeder, feeder.cells, dev, keep
         self.again = {}  # after a restart: the steps at which instructions were followed the first time
         for name in keep["pools"]:
-            mx.add_pool(run / "pools" / f"{name}.npz")
-        mx.now = mx.shares(keep["mix"])
+            feeder.add_pool(run / "pools" / f"{name}.npz")
+        feeder.set_shares(self.mx.shares(keep["mix"]))
 
     def work_out(self, path):
         """An edit's new tensors, checked before any weight changes."""
@@ -151,7 +154,7 @@ class Tending:
             if only is not None and not any(name.startswith(tuple(only)) for name, _ in self.net.named_parameters()):
                 raise ValueError(f"no tensor's name starts with any of {only}")
             for name in ins.get("add_pools", []):  # a pool does nothing until a mix names it
-                self.mx.add_pool(self.run / "pools" / f"{name}.npz")
+                self.feeder.add_pool(self.run / "pools" / f"{name}.npz")
                 self.keep["pools"] = sorted({*self.keep["pools"], name})
             shares = self.mx.shares(ins.get("mix", self.keep["mix"]))
             back = None
@@ -164,7 +167,7 @@ class Tending:
                 back = torch.load(d / "weights.pt", map_location="cpu", weights_only=False)["model"], torch.load(d / "resume.pt", map_location="cpu", weights_only=False)
             new = self.work_out(self.run / "edits" / ins["edit"]) if ins.get("edit") else None
             self.keep.update(lr=lr, train=only, mix=ins.get("mix", self.keep["mix"]))
-            self.mx.now = shares  # the batches' thread reads this at its next draw
+            self.feeder.set_shares(shares)  # up to 8 batches already made come first
             if back:
                 self.net.load_state_dict(back[0]); self.opt.load_state_dict(back[1])
             if new:
@@ -205,6 +208,7 @@ def main():
     ap.add_argument("--rule", default="", choices=["", "worst-quarter"])
     ap.add_argument("--ckpt-minutes", type=float, default=30)
     ap.add_argument("--minutes", type=float, default=1e9, help="stop here with a checkpoint (trials)")
+    ap.add_argument("--bench", type=int, default=0, help="checks only: after everything is saved, this many steps on one batch that stays on the GPU")
     ap.add_argument("--start", default="", help="a weights file to begin from (trials only)")
     a = ap.parse_args()
     run = pathlib.Path(a.run)
@@ -223,17 +227,9 @@ def main():
     elif json.loads(f.read_text()) != settings:
         raise SystemExit(f"{f} was started with other settings: {f.read_text()}")
 
-    loaded = {}
-
-    def load_data():  # while the model is built and compiled
-        try:
-            m = Mx.Mix(a.data, ram=bool(a.ram))
-            loaded["meter"] = measure.Measure(m, dev)
-            loaded["mix"] = m
-        except BaseException as e:
-            loaded["error"] = e
-    loader = threading.Thread(target=load_data, daemon=True)
-    loader.start()
+    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    print(f"{cores} cores, {torch.get_num_threads()} torch threads, torch {torch.__version__}", flush=True)
+    feeder = feed.Feeder(a.data, B, a.seed, bool(a.ram))  # reads the text while the model is built and compiled
     dog = T.Watchdog(400)
 
     pieces = json.loads((ROOT / "menu.json").read_text())["pieces"]
@@ -267,17 +263,16 @@ def main():
     fwd = torch.compile(net) if cuda else net
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if cuda else torch.autocast("cpu", enabled=False)
 
-    # The GPU is never waited for inside a step, so the next step is always lined up before it needs it. Batches are
-    # made ready in the data thread, in pinned memory: a copy from ordinary memory waits for all of the GPU's work.
-    def ready(b):
-        arrays = dict(x=b["x"], y=b["y"], doc=b["doc"], answer=(b["part"] == 2) & (b["y"] >= 0), kind=np.maximum(b["kind_at"], 0))
-        t = {k: torch.from_numpy(v) for k, v in arrays.items()}
-        b["t"] = {k: v.pin_memory() for k, v in t.items()} if cuda else t
-        b["n_pieces"] = int((b["doc"] < 1000).sum())
-        return b
+    # The GPU is never waited for inside a step, so the next step is lined up before it needs it. Batches go through
+    # pinned memory, because a copy from ordinary memory waits for all of the GPU's work. 6 sets: 4 can be in use.
+    pinned = [{k: torch.empty((B, T.WINDOW), dtype=d, pin_memory=True) for k, d in feed.TENSORS.items()} for _ in range(6)] if cuda else []
 
-    def to_gpu(t):
-        return {k: v.to(dev, non_blocking=True) for k, v in t.items()}
+    def to_gpu(b, n):
+        if not cuda:
+            return {k: torch.from_numpy(b[k].copy()).to(dev) for k in feed.TENSORS}
+        for k, v in pinned[n % 6].items():
+            v.copy_(torch.from_numpy(b[k]))
+        return {k: v.to(dev, non_blocking=True) for k, v in pinned[n % 6].items()}
 
     def loss_of(t):
         mask, y = Mo.doc_mask(t["doc"], cuda), t["y"]
@@ -291,18 +286,16 @@ def main():
         loss_of({k: torch.from_numpy(wb[k]).to(dev) for k in ("x", "y", "doc")})[1].backward()
         opt.zero_grad(set_to_none=True)
     t_compiled = time.time() - T0
-    loader.join()
-    if "error" in loaded:
-        raise loaded["error"]
-    mx, keep = loaded["mix"], state["keep"]
-    meter, tend = loaded["meter"], Tending(run, net, opt, mx, dev, keep)
+    keep = state["keep"]
+    probes = feeder.ready(state["data"])
+    mx = feeder.cells
+    meter, tend = measure.Measure(mx, probes, dev), Tending(run, net, opt, feeder, dev, keep)
     tend.again = again
-    gen = T.prefetch((ready(b), s) for b, s in mx.batches(state["data"], B, a.seed))
     saver = T.Saver(ck)
     names, K = list(net.named_parameters()), len(mx.kinds)
     by_kind, sums = np.zeros(K, np.int64), torch.zeros(2, K, device=dev)
     t_start, t0, p0, last_ck, bad, snap_s, writers = time.time(), time.time(), state["pieces"], time.time(), torch.zeros((), device=dev), 0.0, []
-    ahead, waits = collections.deque(), dict(data=0.0, gpu=0.0)
+    ahead, parts, marks = collections.deque(), collections.Counter(), []
     print(f"from {state['pieces']:,} pieces; compiled {t_compiled:.0f} s, ready {time.time() - T0:.0f} s", flush=True)
 
     def where():
@@ -348,16 +341,23 @@ def main():
             dog.step(200)
         if state["step"] % 10 == 0 and tend.next_instruction(where()):
             dog.step(200)
-        t = time.time()
-        b, data_state = next(gen)
-        waits["data"] += time.time() - t
-        on = to_gpu(b["t"])
+        clock = [("data", time.perf_counter())]  # where the training thread's time goes, part by part
+        b = feeder.next()
+        clock.append(("copy", time.perf_counter()))
+        on = to_gpu(b, state["step"])
+        feeder.done_with(b)
+        if cuda:
+            began = torch.cuda.Event(enable_timing=True); began.record()
+            torch.cuda.set_sync_debug_mode("warn" if 30 <= state["step"] < 33 else "default")  # names any hidden wait in job.err
+        clock.append(("forward", time.perf_counter()))
         lr = T.lr_at(share, cfg["lr"], a.warm) * keep["lr"]
         for g in opt.param_groups:
             g["lr"] = lr
         opt.zero_grad(set_to_none=True)
         l, loss = loss_of(on)
+        clock.append(("backward", time.perf_counter()))
         loss.backward()
+        clock.append(("slope", time.perf_counter()))
         if keep["train"] is not None:  # the others keep still; leaving them in the graph avoids compiling anew
             for n, p in names:
                 if not n.startswith(tuple(keep["train"])):
@@ -368,17 +368,26 @@ def main():
         for _, p in names:
             if p.grad is not None:
                 p.grad.nan_to_num_(0.0, 0.0, 0.0)
+        clock.append(("optimizer", time.perf_counter()))
         opt.step()
+        clock.append(("waiting_for_gpu", time.perf_counter()))
         if cuda:  # at most 3 steps lined up
-            ahead.append(torch.cuda.Event()); ahead[-1].record()
+            torch.cuda.set_sync_debug_mode("default")
+            ended = torch.cuda.Event(enable_timing=True); ended.record()
+            ahead.append((began, ended))
             if len(ahead) > 3:
-                t = time.time(); ahead.popleft().synchronize(); waits["gpu"] += time.time() - t
+                marks.append(ahead.popleft())
+                marks[-1][1].synchronize()
+        clock.append(("rest", time.perf_counter()))
         state["step"] += 1; state["questions"] += b["questions"]; state["pieces"] += b["n_pieces"]
-        state["pool_questions"] += b["from_pools"]; state["data"] = data_state
+        state["pool_questions"] += b["from_pools"]; state["data"] = b["state"]
         by_kind += b["kinds"]
         answer, at = on["answer"].view(-1), on["kind"].view(-1)
         sums[0].index_add_(0, at, l.detach() * answer); sums[1].index_add_(0, at, answer.float())
         dog.step(200)
+        clock.append(("", time.perf_counter()))
+        for (name, x), (_, y) in zip(clock, clock[1:]):
+            parts[name] += y - x
         if state["step"] % 100 == 0:
             if float(bad) >= 10:
                 raise RuntimeError("ten steps or more in a row without a finite slope; the last checkpoint is untouched")
@@ -387,8 +396,12 @@ def main():
             losses = {k: round(x / m, 4) for k, x, m in zip(mx.kinds, tot, n) if m}
             rec = dict(**where(), loss=loss.item(), a_loss=sum(tot) / max(sum(n), 1), lr=lr, gnorm=float(gnorm), pool_questions=state["pool_questions"],
                        pieces_per_s=round((state["pieces"] - p0) / (time.time() - t0)), minutes=round((time.time() - T0) / 60, 2),
-                       waited_s={k: round(v, 2) for k, v in waits.items()})  # for data (the GPU may be idle), for the GPU (it is busy)
-            waits.update(data=0.0, gpu=0.0)
+                       ms_a_step={k: round(v * 10, 2) for k, v in parts.items()})  # of the training thread
+            if len(marks) > 1:  # on the GPU itself: inside a step, and idle between one step's end and the next one's start
+                inside = sum(p.elapsed_time(q) for p, q in marks) / len(marks)
+                between = sum(p[1].elapsed_time(q[0]) for p, q in zip(marks, marks[1:])) / (len(marks) - 1)
+                rec["gpu_ms_a_step"] = dict(inside=round(inside, 2), between=round(between, 2))
+            parts.clear(); marks.clear()
             t0, p0 = time.time(), state["pieces"]
             append(run / "train_log.jsonl", dict(**rec, a_loss_by_kind=losses))
             tmp = run / "status.tmp"
@@ -410,6 +423,33 @@ def main():
         torch.save({"model": T.on_cpu(net.state_dict()), "config": c.__dict__, "state": where()}, run / "final.pt")
     saver.wait()
     for w in writers: w.join()
+    if a.bench:  # is an idle GPU down to feeding it, or to the step itself? The weights are saved; these steps are thrown away
+        b = feeder.next()
+        on = {k: torch.from_numpy(b[k].copy()).to(dev) for k in feed.TENSORS}
+
+        def one():
+            opt.zero_grad(set_to_none=True)
+            loss_of(on)[1].backward()
+            torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+            opt.step()
+        for part, n in (("alone", a.bench), ("profile", 5)):
+            if cuda: torch.cuda.synchronize()
+            t = time.time()
+            if part == "alone":
+                for _ in range(n):
+                    one(); dog.step(200)
+                launched = time.time() - t
+                if cuda: torch.cuda.synchronize()
+                print(f"BENCH alone from {time.strftime('%Y/%m/%d %H:%M:%S', time.localtime(t))} to {time.strftime('%H:%M:%S')}: {n} steps on one batch, "
+                      f"{(time.time() - t) / n * 1000:.1f} ms a step, launched in {launched / n * 1000:.1f}", flush=True)
+            else:
+                from torch.profiler import ProfilerActivity, profile
+                with profile(activities=[ProfilerActivity.CPU] + ([ProfilerActivity.CUDA] if cuda else [])) as prof:
+                    for _ in range(n):
+                        one()
+                (run / "bench-profile.txt").write_text(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=40) + "\n"
+                                                       + (prof.key_averages().table(sort_by="self_cuda_time_total", row_limit=25) if cuda else ""))
+    feeder.close()
     dog.on = False
     (run / "state.json").write_text(json.dumps(dict(**where(), questions=state["questions"], pool_questions=state["pool_questions"], done=done,
                                                     questions_by_kind=state["questions_by_kind"], seconds=dict(before_first_step=round(t_start - T0, 1),

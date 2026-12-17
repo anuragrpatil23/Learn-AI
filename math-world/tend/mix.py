@@ -30,32 +30,13 @@ class Row:
         return self.q[i]
 
 
-class Mix:
-    """The training text in cells. Pools and shares can change while `batches` runs in another thread."""
-    def __init__(self, data, ram=True):
-        base = T.Split(pathlib.Path(data) / "train", ram=ram)
-        self.base, self.n_base = base, base.n
-        diff = np.load(pathlib.Path(data) / "train" / "diff.npy")
-        cell = base.kind.astype(np.uint8) * 3 + diff
-        by_cell = np.argsort(cell, kind="stable").astype(np.uint32)
-        count = np.bincount(cell, minlength=3 * len(base.kinds))
-        ends = np.cumsum(count)
-        self.cells, self.members, probes = [], [], []
-        r = np.random.default_rng(PROBE_SEED)
-        for k, kind in enumerate(base.kinds):
-            for d, name in enumerate(DIFFS):
-                c = 3 * k + d
-                rows = by_cell[ends[c] - count[c]:ends[c]]
-                want = PER_KIND // 3 + (d < PER_KIND % 3)
-                out = np.zeros(len(rows), bool)
-                out[r.choice(len(rows), want, replace=False)] = True
-                probes.append(rows[out])
-                self.cells.append(f"{kind}|{name}")
-                self.members.append(rows[~out])
-        self.probes = np.concatenate(probes).astype(np.int64)
-        self.kinds, self.area_of_kind = list(base.kinds), base.area_of_kind
-        self.pools, self.n = {}, base.n  # name: (first id, tokens, offsets, sep, kind number, probe ids)
-        self.now = self.shares({})
+class Cells:
+    """The cells, their sizes, the pools and the shares: all that training needs to know. The text itself is in Mix,
+    which lives in the process that makes the batches (feed.py)."""
+    def __init__(self, kinds, area_of_kind, cells, sizes, n_base):
+        self.kinds, self.area_of_kind, self.cells, self.sizes = kinds, area_of_kind, list(cells), list(sizes)
+        self.n_base = self.n = n_base
+        self.pools = {}  # name: (first id, tokens, offsets, sep, kind number, probe ids)
 
     def add_pool(self, path):
         """A file from pools.py. Its first 250 questions are its probes and are never practised."""
@@ -66,33 +47,21 @@ class Mix:
         self.pools = {**self.pools, name: (at, z["tokens"], z["offsets"], z["sep"], self.kinds.index(str(z["kind"])),
                                            np.arange(at, at + PER_KIND, dtype=np.int64))}
         self.n += n
-        self.members.append(np.arange(at + PER_KIND, at + n, dtype=np.uint32))
+        self.sizes.append(n - PER_KIND)
         self.cells.append(f"pool:{name}")
 
     def _pool(self, i):
         return next(p for p in self.pools.values() if p[0] <= i < p[0] + len(p[3]))
 
     def question(self, i):
-        i = int(i)
-        if i < self.n_base:
-            return self.base.question(i)
         at, tokens, offsets, *_ = self._pool(i)
         return tokens[offsets[i - at]:offsets[i - at + 1]]
 
-    def _look(self, ids, array, from_pool):
-        ids = np.asarray(ids, np.int64)
-        out = np.empty(len(ids), np.int64)
-        old = ids < self.n_base
-        out[old] = array[ids[old]]
-        for j in np.where(~old)[0]:
-            out[j] = from_pool(self._pool(ids[j]), ids[j])
-        return out
-
     def sep_of(self, ids):
-        return self._look(ids, self.base.sep, lambda p, i: p[3][i - p[0]])
+        return np.array([p[3][i - p[0]] for i in ids for p in [self._pool(i)]], np.int64)
 
     def kind_of(self, ids):
-        return self._look(ids, self.base.kind, lambda p, i: p[4])
+        return np.array([self._pool(i)[4] for i in ids], np.int64)
 
     def shares(self, mix):
         """mix: {"kind" or "kind|difficulty" or "pool:name": number}. For training text the number multiplies the
@@ -103,7 +72,7 @@ class Mix:
             raise ValueError(f"not a kind, a cell or a loaded pool: {wrong}")
         if any(not np.isfinite(v) or v < 0 for v in mix.values()):
             raise ValueError("shares must be zero or more")
-        natural = np.array([0 if c.startswith("pool:") else len(m) for c, m in zip(self.cells, self.members)], float)
+        natural = np.array([0 if c.startswith("pool:") else n for c, n in zip(self.cells, self.sizes)], float)
         w = natural / natural.sum()
         pool = np.zeros(len(w))
         for i, c in enumerate(self.cells):
@@ -115,8 +84,60 @@ class Mix:
             raise ValueError("pools may be at most half of what is read, and the training text cannot be all zero")
         return w / w.sum() * (1 - pool.sum()) + pool
 
+
+class Mix(Cells):
+    """The training text in cells, and the batches drawn from it."""
+    def __init__(self, data, ram=True):
+        base = T.Split(pathlib.Path(data) / "train", ram=ram)
+        self.base = base
+        diff = np.load(pathlib.Path(data) / "train" / "diff.npy")
+        cell = base.kind.astype(np.uint8) * 3 + diff
+        by_cell = np.argsort(cell, kind="stable").astype(np.uint32)
+        count = np.bincount(cell, minlength=3 * len(base.kinds))
+        ends = np.cumsum(count)
+        cells, self.members, probes = [], [], []
+        r = np.random.default_rng(PROBE_SEED)
+        for k, kind in enumerate(base.kinds):
+            for d, name in enumerate(DIFFS):
+                c = 3 * k + d
+                rows = by_cell[ends[c] - count[c]:ends[c]]
+                want = PER_KIND // 3 + (d < PER_KIND % 3)
+                out = np.zeros(len(rows), bool)
+                out[r.choice(len(rows), want, replace=False)] = True
+                probes.append(rows[out])
+                cells.append(f"{kind}|{name}")
+                self.members.append(rows[~out])
+        self.probes = np.concatenate(probes).astype(np.int64)
+        super().__init__(list(base.kinds), base.area_of_kind, cells, map(len, self.members), base.n)
+        self.now = self.shares({})
+
+    def add_pool(self, path):
+        at, known = self.n, len(self.cells)
+        super().add_pool(path)
+        if len(self.cells) > known:
+            self.members.append(np.arange(at + PER_KIND, self.n, dtype=np.uint32))
+
+    def question(self, i):
+        i = int(i)
+        return self.base.question(i) if i < self.n_base else super().question(i)
+
+    def _look(self, ids, array, from_pool):
+        ids = np.asarray(ids, np.int64)
+        out = np.empty(len(ids), np.int64)
+        old = ids < self.n_base
+        out[old] = array[ids[old]]
+        if not old.all():
+            out[~old] = from_pool(ids[~old])
+        return out
+
+    def sep_of(self, ids):
+        return self._look(ids, self.base.sep, super().sep_of)
+
+    def kind_of(self, ids):
+        return self._look(ids, self.base.kind, super().kind_of)
+
     def batches(self, state, batch, seed):
-        """Yields (batch, state after it), drawn by self.now, which may be replaced at any time. state holds each cell's place by name, so pools can come and go."""
+        """Yields (batch, state after it), drawn by self.now, which may be replaced between batches. state holds each cell's place by name, so pools can come and go."""
         places = {c: list(v) for c, v in state.get("places", {}).items()}
         drawn, waiting, order = state.get("drawn", 0), np.zeros(0, np.int64), {}
 

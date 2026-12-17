@@ -263,3 +263,18 @@ Every kind reached these levels by step 27; only add_sub stopped short of its to
 - **A second 20-minute trial** on one H100, same settings with the sampler's cache fixed at 30 GB. It passes only at 80% busy or more, past step 306, with no memory error.
 - **The full run's problem mix:** 10% of problems for sort and 10% for each probability kind, as proposed to him after the trial; the two arithmetic kinds divide the rest, 35% each. Why: those three kinds were 98 to 99% right and took three fifths of the problems. In the code: `--shares` (`SHARES` in rl_job.py), `comparison__sort:0.1+probability__swr_p_level_set:0.1+probability__swr_p_sequence:0.1`. The second trial keeps the even mix.
 - The full run waits for the second trial's numbers and his yes.
+
+## Second Minerva trial: out of memory at step 7 (2026-12-17)
+
+job-ab9ddb, LSF 287638162, code 1ec96e7, folder `.../jobs/2026-12-17_0143-mdl_857d0c`. It ran for under a minute, so there is no busy share and no learning to read. It didn't pass.
+
+- **Cause, an error in the sampler's fix (w-learn-ai-bceb77-rl):** the cache was meant to take 30 GB and took 60. The rotary step hands keys over in float32 even when the model runs in bfloat16, and the block was made in the keys' format. Checked on the laptop: keys float32, values bfloat16.
+- **Also found:** a training pass holds about 0.25 MB a place for the 30M model (measured on the laptop's CPU, so approximate). 2,048 attempts of up to 128 places come to about 66 GB. Trial 1 had room for such a pass only when the sampler's memory happened to be free.
+- **The idle GPU is not explained.** The first trial's notes blamed memory calls. In trial 2 those calls stopped (109 in all, no retries) and sampling took just as long: 1.4 to 2.0 s at steps 2 to 6, against 1.2 to 2.0 s in trial 1. The program's own cost of a decoding pass, 2.6 ms on the laptop, is too small to explain it either.
+
+Changed since, tested on the laptop, not yet run on an H100:
+
+- The cache is kept in bfloat16, at the size asked for, and a test checks that size.
+- A training pass is limited by places (`--micro-places`, 65,536, about 17 GB), not by attempts.
+- Questions with answers of like length are sampled together. Worked out for 4,096 problems in the full run's mix: 47 decoding passes instead of 85, with 8,300 attempts in each instead of 4,600.
+- `--profile-step` times every operation of one step, on the CPU and the GPU (`profile-sampling.txt`, `profile-update.txt`).

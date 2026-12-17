@@ -64,13 +64,17 @@ def shares(net, x, temperature, amp):
     return (s.float() / temperature).log_softmax(-1)
 
 
-def by_length(lens, idx, micro):
-    """Split idx into parts of `micro` with like lengths together, so little of each part is padding. With each part,
-    the length it needs, rounded up to 8."""
-    idx = idx[np.argsort(lens[idx], kind="stable")]
-    for i in range(0, len(idx), micro):
-        part = idx[i:i + micro]
-        yield part, -(-int(lens[part].max()) // 8) * 8
+def by_length(lens, idx, places):
+    """Split idx into parts with like lengths together, so little of each part is padding, and no part holding more than
+    `places` places (attempts times length), which is what sets the memory a pass needs. With each part, the length it
+    needs, rounded up to 8."""
+    idx = idx[np.argsort(-lens[idx], kind="stable")]
+    i = 0
+    while i < len(idx):
+        T = -(-int(lens[idx[i]]) // 8) * 8
+        n = max(1, places // T)
+        yield idx[i:i + n], T
+        i += n
 
 
 def update(net, ref, opt, rows, adv, a, dev, amp, rng):
@@ -81,7 +85,7 @@ def update(net, ref, opt, rows, adv, a, dev, amp, rng):
     lens = np.array([len(p) + len(q) - 1 for p, q in rows])
     Old = torch.zeros_like(On)
     with torch.no_grad():  # the shares before any step, worked out the same way as in training
-        for part, T in by_length(lens, np.arange(n), a.micro):
+        for part, T in by_length(lens, np.arange(n), a.micro_places):
             at = torch.from_numpy(part).to(dev)
             x, y = X[at, :T], Y[at, :T]
             Old[at, :T] = shares(net, x, a.temperature, amp).gather(-1, y[..., None])[..., 0]
@@ -92,7 +96,7 @@ def update(net, ref, opt, rows, adv, a, dev, amp, rng):
         for part in np.array_split(order, max(1, round(n / a.minibatch))):
             opt.zero_grad(set_to_none=True)
             got = torch.zeros(5, device=dev)
-            for mic, T in by_length(lens, part, a.micro):
+            for mic, T in by_length(lens, part, a.micro_places):
                 at = torch.from_numpy(mic).to(dev)
                 x, y, on, A, before = X[at, :T], Y[at, :T], On[at, :T], Adv[at], Old[at, :T]
                 logp = shares(net, x, a.temperature, amp)
@@ -118,6 +122,17 @@ def update(net, ref, opt, rows, adv, a, dev, amp, rng):
             for name, v in zip(("pg_loss", "kl_start", "clipped", "entropy", "kl_step", "grad_norm"), vals):
                 tot[name] += v
     return {k: v / steps for k, v in tot.items()}, steps
+
+
+def write_profile(prof, path, seconds):
+    """Where one part of a step went: the 25 dearest operations by the program's own time, then by the GPU's."""
+    prof.__exit__(None, None, None)
+    rows = prof.key_averages()
+    text = [f"{seconds:.3f} s by the clock (timing every operation slows it down)",
+            rows.table(sort_by="self_cpu_time_total", row_limit=25)]
+    if torch.cuda.is_available():
+        text.append(rows.table(sort_by="self_cuda_time_total", row_limit=25))
+    path.write_text("\n\n".join(text))
 
 
 def gpu_memory():
@@ -167,7 +182,9 @@ def main():
     ap.add_argument("--clip", type=float, default=0.2)
     ap.add_argument("--epochs", type=int, default=1, help="passes over each step's attempts")
     ap.add_argument("--minibatch", type=int, default=4096, help="attempts per optimiser step")
-    ap.add_argument("--micro", type=int, default=2048, help="attempts per forward pass")
+    ap.add_argument("--micro-places", type=int, default=65536, help="places (attempts times length) per forward pass; "
+                    "training holds about 0.25 MB a place for the 30M model, so 17 GB")
+    ap.add_argument("--profile-step", type=int, default=0, help="time every operation of this step and write profile.txt")
     ap.add_argument("--max-grad", type=float, default=1.0)
     ap.add_argument("--start-level", type=int, default=1)
     ap.add_argument("--low", type=float, default=0.3)
@@ -217,15 +234,23 @@ def main():
         state = dict(rl_steps=step, seconds=spent + time.time() - began, start=a.ckpt, kinds=kinds)
         save(out / name, net, config, state, **(dict(opt=opt.state_dict(), levels=levels.state()) if name == "ckpt.pt" else {}))
 
-    probs = s = None
+    probs = s = prof = None
     while step < a.steps and time.time() - began < a.minutes * 60:
         t0 = time.time()
         probs = feed.get(step)
         t1 = time.time()
+        if step + 1 == a.profile_step:
+            acts = [torch.profiler.ProfilerActivity.CPU] + ([torch.profiler.ProfilerActivity.CUDA] if amp else [])
+            prof = torch.profiler.profile(activities=acts)
+            prof.__enter__()
         gen.manual_seed(a.seed * 1_000_003 + step)
         s = Sa.sample(net, [p["prompt"] for p in probs], [p["gold"] for p in probs], a.k, a.temperature, dev,
                       new=a.max_answer, batch=a.sample_batch, cache_gb=a.cache_gb, bf16=amp, gen=gen)
         t2 = time.time()
+        if prof is not None:
+            write_profile(prof, out / "profile-sampling.txt", t2 - t1)
+            prof = torch.profiler.profile(activities=acts)
+            prof.__enter__()
         rate = s["right"].mean(1)
         if step == 0:
             (out / "examples_first.json").write_text(json.dumps(examples(probs, s, kinds, feed.cut.pieces), indent=1))
@@ -245,6 +270,9 @@ def main():
             stats, steps = update(net, ref, opt, rows, adv[where[:, 0], where[:, 1]], a, dev, amp,
                                   np.random.default_rng([a.seed, step]))
         t3 = time.time()
+        if prof is not None:
+            write_profile(prof, out / "profile-update.txt", t3 - t2)
+            prof = None
         step += 1
         line = dict(step=step, reward=round(float(rate.mean()), 4), skipped_all_right=int((rate == 1).sum()),
                     skipped_all_wrong=int((rate == 0).sum()), kept=int(use.sum()), never_ended=int(s["stopped"].sum()),

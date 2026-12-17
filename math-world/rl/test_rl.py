@@ -55,6 +55,18 @@ with torch.no_grad():
         one = one.gather(-1, torch.tensor(g, device=dev)[:, None])[:, 0]
         assert (lp[r][on[r] > 0] - one).abs().max() < 1e-3
 
+# 4b. The cache's memory is what was asked for, and no training pass holds more places than allowed.
+room = Sa.Room()
+room.views(net.c, 8, 50, torch.bfloat16, "cpu", budget=int(1e8 / (net.c.n_layer * 2 * 2)))
+assert abs(sum(t.nbytes for pair in room.strips for t in pair) - 1e8) < 100
+lens = np.random.default_rng(0).integers(10, 120, 3000)
+parts = list(grpo.by_length(lens, np.arange(3000), 20000))
+assert sorted(np.concatenate([p for p, _ in parts]).tolist()) == list(range(3000))
+assert all(len(p) * T <= 20000 and lens[p].max() <= T for p, T in parts)
+cuts = list(Sa.chunks(lens, lens // 5, 16, net.c, 48, 4096, 0.5, 2))
+assert sorted(np.concatenate(cuts).tolist()) == list(range(3000))
+assert all(len(j) * 16 * (lens[j].max() + 48) * net.c.n_layer * 2 * net.c.d * 2 <= 0.5e9 and len(j) * 16 <= 4096 for j in cuts)
+
 # 5. Advantages: mean 0 and spread 1 in kept groups; all-right and all-wrong groups skipped.
 R = np.array([[1, 1, 1, 1], [0, 0, 0, 0], [1, 0, 0, 0]], bool)
 adv, use = grpo.advantages(R)

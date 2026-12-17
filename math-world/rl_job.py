@@ -29,7 +29,7 @@ from score_job import sha256
 
 HERE = pathlib.Path(__file__).resolve().parent
 KEYS = ("CKPT KINDS HELD_OUT SOURCE EXCLUDE STEPS MINUTES PROBLEMS SHARES K TEMPERATURE MAX_ANSWER LR WARM_STEPS WEIGHT_DECAY KL "
-        "CLIP EPOCHS MINIBATCH MICRO MAX_GRAD START_LEVEL LOW HIGH NEED HOLD_LEVELS SAMPLE_BATCH CACHE_GB CKPT_STEPS SEED").split()
+        "CLIP EPOCHS MINIBATCH MICRO_PLACES PROFILE_STEP MAX_GRAD START_LEVEL LOW HIGH NEED HOLD_LEVELS SAMPLE_BATCH CACHE_GB CKPT_STEPS SEED").split()
 DEFAULTS = {"SOURCE": "zone", "KINDS": "all", "EXCLUDE": "data/new_tests/all.jsonl"}
 
 
@@ -94,7 +94,7 @@ def main():
     stop.set()
     sampler.join(timeout=30)
     hasher.join()
-    for name in ("rl_log.jsonl", "config.json", "examples_first.json", "examples.json"):
+    for name in ("rl_log.jsonl", "config.json", "examples_first.json", "examples.json", "profile-sampling.txt", "profile-update.txt"):
         if (out / name).exists():
             shutil.copy(out / name, run_dir / name)
     log = [json.loads(l) for l in (out / "rl_log.jsonl").read_text().splitlines()] if (out / "rl_log.jsonl").exists() else []

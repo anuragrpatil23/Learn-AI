@@ -5,9 +5,10 @@ lengths (evaluate.py groups by exact length, which leaves small batches when the
 positions depend only on distance, so padding on the left, hidden by the mask, changes nothing. Each prompt is read once
 and its cache is copied for its k attempts. Rows that have said <end> leave the batch once they are half of it.
 
+Questions with answers of like length share a batch, so a batch is not kept going by a few long answers.
+
 The attempts' cache lives in memory set aside once and used again by every later call (Room). Before, each call took
-and gave back tens of GB in pieces of ever new sizes; in the first 30M trial sampling was three quarters of a step and
-the H100 was about 40% busy.
+and gave back tens of GB in pieces of ever new sizes, and the first 30M trial ran out of memory in the gaps.
 """
 import time
 
@@ -48,16 +49,22 @@ def squeeze(cache, keep, n, block=1024):
             c[name] = t[:len(keep)]
 
 
-def chunks(lengths, k, c, new, batch, cache_gb, width):
-    """Split questions, longest first, so each chunk's attempts and cache fit. width: bytes per cached number."""
-    order = np.argsort(-np.asarray(lengths), kind="stable")
+def chunks(prompts, answers, k, c, new, batch, cache_gb, width):
+    """Split questions, longest answers first and then longest prompts, so each chunk's attempts and cache fit.
+    prompts, answers: their lengths. width: bytes per cached number."""
+    order = np.lexsort((-np.asarray(prompts), -np.asarray(answers)))
+    places = cache_gb * 1e9 / (c.n_layer * 2 * c.d * width)  # attempts times length
     i = 0
     while i < len(order):
-        P = int(lengths[order[i]])
-        rows = min(batch, int(cache_gb * 1e9 / (c.n_layer * 2 * c.d * width * (P + new))))
-        m = max(1, rows // k)
-        yield order[i:i + m]
-        i += m
+        j, P = i, 0
+        while j < len(order):
+            longest = max(P, int(prompts[order[j]]))
+            rows = (j - i + 1) * k
+            if j > i and (rows > batch or rows * (longest + new) > places):
+                break
+            j, P = j + 1, longest
+        yield order[i:j]
+        i = j
 
 
 @torch.no_grad()
@@ -72,7 +79,7 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
     length, right, stopped = np.zeros((n, k), np.int64), np.zeros((n, k), bool), np.zeros((n, k), bool)
     work = dict(chunks=0, passes=0, read_s=0.0, decode_s=0.0)
     half = bf16 and str(dev).startswith("cuda")
-    for js in chunks([len(p) for p in prompts], k, net.c, new, batch, cache_gb, 2 if half else 4):
+    for js in chunks([len(p) for p in prompts], [len(g) for g in golds], k, net.c, new, batch, cache_gb, 2 if half else 4):
         P, m = max(len(prompts[j]) for j in js), len(js)
         t0 = time.time()
         x, ok = np.zeros((m, P), np.int64), np.zeros((m, P), bool)
@@ -97,7 +104,9 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=half):
             s = net(torch.from_numpy(x).to(dev), mask, cache=cache)[:, -1]
             s = s.repeat_interleave(k, 0)
-            room = ROOM.views(net.c, m * k, P + new, cache[0]["k"].dtype, dev,
+            # in bfloat16 when decoding in it: attention turns keys to bfloat16 anyway, but the rotary step hands them over
+            # in float32, and kept so they took twice the room planned (the second 30M trial ran out of memory)
+            room = ROOM.views(net.c, m * k, P + new, torch.bfloat16 if half else cache[0]["k"].dtype, dev,
                               int(cache_gb * 1e9 / (net.c.n_layer * 2 * (2 if half else 4))) if str(dev).startswith("cuda") else 0)
             for c, (rk, rv) in zip(cache, room):
                 for name, t in (("k", rk), ("v", rv)):

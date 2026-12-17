@@ -9,6 +9,7 @@ Built and tested on the laptop. Anurag approved the trial: "agreed that all 3 is
 His other decisions, through learn-ai-63:
 - The tender may reweight and reorder the data, make more of the same, and make new kinds of question. Answers always come from a rule (the generator or a solver), never from Claude.
 - Practice stops at experiment 4's generator limits, short of DeepMind's extrapolation set.
+- The tender's own compute is `side.py`: scripts on 3 of the training job's 8 cores ("i like this solution. its pretty good"). A service on the training GPU is added only if Minerva's timings show the CPU is too slow, and goes to him first. The login node is for reading and writing files only. Anything like training a sparse autoencoder gets its own short job.
 - The spacing failure doesn't count as noticed by the tender, because its instructions name it.
 
 **The sealed set:** 3,400 questions, sha256 9a45575ce1a720f00198f8ba8679e3f4b53273e042c34dc76253b7e54b7bc44f, frozen 2026-12-17. It is the main measure of general rules. It is kept on the laptop only, and nothing about its contents goes in this repo or to Minerva before the tended run ends. None of its questions is in the training text (all 111,999,888 looked up; 100 of 100 planted ones were found). Every answer was worked out twice, by two methods. Its questions are in the guard's keys, so practice refuses them.

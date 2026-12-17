@@ -82,3 +82,10 @@ job-02dee9, LSF 287640604, code d5174b2, record at dfc0ba7 on exp-002a74. **Busy
 - Experiment 4 found that new batch shapes left its GPU idle, with cuDNN attention; switching that off gave 94 to 95% busy. Not our case in training, but worth using when scoring, where lengths vary.
 
 **The full tended run:** req-b753b9, run folder `/sc/arion/scratch/patila06/learn-ai/runs/tended-30m-1`, EVERY=30000 MINUTES=645, -W 660. About 7.4 hours expected, snapshots about 28 minutes apart.
+
+## The first control, approved (Anurag, 2026-12-17, through learn-ai-63: "yes")
+
+After the tended run ends, the tender's own held-back questions and its probes are asked of experiment 3's plain 30M (mdl-a1161c, `final.pt` and the weights it saved during training), at the steps nearest the tended run's snapshots. No training. Planned on the laptop, from copies in `data/runs/maths-30m-snapshots/` with their sha256 checked against Minerva's, because scratch is purged after about 14 days.
+
+- The plain run saved weights at steps that grow further apart: within 5,000 steps of the tended snapshots up to 120,000, and up to about 20,000 away after 300,000. So besides the nearest step, read the plain run's score between the two steps on either side.
+- Functions were practised from instruction 5 on, after snapshot 5. Leave them out of the held-back count at every snapshot, so that all counts have the same denominator.

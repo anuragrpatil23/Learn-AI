@@ -2,16 +2,16 @@
 
 Takes grpo.py's flags. Makes one batch of problems at the levels the 30M model trains at, then runs each way three times,
 reading the GPU's busy share every 0.1 s, so each part has a share of its own:
-  sampling  as it is now; with attention's plain arithmetic; with keys and values copied together before attention
+  sampling  with new problems each turn, as in training: batches kept to a few sizes (as now), any size (as in the trials),
+            and any size without cuDNN's attention; then the same problems again
   update    as it is now
 Then one sampling and one update are timed operation by operation (profile-sampling.txt, profile-update.txt).
 Writes bench.json. Nothing is trained that is kept.
 """
-import contextlib, json, pathlib, subprocess, sys, threading, time
+import json, pathlib, subprocess, sys, threading, time
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import grpo  # noqa: E402  (also puts math-world on the path)
@@ -42,17 +42,6 @@ class Busy:
         return round(float(np.mean(got)), 1) if got else None
 
 
-@contextlib.contextmanager
-def together():
-    """Keys and values copied into one piece before attention, not read through gaps."""
-    was = F.scaled_dot_product_attention
-    F.scaled_dot_product_attention = lambda q, k, v, **kw: was(q, k.contiguous(), v.contiguous(), **kw)
-    try:
-        yield
-    finally:
-        F.scaled_dot_product_attention = was
-
-
 def main():
     a = grpo.parser().parse_args()
     dev, out = grpo.device(), pathlib.Path(a.out)
@@ -64,15 +53,23 @@ def main():
     levels = Pr.Levels(kinds, source.top, hold=True)
     levels.level = {k: 7 if k == "arithmetic__add_sub_multiple" else source.top(k) for k in kinds}
     feed = Pr.Feed(source, levels, kinds, a.problems, a.seed, shares={x.split(":")[0]: float(x.split(":")[1]) for x in a.shares.split(",") if x})
-    probs = feed._make(0, levels.level)
+    batches = [feed._make(i, levels.level) for i in range(7)]
+    probs = batches[0]
     net, _ = load(a.ckpt, dev)
     ref, _ = load(a.ckpt, dev)
     opt = torch.optim.AdamW(net.parameters(), lr=0.0)  # the model stays as it is, so every turn does the same work
     gen = torch.Generator(device=dev)
     busy, result = Busy(), {}
 
-    def draw():
-        gen.manual_seed(a.seed)
+    turn = [0]
+
+    def fresh():
+        """The next batch, which no earlier turn of this way has met. The last turns say what training would see."""
+        turn[0] += 1
+        return draw(batches[turn[0] % len(batches)], turn[0])
+
+    def draw(probs=batches[0], seed=0):
+        gen.manual_seed(a.seed + seed)
         return Sa.sample(net, [p["prompt"] for p in probs], [p["gold"] for p in probs], a.k, a.temperature, dev,
                          new=a.max_answer, batch=a.sample_batch, cache_gb=a.cache_gb, bf16=amp, gen=gen)
 
@@ -89,20 +86,24 @@ def main():
         (out / "bench.json").write_text(json.dumps(result, indent=1))
         return last
 
-    draw()  # the first turn also takes the memory and starts the GPU up
-    s = timed("sampling", draw)
-    from torch.nn.attention import SDPBackend, sdpa_kernel
-    with sdpa_kernel(SDPBackend.MATH):
-        timed("sampling, plain arithmetic", draw)
-    with together():
-        timed("sampling, copied together", draw)
+    draw()  # takes the memory and starts the GPU up
+    for name, grid, cudnn in (("sampling, few sizes", True, True), ("sampling, any size", False, True),
+                              ("sampling, any size, no cuDNN", False, False), ("sampling, few sizes, no cuDNN", True, False)):
+        Sa.GRID, turn[0] = grid, 0
+        if amp:
+            torch.backends.cuda.enable_cudnn_sdp(cudnn)
+        timed(name, fresh, turns=6)
+    Sa.GRID = True
+    if amp:
+        torch.backends.cuda.enable_cudnn_sdp(True)
+    s = timed("sampling, few sizes, the same problems again", draw)
     adv, use = grpo.advantages(s["right"])
     rows, where = grpo.rows_of(probs, s, use)
     train = lambda: grpo.update(net, ref, opt, rows, adv[where[:, 0], where[:, 1]], a, dev, amp, np.random.default_rng(0))
     timed("update", train)
     result["attempts_trained_on"] = len(rows)
     acts = [torch.profiler.ProfilerActivity.CPU] + ([torch.profiler.ProfilerActivity.CUDA] if amp else [])
-    for name, run in (("sampling", draw), ("update", train)):
+    for name, run in (("sampling", fresh), ("update", train)):
         prof = torch.profiler.profile(activities=acts)
         prof.__enter__()
         t = time.time()

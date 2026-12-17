@@ -7,6 +7,10 @@ and its cache is copied for its k attempts. Rows that have said <end> leave the 
 
 Questions with answers of like length share a batch, so a batch is not kept going by a few long answers.
 
+Batches keep to a few sizes (GRID): attempts are filled up to a round number with rows that count as finished, and lengths
+to a multiple of 16 that the mask hides. The H100's attention (cuDNN) seems to be set up anew for each size it has not met,
+and in training nearly every pass was a new one.
+
 The attempts' cache lives in memory set aside once and used again by every later call (Room). Before, each call took
 and gave back tens of GB in pieces of ever new sizes, and the first 30M trial ran out of memory in the gaps.
 """
@@ -16,6 +20,20 @@ import numpy as np
 import torch
 
 END, PAD = 1, 0
+
+
+GRID = True
+
+
+def even_rows(r):
+    """The next round number of attempts: powers of two up to 1,024, then multiples of 1,024."""
+    if not GRID:
+        return r
+    return max(64, 1 << (r - 1).bit_length()) if r <= 1024 else -(-r // 1024) * 1024
+
+
+def even_length(t):
+    return -(-t // 16) * 16 if GRID else t
 
 
 class Room:
@@ -30,7 +48,7 @@ class Room:
         if need > self.size or self.strips[0][0].dtype != dtype or self.strips[0][0].device.type != torch.device(dev).type:
             self.strips = []  # given back before the larger one is taken
             self.size = max(need, budget)
-            self.strips = [[torch.empty(self.size, dtype=dtype, device=dev) for _ in "kv"] for _ in range(c.n_layer)]
+            self.strips = [[torch.zeros(self.size, dtype=dtype, device=dev) for _ in "kv"] for _ in range(c.n_layer)]
         return [tuple(t[:need].view(shape) for t in pair) for pair in self.strips]
 
 
@@ -59,8 +77,8 @@ def chunks(prompts, answers, k, c, new, batch, cache_gb, width):
         j, P = i, 0
         while j < len(order):
             longest = max(P, int(prompts[order[j]]))
-            rows = (j - i + 1) * k
-            if j > i and (rows > batch or rows * (longest + new) > places):
+            rows = even_rows((j - i + 1) * k)
+            if j > i and (rows > batch or rows * even_length(even_length(longest) + new) > places):
                 break
             j, P = j + 1, longest
         yield order[i:j]
@@ -80,13 +98,15 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
     work = dict(chunks=0, passes=0, read_s=0.0, decode_s=0.0)
     half = bf16 and str(dev).startswith("cuda")
     for js in chunks([len(p) for p in prompts], [len(g) for g in golds], k, net.c, new, batch, cache_gb, 2 if half else 4):
-        P, m = max(len(prompts[j]) for j in js), len(js)
+        P, real = even_length(max(len(prompts[j]) for j in js)), len(js)
+        m = -(-even_rows(real * k) // k)  # the last m - real prompts only fill the batch up
         t0 = time.time()
         x, ok = np.zeros((m, P), np.int64), np.zeros((m, P), bool)
         for r, j in enumerate(js):
             p = prompts[j]
             x[r, P - len(p):], ok[r, P - len(p):] = p, True
-        even = bool(ok.all())
+        x[real:], ok[real:] = x[0], ok[0]
+        even = bool(ok.all()) and not GRID
         ok = torch.from_numpy(ok).to(dev)
         mask = None
         if not even:  # a pad place sees itself, or its row of shares would be 0/0
@@ -106,33 +126,42 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
             s = s.repeat_interleave(k, 0)
             # in bfloat16 when decoding in it: attention turns keys to bfloat16 anyway, but the rotary step hands them over
             # in float32, and kept so they took twice the room planned (the second 30M trial ran out of memory)
-            room = ROOM.views(net.c, m * k, P + new, torch.bfloat16 if half else cache[0]["k"].dtype, dev,
+            room = ROOM.views(net.c, m * k, even_length(P + new), torch.bfloat16 if half else cache[0]["k"].dtype, dev,
                               int(cache_gb * 1e9 / (net.c.n_layer * 2 * (2 if half else 4))) if str(dev).startswith("cuda") else 0)
             for c, (rk, rv) in zip(cache, room):
                 for name, t in (("k", rk), ("v", rv)):
                     t.view(m, k, *t.shape[1:])[:, :, :, :P] = c[name][:, None, :, :P]
                     c[name] = t
-            seen = torch.cat([ok, ok.new_ones(m, new)], 1).repeat_interleave(k, 0)
+            seen = torch.cat([ok, ok.new_zeros(m, even_length(P + new) - P)], 1).repeat_interleave(k, 0)
             rows = torch.arange(m * k, device=dev)
             out = torch.full((m * k, new), PAD, dtype=torch.long, device=dev)
             nxt = pick(s)
             out[:, 0] = nxt
             done = nxt == END
+            done[real * k:] = True
             t1 = None
             for t in range(1, new):
                 left = len(rows) - int(done.sum())
                 t1 = t1 or time.time()  # after the first wait for the GPU, so reading's time is its own
                 if left == 0:
                     break
-                if left <= len(rows) // 2:
+                size = even_rows(left)
+                if size <= len(rows) // 2:
                     keep = (~done).nonzero()[:, 0]
+                    if size > left:  # finished rows stay to fill the batch up
+                        keep = torch.cat([keep, done.nonzero()[:size - left, 0]]).sort().values
                     rows, nxt, done, seen = rows[keep], nxt[keep], done[keep], seen[keep]
                     squeeze(cache, keep, P + t - 1)
-                s = net(nxt[:, None], None if even else seen[:, None, None, :P + t], cache=cache, start=P + t - 1)[:, -1]
+                seen[:, P + t - 1] = True
+                upto = even_length(P + t)
+                for c in cache:
+                    c["upto"] = upto
+                s = net(nxt[:, None], None if even else seen[:, None, None, :upto], cache=cache, start=P + t - 1)[:, -1]
                 nxt = torch.where(done, PAD, pick(s))
                 out[rows, t] = nxt
                 done |= nxt == END
                 work["passes"] += 1
+        out, m = out[:real * k], real
         g = np.full((m, new), PAD, np.int64)
         for r, j in enumerate(js):
             g[r, :min(new, len(golds[j]))] = golds[j][:new]

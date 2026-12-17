@@ -1,0 +1,19 @@
+[W1217 01:08:09.654394019 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3724541952 bytes (free: 2433679360, total: 85017493504).
+[W1217 01:08:17.601510284 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3762290688 bytes (free: 2790195200, total: 85017493504).
+[W1217 01:11:23.411135992 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3772776448 bytes (free: 3148808192, total: 85017493504).
+[W1217 01:16:26.734472962 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1887436800 bytes (free: 164560896, total: 85017493504).
+[W1217 01:21:05.337672593 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1881145344 bytes (free: 686751744, total: 85017493504).
+[W1217 01:21:05.417778073 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1881145344 bytes (free: 1324285952, total: 85017493504).
+Traceback (most recent call last):
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/grpo.py", line 262, in <module>
+    main()
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/grpo.py", line 215, in main
+    s = Sa.sample(net, [p["prompt"] for p in probs], [p["gold"] for p in probs], a.k, a.temperature, dev,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/scratch/patila06/venvs/learn-ai-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sc/arion/work/patila06/PersonalGit/Learn-AI-rl/math-world/rl/sample.py", line 61, in sample
+    c["k"], c["v"] = c["k"].repeat_interleave(k, 0), c["v"].repeat_interleave(k, 0)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.75 GiB. GPU 0 has a total capacity of 79.18 GiB of which 1.23 GiB is free. Including non-PyTorch memory, this process has 77.94 GiB memory in use. Of the allocated memory 51.87 GiB is allocated by PyTorch, and 24.32 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

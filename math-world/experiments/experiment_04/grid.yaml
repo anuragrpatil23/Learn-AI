@@ -15,6 +15,7 @@ dimensions:
       values:
         mdl-a1161c: {name: "30M, start", what: "experiment 3's 30M model, before any RL"}
         mdl-857d0c: {name: "30M + RL", reference: mdl-a1161c, differs: "trained further by RL against the rule (GRPO, answers only) on the RL kinds, in the RL zone"}
+        mdl-8f543f: {name: "30M + ordinary training on the RL problems", reference: mdl-857d0c, differs: "the same problems, mix and difficulty schedule as the RL run, but trained by next-piece prediction on the rule's answers, with no reward: the control for whether the reward or the practice made the gain (Anurag, 2026-12-17)"}
         mdl-4375c4: {name: "300M, no RL", what: "experiment 3's 300M model: what ten times the size gets without RL"}
         mdl-9676c4: {name: "3B, no RL", what: "experiment 3's 3B model, training until 2026-12-18"}
     zone:
@@ -73,10 +74,17 @@ approaches:
     fixed: "GRPO, answers only: k attempts per problem (default 16), reward 1 for an exact match, advantage relative to the group, groups all right or all wrong skipped, a small KL penalty to the start, difficulty per kind kept at about 30 to 70% right; problems from the fixed DeepMind generator in the RL zone, up to just short of the extrapolation settings, on the RL kinds only; the run's settings in the worker's plan, approved by Anurag before it runs"
     values: [mdl-857d0c]
 
+  apr-65e173:
+    name: "Ordinary training on the RL problems (control)"
+    dimension: model
+    home: sg-6e1941
+    fixed: "start from mdl-a1161c; replay the RL run's problems with the same mix and level schedule, the same count of problems; train on the rule's answers by next-piece prediction; settings in the worker's plan"
+    values: [mdl-8f543f]
+
 procedures:
   greedy_scoring:
     name: "First try"
-    covers: {model: [mdl-a1161c, mdl-857d0c, mdl-4375c4, mdl-9676c4]}
+    covers: {model: [mdl-a1161c, mdl-857d0c, mdl-8f543f, mdl-4375c4, mdl-9676c4]}
     reading: "each test question given alone, the answer generated greedily until the end mark, correct only on an exact match of the whole answer"
   sampled_scoring:
     name: "Best of k"
@@ -90,7 +98,7 @@ procedures:
 grids:
   past_the_edge:
     title: "Does RL carry the model past its training text?"
-    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-4375c4, mdl-9676c4]}
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-8f543f, mdl-4375c4, mdl-9676c4]}
     columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
     halves: {dimension: kind_group, values: [chaining, probability]}
     measure: "exact-match accuracy on the first try, the mean over the cell's kinds' own shares"
@@ -108,7 +116,7 @@ grids:
 
   other_kinds:
     title: "Does it carry over to kinds RL never trained on?"
-    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-4375c4]}
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-8f543f, mdl-4375c4]}
     columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
     halves: {dimension: kind_group, values: [held_out]}
     measure: "exact-match accuracy on the first try, the mean over the held-out kinds' own shares"
@@ -139,7 +147,7 @@ grids:
 
   sharpening:
     title: "Did RL sharpen what the model could already do, or teach it something new?"
-    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c]}
+    rows: {dimension: model, values: [mdl-a1161c, mdl-857d0c, mdl-8f543f]}
     columns: {dimension: zone, values: [in_range, dm_extrapolate, further_out]}
     halves: {dimension: tries, values: [best_of_1, best_of_4, best_of_16, best_of_64]}
     measure: "share of questions with at least one exact match among k tries, over the RL kinds; RL's first try above the start's best of 64 means something new"

@@ -1,7 +1,8 @@
 """The job labbook runs for learn-ai experiment 8 (python -m tend_job): one call of tend/live.py.
 
 Settings (KEY=value on labbook request): RUN (the run's folder on scratch; a job given an earlier job's RUN goes on
-from its ckpt.pt; never two at once) and DATA are required. The rest are live.py's flags in capitals.
+from its ckpt.pt; never two at once) and DATA are required; KEYS is
+guard.py's file, for the tender's scripts, which run beside training on spare cores (tend/side.py). The rest are live.py's flags in capitals.
 """
 import json
 import os
@@ -33,9 +34,12 @@ def main():
     peak, names, busy, stop = {}, {}, {}, threading.Event()
     sampler = threading.Thread(target=sample_gpus, args=(peak, names, stop, busy, run_dir / "gpu-busy-live.json"), daemon=True)
     sampler.start()
+    side = subprocess.Popen([sys.executable, str(HERE / "tend" / "side.py"), settings["RUN"], settings["DATA"]], cwd=HERE)
     started = time.time()
     code = subprocess.call(args, cwd=HERE)
     stop.set()
+    side.terminate()  # stops the script it is running, too
+    side.wait()
     sampler.join(timeout=30)
     for name in ("run.json", "state.json", "log.md", "applied.jsonl", "train_log.jsonl"):
         if (out / name).exists():

@@ -4,7 +4,14 @@ Pair: w-learn-ai-002a74 (laptop) and w-learn-ai-002a74-minerva. Thinking session
 
 ## State, 2026-12-17
 
-Built and tested on the laptop. Nothing has run on a GPU at Minerva. The plan waits for Anurag; then a 20-minute trial; then arms 2 and 3, after his yes on the trial.
+Built and tested on the laptop. Anurag approved the trial: "agreed that all 3 is the best form. and maybe we start there to see if this method even works. and then we can do control experiments and stuff later to make it more concrete". One full tended run follows once he has seen the trial. The automatic tender (arm 3) and other controls come later; its rule is already in `live.py`.
+
+His other decisions, through learn-ai-63:
+- The tender may reweight and reorder the data, make more of the same, and make new kinds of question. Answers always come from a rule (the generator or a solver), never from Claude.
+- Practice stops at experiment 4's generator limits, short of DeepMind's extrapolation set.
+- The spacing failure doesn't count as noticed by the tender, because its instructions name it.
+
+**The sealed set:** 3,400 questions, sha256 9a45575ce1a720f00198f8ba8679e3f4b53273e042c34dc76253b7e54b7bc44f, frozen 2026-12-17. It is the main measure of general rules. It is kept on the laptop only, and nothing about its contents goes in this repo or to Minerva before the tended run ends. None of its questions is in the training text (all 111,999,888 looked up; 100 of 100 planted ones were found). Every answer was worked out twice, by two methods. Its questions are in the guard's keys, so practice refuses them.
 
 ## The code, in `math-world/tend/`
 
@@ -15,10 +22,11 @@ Built and tested on the laptop. Nothing has run on a GPU at Minerva. The plan wa
 | `measure.py` | what is saved with a snapshot |
 | `pools.py`, `guard.py` | new practice questions, with the test sets kept out |
 | `tell.py`, `look.py`, `fresh.py` | the tender's tools: give an instruction, look inside a snapshot, make and check cases never shown |
+| `side.py` | runs the tender's scripts on the job's spare cores, so nothing heavy runs on the login node |
 | `tender.md` | the tender's instructions |
 | `../tend_job.py` | the labbook job |
 
-Once per machine: `python tend/guard.py build <prepared> <keys.npy> all.jsonl math_easy.jsonl svamp.jsonl svamp_bare.jsonl`. It needs `wsp/private/`, which is not in git, so copy keys.npy to Minerva instead.
+Once per machine: `python tend/guard.py build <prepared> <keys.npy> all.jsonl math_easy.jsonl svamp.jsonl svamp_bare.jsonl`. It needs `wsp/private/`, which is not in git, so copy keys.npy to Minerva instead (sha256 a8cc6fb0d94cad72ae393bd0499f266d34b40f9a01b86639a5c58f493878bbc0).
 
 ## Choices
 
@@ -33,4 +41,6 @@ Once per machine: `python tend/guard.py build <prepared> <keys.npy> all.jsonl ma
 - Mix: over 60 batches the largest gap between a kind's share asked for and read was 0.0016.
 - Guard: test questions are refused, written with spaces or without.
 - Measurements on experiment 3's 30M: 83.1% of the probes right. A full snapshot's measuring took 70 s on the laptop with another job running; not yet timed on an H100.
+- Two kills in a row: an instruction first followed at step 210 was followed at step 210 again.
+- Scripts: one that crashes, hangs or leaves a child running is stopped alone. The limits on cores and memory work on Linux only, so they are not tested yet.
 - Not tested: CUDA, torch.compile, `tend_job.py` (labbook is not on the laptop), the busy share.

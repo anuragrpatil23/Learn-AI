@@ -1,18 +1,20 @@
 """Make a pool of new questions for a run (learn-ai experiment 8).
 
-  from pools import respace, zone, rows, save
-  save(RUN, "tight_sums", respace(DATA, "arithmetic__add_or_sub", tight, 200_000, seed=1), keys)
-  save(RUN, "long_sums", zone("arithmetic__add_sub_multiple", 7, 200_000, seed=1), keys)
+  from pools import respace, reword, zone, solved, save, longest_numbers
+  save(RUN, "a_name", respace(DATA, "arithmetic__mixed", change, 200_000, seed=1), KEYS, "why", longest_numbers(DATA))
 
-A pool is a list of (question, answer, kind). Three ways to get one:
-  respace(...)  training questions rewritten by a function that changes the question's text and not its answer
+The tender chooses the questions; a rule gives the answers, never the tender. Four ways to make a pool:
+  respace(...)  training questions with their spaces changed; the generator's own answers
+  reword(...)   training questions in other words, with the same numbers; the generator's own answers. Changing what is
+                asked is the one mistake it can't catch, so read the 10 examples
   zone(...)     DeepMind's generator at the levels of rl_env/zone.py, which stop below the extrapolation set
-  rows(...)     a jsonl of {question, answer, kind} that the tender's own script worked out
+  solved(...)   questions of the tender's own, each answered by a function that works it out (fresh.worked_out for sums);
+                the function's text is kept in <pool>.json
 `save` refuses or drops: a question in a test set, with its spaces or without them (guard.py); one longer than the
 training text's longest (187 pieces); numbers, signs or letters beyond what the rules allow (too_far). What was dropped
 is counted in <pool>.json, beside 10 examples.
 """
-import collections, json, pathlib, re, sys
+import collections, inspect, json, pathlib, re, sys
 
 import numpy as np
 
@@ -56,6 +58,13 @@ def training_rows(data, kind, n, seed):
         yield "".join(PIECES[j] for j in t[:c]), "".join(PIECES[j] for j in t[c + 1:-1])
 
 
+class Items(list):
+    """(question, answer, kind) rows that remember where their answers came from."""
+    def __init__(self, rows, source):
+        super().__init__(rows)
+        self.source = source
+
+
 def respace(data, kind, change, n, seed):
     out = []
     for q, a in training_rows(data, kind, n, seed):
@@ -65,16 +74,30 @@ def respace(data, kind, change, n, seed):
         if "".join(new.split()) != "".join(q.split()):
             raise SystemExit(f"respace may only change spaces: {q!r} became {new!r}")
         out.append((new, a, kind))
-    return out
+    return Items(out, "the generator's, spaces changed")
+
+
+def reword(data, kind, change, n, seed):
+    digits = lambda t: sorted(re.findall(r"\d+", t))
+    out = []
+    for q, a in training_rows(data, kind, n, seed):
+        new = change(q)
+        if new is None or new == q:
+            continue
+        if digits(new) != digits(q):
+            raise SystemExit(f"reword must keep the numbers: {q!r} became {new!r}")
+        out.append((new, a, kind))
+    return Items(out, "the generator's, question reworded")
 
 
 def zone(kind, level, n, seed):
     import zone as Z
-    return [(p["question"], p["answer"], kind) for p in Z.generate(kind, level, n, seed)]
+    return Items([(p["question"], p["answer"], kind) for p in Z.generate(kind, level, n, seed)], f"the generator, {kind} level {level}")
 
 
-def rows(path):
-    return [(r["question"], r["answer"], r["kind"]) for r in map(json.loads, open(path))]
+def solved(questions, kind, solve):
+    """questions: [(text, what solve needs)], such as ("Let x = 4+3. What is x?", "4+3"). solve(that) gives the answer."""
+    return Items([(q, str(solve(x)), kind) for q, x in questions], "worked out by:\n" + inspect.getsource(solve))
 
 
 def longest_numbers(data):
@@ -97,6 +120,8 @@ def save(run, name, items, keys, why, longest):
     """longest: longest_numbers(data). Writes <run>/pools/<name>.npz and <name>.json."""
     if not re.fullmatch(r"[a-z0-9_]+", name):
         raise SystemExit("a pool's name is small letters, digits and _")
+    if not isinstance(items, Items):
+        raise SystemExit("a pool comes from respace, reword, zone or solved, so that its answers come from a rule")
     d = pathlib.Path(run) / "pools"
     d.mkdir(parents=True, exist_ok=True)
     if (d / f"{name}.npz").exists():
@@ -126,6 +151,6 @@ def save(run, name, items, keys, why, longest):
              offsets=np.concatenate([[0], np.cumsum([len(t) for t, *_ in kept])]).astype(np.int64),
              sep=np.array([c for _, c, *_ in kept], np.int16))
     (d / f"{name}.txt").write_text("\n".join(q for *_, q, _ in kept))
-    note = dict(name=name, kind=kind, why=why, questions=len(kept), dropped=dict(dropped), examples=[(q, a) for *_, q, a in kept[:10]])
+    note = dict(name=name, kind=kind, why=why, answers_from=items.source, questions=len(kept), dropped=dict(dropped), examples=[(q, a) for *_, q, a in kept[:10]])
     (d / f"{name}.json").write_text(json.dumps(note, indent=1))
     return note

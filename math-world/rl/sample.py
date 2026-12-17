@@ -67,18 +67,19 @@ def squeeze(cache, keep, n, block=1024):
             c[name] = t[:len(keep)]
 
 
-def chunks(prompts, answers, k, c, new, batch, cache_gb, width):
+def chunks(prompts, answers, k, c, new, batch, cache_gb, width, tight=False):
     """Split questions, longest answers first and then longest prompts, so each chunk's attempts and cache fit.
-    prompts, answers: their lengths. width: bytes per cached number."""
+    prompts, answers: their lengths. width: bytes per cached number. tight: room only for the longest right answer."""
     order = np.lexsort((-np.asarray(prompts), -np.asarray(answers)))
     places = cache_gb * 1e9 / (c.n_layer * 2 * c.d * width)  # attempts times length
     i = 0
     while i < len(order):
         j, P = i, 0
+        room = min(new, int(answers[order[i]])) if tight else new
         while j < len(order):
             longest = max(P, int(prompts[order[j]]))
             rows = even_rows((j - i + 1) * k)
-            if j > i and (rows > batch or rows * even_length(even_length(longest) + new) > places):
+            if j > i and (rows > batch or rows * even_length(even_length(longest) + room) > places):
                 break
             j, P = j + 1, longest
         yield order[i:j]
@@ -86,8 +87,12 @@ def chunks(prompts, answers, k, c, new, batch, cache_gb, width):
 
 
 @torch.no_grad()
-def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache_gb=24, bf16=False, gen=None):
+def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache_gb=24, bf16=False, gen=None,
+           tight=False):
     """prompts, golds: lists of piece ids (a prompt ends with <sep>, a gold with <end>). temperature 0 is greedy.
+
+    tight: stop each batch at its longest right answer. An attempt still writing then cannot match exactly, so `right` is
+    the same; `stopped` then only says that it was cut there.
 
     Returns tokens (n, k, new; PAD after <end>), length (n, k; <end> counted), right (n, k; every piece and <end>
     match), stopped (n, k; never said <end> within `new` pieces, which counts as wrong), and work: the chunks, the decoding
@@ -97,7 +102,9 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
     length, right, stopped = np.zeros((n, k), np.int64), np.zeros((n, k), bool), np.zeros((n, k), bool)
     work = dict(chunks=0, passes=0, read_s=0.0, decode_s=0.0)
     half = bf16 and str(dev).startswith("cuda")
-    for js in chunks([len(p) for p in prompts], [len(g) for g in golds], k, net.c, new, batch, cache_gb, 2 if half else 4):
+    whole = new
+    for js in chunks([len(p) for p in prompts], [len(g) for g in golds], k, net.c, whole, batch, cache_gb, 2 if half else 4, tight):
+        new = min(whole, max(len(golds[j]) for j in js)) if tight else whole
         P, real = even_length(max(len(prompts[j]) for j in js)), len(js)
         m = -(-even_rows(real * k) // k)  # the last m - real prompts only fill the batch up
         t0 = time.time()
@@ -170,7 +177,7 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
         hit = (out.view(m, k, new) == g[:, None]).all(-1) & fits[:, None]
         ended = (out == END).any(-1)
         L = torch.where(ended, (out == END).int().argmax(-1) + 1, new)
-        tokens[js] = out.view(m, k, new).cpu().numpy()
+        tokens[js, :, :new] = out.view(m, k, new).cpu().numpy()
         length[js] = L.view(m, k).cpu().numpy()
         right[js] = hit.cpu().numpy()
         stopped[js] = (~ended).view(m, k).cpu().numpy()

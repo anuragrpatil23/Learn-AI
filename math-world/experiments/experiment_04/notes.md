@@ -345,3 +345,9 @@ Every kind is now at its top level, and add_sub is about to leave the 30 to 70% 
 - **A second diagnosis job** (one H100, under 10 minutes), with new problems each turn, with and without the change to batch sizes.
 - **Then the full run, 400 steps, with his mix,** only if sampling (with the change) and the update are both above 85% busy. The busy share is checked at 10 minutes, and the run is stopped if it is under 80%. If the diagnosis is under 85%, the run doesn't start.
 - Scoring trial 4's weights is not approved yet.
+
+### Approved by Anurag (2026-12-17, via learn-ai-63): scoring trial 4's weights
+
+One job on one H100, about 20 minutes at most, KIND=trial, never a result cell: the weights of step 221 against the 30M start. Questions per kind: 5,000 in range and 5,000 from DeepMind's extrapolation set for the RL kinds, all 2,000 further out, and 1,000 for each held-out kind (in range and extrapolation), so about 70,000 questions with 64 attempts each, for both models.
+
+For this, `score.py` can narrow a set (`interpolate@rl:5000`), and it counts new answers both ways: `new` is right on the RL model's first try where the start never was in 64 tries or greedily; `gone` is the reverse, which shows how much of `new` could be luck. Sampled attempts stop at the longest right answer of their batch. An attempt still writing then can't match exactly, so no verdict changes (tested). First tries still run to 100 pieces.

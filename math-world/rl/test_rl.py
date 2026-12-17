@@ -44,6 +44,14 @@ for r, j in enumerate((a, b)):
     print(f"first piece, prompt of {len(prompts[j])}: largest gap in share {np.abs(want - got).max():.4f}")
     assert np.abs(want - got).max() < 0.02
 
+# 3b. Stopping each batch at its longest right answer changes no verdict.
+some = [int(j) for j in np.random.default_rng(1).choice(2000, 300, replace=False)]
+runs = []
+for tight in (False, True):
+    gen = torch.Generator(device=dev); gen.manual_seed(2)
+    runs.append(Sa.sample(net, [prompts[j] for j in some], [golds[j] for j in some], 1, 0, dev, gen=gen, tight=tight)["right"])
+assert (runs[0] == runs[1]).all() and 0 < runs[0].mean() < 1
+
 # 4. Log shares in training (padded right) equal those of the question read alone.
 rows2 = [(prompts[a], golds[a]), (prompts[b], golds[b])]
 x, y, on = grpo.stack(rows2, dev)

@@ -23,6 +23,11 @@ import model as Mo  # noqa: E402
 from evaluate import load  # noqa: E402
 
 
+def cores():
+    """The cores this job may use. os.cpu_count() gives the whole node's (96 on Minerva, where a job is bound to its own 8)."""
+    return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+
+
 def device():
     return "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
@@ -200,6 +205,8 @@ def main():
     dev = device()
     amp = dev == "cuda"
     torch.set_float32_matmul_precision("high")
+    threads_before = torch.get_num_threads()
+    torch.set_num_threads(min(2, cores()))  # the arithmetic is on the GPU; the generator's processes need the cores
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     source = Pr.StandIn() if a.source == "standin" else Pr.Generator(a.source)
@@ -224,7 +231,8 @@ def main():
         levels.load(s["levels"])
         step, spent = s["state"]["rl_steps"], s["state"]["seconds"]
         print(f"resumed at step {step}", flush=True)
-    (out / "config.json").write_text(json.dumps(dict(vars(a), device=dev, excluded_questions=len(exclude),
+    (out / "config.json").write_text(json.dumps(dict(vars(a), device=dev, cores=cores(), torch_threads=torch.get_num_threads(),
+                                                     torch_threads_by_default=threads_before, excluded_questions=len(exclude),
                                                      params=net.params()), indent=1))
     log = open(out / "rl_log.jsonl", "a")
     gen = torch.Generator(device=dev)

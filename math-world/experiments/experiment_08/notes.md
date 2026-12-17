@@ -78,7 +78,7 @@ job-02dee9, LSF 287640604, code d5174b2, record at dfc0ba7 on exp-002a74. **Busy
 
 - On the GPU a step takes 56.4 ms, with 0.18 ms between steps. One batch kept on the GPU gave 56.2 ms, so feeding costs almost nothing now. Making batches in the training program was the cause.
 - Loss at step 3,500 was 0.8617, against 0.8583 and 0.8594 before. That is noise: the three jobs read the same pieces at every logged step, the separate process gives the same batches as a direct draw (80 of 80), and the mean loss over steps 2,000 to 3,800 is 0.8789, 0.8793 and 0.8786.
-- mem=64000 in project.env reserves about 500 GB, since LSF multiplies it by the 8 slots (cc-minerva). Whether the kill limit is per job or per slot is not known, so a lower value waits for a later trial.
+- mem=64000 in project.env is for the whole job, 64 GB, as experiment 3's notes say; we peak at about 17. An earlier reading, that LSF multiplies it by the slots, was withdrawn by cc-minerva: an 8-slot job that asked for 32000 was granted 32,000 MB in all.
 - Experiment 4 found that new batch shapes left its GPU idle, with cuDNN attention; switching that off gave 94 to 95% busy. Not our case in training, but worth using when scoring, where lengths vary.
 
 **The full tended run:** req-b753b9, run folder `/sc/arion/scratch/patila06/learn-ai/runs/tended-30m-1`, EVERY=30000 MINUTES=645, -W 660. About 7.4 hours expected, snapshots about 28 minutes apart.

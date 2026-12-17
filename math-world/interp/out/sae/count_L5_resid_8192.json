@@ -1,0 +1,40 @@
+{
+ "name": "L5_resid_8192",
+ "features": 8192,
+ "live": 8190,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.001,
+  0.001,
+  0.002,
+  0.004,
+  0.008
+ ],
+ "best_neuron_correlation": [
+  0.093,
+  0.153,
+  0.243,
+  0.371,
+  0.538
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 33,
+  "0.8": 102,
+  "0.7": 259,
+  "0.5": 1002
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 23,
+  "0.8": 88,
+  "0.7": 219,
+  "0.5": 691
+ },
+ "closest_other_feature_cos": [
+  0.191,
+  0.209,
+  0.241,
+  0.29,
+  0.357
+ ]
+}

@@ -10,6 +10,11 @@
   "average": 1.2973,
   "kept": 0.9935
  },
+ "L1_mlp_8192": {
+  "rebuilt": 0.7279,
+  "average": 1.2973,
+  "kept": 0.9979
+ },
  "L1_resid_1024": {
   "rebuilt": 0.7564,
   "average": 5.738,
@@ -19,6 +24,11 @@
   "rebuilt": 0.7322,
   "average": 5.738,
   "kept": 0.9989
+ },
+ "L1_resid_8192": {
+  "rebuilt": 0.7304,
+  "average": 5.738,
+  "kept": 0.9993
  },
  "L5_mlp_2048": {
   "rebuilt": 0.7299,
@@ -30,6 +40,11 @@
   "average": 0.7643,
   "kept": 0.9456
  },
+ "L5_mlp_8192": {
+  "rebuilt": 0.7288,
+  "average": 0.7643,
+  "kept": 0.9444
+ },
  "L5_resid_1024": {
   "rebuilt": 0.8024,
   "average": 4.4989,
@@ -39,6 +54,11 @@
   "rebuilt": 0.7485,
   "average": 4.4989,
   "kept": 0.9942
+ },
+ "L5_resid_8192": {
+  "rebuilt": 0.7408,
+  "average": 4.4989,
+  "kept": 0.9962
  },
  "L8_mlp_2048": {
   "rebuilt": 0.7319,
@@ -50,6 +70,11 @@
   "average": 0.9057,
   "kept": 0.9826
  },
+ "L8_mlp_8192": {
+  "rebuilt": 0.7292,
+  "average": 0.9057,
+  "kept": 0.986
+ },
  "L8_resid_1024": {
   "rebuilt": 0.747,
   "average": 4.5904,
@@ -59,5 +84,10 @@
   "rebuilt": 0.7367,
   "average": 4.5904,
   "kept": 0.9974
+ },
+ "L8_resid_8192": {
+  "rebuilt": 0.735,
+  "average": 4.5904,
+  "kept": 0.9978
  }
 }

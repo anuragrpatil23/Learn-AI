@@ -40,6 +40,25 @@
   },
   {
    "layer": 1,
+   "site": "mlp",
+   "size": 8192,
+   "control": "",
+   "explained": 0.975,
+   "live": 7728,
+   "dead": 464,
+   "on_one_neuron": 0.007,
+   "over_10_neurons": 0.912,
+   "over_100_neurons": 0.434,
+   "median_spread": 83.7,
+   "neurons_for_half_median": 59,
+   "neurons_with_own_feature": 51,
+   "match_neuron_0.9": 134,
+   "match_neuron_0.7": 1526,
+   "labelled_0.7": null,
+   "loss_kept": 0.9979
+  },
+  {
+   "layer": 1,
    "site": "resid",
    "size": 1024,
    "control": "",
@@ -63,6 +82,19 @@
    "match_neuron_0.7": 870,
    "labelled_0.7": 685,
    "loss_kept": 0.9989
+  },
+  {
+   "layer": 1,
+   "site": "resid",
+   "size": 8192,
+   "control": "",
+   "explained": 0.987,
+   "live": 7819,
+   "dead": 373,
+   "match_neuron_0.9": 150,
+   "match_neuron_0.7": 1347,
+   "labelled_0.7": null,
+   "loss_kept": 0.9993
   },
   {
    "layer": 5,
@@ -134,6 +166,25 @@
   },
   {
    "layer": 5,
+   "site": "mlp",
+   "size": 8192,
+   "control": "",
+   "explained": 0.88,
+   "live": 8114,
+   "dead": 78,
+   "on_one_neuron": 0.079,
+   "over_10_neurons": 0.73,
+   "over_100_neurons": 0.229,
+   "median_spread": 36.1,
+   "neurons_for_half_median": 23,
+   "neurons_with_own_feature": 638,
+   "match_neuron_0.9": 324,
+   "match_neuron_0.7": 1495,
+   "labelled_0.7": null,
+   "loss_kept": 0.9444
+  },
+  {
+   "layer": 5,
    "site": "resid",
    "size": 1024,
    "control": "",
@@ -157,6 +208,19 @@
    "match_neuron_0.7": 216,
    "labelled_0.7": 223,
    "loss_kept": 0.9942
+  },
+  {
+   "layer": 5,
+   "site": "resid",
+   "size": 8192,
+   "control": "",
+   "explained": 0.934,
+   "live": 8190,
+   "dead": 2,
+   "match_neuron_0.9": 33,
+   "match_neuron_0.7": 259,
+   "labelled_0.7": null,
+   "loss_kept": 0.9962
   },
   {
    "layer": 8,
@@ -198,6 +262,25 @@
   },
   {
    "layer": 8,
+   "site": "mlp",
+   "size": 8192,
+   "control": "",
+   "explained": 0.906,
+   "live": 6916,
+   "dead": 1276,
+   "on_one_neuron": 0.055,
+   "over_10_neurons": 0.761,
+   "over_100_neurons": 0.172,
+   "median_spread": 33.6,
+   "neurons_for_half_median": 16,
+   "neurons_with_own_feature": 380,
+   "match_neuron_0.9": 366,
+   "match_neuron_0.7": 1360,
+   "labelled_0.7": null,
+   "loss_kept": 0.986
+  },
+  {
+   "layer": 8,
    "site": "resid",
    "size": 1024,
    "control": "",
@@ -221,6 +304,19 @@
    "match_neuron_0.7": 379,
    "labelled_0.7": 141,
    "loss_kept": 0.9974
+  },
+  {
+   "layer": 8,
+   "site": "resid",
+   "size": 8192,
+   "control": "",
+   "explained": 0.901,
+   "live": 8192,
+   "dead": 0,
+   "match_neuron_0.9": 60,
+   "match_neuron_0.7": 439,
+   "labelled_0.7": null,
+   "loss_kept": 0.9978
   }
  ],
  "known_facts": {

@@ -61,3 +61,15 @@ Our 1M here is `maths-1m-rerun`. Single-digit first number, share right:
 - On 81 single-digit sums it gets every `+`, `-` and `*` right in all four spellings after the sign-free prompt.
 - With a two-digit first number and the sign-free prompt, `+` scores 98% "a + b", 95.5% "a+b", 88.5% "a +b", 81.5% "a+ b". Most of that is form, not arithmetic: of the 73 wrong replies, 48 repeat the sum and then give the right answer ("14 + 6 = 20"), 13 give the first number alone ("24 + 7" gives 24), and 12 are something else. After solved sums, spaced or tight, all four spellings are 99.5% or more.
 - **Division is marked wrong mostly for its form.** It writes 16/5 as 3.2 or 3 1/5. When the answer is whole it gets 100% in every spelling. `table.py` has rows for this ("whole answers only", "right value in any form"). On the DeepMind kinds, replies that are the same number in another form were looked for in every kind: 14% of arithmetic__div, 6% of div_big, 3% or less elsewhere. Algebra written in another order was not looked for.
+
+## Qwen 1.7B (2026-12-17)
+
+- DeepMind: 0.337 interpolate, 0.292 extrapolate (0.6B: 0.237, 0.223; our 30M: 0.758, 0.451). It beats the 30M on two kinds of the 71: comparison__sort_more (0.46 against 0.14), and the level-set probability kind on longer samples (0.07 against 0.05, too small a gap to mean anything).
+- After the sign-free prompt, `+`, `-` and `*` are 99% or more in every spelling, one or two digits. It never drops the first number on them. Whole-number division is 100% everywhere.
+- 2 by 2 digit products: 88%, against 66% for 0.6B and 73% for the 30M.
+- "4 -3" falls to 83% (67 of 81) after solved sums written tight; every other case of `-` is 98.8% or more.
+- Division that doesn't come out whole is still mostly written as a decimal. Some never end ("0.333..."), so they reach the 100-piece stop and count as wrong.
+
+## The home network (2026-12-17)
+
+The 4B and 8B downloads stall the Minerva copy completely (0 KB/s, against 216 KB/s with them paused), so they run one after the other, the Minerva copy first.

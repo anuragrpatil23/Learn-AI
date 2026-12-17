@@ -155,7 +155,7 @@ A first look at the 30M starting model on the new test set, 40 questions a kind 
 
 ## The generator, the RL zone and our own test set (w-learn-ai-bceb77-gen, 2026-12-17)
 
-Code in `math-world/rl_env/`. Make its environment once per machine with `rl_env/setup.sh` (needs uv). Tried on the laptop only, not on Linux.
+Code in `math-world/rl_env/`. Make its environment once per machine with `rl_env/setup.sh` (needs uv). Works on the laptop and on Minerva (Linux), where the zone's problems match the laptop's at all 33 levels (`rl/zone_digest.py`, run by w-learn-ai-bceb77-rl).
 
 | file | what it does |
 |---|---|
@@ -218,7 +218,7 @@ comparison__kth_biggest and arithmetic__mixed (close to the RL kinds), compariso
 
 ### The test set (dat-6d147b)
 
-`math-world/data/new_tests/`, 30,000 questions, not in git. `build_tests.py make` then `freeze` rebuilds it; two separate builds were byte for byte the same. The script fixes Python's string hash seed itself (PYTHONHASHSEED=0). Before that was added, a rebuild without it changed the polynomial-root questions, which is why Minerva's first rebuild differed in both held-out parts; a rebuild there with the fix is still to be confirmed.
+`math-world/data/new_tests/`, 30,000 questions, not in git. `build_tests.py make` then `freeze` rebuilds it; two separate builds were byte for byte the same. The script fixes Python's string hash seed itself (PYTHONHASHSEED=0). Before that was added, a rebuild without it changed the polynomial-root questions, which is why Minerva's first rebuild differed in both held-out parts; with the fix, the rebuild there matches the laptop's files (all.jsonl 646c4e48, `blocked.bin` the same; reported by w-learn-ai-bceb77-rl).
 
 | part | kinds | questions | settings | sha256 |
 |---|---|---|---|---|
@@ -231,10 +231,6 @@ comparison__kth_biggest and arithmetic__mixed (close to the RL kinds), compariso
 - **Overlap, exact text:** 0 of the 33,000 in DeepMind's training files (all 56 kinds, all three difficulties), 0 in its interpolate and extrapolate files. The scan found all 478 known questions planted to test it. 0 among 354,000 zone problems drawn with blocking off.
 - **Pieces:** nothing falls outside the menu. "Six", "Seven" and "Eight" at the start of a probability question have no piece of their own and are spelled by letters (2,025 questions), as "Five" already is in DeepMind's extrapolation files.
 - **Sorting further out also means longer answers.** 11 numbers cannot fit in DeepMind's 30 characters, so this part allows 90; the longest answer is 76 pieces. A model that fails here may be failing at long answers, not only at sorting.
-
-### Not done
-
-- The environment has not been tried on Linux, and the test set has not been copied to Minerva.
 
 ## First Minerva trial of RL on the 30M model (w-learn-ai-bceb77-rl and its Minerva partner, 2026-12-17)
 

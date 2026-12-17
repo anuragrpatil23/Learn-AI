@@ -18,17 +18,18 @@ END, PAD = 1, 0
 
 
 class Room:
-    """Memory for the cache, one strip per layer for keys and one for values, grown only when a chunk needs more."""
+    """Memory for the cache, one strip per layer for keys and one for values, taken whole the first time (`budget` numbers
+    a strip) and kept. The first 30M trial ran out of memory at step 306 with 24 GB lost in gaps between pieces."""
     def __init__(self):
         self.strips, self.size = [], 0
 
-    def views(self, c, rows, T, dtype, dev):
+    def views(self, c, rows, T, dtype, dev, budget=0):
         shape = (rows, c.n_head, T, c.d // c.n_head)
         need = rows * T * c.d
         if need > self.size or self.strips[0][0].dtype != dtype or self.strips[0][0].device.type != torch.device(dev).type:
             self.strips = []  # given back before the larger one is taken
-            self.size = need
-            self.strips = [[torch.empty(need, dtype=dtype, device=dev) for _ in "kv"] for _ in range(c.n_layer)]
+            self.size = max(need, budget)
+            self.strips = [[torch.empty(self.size, dtype=dtype, device=dev) for _ in "kv"] for _ in range(c.n_layer)]
         return [tuple(t[:need].view(shape) for t in pair) for pair in self.strips]
 
 
@@ -96,7 +97,8 @@ def sample(net, prompts, golds, k, temperature, dev, new=100, batch=20480, cache
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=half):
             s = net(torch.from_numpy(x).to(dev), mask, cache=cache)[:, -1]
             s = s.repeat_interleave(k, 0)
-            room = ROOM.views(net.c, m * k, P + new, cache[0]["k"].dtype, dev)
+            room = ROOM.views(net.c, m * k, P + new, cache[0]["k"].dtype, dev,
+                              int(cache_gb * 1e9 / (net.c.n_layer * 2 * (2 if half else 4))) if str(dev).startswith("cuda") else 0)
             for c, (rk, rv) in zip(cache, room):
                 for name, t in (("k", rk), ("v", rv)):
                     t.view(m, k, *t.shape[1:])[:, :, :, :P] = c[name][:, None, :, :P]

@@ -235,3 +235,29 @@ comparison__kth_biggest and arithmetic__mixed (close to the RL kinds), compariso
 ### Not done
 
 - The environment has not been tried on Linux, and the test set has not been copied to Minerva.
+
+## First Minerva trial of RL on the 30M model (w-learn-ai-bceb77-rl and its Minerva partner, 2026-12-17)
+
+job-9b0101, LSF 287636362, code cc6933c, 1 H100 on gpuexpress, folder `approaches/apr-bb5d62/mdl-857d0c/jobs/2026-12-17_0106-mdl_857d0c`. 1,025 problems a step, 16 attempts, learning rate 1e-5, all five kinds. **It crashed at step 306, after 13.7 of its 19 minutes, out of GPU memory, and the GPU was under 80% busy.** Weights of step 200 are on scratch; the attempts of the last step weren't saved.
+
+- **GPU busy:** 48.5% over the whole job and 52.4% over its last 10 minutes (nvidia-smi every 2 s); 57.9% by the queue's own count (every 30 s, 28 samples).
+- **Seconds a step, last third:** 2.40, of which sampling 1.87 and the update 0.53. Waiting for problems: 0.
+- **Memory:** at the crash 51.9 GB was in use and 24.3 GB lost in gaps between pieces. The old sampler took and freed tens of GB each step, in pieces of changing sizes. That explains the crash. It is also the likely cause of the idle GPU, not shown yet.
+
+Averages over stretches of 34 steps, share of attempts right (share of groups skipped):
+
+| steps | add_sub, level 7 | mul_div, level 8 | sort, level 7 | level set, level 5 | sequence, level 5 | KL to start | slope |
+|---|---|---|---|---|---|---|---|
+| 35-68 | 0.498 (41%) | 0.787 (73%) | 0.984 (94%) | 0.978 (92%) | 0.982 (92%) | 0.19 | 6.1 |
+| 103-136 | 0.565 (47%) | 0.837 (79%) | 0.991 (97%) | 0.986 (94%) | 0.985 (94%) | 0.25 | 7.6 |
+| 171-204 | 0.593 (49%) | 0.843 (82%) | 0.992 (97%) | 0.987 (95%) | 0.991 (96%) | 0.29 | 8.6 |
+| 239-272 | 0.617 (51%) | 0.856 (84%) | 0.993 (97%) | 0.991 (96%) | 0.991 (96%) | 0.33 | 9.7 |
+| 273-306 | 0.635 (52%) | 0.860 (84%) | 0.993 (97%) | 0.990 (96%) | 0.992 (96%) | 0.32 | 9.9 |
+
+Every kind reached these levels by step 27; only add_sub stopped short of its top (8). By the end 154 of 1,025 groups a step were kept. These are rates on training problems; nothing has been scored, so they don't say whether this is sharpening or new skill.
+
+**Changed since:** the sampler keeps one fixed block for the cache, taken once (same answers as before, token for token, on the laptop), and the log records sampling's parts and the memory calls. With 24 to 30 GB for the block, the rest is free for the update. Not yet run on an H100.
+
+**Learning rate, 1e-5:** in a short 30M comparison on the laptop, 3e-5 was at KL 0.111 by step 5 against 0.018 for 1e-5. In the trial the clip was never reached, so 1e-5 is on the careful side.
+
+**On Minerva:** the generator gives the laptop's problems (fingerprint 9b2f50c2, `rl/zone_digest.py`). dat-6d147b, dat-3e81c4, dat-a96d02 and dat-71fb5e were rebuilt there and match the laptop's sha256. Experiment 4 has its own worktree, `Learn-AI-rl`, and queue project, `learn-ai-rl`.

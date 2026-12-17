@@ -27,12 +27,13 @@ import argparse, contextlib, json, math, os, pathlib, signal, sys, threading, ti
 
 T0 = time.time()
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tend"))
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tend")); sys.path.insert(0, str(ROOT / "interp"))
 
 import numpy as np                # noqa: E402
 import torch                      # noqa: E402
 import torch.nn.functional as F   # noqa: E402
 
+import hooks                      # noqa: E402,F401  loaded now, so the files can change while a run is on
 import measure                    # noqa: E402
 import mix as Mx                  # noqa: E402
 import model as Mo                # noqa: E402
@@ -138,6 +139,7 @@ class Tending:
         if where["step"] < self.again.get(n, 0) or not f.exists():
             return False
         self.keep["instructions"] = n
+        append(self.run / "followed.jsonl", dict(instruction=n, step=where["step"]))
         ins, result = {}, dict(ok=True)
         try:
             ins = json.loads(f.read_text())
@@ -249,8 +251,9 @@ def main():
         s = torch.load(str(ck), map_location="cpu", weights_only=False)
         net.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); state = s["state"]
         del s
-        if (run / "applied.jsonl").exists():
-            again = {x["instruction"]: x["step"] for x in map(json.loads, (run / "applied.jsonl").read_text().splitlines())}
+        if (run / "followed.jsonl").exists():  # never trimmed, so a second restart still knows the steps
+            for x in map(json.loads, (run / "followed.jsonl").read_text().splitlines()):
+                again.setdefault(x["instruction"], x["step"])
         # what was written after this checkpoint belongs to steps that will be made again
         for name in ("applied.jsonl", "train_log.jsonl"):
             if (run / name).exists():
@@ -328,6 +331,7 @@ def main():
     while state["pieces"] < a.pieces:
         share = state["pieces"] / a.pieces
         if state["step"] and state["step"] % a.every == 0 and not (run / "snaps" / f"{state['step']:07d}" / "done").exists():
+            dog.step(600)
             snapshot()
             dog.step(200)
         if state["step"] % 10 == 0 and tend.next_instruction(where()):

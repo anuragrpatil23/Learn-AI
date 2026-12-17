@@ -106,3 +106,25 @@
     dataset: dat-a96d02
     source: Hugging Face ChilleD/SVAMP at 5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef
     script: math-world/outside_test.py
+- id: dat-6d147b
+  kind: built
+  display_name: Our new maths tests, further out and held-out kinds
+  code_names:
+  - new_tests
+  version:
+    files:
+    - file: math-world/data/new_tests/all.jsonl
+      sha256: 646c4e48fc433027060247c39bf92ed15b1cff8864d52d3066dd8f61ca657f15
+    - file: math-world/data/new_tests/further_out.jsonl
+      sha256: 2b3609c0aaa6191d09034b1a4eeca41bc59eefc9c274bb141f1dc4d0873e1429
+    - file: math-world/data/new_tests/held_out_in_range.jsonl
+      sha256: f4c95a4812fa43228f0a2a79b67e23d6654d65ce520e16b2405f841ed0c89b91
+    - file: math-world/data/new_tests/held_out_extrapolate.jsonl
+      sha256: ed7c5f55bb5cda1158bc2236192084f19554b26ae5647320835b1c08de4aad03
+  what: 30,000 questions made with DeepMind's own generator for learn-ai experiment 4, 2,000 per kind and part. further_out is
+    the five kinds RL trains on, beyond DeepMind's extrapolation settings; held_out_in_range and held_out_extrapolate are five
+    kinds RL never sees, at DeepMind's interpolate and extrapolate settings. all.jsonl is the three parts together. No question's
+    exact text is in dat-ba8885. Not in git; on the laptop, and rebuilt byte for byte by the script. Never train on it.
+  made_by:
+    source: github.com/google-deepmind/mathematics_dataset at 7f13bf6, seed 20261217
+    script: math-world/rl_env/build_tests.py

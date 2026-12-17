@@ -1,0 +1,6 @@
+numpy==1.17.3
+sympy==1.4
+mpmath==1.1.0
+six==1.12.0
+absl-py==0.7.1
+mathematics_dataset @ git+https://github.com/google-deepmind/mathematics_dataset@7f13bf661e6f36d61542bf0360b27f31eb9efe20

@@ -1,0 +1,978 @@
+[
+ {
+  "id": 0,
+  "layer": 0,
+  "name": "digits, after 'What'",
+  "size": 174,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.22,
+    "on_other_half": 0.24,
+    "share_of_layer": 0.11
+   },
+   {
+    "fact": "after 'What'",
+    "share_of_region": 0.07,
+    "on_other_half": 0.06,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "layer": 0,
+  "name": "words",
+  "size": 204,
+  "evidence": [
+   {
+    "fact": "words",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "layer": 0,
+  "name": "spaces",
+  "size": 206,
+  "evidence": [
+   {
+    "fact": "spaces",
+    "share_of_region": 0.1,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.03
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "layer": 0,
+  "name": "'(', after '('",
+  "size": 181,
+  "evidence": [
+   {
+    "fact": "'('",
+    "share_of_region": 0.06,
+    "on_other_half": 0.06,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "after '('",
+    "share_of_region": 0.06,
+    "on_other_half": 0.05,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "layer": 0,
+  "name": "digits",
+  "size": 199,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.18,
+    "on_other_half": 0.19,
+    "share_of_layer": 0.11
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "layer": 0,
+  "name": "probability questions",
+  "size": 192,
+  "evidence": [
+   {
+    "fact": "probability questions",
+    "share_of_region": 0.07,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "layer": 0,
+  "name": "digits",
+  "size": 189,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.17,
+    "on_other_half": 0.19,
+    "share_of_layer": 0.11
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "layer": 0,
+  "name": "hardly ever fires",
+  "size": 703,
+  "evidence": []
+ },
+ {
+  "id": 8,
+  "layer": 1,
+  "name": "the plus sign",
+  "size": 267,
+  "evidence": [
+   {
+    "fact": "the plus sign",
+    "share_of_region": 0.09,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "layer": 1,
+  "name": "digits",
+  "size": 283,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.2,
+    "on_other_half": 0.23,
+    "share_of_layer": 0.09
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "layer": 1,
+  "name": "long numbers",
+  "size": 285,
+  "evidence": [
+   {
+    "fact": "long numbers",
+    "share_of_region": 0.08,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.09,
+    "on_other_half": 0.12,
+    "share_of_layer": 0.09
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "layer": 1,
+  "name": "after 'Let', start of the question",
+  "size": 289,
+  "evidence": [
+   {
+    "fact": "after 'Let'",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "start of the question",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "layer": 1,
+  "name": "simplify power questions",
+  "size": 274,
+  "evidence": [
+   {
+    "fact": "simplify power questions",
+    "share_of_region": 0.08,
+    "on_other_half": 0.06,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.17,
+    "on_other_half": 0.2,
+    "share_of_layer": 0.09
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "layer": 1,
+  "name": "after a times sign, 'the'",
+  "size": 259,
+  "evidence": [
+   {
+    "fact": "after a times sign",
+    "share_of_region": 0.06,
+    "on_other_half": 0.05,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "'the'",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "layer": 1,
+  "name": "mixed",
+  "size": 300,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.1,
+    "on_other_half": 0.11,
+    "share_of_layer": 0.09
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "layer": 1,
+  "name": "hardly ever fires",
+  "size": 91,
+  "evidence": []
+ },
+ {
+  "id": 16,
+  "layer": 2,
+  "name": "long numbers",
+  "size": 275,
+  "evidence": [
+   {
+    "fact": "long numbers",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "layer": 2,
+  "name": "spaces",
+  "size": 321,
+  "evidence": [
+   {
+    "fact": "spaces",
+    "share_of_region": 0.08,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.03
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "layer": 2,
+  "name": "digits",
+  "size": 295,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.03
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "layer": 2,
+  "name": "mixed, some question types",
+  "size": 288,
+  "evidence": []
+ },
+ {
+  "id": 20,
+  "layer": 2,
+  "name": "mixed, some question types",
+  "size": 286,
+  "evidence": []
+ },
+ {
+  "id": 21,
+  "layer": 2,
+  "name": "mixed, some operators",
+  "size": 287,
+  "evidence": []
+ },
+ {
+  "id": 22,
+  "layer": 2,
+  "name": "mixed, some operators",
+  "size": 296,
+  "evidence": []
+ },
+ {
+  "id": 23,
+  "layer": 3,
+  "name": "second digits, digits",
+  "size": 289,
+  "evidence": [
+   {
+    "fact": "second digits",
+    "share_of_region": 0.11,
+    "on_other_half": 0.12,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.1,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "layer": 3,
+  "name": "long numbers, spaces",
+  "size": 286,
+  "evidence": [
+   {
+    "fact": "long numbers",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "spaces",
+    "share_of_region": 0.1,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.04
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "layer": 3,
+  "name": "spaces",
+  "size": 303,
+  "evidence": [
+   {
+    "fact": "spaces",
+    "share_of_region": 0.09,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.04
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "layer": 3,
+  "name": "mixed, some operators",
+  "size": 282,
+  "evidence": []
+ },
+ {
+  "id": 27,
+  "layer": 3,
+  "name": "mixed",
+  "size": 303,
+  "evidence": []
+ },
+ {
+  "id": 28,
+  "layer": 3,
+  "name": "mixed",
+  "size": 286,
+  "evidence": []
+ },
+ {
+  "id": 29,
+  "layer": 3,
+  "name": "mixed, some words, letters and marks",
+  "size": 299,
+  "evidence": []
+ },
+ {
+  "id": 30,
+  "layer": 4,
+  "name": "number sequence questions",
+  "size": 291,
+  "evidence": [
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "layer": 4,
+  "name": "mixed, some operators",
+  "size": 309,
+  "evidence": []
+ },
+ {
+  "id": 32,
+  "layer": 4,
+  "name": "mixed",
+  "size": 262,
+  "evidence": []
+ },
+ {
+  "id": 33,
+  "layer": 4,
+  "name": "mixed, some words, letters and marks",
+  "size": 305,
+  "evidence": []
+ },
+ {
+  "id": 34,
+  "layer": 4,
+  "name": "mixed",
+  "size": 267,
+  "evidence": []
+ },
+ {
+  "id": 35,
+  "layer": 4,
+  "name": "mixed, some question types",
+  "size": 309,
+  "evidence": []
+ },
+ {
+  "id": 36,
+  "layer": 4,
+  "name": "mixed",
+  "size": 305,
+  "evidence": []
+ },
+ {
+  "id": 37,
+  "layer": 5,
+  "name": "number sequence questions",
+  "size": 287,
+  "evidence": [
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "layer": 5,
+  "name": "after '.'",
+  "size": 307,
+  "evidence": [
+   {
+    "fact": "after '.'",
+    "share_of_region": 0.09,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "layer": 5,
+  "name": "mixed, some operators",
+  "size": 297,
+  "evidence": []
+ },
+ {
+  "id": 40,
+  "layer": 5,
+  "name": "mixed",
+  "size": 304,
+  "evidence": []
+ },
+ {
+  "id": 41,
+  "layer": 5,
+  "name": "mixed",
+  "size": 299,
+  "evidence": []
+ },
+ {
+  "id": 42,
+  "layer": 5,
+  "name": "mixed",
+  "size": 276,
+  "evidence": []
+ },
+ {
+  "id": 43,
+  "layer": 5,
+  "name": "mixed",
+  "size": 278,
+  "evidence": []
+ },
+ {
+  "id": 44,
+  "layer": 6,
+  "name": "number sequence questions",
+  "size": 310,
+  "evidence": [
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.27,
+    "on_other_half": 0.25,
+    "share_of_layer": 0.04
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "layer": 6,
+  "name": "mixed",
+  "size": 272,
+  "evidence": []
+ },
+ {
+  "id": 46,
+  "layer": 6,
+  "name": "mixed",
+  "size": 324,
+  "evidence": []
+ },
+ {
+  "id": 47,
+  "layer": 6,
+  "name": "mixed",
+  "size": 280,
+  "evidence": []
+ },
+ {
+  "id": 48,
+  "layer": 6,
+  "name": "mixed, some digits and numbers",
+  "size": 281,
+  "evidence": []
+ },
+ {
+  "id": 49,
+  "layer": 6,
+  "name": "mixed",
+  "size": 304,
+  "evidence": []
+ },
+ {
+  "id": 50,
+  "layer": 6,
+  "name": "mixed",
+  "size": 277,
+  "evidence": []
+ },
+ {
+  "id": 51,
+  "layer": 7,
+  "name": "number sequence questions",
+  "size": 316,
+  "evidence": [
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.2,
+    "on_other_half": 0.23,
+    "share_of_layer": 0.04
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "layer": 7,
+  "name": "the answer",
+  "size": 290,
+  "evidence": [
+   {
+    "fact": "the answer",
+    "share_of_region": 0.19,
+    "on_other_half": 0.18,
+    "share_of_layer": 0.04
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.09,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.03
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "layer": 7,
+  "name": "after '.'",
+  "size": 283,
+  "evidence": [
+   {
+    "fact": "after '.'",
+    "share_of_region": 0.09,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "layer": 7,
+  "name": "after a times sign",
+  "size": 265,
+  "evidence": [
+   {
+    "fact": "after a times sign",
+    "share_of_region": 0.06,
+    "on_other_half": 0.06,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "layer": 7,
+  "name": "mixed",
+  "size": 346,
+  "evidence": []
+ },
+ {
+  "id": 56,
+  "layer": 7,
+  "name": "mixed, some digits and numbers",
+  "size": 279,
+  "evidence": []
+ },
+ {
+  "id": 57,
+  "layer": 7,
+  "name": "mixed, some operators",
+  "size": 269,
+  "evidence": []
+ },
+ {
+  "id": 58,
+  "layer": 8,
+  "name": "number sequence questions",
+  "size": 265,
+  "evidence": [
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.31,
+    "on_other_half": 0.32,
+    "share_of_layer": 0.06
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.07,
+    "on_other_half": 0.05,
+    "share_of_layer": 0.05
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "layer": 8,
+  "name": "the answer",
+  "size": 319,
+  "evidence": [
+   {
+    "fact": "the answer",
+    "share_of_region": 0.2,
+    "on_other_half": 0.19,
+    "share_of_layer": 0.05
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.08,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.05
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "layer": 8,
+  "name": "after '.'",
+  "size": 264,
+  "evidence": [
+   {
+    "fact": "after '.'",
+    "share_of_region": 0.12,
+    "on_other_half": 0.11,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "number sequence questions",
+    "share_of_region": 0.11,
+    "on_other_half": 0.13,
+    "share_of_layer": 0.06
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "layer": 8,
+  "name": "after 'Let'",
+  "size": 295,
+  "evidence": [
+   {
+    "fact": "after 'Let'",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "layer": 8,
+  "name": "last digits, before a divide sign",
+  "size": 320,
+  "evidence": [
+   {
+    "fact": "last digits",
+    "share_of_region": 0.07,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "before a divide sign",
+    "share_of_region": 0.06,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "digits",
+    "share_of_region": 0.08,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.05
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "layer": 8,
+  "name": "mixed, some next digits",
+  "size": 302,
+  "evidence": []
+ },
+ {
+  "id": 64,
+  "layer": 8,
+  "name": "mixed",
+  "size": 283,
+  "evidence": []
+ },
+ {
+  "id": 65,
+  "layer": 9,
+  "name": "digits",
+  "size": 314,
+  "evidence": [
+   {
+    "fact": "digits",
+    "share_of_region": 0.45,
+    "on_other_half": 0.45,
+    "share_of_layer": 0.09
+   },
+   {
+    "fact": "letters",
+    "share_of_region": 0.11,
+    "on_other_half": 0.11,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before a times sign",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "layer": 9,
+  "name": "space after an operator",
+  "size": 274,
+  "evidence": [
+   {
+    "fact": "space after an operator",
+    "share_of_region": 0.3,
+    "on_other_half": 0.3,
+    "share_of_layer": 0.04
+   },
+   {
+    "fact": "before a minus sign",
+    "share_of_region": 0.11,
+    "on_other_half": 0.11,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "operators touching a number",
+    "share_of_region": 0.1,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "after 'is'",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.01
+   },
+   {
+    "fact": "space before a number",
+    "share_of_region": 0.08,
+    "on_other_half": 0.09,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "layer": 9,
+  "name": "the answer",
+  "size": 311,
+  "evidence": [
+   {
+    "fact": "the answer",
+    "share_of_region": 0.3,
+    "on_other_half": 0.29,
+    "share_of_layer": 0.09
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "layer": 9,
+  "name": "after '.', spaces",
+  "size": 296,
+  "evidence": [
+   {
+    "fact": "after '.'",
+    "share_of_region": 0.17,
+    "on_other_half": 0.16,
+    "share_of_layer": 0.03
+   },
+   {
+    "fact": "spaces",
+    "share_of_region": 0.11,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "after 'the'",
+    "share_of_region": 0.06,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "layer": 9,
+  "name": "before '0', end of the answer",
+  "size": 270,
+  "evidence": [
+   {
+    "fact": "before '0'",
+    "share_of_region": 0.12,
+    "on_other_half": 0.13,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "the answer",
+    "share_of_region": 0.2,
+    "on_other_half": 0.18,
+    "share_of_layer": 0.09
+   },
+   {
+    "fact": "end of the answer",
+    "share_of_region": 0.08,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "layer": 9,
+  "name": "next digit is 5, 2, 3, 1 or 4",
+  "size": 298,
+  "evidence": [
+   {
+    "fact": "before '5'",
+    "share_of_region": 0.13,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '2'",
+    "share_of_region": 0.11,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '3'",
+    "share_of_region": 0.09,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '1'",
+    "share_of_region": 0.1,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '4'",
+    "share_of_region": 0.07,
+    "on_other_half": 0.1,
+    "share_of_layer": 0.01
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "layer": 9,
+  "name": "next digit is 7, 9, 8 or 6",
+  "size": 285,
+  "evidence": [
+   {
+    "fact": "before '7'",
+    "share_of_region": 0.12,
+    "on_other_half": 0.12,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '9'",
+    "share_of_region": 0.1,
+    "on_other_half": 0.12,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '8'",
+    "share_of_region": 0.1,
+    "on_other_half": 0.08,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "before '6'",
+    "share_of_region": 0.07,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   },
+   {
+    "fact": "'('",
+    "share_of_region": 0.06,
+    "on_other_half": 0.07,
+    "share_of_layer": 0.02
+   }
+  ]
+ }
+]

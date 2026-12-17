@@ -301,3 +301,18 @@ job-6476d8, LSF 287638991, code ba15b07, 3.0 minutes, his mix, 4,096 problems a 
 **The idle GPU is still not explained.** Ruled out so far: memory calls (trial 2), other jobs on our cores, torch's threads (torch already kept to the job's 8), and making the next batch in the background (on the laptop it takes 0.05 s of the program's own time and adds 0.1 to 0.2 ms to a decoding pass, against about 33 ms a pass on the H100).
 
 `rl/bench.py` (BENCH=1 in rl_job.py) is made to find it: one batch, the GPU's busy share for sampling and for the update apart, three ways of computing attention while decoding, and every operation timed. A few minutes, no training. Tried on the laptop, where there is no busy share to read.
+
+## Diagnosis job: where a step's time goes (2026-12-17)
+
+job-49d0a8, LSF 287639474, code 0d52863, 2.0 minutes, no training, 4,096 problems in the full run's mix.
+
+| part, on its own | seconds | GPU busy |
+|---|---|---|
+| sampling, as now | 1.65 | 95.2% |
+| sampling, attention by plain arithmetic | 4.53 | 94.7% |
+| sampling, keys and values copied together first | 2.73 | 76.9% |
+| update, 35,792 attempts | 5.62 | 89.8% |
+
+So both halves keep the GPU busy alone. In trial 3 the same sampling (70 passes) took 2.73 s: about a second a step is lost in sampling, only during training. Suspected, not shown: the next problems are made at that moment, in a thread of the trainer. Problems are now made in a process of their own (`Apart` in `problems.py`), and `feed_test.py` measures the effect without a GPU. On the laptop the thread costs only about 0.05 s.
+
+**Rule (Anurag, via learn-ai-63): no compute on Minerva's login nodes.** They are for files, git and submitting jobs. Test-set builds, fingerprints and checks go in batch jobs. Some of ours ran there earlier today, before this was passed on.

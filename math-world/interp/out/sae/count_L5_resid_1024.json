@@ -1,0 +1,40 @@
+{
+ "name": "L5_resid_1024",
+ "features": 1024,
+ "live": 1024,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.013,
+  0.019,
+  0.026,
+  0.038,
+  0.054
+ ],
+ "best_neuron_correlation": [
+  0.179,
+  0.262,
+  0.376,
+  0.529,
+  0.674
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 6,
+  "0.8": 38,
+  "0.7": 89,
+  "0.5": 293
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 6,
+  "0.8": 36,
+  "0.7": 84,
+  "0.5": 274
+ },
+ "closest_other_feature_cos": [
+  0.153,
+  0.167,
+  0.188,
+  0.227,
+  0.304
+ ]
+}

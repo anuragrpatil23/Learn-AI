@@ -1,0 +1,69 @@
+{
+ "name": "L8_mlp_4096",
+ "features": 4096,
+ "live": 3972,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.001,
+  0.002,
+  0.004,
+  0.008,
+  0.019
+ ],
+ "best_neuron_correlation": [
+  0.259,
+  0.367,
+  0.55,
+  0.778,
+  0.901
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 400,
+  "0.8": 893,
+  "0.7": 1332,
+  "0.5": 2261
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 353,
+  "0.8": 741,
+  "0.7": 1096,
+  "0.5": 1609
+ },
+ "neurons_per_feature": [
+  1.648,
+  4.952,
+  18.506,
+  49.626,
+  95.758
+ ],
+ "share_on_top_neuron": [
+  0.049,
+  0.083,
+  0.168,
+  0.394,
+  0.773
+ ],
+ "features_on_one_neuron": 357,
+ "features_over_10_neurons": 2500,
+ "features_per_neuron": [
+  1.0,
+  2.0,
+  3.0,
+  5.0,
+  9.0
+ ],
+ "closest_other_feature_cos": [
+  0.178,
+  0.214,
+  0.266,
+  0.332,
+  0.399
+ ],
+ "labelled": {
+  "0.9": 27,
+  "0.8": 47,
+  "0.7": 82,
+  "0.5": 282
+ }
+}

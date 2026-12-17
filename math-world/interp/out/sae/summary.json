@@ -1,0 +1,330 @@
+{
+ "autoencoders": [
+  {
+   "layer": 1,
+   "site": "mlp",
+   "size": 2048,
+   "control": "",
+   "explained": 0.937,
+   "live": 2048,
+   "dead": 0,
+   "on_one_neuron": 0.007,
+   "over_10_neurons": 0.901,
+   "over_100_neurons": 0.321,
+   "median_spread": 64.0,
+   "neurons_for_half_median": 68,
+   "neurons_with_own_feature": 15,
+   "match_neuron_0.9": 38,
+   "match_neuron_0.7": 351,
+   "labelled_0.7": null,
+   "loss_kept": 0.9885
+  },
+  {
+   "layer": 1,
+   "site": "mlp",
+   "size": 4096,
+   "control": "",
+   "explained": 0.963,
+   "live": 4073,
+   "dead": 23,
+   "on_one_neuron": 0.007,
+   "over_10_neurons": 0.898,
+   "over_100_neurons": 0.373,
+   "median_spread": 71.1,
+   "neurons_for_half_median": 63,
+   "neurons_with_own_feature": 28,
+   "match_neuron_0.9": 70,
+   "match_neuron_0.7": 802,
+   "labelled_0.7": 152,
+   "loss_kept": 0.9935
+  },
+  {
+   "layer": 1,
+   "site": "resid",
+   "size": 1024,
+   "control": "",
+   "explained": 0.951,
+   "live": 1024,
+   "dead": 0,
+   "match_neuron_0.9": 23,
+   "match_neuron_0.7": 189,
+   "labelled_0.7": null,
+   "loss_kept": 0.9941
+  },
+  {
+   "layer": 1,
+   "site": "resid",
+   "size": 4096,
+   "control": "",
+   "explained": 0.982,
+   "live": 4086,
+   "dead": 10,
+   "match_neuron_0.9": 86,
+   "match_neuron_0.7": 870,
+   "labelled_0.7": 685,
+   "loss_kept": 0.9989
+  },
+  {
+   "layer": 5,
+   "site": "mlp",
+   "size": 2048,
+   "control": "",
+   "explained": 0.836,
+   "live": 2048,
+   "dead": 0,
+   "on_one_neuron": 0.201,
+   "over_10_neurons": 0.357,
+   "over_100_neurons": 0.076,
+   "median_spread": 5.3,
+   "neurons_for_half_median": 2,
+   "neurons_with_own_feature": 412,
+   "match_neuron_0.9": 405,
+   "match_neuron_0.7": 1286,
+   "labelled_0.7": null,
+   "loss_kept": 0.9138
+  },
+  {
+   "layer": 5,
+   "site": "mlp",
+   "size": 4096,
+   "control": "",
+   "explained": 0.869,
+   "live": 4094,
+   "dead": 2,
+   "on_one_neuron": 0.151,
+   "over_10_neurons": 0.55,
+   "over_100_neurons": 0.154,
+   "median_spread": 14.0,
+   "neurons_for_half_median": 8,
+   "neurons_with_own_feature": 619,
+   "match_neuron_0.9": 396,
+   "match_neuron_0.7": 1581,
+   "labelled_0.7": 67,
+   "loss_kept": 0.9456
+  },
+  {
+   "layer": 5,
+   "site": "mlp",
+   "size": 4096,
+   "control": "rotate",
+   "explained": 0.915,
+   "live": 3601,
+   "dead": 495,
+   "on_one_neuron": 0.0,
+   "over_10_neurons": 1.0,
+   "over_100_neurons": 1.0,
+   "median_spread": 685.6,
+   "neurons_for_half_median": 255,
+   "neurons_with_own_feature": 0
+  },
+  {
+   "layer": 5,
+   "site": "mlp",
+   "size": 4096,
+   "control": "shuffle",
+   "explained": 0.806,
+   "live": 2619,
+   "dead": 1477,
+   "on_one_neuron": 0.388,
+   "over_10_neurons": 0.189,
+   "over_100_neurons": 0.018,
+   "median_spread": 2.5,
+   "neurons_for_half_median": 1,
+   "neurons_with_own_feature": 1012
+  },
+  {
+   "layer": 5,
+   "site": "resid",
+   "size": 1024,
+   "control": "",
+   "explained": 0.858,
+   "live": 1024,
+   "dead": 0,
+   "match_neuron_0.9": 6,
+   "match_neuron_0.7": 89,
+   "labelled_0.7": null,
+   "loss_kept": 0.9799
+  },
+  {
+   "layer": 5,
+   "site": "resid",
+   "size": 4096,
+   "control": "",
+   "explained": 0.922,
+   "live": 4096,
+   "dead": 0,
+   "match_neuron_0.9": 26,
+   "match_neuron_0.7": 216,
+   "labelled_0.7": 223,
+   "loss_kept": 0.9942
+  },
+  {
+   "layer": 8,
+   "site": "mlp",
+   "size": 2048,
+   "control": "",
+   "explained": 0.881,
+   "live": 2043,
+   "dead": 5,
+   "on_one_neuron": 0.121,
+   "over_10_neurons": 0.47,
+   "over_100_neurons": 0.051,
+   "median_spread": 8.9,
+   "neurons_for_half_median": 4,
+   "neurons_with_own_feature": 248,
+   "match_neuron_0.9": 403,
+   "match_neuron_0.7": 1127,
+   "labelled_0.7": null,
+   "loss_kept": 0.9707
+  },
+  {
+   "layer": 8,
+   "site": "mlp",
+   "size": 4096,
+   "control": "",
+   "explained": 0.9,
+   "live": 3977,
+   "dead": 119,
+   "on_one_neuron": 0.09,
+   "over_10_neurons": 0.63,
+   "over_100_neurons": 0.093,
+   "median_spread": 18.5,
+   "neurons_for_half_median": 9,
+   "neurons_with_own_feature": 357,
+   "match_neuron_0.9": 400,
+   "match_neuron_0.7": 1332,
+   "labelled_0.7": 82,
+   "loss_kept": 0.9826
+  },
+  {
+   "layer": 8,
+   "site": "resid",
+   "size": 1024,
+   "control": "",
+   "explained": 0.835,
+   "live": 1024,
+   "dead": 0,
+   "match_neuron_0.9": 30,
+   "match_neuron_0.7": 203,
+   "labelled_0.7": null,
+   "loss_kept": 0.9947
+  },
+  {
+   "layer": 8,
+   "site": "resid",
+   "size": 4096,
+   "control": "",
+   "explained": 0.889,
+   "live": 4096,
+   "dead": 0,
+   "match_neuron_0.9": 56,
+   "match_neuron_0.7": 379,
+   "labelled_0.7": 141,
+   "loss_kept": 0.9974
+  }
+ ],
+ "known_facts": {
+  "L1 mlp": {
+   "one": {
+    "mean": 0.473,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.419,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.878,
+    "at_least_08": 26,
+    "of": 31
+   }
+  },
+  "L1 resid": {
+   "one": {
+    "mean": 0.397,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.563,
+    "at_least_08": 4,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.904,
+    "at_least_08": 26,
+    "of": 31
+   }
+  },
+  "L5 mlp": {
+   "one": {
+    "mean": 0.365,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.331,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.74,
+    "at_least_08": 14,
+    "of": 31
+   }
+  },
+  "L5 resid": {
+   "one": {
+    "mean": 0.316,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.43,
+    "at_least_08": 1,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.847,
+    "at_least_08": 21,
+    "of": 31
+   }
+  },
+  "L8 mlp": {
+   "one": {
+    "mean": 0.395,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.356,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.724,
+    "at_least_08": 14,
+    "of": 31
+   }
+  },
+  "L8 resid": {
+   "one": {
+    "mean": 0.285,
+    "at_least_08": 0,
+    "of": 31
+   },
+   "feature": {
+    "mean": 0.425,
+    "at_least_08": 1,
+    "of": 31
+   },
+   "probe": {
+    "mean": 0.81,
+    "at_least_08": 20,
+    "of": 31
+   }
+  }
+ }
+}

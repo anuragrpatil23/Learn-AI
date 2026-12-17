@@ -1,0 +1,63 @@
+{
+ "name": "L5_mlp_2048",
+ "features": 2048,
+ "live": 2048,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.004,
+  0.006,
+  0.009,
+  0.015,
+  0.029
+ ],
+ "best_neuron_correlation": [
+  0.417,
+  0.609,
+  0.777,
+  0.882,
+  0.93
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 405,
+  "0.8": 941,
+  "0.7": 1286,
+  "0.5": 1741
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 386,
+  "0.8": 846,
+  "0.7": 1097,
+  "0.5": 1449
+ },
+ "neurons_per_feature": [
+  1.227,
+  1.892,
+  5.298,
+  19.124,
+  68.642
+ ],
+ "share_on_top_neuron": [
+  0.078,
+  0.177,
+  0.386,
+  0.721,
+  0.903
+ ],
+ "features_on_one_neuron": 412,
+ "features_over_10_neurons": 731,
+ "features_per_neuron": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "closest_other_feature_cos": [
+  0.138,
+  0.179,
+  0.231,
+  0.303,
+  0.37
+ ]
+}

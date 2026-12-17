@@ -186,3 +186,96 @@ Not settled. A likely part of it: two-digit numbers rely less on the space. Swap
 - The neurons of layer 3 at the end mark matter together (0.80). The map session followed this up on "What is" sums with plus: the fix is spread out, with 15% right from the best single neuron, 68% from the top 10 and 98% from the top 50 (`interp/neuron_question_mark.py`). What those neurons compute is not traced.
 - The two-digit path is only partly traced.
 - Only the 30M model was looked at.
+
+## Superposition: sparse autoencoders (w-learn-ai-c03fc5-sae, 2026-12-17)
+
+**In one paragraph:** the features are mostly packed together, and a minority have a neuron to themselves. Each layer has 2,048 MLP neurons. Given room for 4,096 features, the autoencoder used nearly all of them on every layer tried (4,073 on layer 1, 4,094 on layer 5, 3,977 on layer 8). Only 1% of the features on layer 1, 15% on layer 5 and 9% on layer 8 point along a single neuron. In a test where every neuron really was its own feature, the same method put 39% on a single neuron, and where the axes meant nothing it put 0%. The middle feature is spread over about 71 neurons on layer 1, 14 on layer 5 and 18 on layer 8. Asking the question the other way gives the same answer: of 31 plain facts about a piece of text, such as "this is a plus", no single neuron picks out any of them well, while all the neurons of a layer read together pick out 14 to 26 of them.
+
+Code: `interp/sae.py` (training), `sae_count.py` (counts, labels, known facts), `sae_use.py` (two checks inside the model), `sae_summary.py` (the table). Run with `.venv-train/bin/python` and `DYLD_LIBRARY_PATH` unset; `interp/out/sae/run.sh` and `control.sh` train everything. Outputs: `interp/out/sae/`, starting with `summary.json`. Autoencoder weights: `data/interp/sae/` (not in git). Layers, neurons and features count from 0.
+
+### How it was measured
+
+- 809,910 pieces from 14,814 random training questions, all 56 kinds. Counts use a separate 210,209 pieces.
+- The first piece of each question is left out. Its residual stream is about 6 times longer than the others' (108 against 17 on layer 5) and would swamp the fit.
+- An autoencoder rewrites a layer's numbers as a sum of at most 32 learnt directions ("features") per piece. Trained on layers 1, 5 and 8, on the MLP neurons and on the residual stream, 1,500 steps of 4,096 pieces each.
+- "On one neuron" means at least 80% of the feature's direction (squared) lies on one neuron. "Spread over n neurons" is 1 / (sum of the squared shares): 1 for a single neuron, n for an even spread over n.
+
+### Are the autoencoders any good?
+
+"Loss kept" puts the rebuilt numbers back into the model: 1.00 is as good as the real ones, 0 is as bad as fixing the layer at its average.
+
+| layer, place | features | in use | spread explained | loss kept |
+|---|---|---|---|---|
+| 1 neurons | 2,048 | 2,048 | 0.94 | 0.989 |
+| 1 neurons | 4,096 | 4,073 | 0.96 | 0.994 |
+| 5 neurons | 2,048 | 2,048 | 0.84 | 0.914 |
+| 5 neurons | 4,096 | 4,094 | 0.87 | 0.946 |
+| 8 neurons | 2,048 | 2,043 | 0.88 | 0.971 |
+| 8 neurons | 4,096 | 3,977 | 0.90 | 0.983 |
+| 1 residual | 1,024 | 1,024 | 0.95 | 0.994 |
+| 1 residual | 4,096 | 4,086 | 0.98 | 0.999 |
+| 5 residual | 1,024 | 1,024 | 0.86 | 0.980 |
+| 5 residual | 4,096 | 4,096 | 0.92 | 0.994 |
+| 8 residual | 1,024 | 1,024 | 0.84 | 0.995 |
+| 8 residual | 4,096 | 4,096 | 0.89 | 0.997 |
+
+### Features against neurons (4,096 features, 2,048 neurons)
+
+| layer | on one neuron | over more than 10 | over more than 100 | middle feature spread over |
+|---|---|---|---|---|
+| 1 | 0.7% (28 neurons) | 90% | 37% | 71 neurons |
+| 5 | 15% (619 neurons) | 55% | 15% | 14 neurons |
+| 8 | 9% (357 neurons) | 63% | 9% | 18 neurons |
+| control: each neuron its own feature (layer 5, every neuron's values dealt to random pieces) | 39% (1,012 neurons) | 19% | 2% | 2.5 neurons |
+| control: axes mean nothing (layer 5, turned to random axes) | 0% | 100% | 100% | 686 neurons |
+
+- The features do lean on the neurons: 14 is far from 686. So a typical feature is a small group of neurons, not a direction unrelated to them.
+- By firing pattern instead of direction, 396 of layer 5's 4,094 features track one neuron closely (correlation 0.9 or more), and 70 on layer 1 and 400 on layer 8.
+- **The number of features in use is a floor, not a count.** Every dictionary filled up, and the control with random axes also used 3,601, so "twice as many features as neurons" is partly the size we chose.
+
+### 31 known facts, one neuron against the whole layer
+
+The score is F1: 1 means it fires on exactly the right pieces. The neuron and its threshold were chosen on half the text and scored on the other half. "Whole layer" is one straight-line reading of every neuron.
+
+| layer's neurons | best single neuron, mean | best learnt feature, mean | whole layer, mean | facts at 0.8 or more: neuron / feature / whole layer |
+|---|---|---|---|---|
+| 1 | 0.47 | 0.42 | 0.88 | 0 / 0 / 26 |
+| 5 | 0.37 | 0.33 | 0.74 | 0 / 0 / 14 |
+| 8 | 0.40 | 0.36 | 0.72 | 0 / 0 / 14 |
+
+The learnt features do no better than neurons here. Broad facts such as "a digit" are split over many narrower features, which is also why this table can't prove packing by itself. Per fact: `known_L1.json`, `known_L5.json`, `known_L8.json`.
+
+### What the features are about
+
+Labels come from a fixed list of descriptions (the piece, its neighbours, the kind of question, the place in a number, and so on), each scored by F1 on the feature's strong firings. At 0.7 or more, only 152, 67 and 82 of the MLP features have a label (layers 1, 5, 8), and 685, 223 and 141 of the residual ones. The rest are narrower than the list, or mixed. Feature 1586 of layer 5's MLP fires on double spaces and, hardest of all, on a few decimal digits. Every feature's label and five examples are in `features_<layer>_<place>_4096.json`.
+
+| about | layer, place | feature | label | fit |
+|---|---|---|---|---|
+| a number | 5 residual | 3534 | "7" as the first digit of a number | 0.97 |
+| place in a number | 1 residual | 2764 | third digit of a number | 0.75 |
+| place in a number | 1 neurons | 1971 | fourth digit of a number (neuron 1.766, correlation 0.94) | 0.69 |
+| operator | 1 residual | 346 | plus | 1.00 |
+| operator | 1 residual | 3801 | minus at the start of an answer | 0.91 |
+| space | 1 residual | 3872 | the space after a minus | 0.90 |
+| space | 1 residual | 1252 | the space after a digit | 0.37 |
+| space | 5 residual | 1708 | the space just before "is" | 0.91 |
+| first number | 5 neurons | 1744 | a digit of the question's first number (neuron 5.1393, correlation 0.96) | 0.48 |
+| first number | 5 residual | 1542 | second digit of the question's first number | 0.56 |
+
+- Places in a number are counted from the left. True place value (ones, tens) can't be known while reading a question, because the model hasn't seen where the number ends. No clean feature for it turned up.
+- No feature means "first number in a sum" cleanly. The best on layer 5 scores 0.33. Sums are only 0.6% of the pieces, so this test is weak.
+
+### The features in "4+3"
+
+All 81 one-digit sums, "What is 4 + 3?" (right 1.00) against "What is 4+3?" (right 0.04). Features from the residual stream, 4,096 per layer.
+
+- **At the "?", entering layer 6, the fix takes many features at once.** Giving the tight question's "?" every feature value from the spaced one makes all 81 right. The single best feature among the ten that differ most gets 0.10 right. The 10 that differ most, together, get 0.27; 20 get 0.79; 50 get 1.00. About 54 features differ per sum.
+- After layer 1 the same swap at the "?" gets 0.54, against 0.84 when the whole residual stream is copied, so layer 1's autoencoder loses something that matters here. After layer 8 the swap does nothing, because the "?" has already been read by then.
+- Swapping features at the sign or the second number helps little on any layer (0.12 right at most). This agrees with the circuit section.
+- Taking away any one of the 12 strongest features on the space after the first number changes no answer, on any of the three layers.
+
+### Not finished
+
+- The third dictionary size, 8,192 features, was still training when this was written.
+- One random start per autoencoder, so how much the counts move between starts isn't known.
+- Labels were checked by eye only for a few dozen features.

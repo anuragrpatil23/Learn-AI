@@ -1,0 +1,40 @@
+{
+ "name": "L8_resid_1024",
+ "features": 1024,
+ "live": 1024,
+ "neurons": 2048,
+ "neurons_live": 2048,
+ "fires_share": [
+  0.014,
+  0.02,
+  0.028,
+  0.037,
+  0.051
+ ],
+ "best_neuron_correlation": [
+  0.207,
+  0.334,
+  0.495,
+  0.66,
+  0.792
+ ],
+ "features_matching_a_neuron": {
+  "0.9": 30,
+  "0.8": 92,
+  "0.7": 203,
+  "0.5": 501
+ },
+ "neurons_matched_by_a_feature": {
+  "0.9": 23,
+  "0.8": 75,
+  "0.7": 183,
+  "0.5": 576
+ },
+ "closest_other_feature_cos": [
+  0.157,
+  0.173,
+  0.2,
+  0.239,
+  0.319
+ ]
+}

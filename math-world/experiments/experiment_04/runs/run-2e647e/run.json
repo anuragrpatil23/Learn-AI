@@ -1,0 +1,36 @@
+{
+  "id": "run-2e647e",
+  "record": "run",
+  "experiment_id": "exp-bceb77",
+  "sub_goal": "sg-6e1941",
+  "dimensions": {
+    "start": "mdl-a1161c, experiment 3's 30M final weights",
+    "answers_only": "no worked steps, no chain of thought (Anurag, 2026-12-16: a separate vertical, like SFT or RL)",
+    "reward": "1 for an exact match with the rule's answer, 0 otherwise",
+    "tests_untouched": "DeepMind's interpolation and extrapolation sets, our own test set and the outside sets are never trained on",
+    "decoding": "greedy for the first try; sampling at one fixed temperature for best of k, the temperature set in the RL worker's plan",
+    "scoring": "exact match of the whole answer",
+    "gpus": "every Minerva job at least 80% busy, aiming for 95%",
+    "model": "mdl-857d0c",
+    "tries": "best_of_4",
+    "zone": "dat-6d147b"
+  },
+  "orig_run": null,
+  "jobs": [],
+  "reads": [
+    "job-31357b"
+  ],
+  "tag": "not yet understood",
+  "replaced_by": null,
+  "tag_history": [
+    {
+      "tag": "not yet understood",
+      "at": "2026-12-17T14:32:05+05:30",
+      "by": null,
+      "why": "best of 4, from 64 samples at temperature 1, the five RL kinds. 5,000 questions per kind from DeepMind's two sets (10,000 exist), every question of the others"
+    }
+  ],
+  "why": "best of 4, from 64 samples at temperature 1, the five RL kinds. 5,000 questions per kind from DeepMind's two sets (10,000 exist), every question of the others",
+  "session": null,
+  "made": "2026-12-17T14:32:05+05:30"
+}

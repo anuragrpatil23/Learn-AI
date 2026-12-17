@@ -415,3 +415,36 @@ The full run's final weights (job-31bf57) against the 30M start, in one job, KIN
 | MATH easy, SVAMP, SVAMP bare | all | first | outside wording |
 
 `score.py` writes each question's first answer and its count of right samples to scratch (`counts-*.jsonl`), and 10 examples a set into the job's folder. The cells are filled from that job afterwards.
+
+## Result: the full RL run against the 30M start (2026-12-17)
+
+Scoring job-31357b, LSF 287642326, code ac4dba5, 9.1 minutes, 92.6% busy, 50 GB, no warnings. 5,000 questions per kind from DeepMind's two sets (10,000 exist), every question of the others; 64 samples at temperature 1. 48 cells filled by `fill_cells.py`. One RL run, one seed. Per question counts: `counts-start.jsonl` and `counts-rl.jsonl`, on work in `learn-ai-weights/maths-30m-rl/`.
+
+**Sharpening or new** (the RL kinds together, % of questions):
+
+| | start, best of 1 | 4 | 16 | 64 | RL, first try | RL, best of 64 | start never right in 64 | of those, right on RL's first try | the reverse |
+|---|---|---|---|---|---|---|---|---|---|
+| in range (25,000) | 88.3 | 92.5 | 94.7 | 96.0 | 92.8 | 95.7 | 1,005 | 121 | 81 |
+| DeepMind extrapolation (25,000) | 11.0 | 18.6 | 28.2 | 37.9 | 38.3 | 48.4 | 15,535 | 3,670 | 187 |
+| further out (10,000) | 2.4 | 4.1 | 7.2 | 11.3 | 3.8 | 8.2 | 8,869 | 55 | 45 |
+
+"The reverse" is right on the start's first try and never right for RL in 64 or on its first try. "Never" counts the first try too.
+
+**The extrapolation column by kind.** One kind makes most of it:
+
+| kind | start first try | start best of 64 | RL first try | RL best of 64 | start never | of those, RL first try | the reverse |
+|---|---|---|---|---|---|---|---|
+| sort_more | 13.6 | 34.5 | 94.4 | 98.5 | 3,275 | 3,003 | 0 |
+| add_sub_multiple_longer | 7.7 | 66.1 | 27.9 | 57.9 | 1,695 | 313 | 107 |
+| mul_div_multiple_longer | 28.3 | 67.8 | 56.6 | 69.0 | 1,610 | 335 | 42 |
+| swr_p_level_set_more_samples | 5.1 | 11.2 | 5.5 | 8.3 | 4,440 | 13 | 17 |
+| swr_p_sequence_more_samples | 7.4 | 9.7 | 7.0 | 8.3 | 4,515 | 6 | 21 |
+
+- **Sorting: new reach.** DeepMind's extrapolation asks for 9 numbers (9 of 10,000 questions ask for 10). The start's text went to 7, RL practised up to 8. RL's first try is far above the start's best of 64. It stops there: with 11 to 13 numbers both are at 0, in 64 tries.
+- **Long arithmetic: mostly steadier.** First tries rise a lot (7.7 to 27.9, 28.3 to 56.6) but stay under the start's best of 64. add_sub's own best of 64 fell. `new` is above the reverse in both, so there may be a little new as well.
+- **Probability: no change past the edge.** RL's top level there is still inside the training text. In range its first tries rose from 82.4 to 86.5.
+- **Other kinds: no carry-over.** First tries on held-out kinds: 84.0 to 83.5 in range, 50.4 to 50.5 on DeepMind's extrapolation, 51.2 to 51.0 on ours. In range 1,000 questions were gained and 1,222 lost, a small but real loss. kth_biggest_more, the kind nearest to sorting longer lists, went from 25.7 to 23.8.
+- **Outside wording: no change.** MATH easy 6.1 to 6.2, SVAMP 0.4 to 0.2, SVAMP bare 95.9 to 96.4.
+- **Beside ten times the size** (experiment 3's 300M model, all 10,000 questions, no RL): sort_more 59.4 against 94.4 here; add_sub_multiple_longer 66.0 against 27.9.
+
+Not settled: whether sorting's gain comes from the reward or only from seeing lists of 8 numbers. A model trained the ordinary way on the same RL problems would tell them apart.

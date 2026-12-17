@@ -459,3 +459,50 @@ Question: did the reward make the gains, sorting's above all, or only the practi
 - **What differs from RL besides the reward:** the control is shown the right answer to every problem, and sees each once; RL saw only right or wrong, for 16 tries, and learnt only from groups with both (4.9 million attempts). So the two are matched on problems, not on computing: about 90 million pieces here, some two minutes on an H100.
 - **Scoring:** the same questions, seeds and tries as the RL run. The start's and RL's answers are read from job-31357b's files; only the control is run.
 - **Jobs** (`control_job.py`): data (CPU only); trial (the four rates); full (the chosen rate trained again, then scored in the same job, so the GPU stays busy).
+
+### The control's jobs (2026-12-17)
+
+| job | what | time | GPU busy |
+|---|---|---|---|
+| req-b06c7b, LSF 287644326 | the problems made again, dat-9e9d36: 400 steps, 1,639,200 questions | 4.5 min | 0% |
+| req-150243, LSF 287645342 | trial of four peak rates | 6.7 min | 79.1% |
+| req-837498, LSF 287646154, code 936a99f | peak rate 3e-4: training 2.5 min, then scoring | 7.6 min | 80.7% |
+
+- The first job needed no GPU and was asked for without one, but labbook adds a GPU to every job of this project, so it held an H100 unused.
+- The trial was just under the 80% rule. Anurag approved the full run knowing that (via learn-ai-63).
+- Mean share right on the fresh top-level problems, first try: start 75.8, RL 94.0, control 95.8 / 97.5 / 97.9 / 95.5 at 3e-5 / 1e-4 / 3e-4 / 1e-3. The full run at 3e-4: 97.9.
+- Weights: `final.pt` sha256 5cb8aea4...ce68b6237, on work in `learn-ai-weights/maths-30m-control/` with `counts-control.jsonl`. The trial's four `final-<rate>.pt` are on scratch, `runs/2026-12-17_0454-mdl_8f543f/`.
+
+## Result: the control beside the start and RL (2026-12-17)
+
+Same questions and tries for all three. 21 cells filled by `fill_cells.py`. One run and one seed each.
+
+**sort_more** (DeepMind's longer lists, 5,000 questions, %):
+
+| | first try | best of 64 | right on the first try where the start never was (3,275) |
+|---|---|---|---|
+| start | 13.6 | 34.5 | |
+| RL | 94.4 | 98.5 | 3,003 |
+| control | 95.2 | 99.1 | 3,137 |
+
+**Sharpening** (the five RL kinds together, % of questions, first try / best of 64):
+
+| | in range (25,000) | DeepMind extrapolation (25,000) | further out (10,000) |
+|---|---|---|---|
+| start | 89.9 / 96.0 | 12.4 / 37.9 | 2.8 / 11.3 |
+| RL | 92.8 / 95.7 | 38.3 / 48.4 | 3.8 / 8.2 |
+| control | 49.3 / 61.2 | 38.9 / 50.9 | 2.9 / 6.7 |
+
+First try here is the greedy answer. The grid's best_of_1 is one sampled answer (control: 48.1, 37.7, 2.7).
+
+**DeepMind extrapolation by kind, first try:** add_sub_multiple_longer 7.7 / 27.9 / 34.5 (start / RL / control), mul_div_multiple_longer 28.3 / 56.6 / 50.2, level set 5.1 / 5.5 / 7.4, sequence 7.4 / 7.0 / 7.3.
+
+**Other kinds, first try** (start / RL / control): in range 84.0 / 83.5 / 5.3, DeepMind's extrapolation 50.4 / 50.5 / 1.3, ours 51.2 / 51.0 / 1.3. SVAMP bare, all questions: 95.9 / 96.4 / 59.0.
+
+- **Sorting's gain does not need the reward.** Ordinary training on the same problems reaches the same place on 9 numbers (RL right and control wrong on 212, the reverse on 250). This settles the question left open above: practice on lists of 8 is enough.
+- **The control lost nearly everything it did not practise at the end.** It is not a scoring fault: the replies show it. Asked which number is closest, it writes a sorted list.
+- **It lost smaller sizes of its own kinds too.** In-range sorting fell from 98.3 to 8.1. By list length, 3 to 7 numbers: 0, 0, 0, 5.5, 50.0. It repeats numbers to make the list longer. Probability: about 84 to 86 with four letters, 10 to 22 with two or three. The problems were read in the run's order, so after the first few steps nearly all were at the top sizes (sort stays at level 7 from step 13).
+- **RL had the same problems in the same order and kept the rest.** This does not show that the reward itself protects it. RL also had a pull back to the start (KL 0.02), a peak rate 30 times lower (1e-5), and skipped groups already all right. The control had none of these.
+- **A weakness of the design:** the rate was chosen on top-size problems only, which cannot see forgetting. A lower rate may forget less: 3e-5 also beat RL on those problems (95.8 against 94.0) and has not been scored on the test sets. So "ordinary training forgets" holds for this setup, not for ordinary training in general.
+
+Not run, needs Anurag's word: scoring the trial's saved 3e-5 weights on the same sets.

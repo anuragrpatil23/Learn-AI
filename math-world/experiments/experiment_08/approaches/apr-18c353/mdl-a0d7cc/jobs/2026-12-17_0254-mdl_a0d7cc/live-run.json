@@ -1,0 +1,11 @@
+{
+ "size": "30m",
+ "batch": 128,
+ "pieces": 28570000000,
+ "seed": 1234,
+ "warm": 0.01,
+ "peak_lr": 0.001,
+ "every": 5000,
+ "rule": "",
+ "start": ""
+}

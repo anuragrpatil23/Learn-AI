@@ -1,0 +1,78 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    Command Buffer Full        32.57%     111.123ms        32.57%     111.123ms     136.851us       0.000us         0.00%       0.000us       0.000us           812  
+                                  cudaDeviceSynchronize        23.75%      81.029ms        23.75%      81.029ms      81.029ms       0.000us         0.00%       0.000us       0.000us             1  
+                                         cuLaunchKernel         9.17%      31.272ms        16.33%      55.722ms      40.088us       0.000us         0.00%       0.000us       0.000us          1390  
+                                       cuLaunchKernelEx         4.17%      14.211ms         7.93%      27.060ms      44.727us       0.000us         0.00%       0.000us       0.000us           605  
+                                       cudaLaunchKernel         3.79%      12.927ms         4.19%      14.294ms      18.686us       0.000us         0.00%       0.000us       0.000us           765  
+                                        cudaMemsetAsync         3.60%      12.271ms         4.58%      15.610ms      25.382us       0.000us         0.00%       0.000us       0.000us           615  
+## Call CompiledFxGraph f2y2d57gtobqh6ze4viqpqqe65de...         3.41%      11.629ms        28.93%      98.702ms      19.740ms       0.000us         0.00%     167.561ms      33.512ms             5  
+                                    cudaLaunchKernelExC         2.86%       9.775ms         2.86%       9.775ms      47.684us       0.000us         0.00%       0.000us       0.000us           205  
+## Call CompiledFxGraph fsabyc77s3tvr2ww2trbhhuev355...         2.66%       9.065ms        17.33%      59.135ms      11.827ms       0.000us         0.00%     102.730ms      20.546ms             5  
+                   VmappedVmappedVmappedVmappedModIndex         2.04%       6.966ms         2.44%       8.318ms     831.824us       0.000us         0.00%      88.253us       8.825us            10  
+                                               aten::mm         1.79%       6.123ms        15.74%      53.708ms      87.331us      89.454ms        32.24%      89.454ms     145.453us           615  
+                                              aten::sum         0.90%       3.058ms         5.59%      19.089ms      77.916us       3.042ms         1.10%       3.710ms      15.145us           245  
+                                Activity Buffer Request         0.47%       1.588ms         0.47%       1.588ms     794.036us       0.000us         0.00%       0.000us       0.000us             2  
+                              Optimizer.step#AdamW.step         0.44%       1.517ms         0.57%       1.931ms     386.244us       0.000us         0.00%       1.934ms     386.722us             5  
+                                              aten::div         0.42%       1.417ms         0.44%       1.490ms     149.015us      18.336us         0.01%      18.336us       1.834us            10  
+                                            aten::copy_         0.30%       1.008ms         1.00%       3.402ms      14.177us       1.782ms         0.64%       1.782ms       7.427us           240  
+                                            aten::empty         0.28%     942.522us         0.28%     942.522us       4.284us       0.000us         0.00%       0.000us       0.000us           220  
+autograd::engine::evaluate_function: torch::autograd...         0.26%     892.487us         0.58%       1.964ms       4.732us       0.000us         0.00%       0.000us       0.000us           415  
+                                    aten::_foreach_norm         0.25%     839.658us         0.31%       1.045ms     209.060us     228.735us         0.08%     234.271us      46.854us             5  
+                                             aten::view         0.23%     774.366us         0.23%     774.366us       1.489us       0.000us         0.00%       0.000us       0.000us           520  
+triton_tem_fused_flex_attention_backward_transpose_v...         0.22%     765.332us         0.81%       2.758ms      55.153us      27.751ms        10.00%      27.751ms     555.017us            50  
+                        torch::autograd::AccumulateGrad         0.21%     717.039us         0.31%       1.071ms       2.581us       0.000us         0.00%       0.000us       0.000us           415  
+triton_per_fused__to_copy_add_native_layer_norm_back...         0.21%     713.732us         1.13%       3.843ms      42.698us      14.107ms         5.08%      14.107ms     156.746us            90  
+                               CompiledFunctionBackward         0.21%     711.268us        29.14%      99.413ms      19.883ms       0.000us         0.00%     167.561ms      33.512ms             5  
+                                       CompiledFunction         0.20%     690.411us        17.53%      59.825ms      11.965ms       0.000us         0.00%     102.730ms      20.546ms             5  
+                                           aten::arange         0.18%     621.076us         1.05%       3.587ms      22.417us      78.718us         0.03%     157.436us       0.984us           160  
+                    Optimizer.zero_grad#AdamW.zero_grad         0.17%     595.339us         0.17%     595.339us     119.068us       0.000us         0.00%       0.000us       0.000us             5  
+                                        aten::unsqueeze         0.16%     551.057us         0.19%     661.902us       1.351us       0.000us         0.00%       0.000us       0.000us           490  
+                                            aten::slice         0.16%     547.253us         0.18%     631.041us       2.868us       0.000us         0.00%       0.000us       0.000us           220  
+                               TorchDynamo Cache Lookup         0.16%     535.641us         0.16%     535.641us     107.128us       0.000us         0.00%       0.000us       0.000us             5  
+triton_tem_fused__unsafe_view_flex_attention_permute...         0.16%     533.864us         0.35%       1.186ms      23.719us      17.681ms         6.37%      17.681ms     353.618us            50  
+                       triton_poi_fused__to_copy_view_1         0.15%     519.570us         0.82%       2.814ms      29.620us       6.147ms         2.22%       6.147ms      64.705us            95  
+                            triton_poi_fused__to_copy_2         0.15%     517.003us         1.17%       3.994ms      39.935us     320.409us         0.12%     320.409us       3.204us           100  
+                                            aten::index         0.15%     514.122us         0.70%       2.377ms     118.831us      56.030us         0.02%     176.506us       8.825us            20  
+                          triton_poi_fused__to_copy_t_9         0.14%     462.376us         1.12%       3.815ms      38.155us     425.597us         0.15%     425.597us       4.256us           100  
+                       triton_poi_fused__to_copy_view_4         0.13%     427.494us         1.33%       4.548ms      45.483us       6.730ms         2.43%       6.730ms      67.298us           100  
+triton_poi_fused__to_copy_add_arange_cos_div_mul_neg...         0.12%     425.294us         1.31%       4.474ms      44.742us      13.716ms         4.94%      13.716ms     137.163us           100  
+                             Torch-Compiled Region: 0/0         0.12%     396.912us        17.68%      60.320ms      12.064ms       0.000us         0.00%     102.730ms      20.546ms             5  
+                                       aten::index_put_         0.11%     359.119us         1.55%       5.289ms     176.302us       0.000us         0.00%     476.187us      15.873us            30  
+                                       aten::as_strided         0.10%     358.198us         0.10%     358.198us       0.324us       0.000us         0.00%       0.000us       0.000us          1105  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 341.202ms
+Self CUDA time total: 277.483ms
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               aten::mm         1.79%       6.123ms        15.74%      53.708ms      87.331us      89.454ms        32.24%      89.454ms     145.453us           615  
+         nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      29.786ms        10.73%      29.786ms     148.931us           200  
+triton_tem_fused_flex_attention_backward_transpose_v...         0.22%     765.332us         0.81%       2.758ms      55.153us      27.751ms        10.00%      27.751ms     555.017us            50  
+triton_tem_fused_flex_attention_backward_transpose_v...         0.00%       0.000us         0.00%       0.000us       0.000us      27.751ms        10.00%      27.751ms     555.017us            50  
+triton_poi_fused__to_copy_add_arange_clone_cos_div_m...         0.10%     343.033us         0.97%       3.307ms      66.140us      24.432ms         8.80%      24.432ms     488.642us            50  
+triton_poi_fused__to_copy_add_arange_clone_cos_div_m...         0.00%       0.000us         0.00%       0.000us       0.000us      24.432ms         8.80%      24.432ms     488.642us            50  
+         nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      22.466ms         8.10%      22.466ms     149.775us           150  
+triton_tem_fused__unsafe_view_flex_attention_permute...         0.16%     533.864us         0.35%       1.186ms      23.719us      17.681ms         6.37%      17.681ms     353.618us            50  
+triton_tem_fused__unsafe_view_flex_attention_permute...         0.00%       0.000us         0.00%       0.000us       0.000us      17.681ms         6.37%      17.681ms     353.618us            50  
+nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_splitK_NT...         0.00%       0.000us         0.00%       0.000us       0.000us      17.300ms         6.23%      17.300ms     173.005us           100  
+triton_poi_fused__unsafe_view_gelu_gelu_backward_vie...         0.07%     237.206us         0.82%       2.814ms      56.288us      14.260ms         5.14%      14.260ms     285.200us            50  
+triton_poi_fused__unsafe_view_gelu_gelu_backward_vie...         0.00%       0.000us         0.00%       0.000us       0.000us      14.260ms         5.14%      14.260ms     285.200us            50  
+triton_per_fused__to_copy_add_native_layer_norm_back...         0.21%     713.732us         1.13%       3.843ms      42.698us      14.107ms         5.08%      14.107ms     156.746us            90  
+triton_per_fused__to_copy_add_native_layer_norm_back...         0.00%       0.000us         0.00%       0.000us       0.000us      14.107ms         5.08%      14.107ms     156.746us            90  
+triton_poi_fused__to_copy_add_arange_cos_div_mul_neg...         0.12%     425.294us         1.31%       4.474ms      44.742us      13.716ms         4.94%      13.716ms     137.163us           100  
+triton_poi_fused__to_copy_add_arange_cos_div_mul_neg...         0.00%       0.000us         0.00%       0.000us       0.000us      13.716ms         4.94%      13.716ms     137.163us           100  
+                  triton_poi_fused__unsafe_view_gelu_10         0.07%     230.081us         0.80%       2.717ms      54.346us      10.167ms         3.66%      10.167ms     203.340us            50  
+                  triton_poi_fused__unsafe_view_gelu_10         0.00%       0.000us         0.00%       0.000us       0.000us      10.167ms         3.66%      10.167ms     203.340us            50  
+triton_poi_fused__to_copy__unsafe_view_add_arange_co...         0.07%     224.367us         0.68%       2.304ms      46.077us       8.209ms         2.96%       8.209ms     164.186us            50  
+triton_poi_fused__to_copy__unsafe_view_add_arange_co...         0.00%       0.000us         0.00%       0.000us       0.000us       8.209ms         2.96%       8.209ms     164.186us            50  
+triton_poi_fused__to_copy__unsafe_view_add_arange_co...         0.08%     258.889us         1.01%       3.440ms      68.801us       8.194ms         2.95%       8.194ms     163.880us            50  
+triton_poi_fused__to_copy__unsafe_view_add_arange_co...         0.00%       0.000us         0.00%       0.000us       0.000us       8.194ms         2.95%       8.194ms     163.880us            50  
+         nvjet_sm90_tst_192x192_64x4_2x1_v_bz_coopB_TNN         0.00%       0.000us         0.00%       0.000us       0.000us       7.927ms         2.86%       7.927ms     158.548us            50  
+                       triton_poi_fused__to_copy_view_4         0.13%     427.494us         1.33%       4.548ms      45.483us       6.730ms         2.43%       6.730ms      67.298us           100  
+                       triton_poi_fused__to_copy_view_4         0.00%       0.000us         0.00%       0.000us       0.000us       6.730ms         2.43%       6.730ms      67.298us           100  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 341.202ms
+Self CUDA time total: 277.483ms

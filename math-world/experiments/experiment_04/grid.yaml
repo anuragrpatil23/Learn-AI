@@ -23,14 +23,14 @@ dimensions:
       values:
         in_range: {name: "In range", what: "DeepMind's interpolation questions of the cell's kinds: sizes like training, where RL also trained"}
         dm_extrapolate: {id: dat-ba8885, name: "DeepMind extrapolation", what: "DeepMind's extrapolation questions of the cell's kinds, just past the edge RL stopped at"}
-        further_out: {id: null, name: "Further out (ours)", what: "made fresh by the fixed generator, beyond DeepMind's extrapolation settings (being built by w-learn-ai-bceb77-gen, 2026-12-16; its dataset id comes with it)"}
+        further_out: {id: dat-6d147b, name: "Further out (ours)", what: "made fresh by the fixed generator, beyond DeepMind's extrapolation settings: 12 to 16 ops, 11 to 13 numbers, 6 to 8 letters; 2,000 per RL kind; for held-out kinds, their extrapolation forms from the same set"}
     kind_group:
       name: Kinds
       shown_as: halves
       values:
-        chaining: {name: "Chaining kinds", what: "long sums and sorting longer lists, the kinds RL trains on for chaining; exact list from w-learn-ai-bceb77-gen"}
+        chaining: {name: "Chaining kinds", what: "arithmetic__add_sub_multiple, arithmetic__mul_div_multiple and comparison__sort, the kinds RL trains on for chaining"}
         probability: {name: "Probability", what: "probability__swr_p_level_set and swr_p_sequence, which RL trains on"}
-        held_out: {name: "Held-out kinds", what: "3 to 5 kinds RL never trains on, chosen by w-learn-ai-bceb77-gen"}
+        held_out: {name: "Held-out kinds", what: "comparison__kth_biggest, comparison__closest, arithmetic__mixed, numbers__round_number, algebra__polynomial_roots, with their composed, more, longer and big forms; RL never trains on them (dat-6d147b)"}
     outside:
       name: Outside dataset
       shown_as: columns

@@ -1,0 +1,30 @@
+{
+ "run": "run-7964ed",
+ "sub_goal": "sg-1ce23c",
+ "dimensions": {
+  "start": "mdl-a1161c, experiment 3's 30M final weights",
+  "answers_only": "no worked steps, no chain of thought (Anurag, 2026-12-16: a separate vertical, like SFT or RL)",
+  "reward": "1 for an exact match with the rule's answer, 0 otherwise",
+  "tests_untouched": "DeepMind's interpolation and extrapolation sets, our own test set and the outside sets are never trained on",
+  "decoding": "greedy for the first try; sampling at one fixed temperature for best of k, the temperature set in the RL worker's plan",
+  "scoring": "exact match of the whole answer",
+  "gpus": "every Minerva job at least 80% busy, aiming for 95%",
+  "rl_kind": "mul_div_multiple",
+  "model": "mdl-857d0c"
+ },
+ "status": "scored",
+ "measure": "attempts right before and at the end of RL at the level reached, and groups skipped",
+ "counts": {
+  "start_rate": 62,
+  "end_rate": 90.47,
+  "level_reached": 8,
+  "groups": 573600,
+  "all_wrong": 34200,
+  "all_right": 474904
+ },
+ "jobs": [
+  "job-31bf57"
+ ],
+ "script": "math-world/experiments/experiment_04/fill_cells.py@2c13642",
+ "written": "2026-12-17T14:20:58+05:30"
+}

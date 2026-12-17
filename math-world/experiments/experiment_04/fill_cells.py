@@ -14,11 +14,11 @@ import labbook
 
 HERE = pathlib.Path(__file__).resolve().parent
 START, RL = "mdl-a1161c", "mdl-857d0c"
-KINDS = {"add_sub_multiple": "arithmetic__add_sub_multiple", "sort": "comparison__sort",
+KINDS = {"add_sub_multiple": "arithmetic__add_sub_multiple", "mul_div_multiple": "arithmetic__mul_div_multiple", "sort": "comparison__sort",
          "swr_p_level_set": "probability__swr_p_level_set", "swr_p_sequence": "probability__swr_p_sequence"}
 # The 30M start at each kind's top level, temperature 1: 120 problems of 16 attempts (w-learn-ai-bceb77-rl, 2026-12-17,
 # before the generator was finished; experiments/experiment_04/notes.md).
-START_RATE = {"add_sub_multiple": 19, "sort": 91, "swr_p_level_set": 94, "swr_p_sequence": 94}
+START_RATE = {"add_sub_multiple": 19, "mul_div_multiple": 62, "sort": 91, "swr_p_level_set": 94, "swr_p_sequence": 94}
 SIZE = "5,000 questions per kind from DeepMind's two sets (10,000 exist), every question of the others"
 
 

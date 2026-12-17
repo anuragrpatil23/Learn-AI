@@ -45,3 +45,15 @@ Once per machine: `python tend/guard.py build <prepared> <keys.npy> all.jsonl ma
 - Two kills in a row: an instruction first followed at step 210 was followed at step 210 again.
 - Scripts: one that crashes, hangs or leaves a child running is stopped alone. The limits on cores and memory work on Linux only, so they are not tested yet.
 - Not tested: CUDA, torch.compile, `tend_job.py` (labbook is not on the laptop), the busy share.
+
+## First trial, 2026-12-17: every instruction worked, the GPU was not busy enough
+
+job-e4dffd, LSF 287639217, code f881e15, 1 H100, 20.2 minutes, 16,613 steps of the 30M model. Record and the tender's own files: branch exp-002a74, b1ede5e.
+
+- **Busy 77.5%** over the job and 80.7% over the last 10 minutes; the line is 80%, the aim 95%. So it did not pass.
+- Every instruction was followed while training ran, 10 to 120 steps after it was written: a mistaken one (refused, nothing changed), a pool with a mix (asked 2%, read 2.0%), an edit (one tensor, 2.00%), a rollback (10 steps later the weights were 9.6 from the snapshot gone back to and 175 from the one left).
+- 907,000 pieces a second, so 8.8 hours for a full run with 15 snapshots. 43.6 s before the first step; a snapshot pauses training about 8 s; peak 17.3 of 81.6 GB.
+- Scripts on 3 of Minerva's cores: opening a snapshot 0.45 s; everything inside for 32 questions 0.08 s; 432 new cases 2.5 s; each of the 80 heads cut in turn on 64 questions 11.5 s; a pool of 100,000 questions 94.6 s, of which 73 was a table now kept in `longest.json`. Training was no slower (908,000 against 906,000). The limits on cores and memory held; the 20-minute one was not tried there.
+- One trial of 20 minutes says nothing about whether tending helps: kinds nobody touched rose as much.
+
+**Changed after it.** Two things in each step made training wait until the GPU had finished everything: copying a batch from ordinary memory, and reading the slope's length. The GPU then had nothing to do while the next step was prepared. That this is the cause is a guess until it is measured. Now batches are copied from pinned memory, the slope is checked on the GPU, and up to 3 steps are lined up. On the laptop the new code gives exactly the old code's weights after 211 steps. `waited_s` in the log says how long training waited for data and for the GPU. Also from the tender's list: `fresh.check` asks every label the same sums, and `tender.md` gives the noise and what a rollback keeps.

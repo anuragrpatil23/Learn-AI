@@ -100,7 +100,12 @@ def solved(questions, kind, solve):
     return Items([(q, str(solve(x)), kind) for q, x in questions], "worked out by:\n" + inspect.getsource(solve))
 
 
-def longest_numbers(data):
+def longest_numbers(data=None):
+    """measure_longest's answer for dat-ba8885, worked out once and kept in longest.json."""
+    return json.loads((ROOT / "tend" / "longest.json").read_text())
+
+
+def measure_longest(data):
     """Per kind, the most digits in a row over the training probes' kinds: a sample of 4,000 a kind."""
     out = {}
     s = T.Split(pathlib.Path(data) / "train")

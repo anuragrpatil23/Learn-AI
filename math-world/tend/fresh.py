@@ -5,8 +5,9 @@
   cases = spellings(sums)                                                       each in every wording and spacing below
   check(RUN, STEP, cases, KEYS)                                                 prints the share right for each label
 
-A case is (question, answer, label), so any other list of them works too: your own wordings, kinds and sizes.
-`check` leaves out test-set questions (guard.py) and anything in the run's pools, and writes the rest to
+A case is (question, answer, label) or (question, answer, label, group), so any other list of them works too: your own wordings, kinds and sizes.
+`check` leaves out test-set questions (guard.py) and anything in the run's pools. If one of a group is left out, the
+whole group is, so every label is asked the same sums. It writes the rest to
 fresh/asked.txt, which pools.py keeps out of practice from then on. Cases may go beyond the sizes practice is allowed.
 It also counts exact repeats of the training text's bare sums as fresh: it can't look all 112 million up.
 """
@@ -46,7 +47,7 @@ def random_sums(n, numbers=(2, 2), digits=(1, 2), ops="+-", seed=0):
 
 
 def spellings(sums, wordings=WORDINGS, spacings=SPACINGS):
-    return [(wordings[w].format(re.sub(r"[+\-*/]", lambda m: spacings[s].format(m.group()), t)), a, f"{w}, {s}")
+    return [(wordings[w].format(re.sub(r"[+\-*/]", lambda m: spacings[s].format(m.group()), t)), a, f"{w}, {s}", t)
             for w in wordings for s in spacings for t, a in sums]
 
 
@@ -58,8 +59,10 @@ def check(run, step, cases, keys, dev="cpu", show=2):
     from pools import encode
     run, squeeze = pathlib.Path(run), lambda q: "".join(q.split())
     shown = {squeeze(q) for f in run.glob("pools/*.txt") for q in f.read_text().splitlines()}
-    blocked = Guard(keys).blocked([q for q, _, _ in cases])
-    keep = [c for c, b in zip(cases, blocked) if not b and squeeze(c[0]) not in shown]
+    blocked = Guard(keys).blocked([c[0] for c in cases])
+    out = [b or squeeze(c[0]) in shown for c, b in zip(cases, blocked)]
+    gone = {c[3] for c, o in zip(cases, out) if o and len(c) > 3}
+    keep = [c[:3] for c, o in zip(cases, out) if not o and not (len(c) > 3 and c[3] in gone)]
     (run / "fresh").mkdir(exist_ok=True)
     with open(run / "fresh" / "asked.txt", "a") as f:
         f.write("".join(q + "\n" for q, _, _ in keep))
@@ -70,7 +73,7 @@ def check(run, step, cases, keys, dev="cpu", show=2):
         asked[label] += 1; right[label] += ok
         if not ok and len(wrong[label]) < show:
             wrong[label].append(f"{q} {a}, not {text(row)}")
-    print(f"step {step}: {len(keep)} asked, {len(cases) - len(keep)} left out (in a test set or a pool)")
+    print(f"step {step}: {len(keep)} asked, {len(cases) - len(keep)} left out (in a test set or a pool, or of the same group as one)")
     for label in asked:
         print(f"  {right[label]:4d} of {asked[label]:4d}  {label}   {'; '.join(wrong[label])}")
     with open(run / "fresh" / "results.jsonl", "a") as f:

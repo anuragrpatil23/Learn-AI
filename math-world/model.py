@@ -79,7 +79,9 @@ class Attention(nn.Module):
             cache["k"][:, :, n:n + T], cache["v"][:, :, n:n + T] = k, v
             cache["n"] = n + T
             k, v = cache["k"][:, :, :n + T], cache["v"][:, :, :n + T]
-            y = F.scaled_dot_product_attention(q, k, v, is_causal=(T > 1 and k.shape[2] == T))
+            # mask (optional): prompts of unequal length padded on the left (rl/sample.py)
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask,
+                                               is_causal=(mask is None and T > 1 and k.shape[2] == T))
         elif HAVE_FLEX and mask is not None and not isinstance(mask, torch.Tensor):
             y = flex_attention(q, k, v, block_mask=mask)
         elif PLAIN_ATTENTION:  # written out, so forward-mode slopes work (snapshots only)

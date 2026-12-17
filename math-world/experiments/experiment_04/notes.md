@@ -58,3 +58,88 @@ Signs DeepMind doesn't have, such as logs, absolute value and made-up operations
 - SVAMP: every equation was worked out exactly and gives the answer.
 - Overlap: every question was looked up, as exact text, in all 111,999,888 training questions. math_easy has 3 that occur there (the greatest common divisor of 39 and 91, the least common multiple of 14 and 21, the greatest common factor of 32 and 48), svamp 0, svamp_bare 37. The 3 were left in.
 - Both sets are public and old, which doesn't matter for our models, as they were trained only on DeepMind's text.
+
+## The RL trainer, sampling and pass@k scoring (w-learn-ai-bceb77-rl, 2026-12-17)
+
+Code in `math-world/rl/`. On the laptop, run with `DYLD_LIBRARY_PATH` unset and `.venv-train/bin/python`.
+
+| file | what it does |
+|---|---|
+| `problems.py` | where problems come from (`standin`: DeepMind's training files, easy, medium and hard as levels 1 to 3; `zone`: the fixed generator), the level rule, and the batch made ahead while the GPU works. Refuses the held-out kinds and their longer forms, and drops any question in DeepMind's two test sets or in a set given with `--exclude` |
+| `sample.py` | k answers per question in one batch, prompts of any length together (padded on the left), each prompt read once and its cache copied k times |
+| `grpo.py` | the trainer. Saves `ckpt.pt` (resumes from it), `final.pt` (loads in evaluate.py) and `rl_log.jsonl` (one line a step) |
+| `score.py` | greedy and pass@1, 4, 16, 64 per kind, for one or more models, on DeepMind's two sets or any jsonl. Also counts questions gained and lost against the first model, and `new`: right on the first try where the first model was never right in 64 |
+| `test_rl.py` | checks, about half a minute |
+
+### Choices made here, open to change
+
+- Loss: averaged over an attempt's answer pieces (with `<end>`), then over attempts, as in the GRPO paper. Clip 0.2, KL weight 0.02, slopes cut at length 1, temperature 1.
+- The KL is worked out over the whole menu at each answer place, only on the groups kept.
+- pass@k for k below 64 is the average over every choice of k of the 64 answers.
+- A level moves after 256 problems at it: up above 70% right, down below 30%.
+- `model.py` has one change: decoding with the cache now accepts a mask, for prompts of unequal length. Without a mask it computes what it did before.
+
+### Checks that passed
+
+- Greedy replies equal evaluate.py's on 2,000 of 2,000 interpolation questions (1M model).
+- Over 20,000 draws, first pieces come out at the model's own shares (largest gap 0.003).
+- Padded and unpadded log shares agree; groups all right or all wrong give no slope; pass@k equals counting every choice; a stopped run resumes with its levels.
+
+### Laptop test: 1M model, add_sub_multiple at train-easy, level held, 300 steps
+
+256 problems a step, 16 attempts, learning rate 3e-5, 298 s. Averages over 30 steps:
+
+| steps | reward | skipped, all right | skipped, all wrong | KL to start | spread of shares (entropy) |
+|---|---|---|---|---|---|
+| 1-30 | 0.379 | 2 | 31 | 0.27 | 0.48 |
+| 31-60 | 0.463 | 8 | 32 | 0.38 | 0.38 |
+| 61-90 | 0.507 | 18 | 31 | 0.41 | 0.35 |
+| 91-120 | 0.539 | 25 | 31 | 0.43 | 0.33 |
+| 121-150 | 0.560 | 35 | 32 | 0.44 | 0.31 |
+| 151-180 | 0.575 | 42 | 33 | 0.47 | 0.30 |
+| 181-210 | 0.586 | 48 | 34 | 0.46 | 0.29 |
+| 211-240 | 0.596 | 55 | 32 | 0.47 | 0.30 |
+| 241-270 | 0.610 | 61 | 31 | 0.48 | 0.30 |
+| 271-300 | 0.623 | 64 | 30 | 0.49 | 0.29 |
+
+Step 1 was 0.200. No NaN. The slope's length grew from about 10 to 73, so every step was cut to length 1; worth watching on a real run. Of three rates tried for 30 steps, 1e-4 reached 0.37 and 3e-4 fell back to 0.19, with 3e-5 best at 0.45.
+
+Scored on questions not trained on (`rl_laptop_test/`):
+
+| questions | model | greedy | pass@1 | pass@4 | pass@16 | pass@64 |
+|---|---|---|---|---|---|---|
+| fresh, the trained level (1,500) | start | 0.287 | 0.220 | 0.542 | 0.846 | 0.970 |
+| | RL | 0.661 | 0.611 | 0.786 | 0.880 | 0.927 |
+| fresh, one level harder (1,500) | start | 0.095 | 0.075 | 0.245 | 0.579 | 0.883 |
+| | RL | 0.189 | 0.166 | 0.289 | 0.396 | 0.498 |
+| interpolate, same kind (300) | start | 0.050 | 0.035 | 0.128 | 0.382 | 0.747 |
+| | RL | 0.033 | 0.042 | 0.107 | 0.205 | 0.323 |
+| extrapolate, longer form (300) | start | 0.010 | 0.008 | 0.029 | 0.098 | 0.257 |
+| | RL | 0.003 | 0.007 | 0.023 | 0.067 | 0.157 |
+
+This small test looks like sharpening. At the trained level the RL model's first try (0.661) falls between the starting model's best of 4 and best of 16, and only 20 of the 1,500 were right on the first try where the starting model never was. Best of 64 went down everywhere, most on harder questions. It is one run, one kind and the smallest model.
+
+### With the real generator (`--source zone`, before its session called it ready)
+
+A 25-step run on all five kinds with levels free worked, and every question tried could be read with the menu. Share right for the 30M model, 120 problems a level, 16 attempts each:
+
+| kind | level 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| add_sub_multiple | 1.00 | 1.00 | 1.00 | 0.95 | 0.83 | 0.59 | 0.38 | 0.19 |
+| mul_div_multiple | 0.99 | 0.99 | 0.92 | 0.93 | 0.74 | 0.78 | 0.74 | 0.62 |
+| sort | 1.00 | 0.99 | 0.97 | 0.97 | 0.98 | 0.87 | 0.91 | |
+| probability, level set | 1.00 | 0.99 | 0.99 | 0.96 | 0.94 | | | |
+| probability, sequence | 1.00 | 0.98 | 0.95 | 0.95 | 0.94 | | | |
+
+So sort and both probability kinds never come down into the 30 to 70% band for the 30M model: about four in five of their groups would be skipped even at the top level.
+
+### What a 30M run would cost (an estimate; nothing has run on an H100)
+
+- Laptop, 1,024 problems of 16 attempts, about 310 groups kept: sampling 3.4 to 30 s (others were using the laptop), update 18 to 43 s.
+- H100: about 0.4 to 0.7 hours per 1,000 steps. The update (0.7 to 1.3 s a step) is worked out from experiment 3's measured 0.95M pieces/s, allowing for half that without compiling. Sampling (0.6 to 1 s) is a guess.
+- GPU busy share: not measured. Making problems overlaps with the GPU's work, and work between GPU calls is about 0.03 s a step on the laptop, so nothing seen so far rules out 80%. The decoding loop, many small steps, is the risk. A short trial has to settle it.
+
+### Not done
+
+- No labbook job wrapper for `grpo.py` and `score.py` (job.py calls train.py only).
+- The learning rate for 30M isn't chosen: 1e-5 ran for 6 steps without trouble, no more than that.

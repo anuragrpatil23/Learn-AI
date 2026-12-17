@@ -1,0 +1,192 @@
+{
+ "settings": {
+  "models": [
+   "start=data/runs/maths-1m/final.pt",
+   "rl=/private/tmp/claude-505/s/134155350282/scratchpad/rl/main/final.pt"
+  ],
+  "sets": [
+   "/private/tmp/claude-505/s/134155350282/scratchpad/rl/fresh1.jsonl",
+   "/private/tmp/claude-505/s/134155350282/scratchpad/rl/fresh2.jsonl"
+  ],
+  "out": "/private/tmp/claude-505/s/134155350282/scratchpad/rl/score-fresh",
+  "per_kind": 0,
+  "kinds": "",
+  "samples": 64,
+  "temperature": 1.0,
+  "batch": 16384,
+  "cache_gb": 24,
+  "seed": 0
+ },
+ "sets": {
+  "/private/tmp/claude-505/s/134155350282/scratchpad/rl/fresh1.jsonl": {
+   "questions": 1500,
+   "not_on_menu": 0,
+   "models": {
+    "start": {
+     "path": "data/runs/maths-1m/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 1.1,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 1500,
+       "greedy": 0.28733333333333333,
+       "pass@1": 0.21994791666666666,
+       "pass@4": 0.5417785804520998,
+       "pass@16": 0.8456785445065796,
+       "pass@64": 0.97
+      },
+      "all_kinds": {
+       "n": 1500,
+       "greedy": 0.28733333333333333,
+       "pass@1": 0.21994791666666666,
+       "pass@4": 0.5417785804520998,
+       "pass@16": 0.8456785445065796,
+       "pass@64": 0.97
+      }
+     }
+    },
+    "rl": {
+     "path": "/private/tmp/claude-505/s/134155350282/scratchpad/rl/main/final.pt",
+     "trained": {
+      "rl_steps": 300,
+      "seconds": 298.347195148468,
+      "start": "data/runs/maths-1m/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple"
+      ]
+     },
+     "seconds": 1.2,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 1500,
+       "greedy": 0.6606666666666666,
+       "pass@1": 0.6109583333333334,
+       "pass@4": 0.7863943806501976,
+       "pass@16": 0.8795943206196428,
+       "pass@64": 0.9266666666666666
+      },
+      "all_kinds": {
+       "n": 1500,
+       "greedy": 0.6606666666666666,
+       "pass@1": 0.6109583333333334,
+       "pass@4": 0.7863943806501976,
+       "pass@16": 0.8795943206196428,
+       "pass@64": 0.9266666666666666
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__add_sub_multiple": {
+      "n": 1500,
+      "gained": 626,
+      "lost": 66,
+      "new": 20,
+      "first_never": 44
+     },
+     "all": {
+      "n": 1500,
+      "gained": 626,
+      "lost": 66,
+      "new": 20,
+      "first_never": 44
+     }
+    }
+   }
+  },
+  "/private/tmp/claude-505/s/134155350282/scratchpad/rl/fresh2.jsonl": {
+   "questions": 1500,
+   "not_on_menu": 0,
+   "models": {
+    "start": {
+     "path": "data/runs/maths-1m/final.pt",
+     "trained": {
+      "step": 468315,
+      "questions": 512000098,
+      "pieces": 28567913213,
+      "epoch": 4,
+      "pos": 64008421
+     },
+     "seconds": 1.1,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 1500,
+       "greedy": 0.09466666666666666,
+       "pass@1": 0.07517708333333334,
+       "pass@4": 0.24531116168483963,
+       "pass@16": 0.5792781017323544,
+       "pass@64": 0.8833333333333333
+      },
+      "all_kinds": {
+       "n": 1500,
+       "greedy": 0.09466666666666666,
+       "pass@1": 0.07517708333333334,
+       "pass@4": 0.24531116168483963,
+       "pass@16": 0.5792781017323544,
+       "pass@64": 0.8833333333333333
+      }
+     }
+    },
+    "rl": {
+     "path": "/private/tmp/claude-505/s/134155350282/scratchpad/rl/main/final.pt",
+     "trained": {
+      "rl_steps": 300,
+      "seconds": 298.347195148468,
+      "start": "data/runs/maths-1m/final.pt",
+      "kinds": [
+       "arithmetic__add_sub_multiple"
+      ]
+     },
+     "seconds": 1.4,
+     "never_ended": 0,
+     "table": {
+      "arithmetic__add_sub_multiple": {
+       "n": 1500,
+       "greedy": 0.18933333333333333,
+       "pass@1": 0.16605208333333332,
+       "pass@4": 0.2888961790603779,
+       "pass@16": 0.3963338684441272,
+       "pass@64": 0.498
+      },
+      "all_kinds": {
+       "n": 1500,
+       "greedy": 0.18933333333333333,
+       "pass@1": 0.16605208333333332,
+       "pass@4": 0.2888961790603779,
+       "pass@16": 0.3963338684441272,
+       "pass@64": 0.498
+      }
+     }
+    }
+   },
+   "against_first": {
+    "rl": {
+     "arithmetic__add_sub_multiple": {
+      "n": 1500,
+      "gained": 213,
+      "lost": 71,
+      "new": 5,
+      "first_never": 173
+     },
+     "all": {
+      "n": 1500,
+      "gained": 213,
+      "lost": 71,
+      "new": 5,
+      "first_never": 173
+     }
+    }
+   }
+  }
+ }
+}

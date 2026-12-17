@@ -4,9 +4,9 @@ One section per session. Brief and question: the vault's `experiment_05/`.
 
 ## The map (w-learn-ai-c03fc5-map, 2026-12-17)
 
-Code: `interp/hooks.py` (one call returns everything inside the model), `map_units.py` and `head_detail.py` (heads and neurons), `head_cutout.py`, `rows.py`, `language_labels.py`, `neuron_test.py`. Outputs: `interp/out/map/`. `neurons.json` and `questions.json` are too big for git; `map_units.py` remakes them in about 90 seconds. Layers, heads and neurons count from 0, so "3.623" is layer 3, neuron 623.
+Code: `interp/hooks.py` (one call returns everything inside the model), `map_units.py` and `head_detail.py` (heads and neurons), `head_cutout.py`, `rows.py`, `language_labels.py`, `neuron_test.py`, `neuron_question_mark.py`. Outputs: `interp/out/map/`. `neurons.json` and `questions.json` are too big for git; `map_units.py` remakes them in about 90 seconds. Layers, heads and neurons count from 0, so "3.623" is layer 3, neuron 623.
 
-To remake everything, run in this order: `map_units.py`, `head_cutout.py`, `finish_map.py`, `head_detail.py`, `language_labels.py`, `rows.py`, `neuron_test.py`.
+To remake everything, run in this order: `map_units.py`, `head_cutout.py`, `finish_map.py`, `head_detail.py`, `language_labels.py`, `rows.py`, `neuron_test.py`, `neuron_question_mark.py`.
 
 ### How it was measured
 
@@ -50,7 +50,23 @@ To remake everything, run in this order: `map_units.py`, `head_cutout.py`, `fini
 - Two neurons looked like an explanation. 3.623 fires on the decimal point in "0.7" and a little on the "+" of "4+3". 8.1640 fires on the second digit of a number and on the 3 of "4+3".
 - **They are not the cause.** Setting either or both to its value from "4 + 3" leaves 6% right. Setting all 150 neurons that stand out most gives 19%.
 - Setting every neuron at `<sep>` in layers 6 to 9 gives 100%. That is expected, because it copies in the finished answer, so it does not locate the cause.
-- Heads whose attention differs most between the two spellings, none of them patched here: layer 1 head 0 ("+" looks at the 4: 74% tight, 2% spaced) and layer 8 head 3 (the 3 looks at the 4: 41% tight, 3% spaced).
+- Heads whose attention differs most between the two spellings, not patched here: layer 1 head 0 ("+" looks at the 4: 74% tight, 2% spaced) and layer 8 head 3 (the 3 looks at the 4: 41% tight, 3% spaced).
+- **Those heads turned out not to matter.** The circuit session patched every head at the sign and at the second number, and none of them fixes anything. The failure is settled at the "?", a place the neuron test above did not try. See "The circuit for 4+3".
+- **Layer 3's neurons at the "?" can carry the whole fix, and it is spread over tens of them** (`neuron_question_mark.py`). The neurons were ranked on 40 of the 81 one-digit plus sums and tested on the other 41, by copying their values from "4 + 3". First answer piece right:
+
+| copied at the "?" | right |
+|---|---|
+| nothing | 7% |
+| the best single neuron | 15% |
+| top 5 | 41% |
+| top 10 | 68% |
+| top 20 | 76% |
+| top 50 | 98% |
+| all 2,048 | 100% |
+| 200 at random | 12% |
+
+- So there is no single "first number" neuron. The circuit session gets 80% for all of layer 3's neurons, on a wider set that also has minus and "Calculate".
+- Neuron 3.623, the decimal-point one, is seventh in that ranking. At the "?" it is on in "4+3" (1.46) and off in "4 + 3" (-0.07). Copying it alone fixes nothing.
 
 ### Limits
 

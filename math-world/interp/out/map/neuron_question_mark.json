@@ -1,0 +1,171 @@
+{
+ "sums": 41,
+ "tight": 0.073,
+ "spaced": 1.0,
+ "all layer 3 neurons": 1.0,
+ "top 1": 0.098,
+ "top 2": 0.146,
+ "top 5": 0.415,
+ "top 10": 0.683,
+ "top 20": 0.756,
+ "top 50": 0.976,
+ "top 100": 1.0,
+ "top 200": 1.0,
+ "200 at random": 0.122,
+ "single": [
+  [
+   1869,
+   0.146
+  ],
+  [
+   759,
+   0.146
+  ],
+  [
+   38,
+   0.122
+  ],
+  [
+   1882,
+   0.122
+  ],
+  [
+   1574,
+   0.122
+  ],
+  [
+   1232,
+   0.098
+  ],
+  [
+   1013,
+   0.098
+  ],
+  [
+   1476,
+   0.098
+  ],
+  [
+   2039,
+   0.098
+  ],
+  [
+   1730,
+   0.098
+  ],
+  [
+   216,
+   0.098
+  ],
+  [
+   623,
+   0.073
+  ],
+  [
+   929,
+   0.073
+  ],
+  [
+   37,
+   0.073
+  ],
+  [
+   1448,
+   0.073
+  ],
+  [
+   1457,
+   0.073
+  ],
+  [
+   1194,
+   0.073
+  ],
+  [
+   726,
+   0.073
+  ],
+  [
+   1417,
+   0.073
+  ],
+  [
+   1521,
+   0.073
+  ]
+ ],
+ "top neurons": [
+  {
+   "index": 1232,
+   "tight": 0.49,
+   "spaced": 2.41,
+   "label": "just before space (14 of 20)"
+  },
+  {
+   "index": 1013,
+   "tight": -0.05,
+   "spaced": 0.56,
+   "label": "on '*' (10 of 20)"
+  },
+  {
+   "index": 38,
+   "tight": -0.05,
+   "spaced": 0.45,
+   "label": "just before space (10 of 20)"
+  },
+  {
+   "index": 1869,
+   "tight": -0.03,
+   "spaced": 0.36,
+   "label": "on ')' (11 of 20)"
+  },
+  {
+   "index": 1882,
+   "tight": -0.01,
+   "spaced": 0.22,
+   "label": "on ')' (12 of 20)"
+  },
+  {
+   "index": 759,
+   "tight": 0.16,
+   "spaced": 0.81,
+   "label": "on ')' (10 of 20)"
+  },
+  {
+   "index": 623,
+   "tight": 1.46,
+   "spaced": -0.07,
+   "label": "on '.' (20 of 20), just after '0' (15)"
+  },
+  {
+   "index": 929,
+   "tight": -0.05,
+   "spaced": 0.15,
+   "label": "just before space (10 of 20)"
+  },
+  {
+   "index": 1574,
+   "tight": -0.0,
+   "spaced": 0.76,
+   "label": "on a single letter (12 of 20)"
+  },
+  {
+   "index": 1476,
+   "tight": -0.1,
+   "spaced": 1.22,
+   "label": "mixed: no one piece or place in its top 20"
+  },
+  {
+   "index": 2039,
+   "tight": 0.17,
+   "spaced": 0.54,
+   "label": "just before ')' (10 of 20)"
+  },
+  {
+   "index": 37,
+   "tight": 0.07,
+   "spaced": 0.26,
+   "label": "mixed: no one piece or place in its top 20"
+  }
+ ]
+}

@@ -120,6 +120,17 @@ def update(net, ref, opt, rows, adv, a, dev, amp, rng):
     return {k: v / steps for k, v in tot.items()}, steps
 
 
+def examples(probs, s, kinds, pieces, each=2):
+    """The first problems of each kind, with every attempt and how often it came up, to read what the model does."""
+    out = []
+    for k in kinds:
+        for i in [i for i, p in enumerate(probs) if p["kind"] == k][:each]:
+            said = collections.Counter("".join(pieces[t] for t in s["tokens"][i, j, :s["length"][i, j]]) for j in range(s["tokens"].shape[1]))
+            out.append(dict(kind=k, level=probs[i]["level"], question=probs[i]["question"], answer=probs[i]["answer"],
+                            right=int(s["right"][i].sum()), attempts=[dict(reply=t, times=n) for t, n in said.most_common()]))
+    return out
+
+
 def save(path, net, config, state, **more):
     torch.save(dict(config=config, model=net.state_dict(), state=state, **more), str(path) + ".tmp")
     os.replace(str(path) + ".tmp", path)
@@ -129,7 +140,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True, help="the starting model (final.pt)")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--kinds", required=True, help="comma-separated kinds to train on")
+    ap.add_argument("--kinds", required=True, help="comma-separated kinds to train on; 'all': every kind the generator offers for RL")
     ap.add_argument("--held-out", default="", help="comma-separated kinds that must never be trained on, beside the generator's own list")
     ap.add_argument("--source", default="standin", help="'standin' (DeepMind's training files) or the generator's module, zone (rl_env/zone.py)")
     ap.add_argument("--exclude", default="", help="comma-separated jsonl test sets whose questions are never trained on (DeepMind's two sets always are)")
@@ -164,8 +175,8 @@ def main():
     torch.set_float32_matmul_precision("high")
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    kinds = [k for k in a.kinds.split(",") if k]
     source = Pr.StandIn() if a.source == "standin" else Pr.Generator(a.source)
+    kinds = list(source.m.TRAIN_KINDS) if a.kinds == "all" else [k for k in a.kinds.split(",") if k]
     levels = Pr.Levels(kinds, source.top, a.start_level, a.low, a.high, a.need, bool(a.hold_levels))
     exclude = {d["question"] for name in ["interpolate", "extrapolate"] + [x for x in a.exclude.split(",") if x]
                for d in Pr.read_set(name)}
@@ -195,6 +206,7 @@ def main():
         state = dict(rl_steps=step, seconds=spent + time.time() - began, start=a.ckpt, kinds=kinds)
         save(out / name, net, config, state, **(dict(opt=opt.state_dict(), levels=levels.state()) if name == "ckpt.pt" else {}))
 
+    probs = s = None
     while step < a.steps and time.time() - began < a.minutes * 60:
         t0 = time.time()
         probs = feed.get(step)
@@ -204,6 +216,8 @@ def main():
                       new=a.max_answer, batch=a.sample_batch, cache_gb=a.cache_gb, bf16=amp, gen=gen)
         t2 = time.time()
         rate = s["right"].mean(1)
+        if step == 0:
+            (out / "examples_first.json").write_text(json.dumps(examples(probs, s, kinds, feed.cut.pieces), indent=1))
         per = {}
         for k in kinds:
             sel = np.array([p["kind"] == k for p in probs])
@@ -235,6 +249,8 @@ def main():
                   {k: (v["level"], v["right"]) for k, v in per.items()}, flush=True)
         if step % a.ckpt_steps == 0:
             keep("ckpt.pt")
+    if probs is not None:
+        (out / "examples.json").write_text(json.dumps(examples(probs, s, kinds, feed.cut.pieces), indent=1))
     keep("ckpt.pt")
     if step >= a.steps:
         keep("final.pt")

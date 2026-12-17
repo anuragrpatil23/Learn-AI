@@ -1,0 +1,40 @@
+{
+ "heads": [
+  {
+   "layer": 2,
+   "head": 5,
+   "role": "At the space after the first number, looks at that number (95% of its attention) and copies part of it there; alone it moves the answer in 33% of sums."
+  },
+  {
+   "layer": 3,
+   "head": 3,
+   "role": "At the end mark, looks at the space before the sign (97%) and brings the first number from it; with no space its attention scatters, 29% to the sign."
+  },
+  {
+   "layer": 2,
+   "head": 2,
+   "role": "At the end mark, looks at the space before the sign (93%) and copying its output into 4+3 alone fixes 47% of sums; with no space its attention scatters."
+  },
+  {
+   "layer": 3,
+   "head": 7,
+   "role": "At the end mark, looks at the first number itself (60% with spaces, 7% without); a small part of the fix, 8% alone."
+  },
+  {
+   "layer": 1,
+   "head": 4,
+   "role": "At the end mark, looks at the spaces and the sign; a small part of the fix, 6% alone."
+  },
+  {
+   "layer": 6,
+   "head": 2,
+   "role": "At <sep>, looks at the end mark (88%) and helps carry the worked-out sum to the answer; copying its output fixes 10% alone."
+  },
+  {
+   "layer": 7,
+   "head": 1,
+   "role": "At <sep>, looks at the end mark (69%) and helps carry the worked-out sum to the answer; copying its output fixes 8% alone."
+  }
+ ],
+ "neurons": []
+}

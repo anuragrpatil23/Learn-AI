@@ -1,0 +1,338 @@
+[
+ {
+  "test": "end mark, output of 2.2",
+  "start": "4+3",
+  "right": 0.467,
+  "dropped": 0.388,
+  "right_by_group": {
+   "What is +": 0.842,
+   "What is -": 0.6,
+   "Calculate +": 0.321,
+   "Calculate -": 0.125
+  }
+ },
+ {
+  "test": "end mark, output of 2.2",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark, only where 2.2 looks",
+  "start": "4+3",
+  "right": 0.0,
+  "dropped": 0.984,
+  "right_by_group": {
+   "What is +": 0.0,
+   "What is -": 0.0,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "end mark, only where 2.2 looks",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark, output of 3.3",
+  "start": "4+3",
+  "right": 0.328,
+  "dropped": 0.562,
+  "right_by_group": {
+   "What is +": 0.868,
+   "What is -": 0.312,
+   "Calculate +": 0.074,
+   "Calculate -": 0.087
+  }
+ },
+ {
+  "test": "end mark, output of 3.3",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark, only where 3.3 looks",
+  "start": "4+3",
+  "right": 0.016,
+  "dropped": 0.959,
+  "right_by_group": {
+   "What is +": 0.026,
+   "What is -": 0.013,
+   "Calculate +": 0.0,
+   "Calculate -": 0.025
+  }
+ },
+ {
+  "test": "end mark, only where 3.3 looks",
+  "start": "4 + 3",
+  "right": 0.987,
+  "dropped": 0.009,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.988,
+   "Calculate +": 1.0,
+   "Calculate -": 0.963
+  }
+ },
+ {
+  "test": "end mark, output of 2.2+3.3",
+  "start": "4+3",
+  "right": 0.864,
+  "dropped": 0.085,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.875,
+   "Calculate +": 0.988,
+   "Calculate -": 0.6
+  }
+ },
+ {
+  "test": "end mark, output of 2.2+3.3",
+  "start": "4 + 3",
+  "right": 0.814,
+  "dropped": 0.101,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.988,
+   "Calculate +": 0.914,
+   "Calculate -": 0.362
+  }
+ },
+ {
+  "test": "end mark, only where 2.2+3.3 looks",
+  "start": "4+3",
+  "right": 0.025,
+  "dropped": 0.924,
+  "right_by_group": {
+   "What is +": 0.066,
+   "What is -": 0.013,
+   "Calculate +": 0.0,
+   "Calculate -": 0.025
+  }
+ },
+ {
+  "test": "end mark, only where 2.2+3.3 looks",
+  "start": "4 + 3",
+  "right": 0.726,
+  "dropped": 0.145,
+  "right_by_group": {
+   "What is +": 0.974,
+   "What is -": 0.938,
+   "Calculate +": 0.815,
+   "Calculate -": 0.188
+  }
+ },
+ {
+  "test": "end mark, output of 1.4+2.2+3.3",
+  "start": "4+3",
+  "right": 0.877,
+  "dropped": 0.019,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.562,
+   "Calculate +": 1.0,
+   "Calculate -": 0.95
+  }
+ },
+ {
+  "test": "end mark, output of 1.4+2.2+3.3",
+  "start": "4 + 3",
+  "right": 0.666,
+  "dropped": 0.18,
+  "right_by_group": {
+   "What is +": 0.974,
+   "What is -": 0.8,
+   "Calculate +": 0.716,
+   "Calculate -": 0.188
+  }
+ },
+ {
+  "test": "end mark, only where 1.4+2.2+3.3 looks",
+  "start": "4+3",
+  "right": 0.047,
+  "dropped": 0.909,
+  "right_by_group": {
+   "What is +": 0.118,
+   "What is -": 0.05,
+   "Calculate +": 0.0,
+   "Calculate -": 0.025
+  }
+ },
+ {
+  "test": "end mark, only where 1.4+2.2+3.3 looks",
+  "start": "4 + 3",
+  "right": 0.555,
+  "dropped": 0.224,
+  "right_by_group": {
+   "What is +": 0.842,
+   "What is -": 0.7,
+   "Calculate +": 0.568,
+   "Calculate -": 0.125
+  }
+ },
+ {
+  "test": "end mark, output of 1.4+2.2+3.3+3.7",
+  "start": "4+3",
+  "right": 0.902,
+  "dropped": 0.016,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.65,
+   "Calculate +": 1.0,
+   "Calculate -": 0.963
+  }
+ },
+ {
+  "test": "end mark, output of 1.4+2.2+3.3+3.7",
+  "start": "4 + 3",
+  "right": 0.599,
+  "dropped": 0.199,
+  "right_by_group": {
+   "What is +": 0.816,
+   "What is -": 0.762,
+   "Calculate +": 0.679,
+   "Calculate -": 0.15
+  }
+ },
+ {
+  "test": "end mark, only where 1.4+2.2+3.3+3.7 looks",
+  "start": "4+3",
+  "right": 0.278,
+  "dropped": 0.609,
+  "right_by_group": {
+   "What is +": 0.592,
+   "What is -": 0.325,
+   "Calculate +": 0.148,
+   "Calculate -": 0.062
+  }
+ },
+ {
+  "test": "end mark, only where 1.4+2.2+3.3+3.7 looks",
+  "start": "4 + 3",
+  "right": 0.502,
+  "dropped": 0.237,
+  "right_by_group": {
+   "What is +": 0.697,
+   "What is -": 0.65,
+   "Calculate +": 0.556,
+   "Calculate -": 0.113
+  }
+ },
+ {
+  "test": "end mark, output of all heads layers 1-3",
+  "start": "4+3",
+  "right": 0.978,
+  "dropped": 0.003,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.912,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark, output of all heads layers 1-3",
+  "start": "4 + 3",
+  "right": 0.312,
+  "dropped": 0.413,
+  "right_by_group": {
+   "What is +": 0.592,
+   "What is -": 0.2,
+   "Calculate +": 0.333,
+   "Calculate -": 0.138
+  }
+ },
+ {
+  "test": "end mark, only where all heads layers 1-3 looks",
+  "start": "4+3",
+  "right": 0.297,
+  "dropped": 0.599,
+  "right_by_group": {
+   "What is +": 0.711,
+   "What is -": 0.412,
+   "Calculate +": 0.025,
+   "Calculate -": 0.062
+  }
+ },
+ {
+  "test": "end mark, only where all heads layers 1-3 looks",
+  "start": "4 + 3",
+  "right": 0.297,
+  "dropped": 0.416,
+  "right_by_group": {
+   "What is +": 0.605,
+   "What is -": 0.163,
+   "Calculate +": 0.321,
+   "Calculate -": 0.113
+  }
+ },
+ {
+  "test": "end mark, output of layers 1-3 without those four",
+  "start": "4+3",
+  "right": 0.155,
+  "dropped": 0.732,
+  "right_by_group": {
+   "What is +": 0.368,
+   "What is -": 0.113,
+   "Calculate +": 0.037,
+   "Calculate -": 0.113
+  }
+ },
+ {
+  "test": "end mark, output of layers 1-3 without those four",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark, only where layers 1-3 without those four looks",
+  "start": "4+3",
+  "right": 0.0,
+  "dropped": 0.994,
+  "right_by_group": {
+   "What is +": 0.0,
+   "What is -": 0.0,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "end mark, only where layers 1-3 without those four looks",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ }
+]

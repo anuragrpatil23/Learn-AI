@@ -1,0 +1,16 @@
+{
+ "n": 91300,
+ "first": {
+  "longer": 79659,
+  "one digit first": 4810,
+  "two digits first": 2780,
+  "-digit first": 4051,
+  "one digit + one digit": 7
+ },
+ "setting": [
+  [
+   "whole question",
+   91300
+  ]
+ ]
+}

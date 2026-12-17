@@ -1,0 +1,130 @@
+[
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 0,
+  "4<-space 1": 0.0,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.099,
+  "sign<-sign": 0.019
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 1,
+  "4<-space 1": 0.037,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.21,
+  "sign<-sign": 0.019
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 2,
+  "4<-space 1": 0.395,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.821,
+  "sign<-sign": 0.006
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 3,
+  "4<-space 1": 0.772,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.765,
+  "sign<-sign": 0.0
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 4,
+  "4<-space 1": 0.506,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.481,
+  "sign<-sign": 0.012
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 5,
+  "4<-space 1": 0.284,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.241,
+  "sign<-sign": 0.012
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 6,
+  "4<-space 1": 0.043,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.049,
+  "sign<-sign": 0.019
+ },
+ {
+  "test": "give 4+3 a piece of 4 + 3",
+  "layer": 7,
+  "4<-space 1": 0.043,
+  "4<-4": 0.019,
+  "sign<-space 1": 0.043,
+  "sign<-sign": 0.019
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 0,
+  "into 4+ 3, place 5": 0.463,
+  "into 4+ 3, place 6": 0.432,
+  "into 4 +3, place 5": 0.432,
+  "into 4 +3, place 6": 0.463
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 1,
+  "into 4+ 3, place 5": 1.0,
+  "into 4+ 3, place 6": 0.204,
+  "into 4 +3, place 5": 0.216,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 2,
+  "into 4+ 3, place 5": 1.0,
+  "into 4+ 3, place 6": 0.549,
+  "into 4 +3, place 5": 0.451,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 3,
+  "into 4+ 3, place 5": 0.784,
+  "into 4+ 3, place 6": 0.512,
+  "into 4 +3, place 5": 0.907,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 4,
+  "into 4+ 3, place 5": 0.889,
+  "into 4+ 3, place 6": 0.605,
+  "into 4 +3, place 5": 0.994,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 5,
+  "into 4+ 3, place 5": 0.821,
+  "into 4+ 3, place 6": 0.599,
+  "into 4 +3, place 5": 1.0,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 6,
+  "into 4+ 3, place 5": 0.71,
+  "into 4+ 3, place 6": 0.642,
+  "into 4 +3, place 5": 1.0,
+  "into 4 +3, place 6": 1.0
+ },
+ {
+  "test": "one-space forms swapped",
+  "layer": 7,
+  "into 4+ 3, place 5": 0.704,
+  "into 4+ 3, place 6": 0.636,
+  "into 4 +3, place 5": 1.0,
+  "into 4 +3, place 6": 1.0
+ }
+]

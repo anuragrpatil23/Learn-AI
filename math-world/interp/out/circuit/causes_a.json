@@ -1,0 +1,230 @@
+[
+ {
+  "test": "gap of 0 before the sign, 0 after; no piece added",
+  "start": "4+3",
+  "right": 0.0,
+  "dropped": 1.0,
+  "right_by_group": {
+   "What is +": 0.0,
+   "What is -": 0.0,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "gap of 1 before the sign, 0 after; no piece added",
+  "start": "4+3",
+  "right": 0.009,
+  "dropped": 0.934,
+  "right_by_group": {
+   "What is +": 0.039,
+   "What is -": 0.0,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "gap of 0 before the sign, 1 after; no piece added",
+  "start": "4+3",
+  "right": 0.082,
+  "dropped": 0.868,
+  "right_by_group": {
+   "What is +": 0.329,
+   "What is -": 0.013,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "gap of 1 before the sign, 1 after; no piece added",
+  "start": "4+3",
+  "right": 0.189,
+  "dropped": 0.719,
+  "right_by_group": {
+   "What is +": 0.671,
+   "What is -": 0.013,
+   "Calculate +": 0.099,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "gap of 2 before the sign, 0 after; no piece added",
+  "start": "4+3",
+  "right": 0.003,
+  "dropped": 0.962,
+  "right_by_group": {
+   "What is +": 0.013,
+   "What is -": 0.0,
+   "Calculate +": 0.0,
+   "Calculate -": 0.0
+  }
+ },
+ {
+  "test": "gap of 3 before the sign, 0 after; no piece added",
+  "start": "4+3",
+  "right": 0.022,
+  "dropped": 0.634,
+  "right_by_group": {
+   "What is +": 0.0,
+   "What is -": 0.05,
+   "Calculate +": 0.0,
+   "Calculate -": 0.037
+  }
+ },
+ {
+  "test": "space (1,) kept as a piece, its gap closed",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "space (2,) kept as a piece, its gap closed",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "space (1, 2) kept as a piece, its gap closed",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "sign may not look at space 1",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "sign may not look at space 2",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "second may not look at space 1",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "second may not look at space 2",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "end mark may not look at space 1",
+  "start": "4 + 3",
+  "right": 0.36,
+  "dropped": 0.319,
+  "right_by_group": {
+   "What is +": 0.553,
+   "What is -": 0.375,
+   "Calculate +": 0.383,
+   "Calculate -": 0.138
+  }
+ },
+ {
+  "test": "end mark may not look at space 2",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "sep may not look at space 1",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "sep may not look at space 2",
+  "start": "4 + 3",
+  "right": 1.0,
+  "dropped": 0.0,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 1.0
+  }
+ },
+ {
+  "test": "anyone may not look at space 1",
+  "start": "4 + 3",
+  "right": 0.476,
+  "dropped": 0.42,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 0.175,
+   "Calculate +": 0.654,
+   "Calculate -": 0.1
+  }
+ },
+ {
+  "test": "anyone may not look at space 2",
+  "start": "4 + 3",
+  "right": 0.997,
+  "dropped": 0.003,
+  "right_by_group": {
+   "What is +": 1.0,
+   "What is -": 1.0,
+   "Calculate +": 1.0,
+   "Calculate -": 0.988
+  }
+ }
+]

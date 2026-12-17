@@ -1,0 +1,112 @@
+[
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 0,
+  "n": 82,
+  "first": 1.0,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.0
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 1,
+  "n": 82,
+  "first": 0.951,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.0
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 2,
+  "n": 82,
+  "first": 0.793,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.0
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 3,
+  "n": 82,
+  "first": 0.415,
+  "sign": 0.049,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.0
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 4,
+  "n": 82,
+  "first": 0.012,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.024,
+  "sep": 0.098
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 5,
+  "n": 82,
+  "first": 0.012,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.024,
+  "sep": 0.098
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 6,
+  "n": 82,
+  "first": 0.0,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.037,
+  "sep": 0.22
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 7,
+  "n": 82,
+  "first": 0.0,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.012,
+  "sep": 0.232
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 8,
+  "n": 82,
+  "first": 0.0,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.256
+ },
+ {
+  "test": "swap first number",
+  "form": "15+3",
+  "layer": 9,
+  "n": 82,
+  "first": 0.0,
+  "sign": 0.0,
+  "second": 0.0,
+  "end mark": 0.0,
+  "sep": 0.171
+ }
+]

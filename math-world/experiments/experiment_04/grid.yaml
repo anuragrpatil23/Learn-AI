@@ -159,8 +159,8 @@ grids:
     measure: "during RL training: the success rate at the start and the end, the level reached, and the groups skipped as all wrong or all right"
     cell:
       keys:
-        start_rate: {says: "share of attempts right in the first 1% of RL steps, in percent", kind: value}
-        end_rate: {says: "share of attempts right in the last 1% of RL steps, in percent", kind: value}
+        start_rate: {says: "the 30M start's share of attempts right at the level the kind reached, before any RL, in percent (fixed 2026-12-17: every kind starts at level 1, so the rate early in training was on easier problems and would mislead)", kind: value}
+        end_rate: {says: "share of attempts right in the last 1% of RL steps, at the level reached, in percent", kind: value}
         level_reached: {says: "the highest generator level the kind held for at least 5% of steps", kind: value}
         groups: {says: "groups of attempts drawn for the kind", kind: count}
         all_wrong: {says: "groups where every attempt was wrong, skipped", kind: count}

@@ -1,5 +1,6 @@
 """Put every body's replies side by side (learn-ai experiment 6). Reads questions.json and out/<body>/, writes out/table.json and prints."""
-import collections, json, pathlib
+import collections, json, pathlib, re
+from fractions import Fraction
 HERE = pathlib.Path(__file__).resolve().parent
 QS = json.loads((HERE / "questions.json").read_text())["questions"]
 ORDER = ["maths-1m-rerun", "maths-10m", "maths-30m", "maths-300m", "maths-3b", "qwen-0.6b", "qwen-1.7b", "qwen-4b", "qwen-8b"]
@@ -8,6 +9,14 @@ ORDER = ["maths-1m-rerun", "maths-10m", "maths-30m", "maths-300m", "maths-3b", "
 def drops_first(q, reply):
     """A wrong reply that is what the sum gives with the first number gone: b, or -b for a minus."""
     return reply in {str(q["second"]), "-" + str(q["second"])} if q["kind"] == "-" else reply == str(q["second"])
+
+
+def value(t):
+    """The number a reply stands for: 16/5, 3.2 and 3 1/5 are the same. None if it isn't a plain number."""
+    m = re.fullmatch(r"(-?)(?:(\d+) )?(\d+)/(\d+)", t.strip())
+    if m and int(m[4]):
+        return (-1 if m[1] else 1) * (int(m[2] or 0) + Fraction(int(m[3]), int(m[4])))
+    return Fraction(t.strip()) if re.fullmatch(r"-?\d+(\.\d+)?", t.strip()) else None
 
 
 def main():
@@ -25,6 +34,10 @@ def main():
             elif s == "spacing":
                 key = (s, q["style"], q["kind"], q["digits"], q["spell"])
                 cells[key].append(ok)
+                if q["kind"] == "/":
+                    cells[("division, right value in any form",) + key[1:]].append(value(r["reply"]) == value(q["a"]))
+                    if "/" not in q["a"]:
+                        cells[("division, whole answers only",) + key[1:]].append(ok)
                 cells[("drops first",) + key[1:]].append(not ok and drops_first(q, r["reply"]))
             elif s == "digits":
                 cells[s, "first", q["first"]].append(ok)

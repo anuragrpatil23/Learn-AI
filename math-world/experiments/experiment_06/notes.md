@@ -53,3 +53,11 @@ Our 1M here is `maths-1m-rerun`. Single-digit first number, share right:
 - Qwen runs on the laptop; no Minerva job so far. The home network gives 1 to 4 MB/s, so the downloads set the pace. Order: 0.6B, 1.7B, 4B, 8B.
 - 300M: final.pt is being copied from `learn-ai-weights/maths-300m` on Minerva's work drive to `data/runs/maths-300m`, at about 50 to 90 KB/s. It sits under `final.pt.copying` until its sha256 matches 44213224...f885e.
 - 3B: training ends about 01:30 on 2026-12-18. Not planned yet.
+
+## Qwen 0.6B (2026-12-17)
+
+- DeepMind: 0.237 interpolate, 0.223 extrapolate (our 30M on the same questions: 0.758, 0.451). It beats the 30M on one kind of the 71, comparison__sort_more (0.23 against 0.14).
+- It never drops the first number on tight `+`, `-` or `*`, under any of the three prompts.
+- On 81 single-digit sums it gets every `+`, `-` and `*` right in all four spellings after the sign-free prompt.
+- With a two-digit first number and the sign-free prompt, `+` depends a little on spelling: 98% "a + b", 95.5% "a+b", 88.5% "a +b", 81.5% "a+ b". After solved sums, spaced or tight, all four are 99.5% or more. So that spread comes with the prompt.
+- **Division is marked wrong mostly for its form.** It writes 16/5 as 3.2 or 3 1/5. When the answer is whole it gets 100% in every spelling. `table.py` has rows for this ("whole answers only", "right value in any form"). On the DeepMind kinds, replies that are the same number in another form were looked for in every kind: 14% of arithmetic__div, 6% of div_big, 3% or less elsewhere. Algebra written in another order was not looked for.

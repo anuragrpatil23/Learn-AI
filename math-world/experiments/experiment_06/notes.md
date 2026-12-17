@@ -73,3 +73,15 @@ Our 1M here is `maths-1m-rerun`. Single-digit first number, share right:
 ## The home network (2026-12-17)
 
 The 4B and 8B downloads stall the Minerva copy completely (0 KB/s, against 216 KB/s with them paused), so they run one after the other, the Minerva copy first.
+
+## Our 300M (2026-12-17)
+
+final.pt is at `data/runs/maths-300m`, sha256 442132249d04...f885e, the same as the work copy.
+
+- On this sample: 0.894 interpolate, 0.5943 extrapolate. On the full tests: 0.8925, 0.5904.
+- **Dropping the first number rises to 30M and is nearly gone at 300M.** Single-digit sums, at 1M, 10M, 30M, 300M:
+  - "4+3" right: 59%, 51%, 4%, 100%. Reply is the second number alone: 1%, 16%, 94%, 0%.
+  - "4-3" right: 1%, 5%, 0%, 95%. Reply is the second number or its negative: 14%, 44%, 100%, 4% (3 of 81).
+- **Spaced division is the one spelling still weak.** "8 / 2" with a whole answer: 52%, 52%, 22%, 100%. With a two-digit first number and any answer, spaced: 12%, 24%, 43%, 58%; tight: 30%, 46%, 90%, 100%.
+- 95 of the 300M's 104 wrong divisions divide by only a factor of the second number: "35 / 8" gives 35/4, "31 / 6" gives 31/2.
+- Each size is one trained model, so this rise and fall has been seen once. Whether a second 30M would drop the first number as often isn't known.

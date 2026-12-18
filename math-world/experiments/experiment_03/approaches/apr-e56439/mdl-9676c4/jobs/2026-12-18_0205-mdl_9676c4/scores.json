@@ -1,0 +1,688 @@
+{
+ "interpolate": {
+  "questions": 560000,
+  "safety_stops": 0,
+  "one_pass_disagree": 1,
+  "disagreeing": [
+   {
+    "question": 347468,
+    "kind": "numbers__is_factor",
+    "greedy": true,
+    "one_pass": false
+   }
+  ],
+  "per_area": {
+   "algebra": {
+    "accuracy": 0.97215,
+    "answer_loss": 0.008425650450511694,
+    "question_loss": 0.7990945145762688
+   },
+   "arithmetic": {
+    "accuracy": 0.9392999999999999,
+    "answer_loss": 0.026022080185208865,
+    "question_loss": 1.1774679687070135
+   },
+   "calculus": {
+    "accuracy": 0.9936,
+    "answer_loss": 0.0023893335197453383,
+    "question_loss": 0.8438545433949582
+   },
+   "comparison": {
+    "accuracy": 0.9921875,
+    "answer_loss": 0.007051136716835971,
+    "question_loss": 0.9325562186704608
+   },
+   "measurement": {
+    "accuracy": 0.9757,
+    "answer_loss": 0.028426825385325427,
+    "question_loss": 1.2227097811871388
+   },
+   "numbers": {
+    "accuracy": 0.7722411764705882,
+    "answer_loss": 0.16424606765362362,
+    "question_loss": 0.9935547559446626
+   },
+   "polynomials": {
+    "accuracy": 0.8918125,
+    "answer_loss": 0.05177478077231329,
+    "question_loss": 0.7744510926506212
+   },
+   "probability": {
+    "accuracy": 0.7798499999999999,
+    "answer_loss": 0.45588346872147734,
+    "question_loss": 0.9378795118682157
+   },
+   "all_kinds": {
+    "accuracy": 0.8915946428571428,
+    "answer_loss": 0.08103202983122974,
+    "question_loss": 0.9561668723125324
+   }
+  },
+  "per_kind": {
+   "algebra__linear_1d": {
+    "n": 10000,
+    "accuracy": 0.9956,
+    "answer_loss": 0.003780280585842312,
+    "question_loss": 1.18901411404838
+   },
+   "algebra__linear_1d_composed": {
+    "n": 10000,
+    "accuracy": 0.9976,
+    "answer_loss": 0.0037082144443075843,
+    "question_loss": 0.7910601353128535
+   },
+   "algebra__linear_2d": {
+    "n": 10000,
+    "accuracy": 0.9882,
+    "answer_loss": 0.012296793132271132,
+    "question_loss": 0.9322508326271136
+   },
+   "algebra__linear_2d_composed": {
+    "n": 10000,
+    "accuracy": 0.9951,
+    "answer_loss": 0.006062252333301719,
+    "question_loss": 0.7992411589832942
+   },
+   "algebra__polynomial_roots": {
+    "n": 10000,
+    "accuracy": 0.8584,
+    "answer_loss": 0.02825095669695293,
+    "question_loss": 0.8228248302576047
+   },
+   "algebra__polynomial_roots_composed": {
+    "n": 10000,
+    "accuracy": 0.9533,
+    "answer_loss": 0.010994967731100544,
+    "question_loss": 0.6722938169687899
+   },
+   "algebra__sequence_next_term": {
+    "n": 10000,
+    "accuracy": 0.9986,
+    "answer_loss": 0.0008970506411740248,
+    "question_loss": 0.6004207902413884
+   },
+   "algebra__sequence_nth_term": {
+    "n": 10000,
+    "accuracy": 0.9904,
+    "answer_loss": 0.0014146880391432983,
+    "question_loss": 0.5856504381707262
+   },
+   "arithmetic__add_or_sub": {
+    "n": 10000,
+    "accuracy": 0.9987,
+    "answer_loss": 0.0003223683254700042,
+    "question_loss": 1.7801524009792695
+   },
+   "arithmetic__add_or_sub_in_base": {
+    "n": 10000,
+    "accuracy": 0.9956,
+    "answer_loss": 0.001255911234632244,
+    "question_loss": 0.9822506397827192
+   },
+   "arithmetic__add_sub_multiple": {
+    "n": 10000,
+    "accuracy": 1.0,
+    "answer_loss": 2.656398352051083e-05,
+    "question_loss": 1.0423529565705725
+   },
+   "arithmetic__div": {
+    "n": 10000,
+    "accuracy": 0.9722,
+    "answer_loss": 0.009214831151401084,
+    "question_loss": 1.4576986738449387
+   },
+   "arithmetic__mixed": {
+    "n": 10000,
+    "accuracy": 0.8907,
+    "answer_loss": 0.07835145388908225,
+    "question_loss": 1.1690321455314234
+   },
+   "arithmetic__mul": {
+    "n": 10000,
+    "accuracy": 0.8449,
+    "answer_loss": 0.05484577473585635,
+    "question_loss": 1.6219352896881398
+   },
+   "arithmetic__mul_div_multiple": {
+    "n": 10000,
+    "accuracy": 0.997,
+    "answer_loss": 0.002100047778494698,
+    "question_loss": 1.1049584687685992
+   },
+   "arithmetic__nearest_integer_root": {
+    "n": 10000,
+    "accuracy": 0.9773,
+    "answer_loss": 0.014649328365990507,
+    "question_loss": 0.8137159193837186
+   },
+   "arithmetic__simplify_surd": {
+    "n": 10000,
+    "accuracy": 0.7773,
+    "answer_loss": 0.07343244220243213,
+    "question_loss": 0.6251152238137421
+   },
+   "calculus__differentiate": {
+    "n": 10000,
+    "accuracy": 0.9999,
+    "answer_loss": 5.724023840492161e-05,
+    "question_loss": 0.9935486945132909
+   },
+   "calculus__differentiate_composed": {
+    "n": 10000,
+    "accuracy": 0.9873,
+    "answer_loss": 0.004721426801085755,
+    "question_loss": 0.6941603922766257
+   },
+   "comparison__closest": {
+    "n": 10000,
+    "accuracy": 0.9963,
+    "answer_loss": 0.003318618579055171,
+    "question_loss": 0.8852444051647318
+   },
+   "comparison__closest_composed": {
+    "n": 10000,
+    "accuracy": 0.9861,
+    "answer_loss": 0.013564231490430555,
+    "question_loss": 0.759816263106435
+   },
+   "comparison__kth_biggest": {
+    "n": 10000,
+    "accuracy": 0.998,
+    "answer_loss": 0.0016312249765910833,
+    "question_loss": 0.8475381756411677
+   },
+   "comparison__kth_biggest_composed": {
+    "n": 10000,
+    "accuracy": 0.9907,
+    "answer_loss": 0.010758623813397284,
+    "question_loss": 0.758546360037334
+   },
+   "comparison__pair": {
+    "n": 10000,
+    "accuracy": 0.9968,
+    "answer_loss": 0.001730986646869108,
+    "question_loss": 1.2740713102888308
+   },
+   "comparison__pair_composed": {
+    "n": 10000,
+    "accuracy": 0.979,
+    "answer_loss": 0.02323025287926751,
+    "question_loss": 0.8844730721276978
+   },
+   "comparison__sort": {
+    "n": 10000,
+    "accuracy": 0.9987,
+    "answer_loss": 0.00020127369919692724,
+    "question_loss": 1.1766377201921339
+   },
+   "comparison__sort_composed": {
+    "n": 10000,
+    "accuracy": 0.9919,
+    "answer_loss": 0.0019738816498801287,
+    "question_loss": 0.874122442805355
+   },
+   "measurement__conversion": {
+    "n": 10000,
+    "accuracy": 0.9527,
+    "answer_loss": 0.05548624558269764,
+    "question_loss": 1.3744454363563914
+   },
+   "measurement__time": {
+    "n": 10000,
+    "accuracy": 0.9987,
+    "answer_loss": 0.001367405187953221,
+    "question_loss": 1.0709741260178862
+   },
+   "numbers__base_conversion": {
+    "n": 10000,
+    "accuracy": 0.2535,
+    "answer_loss": 0.3728222521390798,
+    "question_loss": 0.927652959794353
+   },
+   "numbers__div_remainder": {
+    "n": 10000,
+    "accuracy": 0.5966,
+    "answer_loss": 0.4487152340320874,
+    "question_loss": 0.9845603809531425
+   },
+   "numbers__div_remainder_composed": {
+    "n": 10000,
+    "accuracy": 0.8731,
+    "answer_loss": 0.15640455537770828,
+    "question_loss": 0.7635939483648804
+   },
+   "numbers__gcd": {
+    "n": 10000,
+    "accuracy": 0.8272,
+    "answer_loss": 0.15959873036122238,
+    "question_loss": 1.0823449649668975
+   },
+   "numbers__gcd_composed": {
+    "n": 10000,
+    "accuracy": 0.9749,
+    "answer_loss": 0.02429077308121435,
+    "question_loss": 0.7646186974599797
+   },
+   "numbers__is_factor": {
+    "n": 10000,
+    "accuracy": 0.8705,
+    "answer_loss": 0.11584640247521898,
+    "question_loss": 1.4123558108522436
+   },
+   "numbers__is_factor_composed": {
+    "n": 10000,
+    "accuracy": 0.9184,
+    "answer_loss": 0.08229878371066754,
+    "question_loss": 0.841774682024642
+   },
+   "numbers__is_prime": {
+    "n": 10000,
+    "accuracy": 0.5901,
+    "answer_loss": 0.3114197347703123,
+    "question_loss": 1.4788140538804042
+   },
+   "numbers__is_prime_composed": {
+    "n": 10000,
+    "accuracy": 0.7879,
+    "answer_loss": 0.18978065880509165,
+    "question_loss": 0.8692486159788774
+   },
+   "numbers__lcm": {
+    "n": 10000,
+    "accuracy": 0.7891,
+    "answer_loss": 0.1220471815508838,
+    "question_loss": 1.1139370790569967
+   },
+   "numbers__lcm_composed": {
+    "n": 10000,
+    "accuracy": 0.9168,
+    "answer_loss": 0.07580053454369089,
+    "question_loss": 0.8797712910649268
+   },
+   "numbers__list_prime_factors": {
+    "n": 10000,
+    "accuracy": 0.1343,
+    "answer_loss": 0.43292213206911434,
+    "question_loss": 1.0978537032820093
+   },
+   "numbers__list_prime_factors_composed": {
+    "n": 10000,
+    "accuracy": 0.7485,
+    "answer_loss": 0.1318940050290769,
+    "question_loss": 0.7781363939157435
+   },
+   "numbers__place_value": {
+    "n": 10000,
+    "accuracy": 1.0,
+    "answer_loss": 5.28215319352654e-08,
+    "question_loss": 1.1471923350827762
+   },
+   "numbers__place_value_composed": {
+    "n": 10000,
+    "accuracy": 0.8815,
+    "answer_loss": 0.1518550059555011,
+    "question_loss": 0.7707935174537273
+   },
+   "numbers__round_number": {
+    "n": 10000,
+    "accuracy": 1.0,
+    "answer_loss": 8.247988839596235e-08,
+    "question_loss": 1.1400028078675977
+   },
+   "numbers__round_number_composed": {
+    "n": 10000,
+    "accuracy": 0.9657,
+    "answer_loss": 0.016487030909311858,
+    "question_loss": 0.8377796090600658
+   },
+   "polynomials__add": {
+    "n": 10000,
+    "accuracy": 0.9827,
+    "answer_loss": 0.005081526723019474,
+    "question_loss": 0.6654143217237652
+   },
+   "polynomials__coefficient_named": {
+    "n": 10000,
+    "accuracy": 0.9781,
+    "answer_loss": 0.02046794758635837,
+    "question_loss": 0.7439029941130426
+   },
+   "polynomials__collect": {
+    "n": 10000,
+    "accuracy": 0.9935,
+    "answer_loss": 0.0017401380602756718,
+    "question_loss": 0.8815455390199799
+   },
+   "polynomials__compose": {
+    "n": 10000,
+    "accuracy": 0.9116,
+    "answer_loss": 0.05759497976934119,
+    "question_loss": 0.7311310006936818
+   },
+   "polynomials__evaluate": {
+    "n": 10000,
+    "accuracy": 0.885,
+    "answer_loss": 0.09660821181404909,
+    "question_loss": 0.8614075010225666
+   },
+   "polynomials__evaluate_composed": {
+    "n": 10000,
+    "accuracy": 0.9652,
+    "answer_loss": 0.039046440360567876,
+    "question_loss": 0.7011296944513014
+   },
+   "polynomials__expand": {
+    "n": 10000,
+    "accuracy": 0.9746,
+    "answer_loss": 0.0074705883589156995,
+    "question_loss": 0.6980265525127236
+   },
+   "polynomials__simplify_power": {
+    "n": 10000,
+    "accuracy": 0.4438,
+    "answer_loss": 0.18618841350597892,
+    "question_loss": 0.913051137667908
+   },
+   "probability__swr_p_level_set": {
+    "n": 10000,
+    "accuracy": 0.7956,
+    "answer_loss": 0.4193380557845703,
+    "question_loss": 0.8797566512689383
+   },
+   "probability__swr_p_sequence": {
+    "n": 10000,
+    "accuracy": 0.7641,
+    "answer_loss": 0.49242888165838444,
+    "question_loss": 0.9960023724674932
+   }
+  },
+  "examples": [
+   {
+    "kind": "polynomials__coefficient_named",
+    "shown": "Rearrange 15*v**4 + 17*v**4 + 96*v**3 - 53 + 52 - 96*v**3 - 2*v + 5*v**2 to the form u*v**3 + y*v**2 + p*v + g + x*v**4 and give g.<sep>",
+    "gold": "-1<end>",
+    "reply": "-1<end>",
+    "correct": true
+   },
+   {
+    "kind": "numbers__round_number_composed",
+    "shown": "Let z(m) = -15*m - 56. Let r be z(-4). Suppose 3*c = 4*t + 18439997, c + r = -3*c. What is t rounded to the nearest 1000000?<sep>",
+    "gold": "-5000000<end>",
+    "reply": "-5000000<end>",
+    "correct": true
+   },
+   {
+    "kind": "numbers__is_factor_composed",
+    "shown": "Let z = 197 - 215. Is 4 a factor of (-2)/18 - 1766/z?<sep>",
+    "gold": "False<end>",
+    "reply": "False<end>",
+    "correct": true
+   },
+   {
+    "kind": "measurement__time",
+    "shown": "How many minutes are there between 8:25 PM and 2:33 AM?<sep>",
+    "gold": "368<end>",
+    "reply": "368<end>",
+    "correct": true
+   },
+   {
+    "kind": "arithmetic__nearest_integer_root",
+    "shown": "What is 553084 to the power of 1/3, to the nearest integer?<sep>",
+    "gold": "82<end>",
+    "reply": "82<end>",
+    "correct": true
+   },
+   {
+    "kind": "algebra__linear_2d",
+    "shown": "Solve -5*t + 8*z = 31, 0 = -4*z - 214 - 204 + 426 for t.<sep>",
+    "gold": "-3<end>",
+    "reply": "-3<end>",
+    "correct": true
+   },
+   {
+    "kind": "algebra__linear_1d",
+    "shown": "Solve -1159*b + 1586*b + 13237 = 0 for b.<sep>",
+    "gold": "-31<end>",
+    "reply": "-31<end>",
+    "correct": true
+   },
+   {
+    "kind": "calculus__differentiate",
+    "shown": "What is the second derivative of 162*l**4 + 213*l**3 - 4*l**2 + 8891544*l wrt l?<sep>",
+    "gold": "1944*l**2 + 1278*l - 8<end>",
+    "reply": "1944*l**2 + 1278*l - 8<end>",
+    "correct": true
+   },
+   {
+    "kind": "arithmetic__add_or_sub_in_base",
+    "shown": "In base 6, what is -1411 - -310504?<sep>",
+    "gold": "305053<end>",
+    "reply": "305053<end>",
+    "correct": true
+   },
+   {
+    "kind": "algebra__polynomial_roots",
+    "shown": "Factor 2*w**3 + 2620*w**2 - 204686*w + 202064.<sep>",
+    "gold": "2*(w - 73)*(w - 1)*(w + 1384)<end>",
+    "reply": "2*(w - 73)*(w - 1)*(w + 1384)<end>",
+    "correct": true
+   }
+  ],
+  "seconds": 10129.1
+ },
+ "extrapolate": {
+  "questions": 150000,
+  "safety_stops": 0,
+  "one_pass_disagree": 0,
+  "disagreeing": [],
+  "per_area": {
+   "algebra": {
+    "accuracy": 0.4755,
+    "answer_loss": 0.2258807117586937,
+    "question_loss": 1.3183381292039642
+   },
+   "arithmetic": {
+    "accuracy": 0.6732666666666667,
+    "answer_loss": 0.3636134000497771,
+    "question_loss": 2.5485108568815265
+   },
+   "comparison": {
+    "accuracy": 0.6497,
+    "answer_loss": 1.5825688940984428,
+    "question_loss": 1.663551359040169
+   },
+   "measurement": {
+    "accuracy": 0.8816,
+    "answer_loss": 0.12780065616694278,
+    "question_loss": 2.498960255632436
+   },
+   "numbers": {
+    "accuracy": 0.89175,
+    "answer_loss": 0.7633427582040876,
+    "question_loss": 2.401390592140384
+   },
+   "probability": {
+    "accuracy": 0.061200000000000004,
+    "answer_loss": 4.45545654273373,
+    "question_loss": 1.94103845506106
+   },
+   "all_kinds": {
+    "accuracy": 0.61678,
+    "answer_loss": 1.1813778034930176,
+    "question_loss": 2.1855917131765974
+   }
+  },
+  "per_kind": {
+   "algebra__polynomial_roots_big": {
+    "n": 10000,
+    "accuracy": 0.4755,
+    "answer_loss": 0.2258807117586937,
+    "question_loss": 1.3183381292039642
+   },
+   "arithmetic__add_or_sub_big": {
+    "n": 10000,
+    "accuracy": 0.979,
+    "answer_loss": 0.005348167069260083,
+    "question_loss": 3.0414424578928543
+   },
+   "arithmetic__add_sub_multiple_longer": {
+    "n": 10000,
+    "accuracy": 0.676,
+    "answer_loss": 0.2887627560973574,
+    "question_loss": 2.3302350517458583
+   },
+   "arithmetic__div_big": {
+    "n": 10000,
+    "accuracy": 0.8363,
+    "answer_loss": 0.103385137268361,
+    "question_loss": 2.184953875622013
+   },
+   "arithmetic__mixed_longer": {
+    "n": 10000,
+    "accuracy": 0.3412,
+    "answer_loss": 0.9653420563672088,
+    "question_loss": 2.5618960125674595
+   },
+   "arithmetic__mul_big": {
+    "n": 10000,
+    "accuracy": 0.5549,
+    "answer_loss": 0.2806237282211931,
+    "question_loss": 2.5366347000843397
+   },
+   "arithmetic__mul_div_multiple_longer": {
+    "n": 10000,
+    "accuracy": 0.6522,
+    "answer_loss": 0.5382185552752824,
+    "question_loss": 2.635903043376635
+   },
+   "comparison__closest_more": {
+    "n": 10000,
+    "accuracy": 0.9388,
+    "answer_loss": 0.1274745932468127,
+    "question_loss": 1.3015842061127019
+   },
+   "comparison__kth_biggest_more": {
+    "n": 10000,
+    "accuracy": 0.257,
+    "answer_loss": 4.580218534444774,
+    "question_loss": 1.6565466593385019
+   },
+   "comparison__sort_more": {
+    "n": 10000,
+    "accuracy": 0.7533,
+    "answer_loss": 0.04001355460374208,
+    "question_loss": 2.0325232116693024
+   },
+   "measurement__conversion": {
+    "n": 10000,
+    "accuracy": 0.8816,
+    "answer_loss": 0.12780065616694278,
+    "question_loss": 2.498960255632436
+   },
+   "numbers__place_value_big": {
+    "n": 10000,
+    "accuracy": 0.7843,
+    "answer_loss": 1.5260582501716642,
+    "question_loss": 2.9784114861280426
+   },
+   "numbers__round_number_big": {
+    "n": 10000,
+    "accuracy": 0.9992,
+    "answer_loss": 0.0006272662365110795,
+    "question_loss": 1.8243696981527258
+   },
+   "probability__swr_p_level_set_more_samples": {
+    "n": 10000,
+    "accuracy": 0.0623,
+    "answer_loss": 3.967768709585147,
+    "question_loss": 1.581459647545791
+   },
+   "probability__swr_p_sequence_more_samples": {
+    "n": 10000,
+    "accuracy": 0.0601,
+    "answer_loss": 4.943144375882313,
+    "question_loss": 2.300617262576329
+   }
+  },
+  "examples": [
+   {
+    "kind": "numbers__round_number_big",
+    "shown": "What is 125.015475086 rounded to 3 decimal places?<sep>",
+    "gold": "125.015<end>",
+    "reply": "125.015<end>",
+    "correct": true
+   },
+   {
+    "kind": "numbers__round_number_big",
+    "shown": "Round 0.0000728128714795 to seven decimal places.<sep>",
+    "gold": "0.0000728<end>",
+    "reply": "0.0000728<end>",
+    "correct": true
+   },
+   {
+    "kind": "comparison__sort_more",
+    "shown": "Sort 4, 1, -2, 10, 2, 7, -1, 5, -9 in decreasing order.<sep>",
+    "gold": "10, 7, 5, 4, 2, 1, -1, -2, -9<end>",
+    "reply": "10, 7, 5, 4, 2, 1, -1, -2, -9<end>",
+    "correct": true
+   },
+   {
+    "kind": "comparison__closest_more",
+    "shown": "What is the closest to 1/3 in 13.6, 1/4, 5, 4.3, -872, 4, -1?<sep>",
+    "gold": "1/4<end>",
+    "reply": "1/4<end>",
+    "correct": true
+   },
+   {
+    "kind": "arithmetic__mixed_longer",
+    "shown": "(-3)/17*2/(-6) - 530/(-17)*(-210)/125*(697595/986)/(-283)<sep>",
+    "gold": "131<end>",
+    "reply": "114<end>",
+    "correct": false
+   },
+   {
+    "kind": "algebra__polynomial_roots_big",
+    "shown": "Factor 4*a**2/3 - 6574220*a/3 + 24153848568.<sep>",
+    "gold": "4*(a - 1632458)*(a - 11097)/3<end>",
+    "reply": "4*(a - 1632498)*(a - 1067)/3<end>",
+    "correct": false
+   },
+   {
+    "kind": "algebra__polynomial_roots_big",
+    "shown": "Factor 104*q**2/3 + 684017*q/3 - 664580.<sep>",
+    "gold": "(q + 6580)*(104*q - 303)/3<end>",
+    "reply": "(q + 6580)*(104*q - 303)/3<end>",
+    "correct": true
+   },
+   {
+    "kind": "arithmetic__mixed_longer",
+    "shown": "What is (-35 - -38)*(-1 + 4 - 274*2/180) + (-9 - (-72390)/(-450) - -28)?<sep>",
+    "gold": "-142<end>",
+    "reply": "-148<end>",
+    "correct": false
+   },
+   {
+    "kind": "arithmetic__add_sub_multiple_longer",
+    "shown": "Calculate (57 - (17 - -40)) + (0 - 7 - -1) - (1 - 2 - 9) - (1 - -85).<sep>",
+    "gold": "-82<end>",
+    "reply": "-82<end>",
+    "correct": true
+   },
+   {
+    "kind": "arithmetic__add_or_sub_big",
+    "shown": "What is the distance between -144366.87873709 and -2.3?<sep>",
+    "gold": "144364.57873709<end>",
+    "reply": "144364.57873709<end>",
+    "correct": true
+   }
+  ],
+  "seconds": 2596.8
+ },
+ "trained": {
+  "step": 234158,
+  "questions": 512001227,
+  "pieces": 28567971618,
+  "epoch": 4,
+  "pos": 64018220
+ }
+}

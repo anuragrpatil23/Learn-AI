@@ -78,12 +78,14 @@ def losses(net, split, idx, dev, batch=64):
 
 
 @torch.no_grad()
-def greedy(net, split, idx, dev, end, batch=4096, cache_gb=24):
+def greedy(net, split, idx, dev, end, batch=4096, cache_gb=36, check_every=8):
     """Per question: (correct, reached safety stop, generated piece ids).
 
     Questions with prompts of one length go together, as many at once as `batch` and `cache_gb` (the attention
     cache, sized for the prompt plus 40 pieces) allow. Rows that have said <end> are dropped once they are
-    half of the batch."""
+    half of the batch. The GPU is asked how many rows are left only every `check_every` steps, so the CPU can
+    queue the next steps while the GPU works; rows that have ended keep going until then, and anything after
+    their first <end> is cut, so the replies are the same."""
     res = [None] * len(idx)
     by_len = collections.defaultdict(list)
     for j, qi in enumerate(idx):
@@ -107,6 +109,11 @@ def greedy(net, split, idx, dev, end, batch=4096, cache_gb=24):
             gen[rows, 0] = nxt
             done = nxt == end
             for t in range(1, SAFETY_STOP):
+                if t % check_every:
+                    nxt = net(nxt[:, None], cache=cache, start=P + t - 1)[:, -1].argmax(-1)
+                    gen[rows, t] = nxt
+                    done |= nxt == end
+                    continue
                 left = len(rows) - int(done.sum())
                 if left == 0:
                     break
